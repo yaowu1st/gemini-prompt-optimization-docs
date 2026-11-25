@@ -4,8 +4,8 @@
 
 ## 📊 收录统计
 
-- **收录官方网页/资源总数**：**129 项**（全部经过实测校验可访问）
-- **本地离线归档文件数**：**126 份**（位于 [`mirrors/`](./mirrors/) 目录，优先拉取官方原生 `.md` 源码与 `.ipynb` Notebook 原件，无原生 Markdown 的页面已提取正文快照归档）
+- **收录官方网页/资源总数**：**162 项**（全部经过实测校验可访问）
+- **本地离线归档文件数**：**159 份**（位于 [`mirrors/`](./mirrors/) 目录，优先拉取官方原生 `.md` 源码与 `.ipynb` Notebook 原件，无原生 Markdown 的页面已提取正文快照归档）
 - **机器可读索引**：[`data/catalog.json`](./data/catalog.json) ｜ Excel/表格友好书签索引：[`data/catalog.csv`](./data/catalog.csv)
 - **维护脚本**：[`scripts/sync_mirrors.py`](./scripts/sync_mirrors.py)（一键重新拉取最新官方文档镜像）｜[`scripts/verify_links.py`](./scripts/verify_links.py)（并发巡检全部官方 URL 存活状态）
 
@@ -64,6 +64,17 @@
 | 10 | **Gen AI 评估服务总览 (提示词调优基准)** | Gen AI evaluation service overview | [官方网页](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview) | [`cloud-eval-overview.md`](./mirrors/02-agent-optimization-and-example-store/cloud-eval-overview.md) |
 | 11 | **双盲并排对比评估 (Side-by-side eval)** | Side-by-side evaluation | [官方网页](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/side-by-side-eval) | [`cloud-side-by-side-eval.md`](./mirrors/02-agent-optimization-and-example-store/cloud-side-by-side-eval.md) |
 | 12 | **自适应评分量表指标详情 (Rubric metrics)** | Rubric metric details | [官方网页](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/rubric-metric-details) | [`cloud-rubric-metrics.md`](./mirrors/02-agent-optimization-and-example-store/cloud-rubric-metrics.md) |
+| 13 | **ADK LLM Agents 系统指令与动态模板设计** | ADK LLM Agents & Instructions | [官方网页](https://adk.dev/agents/llm-agents/) | [`adk-llm-agents-instructions.md`](./mirrors/02-agent-optimization-and-example-store/adk-llm-agents-instructions.md) |
+| 14 | **ADK 上下文工程总览 (Context Management)** | ADK Context Overview | [官方网页](https://adk.dev/context/) | [`adk-context-management.md`](./mirrors/02-agent-optimization-and-example-store/adk-context-management.md) |
+| 15 | **ADK 上下文自动压缩优化 (Context Compaction)** | ADK Context Compaction | [官方网页](https://adk.dev/context/compaction/) | [`adk-context-compaction.md`](./mirrors/02-agent-optimization-and-example-store/adk-context-compaction.md) |
+| 16 | **ADK 上下文缓存优化 (Context Caching)** | ADK Context Caching | [官方网页](https://adk.dev/context/caching/) | [`adk-context-caching.md`](./mirrors/02-agent-optimization-and-example-store/adk-context-caching.md) |
+| 17 | **ADK Skills 渐进式指令按需加载优化** | ADK Skills (Progressive Instruction Loading) | [官方网页](https://adk.dev/skills/) | [`adk-skills-progressive-disclosure.md`](./mirrors/02-agent-optimization-and-example-store/adk-skills-progressive-disclosure.md) |
+| 18 | **ADK 智能体与指令评估体系 (adk eval)** | ADK Agent Evaluation | [官方网页](https://adk.dev/evaluate/) | [`adk-evaluate.md`](./mirrors/02-agent-optimization-and-example-store/adk-evaluate.md) |
+| 19 | **CX Agent Studio 智能体指令编写规范** | CX Agent Studio Instructions | [官方网页](https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/instruction) | [`cx-agent-studio-instructions.md`](./mirrors/02-agent-optimization-and-example-store/cx-agent-studio-instructions.md) |
+| 20 | **CX Agent Studio 提示词安全护栏配置** | CX Agent Studio Guardrails | [官方网页](https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/guardrail) | [`cx-agent-studio-guardrails.md`](./mirrors/02-agent-optimization-and-example-store/cx-agent-studio-guardrails.md) |
+| 21 | **CX Agent Studio 智能体效果评估** | CX Agent Studio Evaluation | [官方网页](https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/evaluation) | [`cx-agent-studio-evaluation.md`](./mirrors/02-agent-optimization-and-example-store/cx-agent-studio-evaluation.md) |
+| 22 | **Cloud 平台级智能体轨迹与响应评估** | Agent evaluation | [官方网页](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation) | [`cloud-agent-evaluation.md`](./mirrors/02-agent-optimization-and-example-store/cloud-agent-evaluation.md) |
+| 23 | **模型评估指标底层裁判提示词模板库 (Metric prompt templates)** | Metric prompt templates for model-based evaluation | [官方网页](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/metrics-templates) | [`cloud-metrics-prompt-templates.md`](./mirrors/02-agent-optimization-and-example-store/cloud-metrics-prompt-templates.md) |
 
 ### 三、Google Cloud 企业级提示词设计与调优全套指南（含 Gemini 4 / 3.8 规范）
 
@@ -99,6 +110,8 @@
 | 26 | **Gemini 4 Hydrogen 开发者行为规范与迁移指南** | Developer's guide to Gemini 4 Hydrogen | [官方网页](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-4-hydrogen) | [`cloud-guide-gemini-4-hydrogen.md`](./mirrors/03-cloud-prompt-design-strategies/cloud-guide-gemini-4-hydrogen.md) |
 | 27 | **Gemini 3.8 Flash 开发者行为规范指南** | Developer's guide to Gemini 3.8 Flash | [官方网页](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-8-flash) | [`cloud-guide-gemini-3-8-flash.md`](./mirrors/03-cloud-prompt-design-strategies/cloud-guide-gemini-3-8-flash.md) |
 | 28 | **Gemini 3.8 Live 开发者行为规范指南** | Developer's guide to Gemini 3.8 Live | [官方网页](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-8-live) | [`cloud-guide-gemini-3-8-live.md`](./mirrors/03-cloud-prompt-design-strategies/cloud-guide-gemini-3-8-live.md) |
+| 29 | **Vertex AI 官方生成式 AI 提示词模板样例库** | Generative AI prompt samples (Prompt Gallery) | [官方网页](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery) | [`vertex-prompt-gallery-samples.md`](./mirrors/03-cloud-prompt-design-strategies/vertex-prompt-gallery-samples.md) |
+| 30 | **Model Armor 提示词注入检测与输入输出安全防护** | Model Armor overview (Prompt Injection Defense) | [官方网页](https://docs.cloud.google.com/model-armor/overview) | [`cloud-model-armor-overview.md`](./mirrors/03-cloud-prompt-design-strategies/cloud-model-armor-overview.md) |
 
 ### 四、Gemini Developer API / Google AI Studio 官方提示词与推理优化文档
 
@@ -148,6 +161,23 @@
 | 8 | **Gemini CLI 使用 GEMINI.md 提供持久化上下文与指令** | Provide context with GEMINI.md files | [官方网页](https://geminicli.com/docs/cli/gemini-md/) | [`gemini-cli-gemini-md.md`](./mirrors/05-devtools-code-assist-cli-antigravity/gemini-cli-gemini-md.md) |
 | 9 | **Dialogflow CX Playbooks 自然语言指令设计** | Dialogflow CX Playbooks | [官方网页](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook) | [`dialogflow-cx-playbooks.md`](./mirrors/05-devtools-code-assist-cli-antigravity/dialogflow-cx-playbooks.md) |
 | 10 | **Android Studio 使用提示词库保存与管理提示词** | Save and manage prompts with the Prompt Library | [官方网页](https://developer.android.com/studio/gemini/prompt-library) | [`android-studio-prompt-library.md`](./mirrors/05-devtools-code-assist-cli-antigravity/android-studio-prompt-library.md) |
+| 11 | **Antigravity CLI 终端提示词与交互指南** | Prompting and interaction - Antigravity CLI | [官方网页](https://antigravity.google/docs/cli/prompting/) | [`antigravity-cli-prompting.md`](./mirrors/05-devtools-code-assist-cli-antigravity/antigravity-cli-prompting.md) |
+| 12 | **Antigravity CLI 提示与工作流最佳实践** | CLI best practices - Antigravity CLI | [官方网页](https://antigravity.google/docs/cli/best-practices/) | [`antigravity-cli-best-practices.md`](./mirrors/05-devtools-code-assist-cli-antigravity/antigravity-cli-best-practices.md) |
+| 13 | **Antigravity 上下文窗口与 Token 优化指南** | Context windows and tokens - Google Antigravity | [官方网页](https://antigravity.google/docs/learn/context-and-tokens/) | [`antigravity-context-and-tokens.md`](./mirrors/05-devtools-code-assist-cli-antigravity/antigravity-context-and-tokens.md) |
+| 14 | **Antigravity 验证闭环与提示护栏指南** | Verification and guardrails - Google Antigravity | [官方网页](https://antigravity.google/docs/learn/verification-and-guardrails/) | [`antigravity-verification-guardrails.md`](./mirrors/05-devtools-code-assist-cli-antigravity/antigravity-verification-guardrails.md) |
+| 15 | **Antigravity Rules 持久化规则指令配置** | Rules - Google Antigravity | [官方网页](https://antigravity.google/docs/rules/) | [`antigravity-rules.md`](./mirrors/05-devtools-code-assist-cli-antigravity/antigravity-rules.md) |
+| 16 | **Antigravity Agent Skills 模块化指令封装规范** | Agent skills - Google Antigravity | [官方网页](https://antigravity.google/docs/skills/) | [`antigravity-skills.md`](./mirrors/05-devtools-code-assist-cli-antigravity/antigravity-skills.md) |
+| 17 | **Antigravity SDK Personas 角色系统提示词设计** | Personas - Antigravity SDK | [官方网页](https://antigravity.google/docs/sdk/personas/) | [`antigravity-sdk-personas.md`](./mirrors/05-devtools-code-assist-cli-antigravity/antigravity-sdk-personas.md) |
+| 18 | **Gemini CLI 底层系统提示词覆写指南 (GEMINI_SYSTEM_MD)** | System Prompt Override (GEMINI_SYSTEM_MD) | [官方网页](https://geminicli.com/docs/cli/system-prompt/) | [`gemini-cli-system-prompt-override.md`](./mirrors/05-devtools-code-assist-cli-antigravity/gemini-cli-system-prompt-override.md) |
+| 19 | **Gemini CLI 模型行为引导指南 (Model Steering)** | Model steering - Gemini CLI | [官方网页](https://geminicli.com/docs/cli/model-steering/) | [`gemini-cli-model-steering.md`](./mirrors/05-devtools-code-assist-cli-antigravity/gemini-cli-model-steering.md) |
+| 20 | **Gemini CLI 高级模型采样与思考参数配置** | Advanced Model Configuration - Gemini CLI | [官方网页](https://geminicli.com/docs/cli/generation-settings/) | [`gemini-cli-generation-settings.md`](./mirrors/05-devtools-code-assist-cli-antigravity/gemini-cli-generation-settings.md) |
+| 21 | **Gemini CLI 自定义复用提示词命令 (.toml)** | Custom commands - Gemini CLI | [官方网页](https://geminicli.com/docs/cli/custom-commands/) | [`gemini-cli-custom-commands.md`](./mirrors/05-devtools-code-assist-cli-antigravity/gemini-cli-custom-commands.md) |
+| 22 | **Gemini CLI 编写高质量 Agent Skill 指令最佳实践** | Agent Skill best practices - Gemini CLI | [官方网页](https://geminicli.com/docs/cli/skills-best-practices/) | [`gemini-cli-skills-best-practices.md`](./mirrors/05-devtools-code-assist-cli-antigravity/gemini-cli-skills-best-practices.md) |
+| 23 | **Dialogflow CX Playbook 步骤化提示指令规范** | Playbook instructions - Dialogflow CX | [官方网页](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/instruction) | [`dialogflow-playbook-instructions.md`](./mirrors/05-devtools-code-assist-cli-antigravity/dialogflow-playbook-instructions.md) |
+| 24 | **Dialogflow CX Playbook 少样本对话轨迹示例设计** | Playbook examples - Dialogflow CX | [官方网页](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/example) | [`dialogflow-playbook-examples.md`](./mirrors/05-devtools-code-assist-cli-antigravity/dialogflow-playbook-examples.md) |
+| 25 | **Dialogflow CX Playbook 高层目标提示定义** | Playbook goals - Dialogflow CX | [官方网页](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/goal) | [`dialogflow-playbook-goals.md`](./mirrors/05-devtools-code-assist-cli-antigravity/dialogflow-playbook-goals.md) |
+| 26 | **AlloyDB 使用 Gemini 自然语言提示词编写与优化 SQL** | Write SQL with Gemini assistance in AlloyDB | [官方网页](https://docs.cloud.google.com/alloydb/docs/write-sql-gemini) | [`alloydb-write-sql-gemini.md`](./mirrors/05-devtools-code-assist-cli-antigravity/alloydb-write-sql-gemini.md) |
+| 27 | **Apigee AI 网关提示词 Token 限流保护策略** | Apigee PromptTokenLimit policy | [官方网页](https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/prompt-token-limit-policy) | [`apigee-prompt-token-limit-policy.md`](./mirrors/05-devtools-code-assist-cli-antigravity/apigee-prompt-token-limit-policy.md) |
 
 ### 六、移动端 / Web 全栈（Firebase & Genkit）与端侧小模型（Gemini Nano / Gemma）
 
@@ -167,6 +197,8 @@
 | 10 | **Chrome Prompt API JSON Schema 结构化输出支持** | Structured output support for the Prompt API | [官方网页](https://developer.chrome.com/docs/ai/structured-output-for-prompt-api) | [`chrome-prompt-api-structured-output.md`](./mirrors/06-firebase-genkit-and-on-device-nano/chrome-prompt-api-structured-output.md) |
 | 11 | **ML Kit Android 端侧 Gemini Nano 自定义提示词指南** | ML Kit GenAI Prompt API (Gemini Nano) | [官方网页](https://developers.google.com/ml-kit/genai/prompt/android) | [`mlkit-gemini-nano-prompt.md`](./mirrors/06-firebase-genkit-and-on-device-nano/mlkit-gemini-nano-prompt.md) |
 | 12 | **Gemma 控制标记与提示词底层结构指南** | Gemma prompt formatting and system instructions | [官方网页](https://gemma.ai/get-started/prompt-formatting/) | [`gemma-prompt-formatting.md`](./mirrors/06-firebase-genkit-and-on-device-nano/gemma-prompt-formatting.md) |
+| 13 | **Firebase 服务端提示词模板多轮对话集成** | Multi-turn interactions with server prompt templates | [官方网页](https://firebase.google.com/docs/ai-logic/server-prompt-templates/multi-turn-interactions) | [`firebase-server-templates-multiturn.md`](./mirrors/06-firebase-genkit-and-on-device-nano/firebase-server-templates-multiturn.md) |
+| 14 | **Firebase 服务端提示词模板高阶工作流** | Advanced workflows for server prompt templates | [官方网页](https://firebase.google.com/docs/ai-logic/server-prompt-templates/advanced-workflows) | [`firebase-server-templates-advanced.md`](./mirrors/06-firebase-genkit-and-on-device-nano/firebase-server-templates-advanced.md) |
 
 ### 七、日常办公（Google Workspace）、消费级 Gems 指令重写、实训课与白皮书
 
@@ -194,6 +226,7 @@
 | 5 | **Vertex AI Prompt Optimizer 工具调用提示词自动优化 Notebook** | Vertex AI Prompt Optimizer - Tool Usage | [官方网页](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/prompts/prompt_optimizer/get_started_with_vertex_ai_prompt_optimizer_tool_usage.ipynb) | [`nb-optimizer-tool-usage.ipynb`](./mirrors/08-notebooks/vertex-prompt-optimizer/nb-optimizer-tool-usage.ipynb) |
 | 6 | **Vertex AI Prompt Optimizer 可视化 UI 调优面板 Notebook** | Vertex AI Prompt Optimizer UI | [官方网页](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/prompts/prompt_optimizer/vertex_ai_prompt_optimizer_ui.ipynb) | [`nb-optimizer-ui.ipynb`](./mirrors/08-notebooks/vertex-prompt-optimizer/nb-optimizer-ui.ipynb) |
 | 7 | **Google Cloud Gemini 提示词设计导论实战 Notebook** | Intro to Prompt Design (GCP) | [官方网页](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/prompts/intro_prompt_design.ipynb) | [`nb-gcp-intro-prompt-design.ipynb`](./mirrors/08-notebooks/vertex-prompt-optimizer/nb-gcp-intro-prompt-design.ipynb) |
+| 8 | **Gemini 提示词攻击与注入防御实战 Notebook** | Gemini Prompt Attacks Mitigation Examples | [官方网页](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/responsible-ai/gemini_prompt_attacks_mitigation_examples.ipynb) | [`nb-prompt-attacks-mitigation.ipynb`](./mirrors/08-notebooks/vertex-prompt-optimizer/nb-prompt-attacks-mitigation.ipynb) |
 
 ### 九、官方实战 Jupyter Notebooks（B）：Gemini API Cookbook 15 篇提示词技法全集
 
@@ -225,22 +258,22 @@
 gemini-prompt-optimization-docs/
 ├── README.md                                   # 全景分类导航手册（中英对照 + 官方直链 + 离线镜像映射）
 ├── data/
-│   ├── catalog.json                            # 129 项官方资源的完整结构化元数据索引
+│   ├── catalog.json                            # 162 项官方资源的完整结构化元数据索引
 │   └── catalog.csv                             # UTF-8-BOM 编码表格索引（可直接用 Excel 打开筛选）
-├── mirrors/                                    # 126 份官方原版文档与实战 Notebook 离线镜像
+├── mirrors/                                    # 159 份官方原版文档与实战 Notebook 离线镜像
 │   ├── 01-cloud-prompt-optimizer/              # Cloud / Vertex AI 自动提示词优化器与 Python SDK 参考
-│   ├── 02-agent-optimization-and-example-store/# ADK GEPA 智能体指令优化、Example Store 与评估体系
-│   ├── 03-cloud-prompt-design-strategies/      # Cloud 企业级提示词设计策略与 Gemini 4 / 3.8 规范
+│   ├── 02-agent-optimization-and-example-store/# ADK GEPA 指令优化、上下文压缩、CX Agent Studio 与 Example Store
+│   ├── 03-cloud-prompt-design-strategies/      # Cloud 企业级提示词设计策略、Model Armor 防注入与 Gemini 4 / 3.8 规范
 │   ├── 04-aistudio-gemini-api-docs/            # Google AI Studio / Gemini API 提示词与多模态指南
-│   ├── 05-devtools-code-assist-cli-antigravity/# Antigravity、Code Assist、Gemini CLI 与 BigQuery 提示指南
-│   ├── 06-firebase-genkit-and-on-device-nano/  # Firebase 服务端模板、Genkit Dotprompt 与端侧 Gemini Nano
+│   ├── 05-devtools-code-assist-cli-antigravity/# Antigravity 全套、Gemini CLI 系统提示覆写、Code Assist、Playbook 与 SQL
+│   ├── 06-firebase-genkit-and-on-device-nano/  # Firebase 服务端模板全套、Genkit Dotprompt 与端侧 Gemini Nano
 │   ├── 07-workspace-consumer-and-guides/       # Workspace P.T.C.F. 指南、Gems 重写器与 Google Skills 课程
-│   └── 08-notebooks/                           # 22 份官方 Jupyter Notebook (.ipynb) 实战源码
-│       ├── vertex-prompt-optimizer/            # 7 份 Vertex AI Prompt Optimizer 专项 Notebook
+│   └── 08-notebooks/                           # 23 份官方 Jupyter Notebook (.ipynb) 实战源码
+│       ├── vertex-prompt-optimizer/            # 8 份 Vertex AI Prompt Optimizer 与防提示词攻击专项 Notebook
 │       └── gemini-cookbook-prompting/          # 15 份 Gemini API Cookbook 提示词技法 Notebook
 └── scripts/
     ├── sync_mirrors.py                         # 一键从 Google 官方同步最新 Markdown / Notebook 离线副本
-    └── verify_links.py                         # 一键并发校验全部 129 个官方网页 HTTP 状态码
+    └── verify_links.py                         # 一键并发校验全部 162 个官方网页 HTTP 状态码
 ```
 
 ### 常用维护命令
