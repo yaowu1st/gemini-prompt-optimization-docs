@@ -1833,9 +1833,9 @@
       "local_path": "mirrors/07-workspace-consumer-and-guides/gemini-app-image-prompts.md",
       "source_mode": "html_extracted",
       "status": "ok",
-      "bytes": 8759,
-      "sha256": "5b08422bf2fce1e807101ee8c020989a41a83c9344a97686efb8f4dca8c2e4a9",
-      "body_sha256": "c521c3b3d060d5cc94c53c749edff91d30205a14069e51fcebd7763806318cdb",
+      "bytes": 12423,
+      "sha256": "10d712f8c9739f23da88b26e2ece1abce157807adaa50a89e02184100c108b87",
+      "body_sha256": "b79b0c78dff62fc2433d3b49eae2e9bff1a6b9d4b26ede371ee521a9485bb8d4",
       "etag": null,
       "last_modified": null,
       "archived_at": "2026-11-26"

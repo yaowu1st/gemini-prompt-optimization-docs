@@ -34,6 +34,8 @@ You can use Google's Nano Banana models to create and refine images. Nano Banana
 - Nano Banana is ideal to create personalized images such as when you want to view yourself with different hairstyles, picture yourself in different scenes or create memes.
 - GIFs are created by Gemini Omni, which requries a Google AI plan. [Learn how to upgrade](https://support.google.com/gemini/answer/14517446).
 
+- If you’re in the US and meet other requirements, Nano Banana 2 can also use Personal Intelligence to create and edit images tailored entirely to you. [Learn how Gemini personalizes images with Personal Intelligence](#image_pi).
+
 ## About Nano Banana models
 
 To use a different Nano Banana model, switch your Gemini model before you create your image request.  [Learn how to switch models](https://support.google.com/gemini/answer/18648722#switch). Some models are only available with a Google AI plan. [Learn how to upgrade](https://support.google.com/gemini/answer/14517446)
@@ -104,6 +106,28 @@ If you have a Google AI plan, you can use Nano Banana Pro to regenerate an image
 
 **Important:**  If you reach your daily quota of Nano Banana 2 images, you can’t redo any additional images with Nano Banana Pro.
 
+## Connect Google Photos to edit & transform photos
+
+**Important:** This feature is only available to users 18 and over in the US. You must be signed in to your personal Google Account to use it. The Google Photos connected app currently isn’t available in some US regions.
+
+To use Nano Banana to edit and transform your photos, you can connect Google Photos to Gemini Apps to easily access your photos. To connect Google Photos:
+
+In the Gemini web app
+
+1. On your computer, go to [gemini.google.com](https://gemini.google.com).
+2. At the bottom, click Settings ! ![and then](https://lh3.googleusercontent.com/3_l97rr0GvhSP2XV5OoCkV2ZDTIisAOczrSdzNCBxhIKWrjXjHucxNwocghoUa39gw=h36) **Personal Intelligence**![and then](https://lh3.googleusercontent.com/3_l97rr0GvhSP2XV5OoCkV2ZDTIisAOczrSdzNCBxhIKWrjXjHucxNwocghoUa39gw=h36)**Connected Apps**.
+3. Next to Google Photos ![Photos](https://lh3.googleusercontent.com/lZNk4wixysLqHjNdhExHJly88zo6snR8S0m6yyBdHs-g4QstlXBgfdxJPYMXgbWEYXE=h36), click Add !.
+4. Follow the on-screen instructions.
+
+[Go to Connected Apps settings](https://gemini.google.com/apps)  In the Gemini in Chrome
+
+1. On your computer, open Chrome.
+2. At the top of Gemini in Chrome, click More options ! ![and then](https://lh3.googleusercontent.com/3_l97rr0GvhSP2XV5OoCkV2ZDTIisAOczrSdzNCBxhIKWrjXjHucxNwocghoUa39gw=h36) Settings & help ! **Personal Intelligence**![and then](https://lh3.googleusercontent.com/3_l97rr0GvhSP2XV5OoCkV2ZDTIisAOczrSdzNCBxhIKWrjXjHucxNwocghoUa39gw=h36)** Connected Apps**.
+3. Next to Google Photos ![Photos](https://lh3.googleusercontent.com/lZNk4wixysLqHjNdhExHJly88zo6snR8S0m6yyBdHs-g4QstlXBgfdxJPYMXgbWEYXE=h36), click Add !.
+4. Follow the on-screen instructions.
+
+[Go to Connected Apps settings](https://gemini.google.com/apps)
+
 ## Download, share, or export a generated image or GIF
 
 #### To download an image or GIF:
@@ -123,6 +147,24 @@ Hover over the image or GIF you want to download, and click Download full size !
 - Start your prompt with words like draw, generate, and create.
 - Describe the image style you want. Here are a few examples: photorealistic, charcoal drawing, watercolor painting, cartoon illustration.
 - Include a detailed visual description of what you want in the image. This can include the subject of the image, what the subject is doing, and the background or setting.
+
+## How image generation works with Personal Intelligence
+
+**Important:** Nano Banana with Personal Intelligence is only available to users 18 and over in the US. To use this feature, you must sign in to a personal Google Account. The Google Photos connected app currently isn’t available in some US regions.
+
+You can ask Gemini to create or edit highly personalized images using Personal Intelligence. With your permission, Gemini can understand and retrieve info across your Google apps, past chats, and more to understand your unique style, life, and preferences. It then uses Nano Banana to create and edit images tailored entirely to you.
+
+Try these example prompts:
+
+- Create a watercolor image of my dream house nestled in my favorite setting.
+- Create a claymation image of me and my family enjoying our favorite activity. We want to be standing in the center of the image, staring straight forward.
+  - This example requires Google Photos to be connected to Gemini Apps. [Learn how to connect Google Photos](#connect-photos).
+
+Gemini can use the labels you’ve set up in Google Photos to identify people and pets to generate images of them with Nano Banana.
+
+ **Tip:** To create images of other people from your Google Photos, make sure their face group is named. [Learn how to set up and manage your face groups](https://support.google.com/gemini/answer/13695044).
+
+Personal Intelligence experiences are optional. You can choose which Google apps to connect, manage how your past chats are used, and set your own instructions. [Learn how to manage Personal Intelligence in Gemini Apps](https://support.google.com/gemini/answer/16598623).
 
 ## Why Gemini Apps might remove an image
 
