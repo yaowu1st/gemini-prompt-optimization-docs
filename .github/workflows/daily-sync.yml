@@ -1,0 +1,62 @@
+name: Daily Gemini Prompt Docs Auto-Discovery & Sync
+
+on:
+  schedule:
+    # Runs daily at 20:00 UTC = 04:00 Beijing Time (UTC+8)
+    - cron: '0 20 * * *'
+  workflow_dispatch:
+    inputs:
+      force_refresh:
+        description: 'Force full re-download ignoring ETag/Last-Modified cache headers'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gemini-prompt-docs-daily-sync
+  cancel-in-progress: false
+
+jobs:
+  discover-and-sync:
+    name: Discover New Links & Sync Official Mirrors
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Auto-Discovery & Incremental Mirror Sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ inputs.force_refresh }}" = "true" ]; then
+            python scripts/sync_mirrors.py --discover --force
+          else
+            python scripts/sync_mirrors.py --discover
+          fi
+
+      - name: Commit and push if official docs or newly discovered links changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ mirrors/ README.md
+          if git diff --cached --quiet; then
+            echo "No upstream changes or new links detected today. Skipping commit."
+          else
+            CHANGED_COUNT=$(git diff --cached --name-only | wc -l | tr -d ' ')
+            TODAY_UTC8=$(TZ=Asia/Shanghai date +'%Y-%m-%d')
+            git commit -m "chore(sync): auto-sync official Gemini prompt docs & newly discovered links (${TODAY_UTC8}, ${CHANGED_COUNT} files)"
+            git push origin HEAD:main
+          fi
