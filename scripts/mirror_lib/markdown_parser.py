@@ -1,6 +1,6 @@
 """
 High-fidelity DOM container extractor, HTML-to-Markdown state machine, native Markdown URL
-resolver, and anti-corruption / soft-404 / shrinkage guards.
+resolver, and anti-corruption / soft-404 / meta-refresh / CAPTCHA / shrinkage guards.
 """
 
 from __future__ import annotations
@@ -228,7 +228,6 @@ def _classify_callout(tag: str, attrs_dict: dict[str, str]) -> str | None:
     if tag == "blockquote":
         return ""
 
-    # Callout asides / DevSite note boxes
     callout_map = [
         ({"caution", "danger", "error", "starlight-aside--danger"}, "CAUTION"),
         ({"warning", "attention", "starlight-aside--caution"}, "WARNING"),
@@ -237,7 +236,6 @@ def _classify_callout(tag: str, attrs_dict: dict[str, str]) -> str | None:
         ({"note", "dogfood", "beta", "preview", "starlight-aside", "starlight-aside--note", "callout"}, "NOTE"),
     ]
     if tag in ("aside", "div", "section"):
-        # Exclude TOC / sidebar asides
         if cls_tokens & {"toc", "sidebar", "right-sidebar"} or "on this page" in aria or "table of contents" in aria:
             return None
         for keys, alert_kind in callout_map:
@@ -248,15 +246,34 @@ def _classify_callout(tag: str, attrs_dict: dict[str, str]) -> str | None:
     return None
 
 
+def clean_markdown_artifacts(md_text: str) -> str:
+    """
+    Losslessly clean residual DevSite/Jinja anchor attributes (`{: #id }`, `{#id}`),
+    empty HTML anchor tags (`<a id="..."></a>`), and empty Markdown links `[](#...)`.
+    """
+    text = md_text.replace("\r\n", "\n").replace("\r", "\n")
+    # Strip empty HTML anchor stubs `<a id="foo"></a>` or `<a name="bar"></a>`
+    text = re.sub(r"<a\b[^>]*(?:id|name)\s*=\s*[^>]*>\s*</a>", "", text, flags=re.IGNORECASE)
+    # Strip Kramdown / DevSite trailing heading ID annotations `{: #heading-id }` or `{#heading-id}`
+    text = re.sub(r"(?m)(^#{1,6}\s+[^\n]+?)[ \t]+\{:?[ \t]*#[a-zA-Z0-9_.:-]+[ \t]*\}[ \t]*$", r"\1", text)
+    # Strip empty Markdown links `[ ](...)`
+    text = re.sub(r"\[\s*\]\([^)]*\)", "", text)
+    text = re.sub(r"[ \t]+\n", "\n", text)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    return text.strip()
+
+
 class ArticleHTMLToMarkdown(HTMLParser):
     """
     Production HTML-to-Markdown state machine supporting:
-    - Code block language detection (`lang-*`, `language-*`, `devsite-code`) & collision-safe fences
+    - Code block language detection (`lang-*`, `language-*`, `devsite-code`), copy-button/gutter stripping & safe fences
     - Nested ordered (`1.`, `2.`) and unordered (`-`) lists with multi-paragraph indentation
+    - Nested `<dl>/<dt>/<dd>` definition lists (Python/Cloud SDK reference docs)
+    - `<details>/<summary>` collapsible GFM blocks
     - Callout/Admonition blocks (`<aside class="note|warning|important|tip|caution">`, `<blockquote>`)
     - Inline `**bold**`, `*italic*`, `~~strikethrough~~`, backtick-safe `` `code` ``, links, and images
-    - Buffered GFM tables with column alignment and pipe-safe inline code cells
-    - Stack-synchronized noise removal (breadcrumbs, ratings, feedback buttons, empty headings)
+    - Buffered GFM tables with column alignment, multi-block `<br>`/bullet cells, and pipe-safe inline code
+    - Stack-synchronized noise removal (breadcrumbs, version selectors, ratings, feedback buttons, empty headings)
     """
 
     ALWAYS_IGNORE_TAGS = frozenset(
@@ -280,7 +297,9 @@ class ArticleHTMLToMarkdown(HTMLParser):
             "devsite-feedback",
             "devsite-hats",
             "devsite-bookmark",
-            "devsite-Selector",
+            "devsite-selector",
+            "devsite-code-buttons",
+            "copy-code-button",
         }
     )
 
@@ -292,17 +311,27 @@ class ArticleHTMLToMarkdown(HTMLParser):
         "devsite-nav",
         "devsite-content-footer",
         "devsite-article-meta",
+        "devsite-code-button",
         "nocontent",
         "cookie",
         "sr-only",
         "visually-hidden",
         "anchor-link",
         "heading-link",
+        "headerlink",
         "line-number",
+        "hljs-ln-numbers",
+        "linenos",
+        "lineno",
+        "copy-button",
+        "code-copy",
+        "clipboard-button",
         "pagination-links",
     )
 
-    SKIP_LINK_LABELS = frozenset({"view markdown", "send feedback", "edit on github", "skip to main content"})
+    SKIP_LINK_LABELS = frozenset(
+        {"view markdown", "send feedback", "edit on github", "skip to main content", "¶", "#"}
+    )
 
     def __init__(self, base_url: str = "") -> None:
         super().__init__(convert_charrefs=True)
@@ -312,7 +341,7 @@ class ArticleHTMLToMarkdown(HTMLParser):
         self._tag_stack: list[tuple[str, bool, str | None]] = []
         self._ignore_depth = 0
 
-        # Output buffers stack (top of stack receives current text; used for headings, links, cells, callouts)
+        # Output buffers stack (top of stack receives current text)
         self._buffers: list[list[str]] = [[]]
 
         # Code block state
@@ -330,6 +359,12 @@ class ArticleHTMLToMarkdown(HTMLParser):
 
         # List state: stack of {"type": "ul"|"ol", "index": int, "li_has_content": bool}
         self._list_stack: list[dict] = []
+
+        # Definition list (`<dl>/<dt>/<dd>`) nesting depth
+        self._dl_depth = 0
+
+        # Collapsible `<details>/<summary>` stack
+        self._details_stack: list[dict[str, str]] = []
 
         # Link state: stack of resolved href (or None)
         self._link_stack: list[str | None] = []
@@ -353,6 +388,12 @@ class ArticleHTMLToMarkdown(HTMLParser):
             self._inline_code_chunks.append(text)
         else:
             self._buffers[-1].append(text)
+
+    def _cell_has_text(self) -> bool:
+        if not self._in_cell or not self._buffers:
+            return False
+        cur = "".join(self._buffers[-1]).strip()
+        return bool(cur) and not cur.endswith("<br>")
 
     def _should_ignore_element(self, tag: str, attrs_dict: dict[str, str]) -> bool:
         if tag in self.ALWAYS_IGNORE_TAGS:
@@ -406,7 +447,6 @@ class ArticleHTMLToMarkdown(HTMLParser):
                 alt = re.sub(r"\s+", " ", attrs_dict.get("alt", "")).strip()
                 if src and not src.startswith("data:"):
                     full_src = urllib.parse.urljoin(self.base_url, src)
-                    # Skip tiny decorative UI icons without meaningful alt text
                     if not alt and any(icon in full_src.lower() for icon in ("icon", "logo-32px", "sprite", "1x1")):
                         return
                     safe_alt = alt.replace("[", "\\[").replace("]", "\\]")
@@ -447,6 +487,24 @@ class ArticleHTMLToMarkdown(HTMLParser):
                 self._callout_stack.append(callout_kind)
                 self._buffers.append([])
                 extra_kind = "callout"
+            elif t == "details" and not self._in_cell:
+                self._details_stack.append({"summary": ""})
+                self._buffers.append([])
+                extra_kind = "details"
+            elif t == "summary" and self._details_stack and not self._in_cell:
+                self._buffers.append([])
+                extra_kind = "summary"
+            elif t == "dl" and not self._in_cell:
+                self._dl_depth += 1
+                if self._dl_depth == 1:
+                    self._emit("\n\n")
+                extra_kind = "dl"
+            elif t == "dt" and not self._in_cell:
+                self._buffers.append([])
+                extra_kind = "dt"
+            elif t == "dd" and not self._in_cell:
+                self._buffers.append([])
+                extra_kind = "dd"
             elif t in ("h1", "h2", "h3", "h4", "h5", "h6") and not self._in_cell:
                 self._heading_level = int(t[1])
                 self._buffers.append([])
@@ -458,21 +516,30 @@ class ArticleHTMLToMarkdown(HTMLParser):
                 if len(self._list_stack) == 1:
                     self._emit("\n\n")
                 extra_kind = "list"
-            elif t == "li" and not self._in_cell:
-                if not self._list_stack:
-                    self._list_stack.append({"type": "ul", "index": 0, "li_has_content": False})
-                top_list = self._list_stack[-1]
-                indent = "  " * (len(self._list_stack) - 1)
-                if top_list["type"] == "ol":
-                    top_list["index"] += 1
-                    bullet = f"{top_list['index']}. "
+            elif t == "li":
+                if self._in_cell:
+                    if self._cell_has_text():
+                        self._emit("<br>• ")
+                    else:
+                        self._emit("• ")
                 else:
-                    bullet = "- "
-                top_list["li_has_content"] = False
-                self._emit(f"\n{indent}{bullet}")
-                extra_kind = "li"
+                    if not self._list_stack:
+                        self._list_stack.append({"type": "ul", "index": 0, "li_has_content": False})
+                    top_list = self._list_stack[-1]
+                    indent = "  " * (len(self._list_stack) - 1)
+                    if top_list["type"] == "ol":
+                        top_list["index"] += 1
+                        bullet = f"{top_list['index']}. "
+                    else:
+                        bullet = "- "
+                    top_list["li_has_content"] = False
+                    self._emit(f"\n{indent}{bullet}")
+                    extra_kind = "li"
             elif t in ("p", "div", "section", "article"):
-                if not self._in_cell:
+                if self._in_cell:
+                    if t == "p" and self._cell_has_text():
+                        self._emit("<br>")
+                else:
                     if self._list_stack:
                         top_li = self._list_stack[-1]
                         if top_li.get("li_has_content"):
@@ -491,7 +558,11 @@ class ArticleHTMLToMarkdown(HTMLParser):
                 extra_kind = "strike"
             elif t == "a":
                 href = attrs_dict.get("href", "").strip()
-                resolved = urllib.parse.urljoin(self.base_url, href) if (href and not href.startswith(("javascript:", "mailto:", "#"))) else (href if href.startswith("#") else None)
+                resolved = (
+                    urllib.parse.urljoin(self.base_url, href)
+                    if (href and not href.startswith(("javascript:", "mailto:", "#")))
+                    else (href if href.startswith("#") else None)
+                )
                 self._link_stack.append(resolved)
                 self._buffers.append([])
                 extra_kind = "link"
@@ -523,7 +594,6 @@ class ArticleHTMLToMarkdown(HTMLParser):
         if self._in_cell:
             raw_code = re.sub(r"[\r\n]+", " ", raw_code)
             raw_code = raw_code.replace("|", "\\|")
-        # Pick backtick delimiter longer than any backtick run inside raw_code
         runs = [len(m.group(0)) for m in re.finditer(r"`+", raw_code)]
         ticks = "`" * (max(runs, default=0) + 1)
         pad = " " if (raw_code.startswith("`") or raw_code.endswith("`")) else ""
@@ -539,6 +609,24 @@ class ArticleHTMLToMarkdown(HTMLParser):
         code_text = code_text.replace("\r\n", "\n").replace("\r", "\n").strip("\n")
         if not code_text.strip():
             return
+
+        # Inside a GFM table cell, multiline fenced code would break the pipe row
+        if self._in_cell:
+            parts: list[str] = []
+            for ln in code_text.split("\n"):
+                s = ln.strip().replace("|", "\\|")
+                if not s:
+                    continue
+                runs = [len(m.group(0)) for m in re.finditer(r"`+", s)]
+                ticks = "`" * (max(runs, default=0) + 1)
+                pad = " " if (s.startswith("`") or s.endswith("`")) else ""
+                parts.append(f"{ticks}{pad}{s}{pad}{ticks}")
+            if parts:
+                if self._cell_has_text():
+                    self._emit("<br>")
+                self._emit("<br>".join(parts))
+            return
+
         runs = [len(m.group(0)) for m in re.finditer(r"`{3,}", code_text)]
         fence = "`" * max(3, max(runs, default=2) + 1)
         if self._list_stack:
@@ -590,7 +678,7 @@ class ArticleHTMLToMarkdown(HTMLParser):
             return
 
         while len(self._tag_stack) > match_idx:
-            popped_tag, was_ignored, extra_kind = self._tag_stack.pop()
+            _popped_tag, was_ignored, extra_kind = self._tag_stack.pop()
             if was_ignored:
                 if self._ignore_depth > 0:
                     self._ignore_depth -= 1
@@ -612,6 +700,42 @@ class ArticleHTMLToMarkdown(HTMLParser):
                 self._heading_level = None
                 if clean_h:
                     self._emit(f"\n\n{'#' * lvl} {clean_h}\n\n")
+            elif extra_kind == "summary":
+                raw_sum = "".join(self._buffers.pop()) if len(self._buffers) > 1 else ""
+                clean_sum = re.sub(r"\s+", " ", raw_sum).strip()
+                if self._details_stack:
+                    self._details_stack[-1]["summary"] = clean_sum
+            elif extra_kind == "details":
+                info = self._details_stack.pop() if self._details_stack else {"summary": "Details"}
+                raw_det = "".join(self._buffers.pop()) if len(self._buffers) > 1 else ""
+                clean_det = self._normalize_markdown_block(raw_det)
+                summary_txt = html.escape(info["summary"] or "Details", quote=False)
+                if clean_det:
+                    self._emit(f"\n\n<details>\n<summary>{summary_txt}</summary>\n\n{clean_det}\n\n</details>\n\n")
+                elif info["summary"]:
+                    self._emit(f"\n\n<details>\n<summary>{summary_txt}</summary>\n</details>\n\n")
+            elif extra_kind == "dl":
+                if self._dl_depth > 0:
+                    self._dl_depth -= 1
+                if self._dl_depth == 0:
+                    self._emit("\n\n")
+            elif extra_kind == "dt":
+                raw_dt = "".join(self._buffers.pop()) if len(self._buffers) > 1 else ""
+                clean_dt = re.sub(r"\s*¶\s*$", "", re.sub(r"\s+", " ", raw_dt)).strip()
+                if clean_dt:
+                    indent = "  " * max(0, self._dl_depth - 1)
+                    formatted_dt = clean_dt if (clean_dt.startswith("**") and clean_dt.endswith("**")) else f"**{clean_dt}**"
+                    self._emit(f"\n\n{indent}{formatted_dt}\n")
+            elif extra_kind == "dd":
+                raw_dd = "".join(self._buffers.pop()) if len(self._buffers) > 1 else ""
+                clean_dd = self._normalize_markdown_block(raw_dd)
+                if clean_dd:
+                    indent = "  " * max(0, self._dl_depth - 1)
+                    dd_lines = clean_dd.split("\n")
+                    rendered = [f"{indent}: {dd_lines[0]}"]
+                    for sub_ln in dd_lines[1:]:
+                        rendered.append(f"{indent}  {sub_ln}" if sub_ln.strip() else "")
+                    self._emit("\n" + "\n".join(rendered) + "\n\n")
             elif extra_kind == "callout":
                 alert_kind = self._callout_stack.pop() if self._callout_stack else ""
                 raw_c = "".join(self._buffers.pop()) if len(self._buffers) > 1 else ""
@@ -620,7 +744,6 @@ class ArticleHTMLToMarkdown(HTMLParser):
                     q_lines: list[str] = []
                     if alert_kind:
                         q_lines.append(f"> [!{alert_kind}]")
-                        # Strip redundant leading "Note:" / "Warning:" / "Important:" label
                         clean_c = re.sub(
                             rf"^\*\*{alert_kind.capitalize()}:?\*\*\s*|^(?:Note|Warning|Important|Caution|Tip):\s*",
                             "",
@@ -654,6 +777,9 @@ class ArticleHTMLToMarkdown(HTMLParser):
             elif extra_kind == "cell":
                 raw_cell = "".join(self._buffers.pop()) if len(self._buffers) > 1 else ""
                 cell_txt = re.sub(r"\s+", " ", raw_cell).strip()
+                cell_txt = re.sub(r"\s*<br>\s*", "<br>", cell_txt)
+                cell_txt = re.sub(r"(?:<br>){2,}", "<br>", cell_txt)
+                cell_txt = re.sub(r"^(?:<br>)+|(?:<br>)+$", "", cell_txt).strip()
                 # Escape any unescaped `|` inside table cells (without double-escaping `\|` from inline code)
                 cell_txt = re.sub(r"(?<!\\)\|", r"\\|", cell_txt)
                 self._current_row_cells.append(cell_txt)
@@ -687,9 +813,7 @@ class ArticleHTMLToMarkdown(HTMLParser):
 
     @staticmethod
     def _normalize_markdown_block(raw: str) -> str:
-        text = raw.replace("\r\n", "\n").replace("\r", "\n")
-        # Clean empty links `[ ](...)`
-        text = re.sub(r"\[\s*\]\([^)]+\)", "", text)
+        text = clean_markdown_artifacts(raw)
         # Fix spaces just inside bold/italic markers where HTML had whitespace inside tags
         text = re.sub(r"\*\*[ \t]+([^\n*]+?)[ \t]*\*\*", r"**\1**", text)
         text = re.sub(r"[ \t]+\n", "\n", text)
@@ -717,20 +841,73 @@ def convert_html_to_markdown(html_str: str, *, base_url: str = "") -> str:
 
 
 # ============================================================================
-# ANTI-CORRUPTION, SOFT-404, NOTEBOOK & SHRINKAGE GUARDS
+# ANTI-CORRUPTION, SOFT-404, META-REFRESH, CAPTCHA, NOTEBOOK & SHRINKAGE GUARDS
 # ============================================================================
 
 AUTH_WALL_HOST_PATTERNS = (
     "accounts.google.com",
     "consent.google.com",
     "login.corp.google.com",
+    "uberproxy.corp.google.com",
+)
+
+AUTH_WALL_PATH_SEGMENTS = (
+    "/servicelogin",
+    "/signin",
+    "/auth/login",
+    "/interactive_login",
 )
 
 SOFT_404_TITLE_RE = re.compile(
-    r"(?:^\s*404\b|\bpage\s+not\s+found\b|sorry,\s+this\s+page\s+can['’]t\s+be\s+found|"
-    r"error\s+404\s*\(not\s+found\)|^\s*403\s+forbidden|access\s+denied)",
+    r"(?:"
+    r"^\s*404\b|"
+    r"\bpage\s+not\s+found\b|"
+    r"sorry,\s+this\s+page\s+can['’]t\s+be\s+found|"
+    r"this\s+page\s+cannot\s+be\s+found|"
+    r"requested\s+url\s+was\s+not\s+found|"
+    r"error\s+404\s*\(not\s+found\)|"
+    r"^\s*403\s+forbidden|"
+    r"^\s*410\s+gone|"
+    r"\baccess\s+denied\b|"
+    r"页面不存在|找不到网页|找不到页面|未找到页面|无法找到该页|访问被拒绝|"
+    r"ページが見つかりません|お探しのページは見つかりません"
+    r")",
     re.IGNORECASE,
 )
+
+CAPTCHA_TITLE_RE = re.compile(
+    r"(?:just\s+a\s+moment\.\.\.|attention\s+required!\s*\|\s*cloudflare|security\s+check|robot\s+check|verify\s+you\s+are\s+human)",
+    re.IGNORECASE,
+)
+
+CAPTCHA_BODY_RE = re.compile(
+    r"(?:cf-turnstile|g-recaptcha|h-captcha|detected\s+unusual\s+traffic\s+from\s+your\s+computer\s+network|"
+    r"enable\s+javascript\s+and\s+cookies\s+to\s+continue|please\s+verify\s+you\s+are\s+a\s+human)",
+    re.IGNORECASE,
+)
+
+META_REFRESH_RE = re.compile(
+    r"<meta\b(?=[^>]*\bhttp-equiv\s*=\s*['\"]?refresh['\"]?)(?=[^>]*\bcontent\s*=\s*['\"][^'\"]*\burl\s*=)[^>]*>",
+    re.IGNORECASE,
+)
+
+
+def _visible_html_prose_len(html_str: str) -> int:
+    """Estimate visible non-script/non-style prose character count in an HTML document."""
+    stripped = re.sub(r"<(script|style|noscript|head)\b[^>]*>.*?</\1>", " ", html_str, flags=re.IGNORECASE | re.DOTALL)
+    stripped = re.sub(r"<[^>]+>", " ", stripped)
+    stripped = html.unescape(re.sub(r"\s+", " ", stripped)).strip()
+    return len(stripped)
+
+
+def detect_url_corruption(final_url: str) -> tuple[bool, str]:
+    """Check if a URL redirected onto an authentication, SSO, or consent wall."""
+    parsed = urllib.parse.urlsplit(final_url)
+    host = (parsed.hostname or "").lower()
+    path = (parsed.path or "").lower()
+    if any(pat in host for pat in AUTH_WALL_HOST_PATTERNS) or any(seg in path for seg in AUTH_WALL_PATH_SEGMENTS):
+        return False, f"redirected_to_auth_wall ({final_url})"
+    return True, "ok"
 
 
 def validate_notebook_bytes(data: bytes) -> tuple[bool, str]:
@@ -792,28 +969,34 @@ def validate_raw_markdown_bytes(data: bytes, content_type: str = "") -> tuple[bo
 
 
 def detect_html_corruption(html_str: str, final_url: str) -> tuple[bool, str]:
-    """Detect login walls, consent gates, or HTTP-200 Soft-404 error pages."""
-    parsed = urllib.parse.urlsplit(final_url)
-    host = (parsed.hostname or "").lower()
-    path = (parsed.path or "").lower()
+    """Detect login walls, `<meta http-equiv="refresh">` stubs, CAPTCHA gates, or multilingual Soft-404 pages."""
+    ok_url, url_reason = detect_url_corruption(final_url)
+    if not ok_url:
+        return False, url_reason
 
-    if any(pat in host for pat in AUTH_WALL_HOST_PATTERNS) or any(
-        seg in path for seg in ("/servicelogin", "/signin", "/auth/login")
-    ):
-        return False, f"redirected_to_auth_wall ({final_url})"
-
-    m_title = re.search(r"<title[^>]*>(.*?)</title>", html_str[:16384], flags=re.IGNORECASE | re.DOTALL)
+    head_slice = html_str[:24576]
+    m_title = re.search(r"<title[^>]*>(.*?)</title>", head_slice, flags=re.IGNORECASE | re.DOTALL)
     if m_title:
         title_txt = html.unescape(re.sub(r"\s+", " ", m_title.group(1))).strip()
         if SOFT_404_TITLE_RE.search(title_txt):
             return False, f"soft_404_html_title ({title_txt})"
+        if CAPTCHA_TITLE_RE.search(title_txt):
+            return False, f"anti_bot_challenge_title ({title_txt})"
+
+    if META_REFRESH_RE.search(head_slice):
+        if _visible_html_prose_len(html_str) < 280:
+            return False, "meta_refresh_redirect_stub"
+
+    if CAPTCHA_BODY_RE.search(html_str[:32768]):
+        # Only flag as CAPTCHA wall if page lacks real documentation body (avoids false positives on docs about reCAPTCHA/Turnstile)
+        if _visible_html_prose_len(html_str) < 600:
+            return False, "anti_bot_captcha_wall"
 
     return True, "ok"
 
 
 def validate_extracted_markdown(md_content: str, *, min_substantive_chars: int = 100) -> tuple[bool, str]:
     """Reject empty client-side SPA shells or error stubs after HTML-to-Markdown conversion."""
-    # Remove URLs and punctuation to measure real prose/code characters
     prose = re.sub(r"https?://\S+", "", md_content)
     prose = re.sub(r"[\s#*`>|_\-\[\]()!]+", "", prose)
     if len(prose) < min_substantive_chars:

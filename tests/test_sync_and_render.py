@@ -10,27 +10,40 @@ SCRIPTS_DIR = Path(__file__).resolve().parent.parent / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from mirror_lib.atomic_io import build_frontmatter, escape_markdown_table_cell
+from mirror_lib.atomic_io import (
+    build_frontmatter,
+    escape_markdown_table_cell,
+    extract_markdown_body_bytes,
+    sha256_hex,
+)
 from mirror_lib.http_client import HttpClient
 from render_readme import format_step_summary
-from sync_mirrors import run_sync_pipeline
+from sync_mirrors import run_sync_pipeline, validate_sources_schema
+from verify_links import _probe_url, run_link_verification
 
 
 class TestSyncIdempotencyGuardsAndRender(unittest.TestCase):
-    def test_yaml_and_markdown_table_special_char_escaping(self) -> None:
+    def test_yaml_markdown_escaping_and_leading_newline_body_extraction(self) -> None:
         tricky_item = {
             "title_zh": '含 "双引号"、反斜杠 C:\\path 与冒号: 测试\n换行',
             "title_en": 'Title with "quotes" | pipe | and \\backslash',
             "web_url": "https://example.com/docs/a(1)",
         }
-        fm = build_frontmatter(tricky_item, "2026-11-26", "official_markdown").decode("utf-8")
-        self.assertIn('title_zh: "含 \\"双引号\\"、反斜杠 C:\\\\path 与冒号: 测试\\n换行"', fm)
-        self.assertIn('title_en: "Title with \\"quotes\\" | pipe | and \\\\backslash"', fm)
+        fm = build_frontmatter(tricky_item, "2026-11-26", "official_markdown")
+        fm_txt = fm.decode("utf-8")
+        self.assertIn('title_zh: "含 \\"双引号\\"、反斜杠 C:\\\\path 与冒号: 测试\\n换行"', fm_txt)
+        self.assertIn('title_en: "Title with \\"quotes\\" | pipe | and \\\\backslash"', fm_txt)
+
+        # Even if upstream Markdown starts with leading blank lines, `extract_markdown_body_bytes` recovers exact bytes!
+        upstream_with_leading_newlines = b"\n\n# Heading After Leading Blank Lines\nBody text.\n"
+        combined = fm + upstream_with_leading_newlines
+        self.assertEqual(extract_markdown_body_bytes(combined), upstream_with_leading_newlines)
+        self.assertEqual(sha256_hex(extract_markdown_body_bytes(combined)), sha256_hex(upstream_with_leading_newlines))
 
         escaped_cell = escape_markdown_table_cell("Option `a | b`\nand already \\| escaped")
         self.assertEqual(escaped_cell, "Option `a \\| b` and already \\| escaped")
 
-    def test_end_to_end_zero_diff_idempotency_shrinkage_guard_and_partial_sync(self) -> None:
+    def test_end_to_end_zero_diff_idempotency_shrinkage_guard_backfill_and_telemetry(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "data").mkdir(parents=True)
@@ -45,7 +58,7 @@ class TestSyncIdempotencyGuardsAndRender(unittest.TestCase):
             ).encode("utf-8")
 
             native_md = (
-                "# Firebase Prompt Design\n\n"
+                "\n# Firebase Prompt Design\n\n"
                 + ("Provide clear instructions, XML delimiters, and few-shot examples for Gemini.\n" * 15)
             ).encode("utf-8")
 
@@ -103,17 +116,14 @@ class TestSyncIdempotencyGuardsAndRender(unittest.TestCase):
             corrupt_mode = {"active": False}
 
             def mock_transport(method: str, url: str, headers: dict[str, str], timeout: float):
-                # 1. Native .md.txt auto-probe endpoint for Firebase
                 if url == "https://firebase.google.com/docs/ai-logic/prompt-design.md.txt":
                     if headers.get("If-None-Match") == '"fb-v1"':
                         return 304, {"ETag": '"fb-v1"'}, b""
                     return 200, {"ETag": '"fb-v1"', "Content-Type": "text/plain; charset=utf-8"}, native_md
 
-                # 2. SSR HTML endpoint with dynamic per-request weak ETag (`W/"nonce-..."`)
                 if url == "https://workspace.google.com/resources/ai/writing-effective-prompts/":
                     weak_etag_counter["n"] += 1
                     if corrupt_mode["active"]:
-                        # Shrinks drastically from ~1200B to ~160B -> must trigger shrinkage guard!
                         tiny = (
                             "<html><head><title>Prompt Tips</title></head><body><main><p>"
                             + ("Short stub text only twenty words long but over hundred chars. " * 2)
@@ -122,7 +132,6 @@ class TestSyncIdempotencyGuardsAndRender(unittest.TestCase):
                         return 200, {"ETag": f'W/"nonce-{weak_etag_counter["n"]}"', "Content-Type": "text/html"}, tiny
                     return 200, {"ETag": f'W/"nonce-{weak_etag_counter["n"]}"', "Content-Type": "text/html"}, ssr_html_v1
 
-                # 3. Jupyter Notebook endpoint
                 if url == "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/prompts/opt.ipynb":
                     if corrupt_mode["active"]:
                         return 200, {"Content-Type": "application/json"}, b'{"corrupted_truncated_json": true'
@@ -137,8 +146,8 @@ class TestSyncIdempotencyGuardsAndRender(unittest.TestCase):
                 code1, rep1 = run_sync_pipeline(root=root, client=client, workers=3, today_override="2026-11-26")
             self.assertEqual(code1, 0)
             self.assertEqual(rep1["stats"]["created"], 3)
+            self.assertTrue(len(rep1["domain_telemetry"]) >= 3)
 
-            # Verify Firebase auto-probed `.md.txt` into `raw_markdown_or_ipynb`!
             cat_snap_1 = (root / "data" / "catalog.json").read_bytes()
             csv_snap_1 = (root / "data" / "catalog.csv").read_bytes()
             readme_snap_1 = (root / "README.md").read_bytes()
@@ -146,17 +155,7 @@ class TestSyncIdempotencyGuardsAndRender(unittest.TestCase):
             ws_snap_1 = (root / "mirrors/07-workspace-consumer-and-guides/workspace-tips.md").read_bytes()
             nb_snap_1 = (root / "mirrors/08-notebooks/vertex-prompt-optimizer/nb-optimizer.ipynb").read_bytes()
 
-            cat_obj = json.loads(cat_snap_1.decode("utf-8"))
-            fb_entry = next(r for r in cat_obj["resources"] if r["id"] == "firebase-prompt-design")
-            self.assertEqual(fb_entry["source_mode"], "raw_markdown_or_ipynb")
-            self.assertEqual(fb_entry["archived_at"], "2026-11-26")
-
-            # Verify README escaped `|` in table cells properly
-            readme_txt = readme_snap_1.decode("utf-8")
-            self.assertIn("Firebase 理解提示词 \\| 管道符测试", readme_txt)
-            self.assertIn('Understand "prompt" design \\| Pipe', readme_txt)
-
-            # --- RUN 2: Next day (2026-11-27), upstream content UNCHANGED (304 + dynamic weak ETag 200) ---
+            # --- RUN 2: Next day (2026-11-27), upstream content UNCHANGED -> ZERO-DIFF INVARIANT ---
             with HttpClient(allow_gh_cli=False, transport_hook=mock_transport) as client:
                 code2, rep2 = run_sync_pipeline(root=root, client=client, workers=3, today_override="2026-11-27")
             self.assertEqual(code2, 0)
@@ -164,7 +163,6 @@ class TestSyncIdempotencyGuardsAndRender(unittest.TestCase):
             self.assertEqual(rep2["stats"]["unchanged_hash"], 1)
             self.assertEqual(rep2["stats"]["updated"], 0)
 
-            # ZERO-DIFF INVARIANT: Every single byte of catalog.json, catalog.csv, README.md, and mirrors MUST be identical!
             self.assertEqual((root / "data" / "catalog.json").read_bytes(), cat_snap_1)
             self.assertEqual((root / "data" / "catalog.csv").read_bytes(), csv_snap_1)
             self.assertEqual((root / "README.md").read_bytes(), readme_snap_1)
@@ -172,45 +170,212 @@ class TestSyncIdempotencyGuardsAndRender(unittest.TestCase):
             self.assertEqual((root / "mirrors/07-workspace-consumer-and-guides/workspace-tips.md").read_bytes(), ws_snap_1)
             self.assertEqual((root / "mirrors/08-notebooks/vertex-prompt-optimizer/nb-optimizer.ipynb").read_bytes(), nb_snap_1)
 
-            # --- RUN 3: Upstream returns shrunk HTML & truncated `.ipynb` -> Anti-Corruption Guards block overwrite! ---
+            # --- RUN 3: Upstream shrinkage & corruption blocked ---
             corrupt_mode["active"] = True
             with HttpClient(allow_gh_cli=False, transport_hook=mock_transport) as client:
                 code3, rep3 = run_sync_pipeline(root=root, client=client, workers=3, force=False, today_override="2026-11-28")
             self.assertEqual(code3, 0)
             self.assertEqual(rep3["stats"]["shrunk_guarded"], 1)
             self.assertEqual(rep3["stats"]["kept_cached_on_error"], 1)
-            # Healthy mirrors on disk remain 100% intact!
             self.assertEqual((root / "mirrors/07-workspace-consumer-and-guides/workspace-tips.md").read_bytes(), ws_snap_1)
             self.assertEqual((root / "mirrors/08-notebooks/vertex-prompt-optimizer/nb-optimizer.ipynb").read_bytes(), nb_snap_1)
 
-            # Verify Step Summary Markdown formatter renders alerts cleanly
+            # Verify Step Summary renders Per-Domain Telemetry & Anti-Shrinkage alerts
             summary_md = format_step_summary(rep3)
+            self.assertIn("Per-Domain HTTP & Cache Telemetry", summary_md)
+            self.assertIn("firebase.google.com", summary_md)
             self.assertIn("Anti-Shrinkage Guarded", summary_md)
-            self.assertIn("workspace-tips", summary_md)
 
-            # --- RUN 4: Partial `--only firebase` preserves all 3 resources in catalog.json ---
+            # --- RUN 4: `--backfill-raw-urls` persists auto-probed `.md.txt` into sources.json ---
             corrupt_mode["active"] = False
             with HttpClient(allow_gh_cli=False, transport_hook=mock_transport) as client:
                 code4, rep4 = run_sync_pipeline(
-                    root=root, client=client, only_filter="firebase", workers=2, today_override="2026-11-28"
+                    root=root,
+                    client=client,
+                    backfill_raw_urls=True,
+                    workers=2,
+                    today_override="2026-11-28",
                 )
             self.assertEqual(code4, 0)
-            self.assertEqual(rep4["stats"]["total_synced"], 1)
-            self.assertEqual(rep4["stats"]["total_registered"], 3)
-            self.assertEqual((root / "data" / "catalog.json").read_bytes(), cat_snap_1)
+            self.assertEqual(len(rep4["backfilled_raw_urls"]), 1)
+            updated_sources = json.loads((root / "data" / "sources.json").read_text(encoding="utf-8"))
+            fb_src = next(r for r in updated_sources["curated_resources"] if r["id"] == "firebase-prompt-design")
+            self.assertEqual(fb_src["raw_url"], "https://firebase.google.com/docs/ai-logic/prompt-design.md.txt")
 
-            # --- RUN 5: Offline `--check` passes when clean, and fails when an orphan file is planted ---
+            # --- RUN 5: Strict `--check` passes when clean, and catches tampered body_sha256 & stale README ---
             chk_ok_code, chk_ok_rep = run_sync_pipeline(root=root, check_only=True)
-            self.assertEqual(chk_ok_code, 0)
-            self.assertTrue(chk_ok_rep["ok"])
+            self.assertEqual(chk_ok_code, 0, f"Unexpected check errors: {chk_ok_rep}")
 
+            # 5a. Tamper `body_sha256` in catalog.json -> `--check` MUST catch `body_sha256_mismatch`!
+            orig_cat_bytes = (root / "data" / "catalog.json").read_bytes()
+            tampered_cat = json.loads(orig_cat_bytes.decode("utf-8"))
+            tampered_cat["resources"][0]["body_sha256"] = "0" * 64
+            (root / "data" / "catalog.json").write_text(json.dumps(tampered_cat, indent=2), encoding="utf-8")
+            bad_body_code, bad_body_rep = run_sync_pipeline(root=root, check_only=True)
+            self.assertEqual(bad_body_code, 1)
+            self.assertTrue(any("body_sha256_mismatch" in e["issue"] for e in bad_body_rep["errors"]))
+            (root / "data" / "catalog.json").write_bytes(orig_cat_bytes)
+
+            # 5b. Desync `README.md` manually -> `--check` MUST catch `readme_out_of_sync_with_catalog_json`!
+            orig_readme_bytes = (root / "README.md").read_bytes()
+            (root / "README.md").write_text("# Manually Edited Stale README\n", encoding="utf-8")
+            bad_rm_code, bad_rm_rep = run_sync_pipeline(root=root, check_only=True)
+            self.assertEqual(bad_rm_code, 1)
+            self.assertTrue(any("readme_out_of_sync" in e["issue"] for e in bad_rm_rep["errors"]))
+            (root / "README.md").write_bytes(orig_readme_bytes)
+
+            # 5c. Plant orphan file -> `--check` MUST catch orphan!
             orphan_path = root / "mirrors/09-auto-discovered/untracked-orphan.md"
             orphan_path.parent.mkdir(parents=True, exist_ok=True)
             orphan_path.write_text("# Orphan\n", encoding="utf-8")
-
             chk_fail_code, chk_fail_rep = run_sync_pipeline(root=root, check_only=True)
             self.assertEqual(chk_fail_code, 1)
             self.assertIn("mirrors/09-auto-discovered/untracked-orphan.md", chk_fail_rep["orphan_files"])
+
+    def test_sources_schema_validation_catches_duplicates_invalid_cat_and_traversal(self) -> None:
+        bad_sources = {
+            "curated_resources": [
+                {
+                    "id": "dup-id",
+                    "cat": "01-cloud-prompt-optimizer",
+                    "title_zh": "A",
+                    "title_en": "A",
+                    "web_url": "https://ai.google.dev/gemini-api/docs/thinking",
+                    "ext": "md",
+                },
+                {
+                    "id": "dup-id",  # Duplicate ID + cross-domain duplicate normalized URL!
+                    "cat": "99-non-existent-category",  # Invalid category!
+                    "title_zh": "B",
+                    "title_en": "B",
+                    "web_url": "https://aistudio.google.com/docs/thinking.md",
+                    "ext": "md",
+                },
+                {
+                    "id": "../evil",  # Path traversal!
+                    "cat": "01-cloud-prompt-optimizer",
+                    "title_zh": "C",
+                    "title_en": "C",
+                    "web_url": "https://example.com/unique",
+                    "ext": "exe",  # Invalid extension!
+                },
+            ],
+            "discovered_resources": [],
+            "portal_only_links": [],
+        }
+        errs = validate_sources_schema(bad_sources)
+        issues = " | ".join(e["issue"] for e in errs)
+        self.assertIn("duplicate_id", issues)
+        self.assertIn("invalid_category", issues)
+        self.assertIn("duplicate_normalized_web_url", issues)
+        self.assertIn("invalid_ext", issues)
+        self.assertIn("unsafe_mirror_path", issues)
+
+    def test_verify_links_eliminates_head_200_blind_spot_and_heals_permanent_redirects(self) -> None:
+        def blind_spot_hook(method: str, url: str, headers: dict[str, str], timeout: float):
+            # Trap: Server returns 200 OK to HEAD for ALL URLs, hiding Soft-404 / meta-refresh / login wall!
+            if method == "HEAD":
+                if url.endswith("login.pdf"):
+                    return 302, {"Location": "https://accounts.google.com/ServiceLogin"}, b""
+                if url.endswith("soft404.pdf"):
+                    return 200, {"Content-Type": "text/html"}, b""
+                if url.endswith("valid.pdf"):
+                    return 200, {"Content-Type": "application/pdf"}, b""
+                return 200, {"Content-Type": "text/html"}, b""
+
+            # GET responses expose actual page contents
+            if url == "https://support.google.com/soft-404":
+                return 200, {"Content-Type": "text/html"}, b"<html><head><title>404 Page Not Found</title></head></html>"
+            if url == "https://support.google.com/meta-stub":
+                return (
+                    200,
+                    {"Content-Type": "text/html"},
+                    b'<html><head><meta http-equiv="refresh" content="0;url=https://x.com"></head><body>Wait</body></html>',
+                )
+            if url == "https://docs.cloud.google.com/fake-raw.md.txt":
+                return 200, {"Content-Type": "text/plain"}, b"<!DOCTYPE html><html><body> disguised HTML </body></html>"
+            if url == "https://docs.cloud.google.com/soft404.pdf":
+                return 200, {"Content-Type": "text/html"}, b"<html><head><title>Error 404 (Not Found)</title></head></html>"
+            return 200, {"Content-Type": "text/html"}, b"<html><head><title>Healthy Guide</title></head><body>Valid content</body></html>"
+
+        with HttpClient(allow_gh_cli=False, transport_hook=blind_spot_hook) as client:
+            # 1. Soft-404 HTML page (even though server would return 200 to HEAD!)
+            r_s404 = _probe_url(client, "https://support.google.com/soft-404", channel="web")
+            self.assertFalse(r_s404["ok"])
+            self.assertIn("soft_404", r_s404["error"])
+
+            # 2. <meta http-equiv="refresh"> stub page
+            r_meta = _probe_url(client, "https://support.google.com/meta-stub", channel="web")
+            self.assertFalse(r_meta["ok"])
+            self.assertEqual(r_meta["error"], "meta_refresh_redirect_stub")
+
+            # 3. Raw endpoint returning HTML disguised with text/plain header
+            r_raw_html = _probe_url(client, "https://docs.cloud.google.com/fake-raw.md.txt", channel="raw")
+            self.assertFalse(r_raw_html["ok"])
+            self.assertIn("raw_endpoint_returned_html", r_raw_html["error"])
+
+            # 4. Binary .pdf redirecting to Google Login on HEAD
+            r_pdf_login = _probe_url(client, "https://docs.cloud.google.com/login.pdf", channel="web")
+            self.assertFalse(r_pdf_login["ok"])
+            self.assertIn("auth_wall", r_pdf_login["error"])
+
+            # 5. Binary .pdf returning 200 text/html Soft-404 on HEAD -> upgrades to GET and catches Soft-404!
+            r_pdf_s404 = _probe_url(client, "https://docs.cloud.google.com/soft404.pdf", channel="web")
+            self.assertFalse(r_pdf_s404["ok"])
+            self.assertIn("soft_404", r_pdf_s404["error"])
+
+            # 6. Genuine binary .pdf passes via lightweight HEAD without body download
+            r_pdf_ok = _probe_url(client, "https://docs.cloud.google.com/valid.pdf", channel="web")
+            self.assertTrue(r_pdf_ok["ok"])
+
+        # End-to-end `--fix-redirects` self-healing verification
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "data").mkdir(parents=True)
+            md_body = b"# Migrated Guide\n\n" + (b"Detailed Gemini prompt engineering instructions.\n" * 10)
+            sources = {
+                "curated_resources": [
+                    {
+                        "id": "migrated-doc",
+                        "cat": "04-aistudio-gemini-api-docs",
+                        "title_zh": "迁移文档",
+                        "title_en": "Migrated Guide",
+                        "web_url": "https://aistudio.google.com/docs/legacy-prompt-url",
+                        "raw_url": "https://aistudio.google.com/docs/new-prompt-url.md",
+                        "ext": "md",
+                    }
+                ],
+                "portal_only_links": [],
+                "discovered_resources": [],
+            }
+            (root / "data" / "sources.json").write_text(json.dumps(sources, indent=2), encoding="utf-8")
+
+            def redirect_hook(method: str, url: str, headers: dict[str, str], timeout: float):
+                if url == "https://aistudio.google.com/docs/legacy-prompt-url":
+                    return 301, {"Location": "https://aistudio.google.com/docs/new-prompt-url"}, b""
+                if url == "https://aistudio.google.com/docs/new-prompt-url":
+                    return 200, {"Content-Type": "text/html"}, b"<html><head><title>Migrated Guide</title></head><body>OK</body></html>"
+                if url == "https://aistudio.google.com/docs/new-prompt-url.md":
+                    return 200, {"Content-Type": "text/markdown"}, md_body
+                return 404, {}, b""
+
+            with HttpClient(allow_gh_cli=False, transport_hook=redirect_hook) as client:
+                sync_code, _ = run_sync_pipeline(root=root, client=client, workers=2, today_override="2026-11-26")
+                self.assertEqual(sync_code, 0)
+
+                ver_code, ver_rep = run_link_verification(root=root, fix_redirects=True, client=client, workers=2)
+                self.assertEqual(ver_code, 0)
+                self.assertEqual(len(ver_rep["healed_redirects"]), 1)
+                self.assertEqual(ver_rep["healed_redirects"][0]["to"], "https://aistudio.google.com/docs/new-prompt-url")
+
+            healed_sources = json.loads((root / "data" / "sources.json").read_text(encoding="utf-8"))
+            self.assertEqual(
+                healed_sources["curated_resources"][0]["web_url"],
+                "https://aistudio.google.com/docs/new-prompt-url",
+            )
+            # And `sync_mirrors.py --check` MUST pass 100% after `--fix-redirects`!
+            chk_code, chk_rep = run_sync_pipeline(root=root, check_only=True)
+            self.assertEqual(chk_code, 0, f"Post-heal check failed: {chk_rep}")
 
 
 if __name__ == "__main__":

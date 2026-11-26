@@ -1,4 +1,4 @@
-"""Atomic file I/O, cryptographic hashing, and safe YAML/Markdown escaping utilities."""
+"""Atomic file I/O, cryptographic hashing, path safety guards, and safe YAML/Markdown escaping utilities."""
 
 from __future__ import annotations
 
@@ -10,10 +10,66 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+WINDOWS_RESERVED_NAMES = frozenset(
+    {"con", "prn", "aux", "nul"}
+    | {f"com{i}" for i in range(1, 10)}
+    | {f"lpt{i}" for i in range(1, 10)}
+)
+
 
 def sha256_hex(payload: bytes) -> str:
     """Compute hex-encoded SHA-256 digest of raw bytes."""
     return hashlib.sha256(payload).hexdigest()
+
+
+def sanitize_filename_stem(stem: str) -> str:
+    """Prevent Windows reserved device names (`CON`, `PRN`, `AUX`, `NUL`, `COM1..9`, `LPT1..9`) and trailing dots."""
+    cleaned = stem.strip().rstrip(".")
+    if not cleaned:
+        return "doc"
+    base = cleaned.split(".")[0].lower()
+    if base in WINDOWS_RESERVED_NAMES:
+        return f"doc-{cleaned}"
+    return cleaned
+
+
+def is_safe_relative_mirror_path(rel_path: str, *, max_length: int = 220) -> tuple[bool, str]:
+    """Validate that a relative mirror path cannot traverse directories or violate cross-OS filename rules."""
+    if not rel_path or not isinstance(rel_path, str):
+        return False, "empty_relative_path"
+    if len(rel_path) > max_length:
+        return False, f"path_too_long ({len(rel_path)} > {max_length})"
+    if "\\" in rel_path or rel_path.startswith("/") or ":" in rel_path:
+        return False, f"invalid_path_separator_or_drive ({rel_path})"
+    if any(ord(ch) < 32 for ch in rel_path):
+        return False, "control_character_in_path"
+
+    parts = rel_path.split("/")
+    for part in parts:
+        if part in ("", ".", ".."):
+            return False, f"unsafe_path_segment ({rel_path})"
+        if part.endswith((" ", ".")):
+            return False, f"trailing_dot_or_space_in_segment ({part})"
+        stem = part.split(".")[0].lower()
+        if stem in WINDOWS_RESERVED_NAMES:
+            return False, f"windows_reserved_filename ({part})"
+
+    return True, "ok"
+
+
+def extract_markdown_body_bytes(disk_bytes: bytes) -> bytes:
+    """
+    Extract exact body payload bytes after our deterministic YAML frontmatter (`---\\n...\\n---\\n\\n`).
+    Preserves leading newlines in raw upstream Markdown byte-for-byte so `body_sha256` matches 100%.
+    """
+    if disk_bytes.startswith(b"---\n"):
+        exact_idx = disk_bytes.find(b"\n---\n\n", 4)
+        if exact_idx != -1:
+            return disk_bytes[exact_idx + 6 :]
+        fallback_idx = disk_bytes.find(b"\n---\n", 4)
+        if fallback_idx != -1:
+            return disk_bytes[fallback_idx + 5 :]
+    return disk_bytes
 
 
 def atomic_write_bytes(path: Path, data: bytes) -> None:

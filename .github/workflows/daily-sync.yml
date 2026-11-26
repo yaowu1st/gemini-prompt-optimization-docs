@@ -14,6 +14,14 @@ on:
         options:
           - 'false'
           - 'true'
+      fix_redirects:
+        description: 'Atomically heal permanent 301/308 URL redirects in data/sources.json'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
 
 permissions:
   contents: write
@@ -31,6 +39,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v6
@@ -45,11 +55,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          SYNC_FLAGS=("--discover" "--report-json" "${RUNNER_TEMP}/sync-report.json")
           if [ "${{ inputs.force_refresh }}" = "true" ]; then
-            python scripts/sync_mirrors.py --discover --force --report-json "${RUNNER_TEMP}/sync-report.json"
-          else
-            python scripts/sync_mirrors.py --discover --report-json "${RUNNER_TEMP}/sync-report.json"
+            SYNC_FLAGS+=("--force")
           fi
+          if [ "${{ inputs.fix_redirects }}" = "true" ]; then
+            SYNC_FLAGS+=("--fix-redirects")
+          fi
+          python scripts/sync_mirrors.py "${SYNC_FLAGS[@]}"
 
       - name: Publish Sync Telemetry to GitHub Step Summary
         if: always()
@@ -65,23 +78,53 @@ jobs:
           python scripts/sync_mirrors.py --check
 
       - name: Commit and push if official docs or newly discovered links changed
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/sources.json data/catalog.json data/catalog.csv mirrors/ README.md
+          git add -- data/sources.json data/catalog.json data/catalog.csv mirrors/ README.md
           if git diff --cached --quiet; then
             echo "No upstream changes or new links detected today. Zero-diff idempotency preserved."
-          else
-            CHANGED_COUNT=$(git diff --cached --name-only | wc -l | tr -d ' ')
-            TODAY_UTC8=$(TZ=Asia/Shanghai date +'%Y-%m-%d')
-            git commit -m "chore(sync): auto-sync official Gemini prompt docs & newly discovered links (${TODAY_UTC8}, ${CHANGED_COUNT} files)"
-            for attempt in 1 2 3; do
-              if git pull --rebase origin main && git push origin HEAD:main; then
+            exit 0
+          fi
+
+          TODAY_UTC8=$(TZ=Asia/Shanghai date +'%Y-%m-%d')
+          CHANGED_COUNT=$(git diff --cached --name-only | wc -l | tr -d ' ')
+          git commit -m "chore(sync): auto-sync official Gemini prompt docs & newly discovered links (${TODAY_UTC8}, ${CHANGED_COUNT} files)"
+
+          for attempt in 1 2 3; do
+            if git fetch origin main && git rebase origin/main; then
+              if git push origin HEAD:main; then
                 echo "Pushed updated mirrors on attempt ${attempt}."
                 exit 0
               fi
-              sleep $((attempt * 3))
-            done
-            echo "Failed to push after 3 rebase attempts." >&2
-            exit 1
-          fi
+            else
+              echo "::warning::Rebase conflict on attempt ${attempt}; aborting rebase and re-syncing cleanly atop origin/main..."
+              git rebase --abort || true
+              git reset --hard origin/main
+              SYNC_FLAGS=("--discover" "--report-json" "${RUNNER_TEMP}/sync-report.json")
+              if [ "${{ inputs.force_refresh }}" = "true" ]; then
+                SYNC_FLAGS+=("--force")
+              fi
+              if [ "${{ inputs.fix_redirects }}" = "true" ]; then
+                SYNC_FLAGS+=("--fix-redirects")
+              fi
+              python scripts/sync_mirrors.py "${SYNC_FLAGS[@]}"
+              python scripts/sync_mirrors.py --check
+              git add -- data/sources.json data/catalog.json data/catalog.csv mirrors/ README.md
+              if git diff --cached --quiet; then
+                echo "No remaining changes after rebasing onto latest origin/main."
+                exit 0
+              fi
+              CHANGED_COUNT=$(git diff --cached --name-only | wc -l | tr -d ' ')
+              git commit -m "chore(sync): auto-sync official Gemini prompt docs & newly discovered links (${TODAY_UTC8}, ${CHANGED_COUNT} files)"
+              if git push origin HEAD:main; then
+                echo "Pushed updated mirrors after conflict recovery on attempt ${attempt}."
+                exit 0
+              fi
+            fi
+            sleep $((attempt * 3))
+          done
+          echo "Failed to push after 3 rebase/recovery attempts." >&2
+          exit 1

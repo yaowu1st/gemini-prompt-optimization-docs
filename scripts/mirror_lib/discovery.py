@@ -1,7 +1,8 @@
 """
 Multi-source official Google documentation auto-discovery engine (`--discover`),
-canonical cross-domain URL normalization, deterministic SHA-256 slug generation,
-and smart category classification.
+canonical cross-domain URL normalization (with semantic query-param allowlist),
+recursive `.xml` / `.xml.gz` `<sitemapindex>` expansion, truncated GitHub Tree fallback,
+deterministic SHA-256 slug generation, and prefetched response reuse.
 """
 
 from __future__ import annotations
@@ -15,8 +16,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date
 from typing import Any
 
-from .atomic_io import sha256_hex
-from .http_client import HttpClient
+from .atomic_io import sanitize_filename_stem, sha256_hex
+from .http_client import CHUNK_SIZE, HttpClient, HttpResponse, _decompress_stream_chunked
 from .markdown_parser import (
     candidate_native_markdown_urls,
     detect_html_corruption,
@@ -50,11 +51,69 @@ EXCLUDED_URL_RE = re.compile(
     re.IGNORECASE,
 )
 
+# Semantic query parameters that identify distinct pages/resources (must NOT be discarded)
+SEMANTIC_QUERY_ALLOWLIST = frozenset(
+    {
+        "answer",
+        "id",
+        "p",
+        "page",
+        "tab",
+        "course",
+        "template",
+        "topic",
+        "doc",
+        "section",
+        "v",
+        "q",
+    }
+)
+
+# Tracking / locale / view-mode query parameters stripped during normalization
+NOISE_QUERY_KEYS = frozenset(
+    {
+        "hl",
+        "lang",
+        "locale",
+        "ref",
+        "source",
+        "fbclid",
+        "gclid",
+        "msclkid",
+        "authuser",
+        "pli",
+        "continue",
+        "generate-content",
+        "api-version",
+    }
+)
+NOISE_QUERY_PREFIXES = ("utm_", "_ga", "_gl")
+
+
+def _canonicalize_query_params(raw_query: str) -> str:
+    """Keep sorted semantic query parameters (`answer`, `id`, etc.) and strip locale/tracking noise."""
+    if not raw_query:
+        return ""
+    kept: list[tuple[str, str]] = []
+    for k, v in urllib.parse.parse_qsl(raw_query, keep_blank_values=False):
+        k_low = k.strip().lower()
+        v_clean = v.strip()
+        if not k_low or not v_clean:
+            continue
+        if k_low in NOISE_QUERY_KEYS or k_low.startswith(NOISE_QUERY_PREFIXES):
+            continue
+        if k_low in SEMANTIC_QUERY_ALLOWLIST:
+            kept.append((k_low, v_clean))
+    if not kept:
+        return ""
+    kept.sort()
+    return urllib.parse.urlencode(kept)
+
 
 def normalize_url_key(url: str) -> str:
     """
     Canonicalize official Google documentation URLs across domain aliases, file suffixes,
-    query parameters, and GitHub blob/raw representations for deterministic deduplication.
+    semantic query parameters, and GitHub blob/raw representations for deterministic deduplication.
     """
     raw = str(url).strip()
     if not raw:
@@ -63,7 +122,6 @@ def normalize_url_key(url: str) -> str:
     host = (parsed.hostname or "").lower()
     path = parsed.path or "/"
 
-    # Strip localized/tracking query params; preserve `answer` IDs on support.google.com
     path = re.sub(r"\.md\.txt$", "", path, flags=re.IGNORECASE)
     path = re.sub(r"\.(?:md|html)$", "", path, flags=re.IGNORECASE)
     path = re.sub(r"/index$", "", path, flags=re.IGNORECASE)
@@ -102,12 +160,14 @@ def normalize_url_key(url: str) -> str:
                 host = "github.com"
                 path = f"/{owner}/{repo}/blob/{branch}/{rest}"
 
-    return f"https://{host}{path.lower()}"
+    canon_query = _canonicalize_query_params(parsed.query)
+    base_key = f"https://{host}{path.lower()}"
+    return f"{base_key}?{canon_query}" if canon_query else base_key
 
 
 def slugify_id(prefix: str, url_path: str, *, collision_key: str | None = None) -> str:
     """
-    Generate a clean, deterministic resource ID.
+    Generate a clean, cross-OS safe, deterministic resource ID.
     If `collision_key` is supplied (on ID collision), appends an 8-char SHA-256 hex suffix
     instead of Python's randomized `hash()`.
     """
@@ -116,10 +176,12 @@ def slugify_id(prefix: str, url_path: str, *, collision_key: str | None = None) 
     segments = [s for s in cleaned_path.split("/") if s and s.lower() != "index"]
     leaf = segments[-1] if segments else "doc"
     slug = re.sub(r"[^a-z0-9]+", "-", leaf.lower()).strip("-") or "doc"
-    base_id = f"{prefix}-{slug}"[:58].rstrip("-")
+    clean_prefix = re.sub(r"[^a-z0-9-]+", "-", prefix.lower()).strip("-")
+    raw_base = f"{clean_prefix}-{slug}" if clean_prefix else slug
+    base_id = sanitize_filename_stem(raw_base[:58].rstrip("-") or "doc")
     if collision_key is not None:
         digest = hashlib.sha256(collision_key.encode("utf-8")).hexdigest()[:8]
-        return f"{base_id}-{digest}"
+        return sanitize_filename_stem(f"{base_id}-{digest}")
     return base_id
 
 
@@ -248,11 +310,65 @@ def _collect_llms_txt_proposals(
     return proposals
 
 
-def _collect_sitemap_proposals(client: HttpClient, *, sitemap_url: str, prefix: str) -> list[dict[str, Any]]:
+def _decode_sitemap_payload(raw_body: bytes, *, url: str, max_bytes: int) -> str:
+    """Transparently gunzip `.xml.gz` sitemap files (by magic header `1f 8b` or `.gz` URL suffix)."""
+    clean_path = urllib.parse.urlsplit(url).path.lower()
+    if raw_body[:2] == b"\x1f\x8b" or clean_path.endswith(".gz"):
+        slices = [raw_body[i : i + CHUNK_SIZE] for i in range(0, len(raw_body), CHUNK_SIZE)] or [b""]
+        raw_body = _decompress_stream_chunked(slices, "gzip", url=url, max_bytes=max_bytes)
+    return raw_body.decode("utf-8", errors="replace")
+
+
+def _collect_sitemap_proposals(
+    client: HttpClient,
+    *,
+    sitemap_url: str,
+    prefix: str,
+    max_depth: int = 2,
+    max_child_sitemaps: int = 20,
+    _depth: int = 0,
+    _visited: set[str] | None = None,
+) -> list[dict[str, Any]]:
+    """
+    Parse XML and `.xml.gz` sitemaps, recursively expanding `<sitemapindex>` child sitemaps
+    up to `max_depth` with cycle protection.
+    """
+    visited = _visited if _visited is not None else set()
+    norm_sm = sitemap_url.strip()
+    if norm_sm in visited or _depth > max_depth:
+        return []
+    visited.add(norm_sm)
+
     proposals: list[dict[str, Any]] = []
-    resp = client.fetch(sitemap_url, timeout=15.0, retries=2)
-    xml_text = resp.body.decode("utf-8", errors="replace")
-    for m in re.finditer(r"<loc>([^<]+)</loc>", xml_text):
+    resp = client.fetch(norm_sm, timeout=15.0, retries=2)
+    xml_text = _decode_sitemap_payload(resp.body, url=resp.final_url or norm_sm, max_bytes=client.max_bytes)
+
+    if "<sitemapindex" in xml_text[:4096].lower():
+        child_urls: list[str] = []
+        for sm_match in re.finditer(r"<sitemap\b[^>]*>(.*?)</sitemap>", xml_text, flags=re.IGNORECASE | re.DOTALL):
+            loc_m = re.search(r"<loc>([^<]+)</loc>", sm_match.group(1), flags=re.IGNORECASE)
+            if loc_m:
+                child_loc = urllib.parse.urljoin(norm_sm, html.unescape(loc_m.group(1)).strip())
+                if child_loc not in visited:
+                    child_urls.append(child_loc)
+        for child_u in child_urls[:max_child_sitemaps]:
+            try:
+                proposals.extend(
+                    _collect_sitemap_proposals(
+                        client,
+                        sitemap_url=child_u,
+                        prefix=prefix,
+                        max_depth=max_depth,
+                        max_child_sitemaps=max_child_sitemaps,
+                        _depth=_depth + 1,
+                        _visited=visited,
+                    )
+                )
+            except Exception:
+                continue
+        return proposals
+
+    for m in re.finditer(r"<loc>([^<]+)</loc>", xml_text, flags=re.IGNORECASE):
         loc = html.unescape(m.group(1)).strip()
         if EXCLUDED_URL_RE.search(loc):
             continue
@@ -299,6 +415,50 @@ def _collect_cloud_sidebar_proposals(client: HttpClient, seed_url: str) -> list[
     return proposals
 
 
+def _scan_github_contents_dir(
+    client: HttpClient,
+    *,
+    owner: str,
+    repo: str,
+    dir_path: str,
+    max_depth: int = 3,
+    _depth: int = 0,
+) -> list[str]:
+    """Fallback recursive GitHub Contents API directory walker when root Git Tree is truncated."""
+    if _depth > max_depth:
+        return []
+    clean_dir = dir_path.strip("/")
+    url = f"https://api.github.com/repos/{owner}/{repo}/contents/{clean_dir}"
+    resp = client.fetch(url, timeout=15.0, retries=2)
+    entries = json.loads(resp.body.decode("utf-8"))
+    if not isinstance(entries, list):
+        return []
+
+    found_paths: list[str] = []
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        etype = entry.get("type")
+        epath = str(entry.get("path", ""))
+        if etype == "file" and epath.endswith(".ipynb"):
+            found_paths.append(epath)
+        elif etype == "dir" and epath:
+            try:
+                found_paths.extend(
+                    _scan_github_contents_dir(
+                        client,
+                        owner=owner,
+                        repo=repo,
+                        dir_path=epath,
+                        max_depth=max_depth,
+                        _depth=_depth + 1,
+                    )
+                )
+            except Exception:
+                continue
+    return found_paths
+
+
 def _collect_github_git_tree_proposals(
     client: HttpClient,
     *,
@@ -306,16 +466,21 @@ def _collect_github_git_tree_proposals(
     repo: str,
     prefix: str,
     path_prefixes: tuple[str, ...],
+    warnings_out: list[str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Use GitHub Git Trees API (`?recursive=1`) to scan an entire repository in ONE request."""
+    """
+    Use GitHub Git Trees API (`?recursive=1`) to scan an entire repository in ONE request.
+    If GitHub sets `"truncated": true` on huge repositories, emit a warning and fall back
+    to targeted subdirectory Contents API scans so no `.ipynb` is silently missed.
+    """
     api_url = f"https://api.github.com/repos/{owner}/{repo}/git/trees/HEAD?recursive=1"
     resp = client.fetch(api_url, timeout=20.0, retries=2)
     payload = json.loads(resp.body.decode("utf-8"))
     tree = payload.get("tree", [])
     if not isinstance(tree, list):
-        return []
+        tree = []
 
-    proposals: list[dict[str, Any]] = []
+    matched_paths: dict[str, None] = {}
     for node in tree:
         if node.get("type") != "blob":
             continue
@@ -326,7 +491,25 @@ def _collect_github_git_tree_proposals(
             rel_path.startswith("gemini/") and PROMPT_TOPIC_RE.search(rel_path)
         ):
             continue
+        matched_paths[rel_path] = None
 
+    if payload.get("truncated") is True:
+        msg = (
+            f"GitHub Git Tree {owner}/{repo} returned truncated=true; "
+            f"executing subdirectory fallback for {', '.join(path_prefixes)}"
+        )
+        if warnings_out is not None:
+            warnings_out.append(msg)
+        for sub_dir in path_prefixes:
+            try:
+                for p in _scan_github_contents_dir(client, owner=owner, repo=repo, dir_path=sub_dir):
+                    matched_paths[p] = None
+            except Exception as exc:
+                if warnings_out is not None:
+                    warnings_out.append(f"GitHub fallback scan {owner}/{repo}/{sub_dir} failed: {exc}")
+
+    proposals: list[dict[str, Any]] = []
+    for rel_path in matched_paths:
         leaf_name = rel_path.split("/")[-1].replace(".ipynb", "").replace("_", " ").strip()
         web_u = f"https://github.com/{owner}/{repo}/blob/main/{rel_path}"
         raw_u = f"https://raw.githubusercontent.com/{owner}/{repo}/main/{rel_path}"
@@ -346,16 +529,21 @@ def _verify_single_proposal(
     client: HttpClient,
     prop: dict[str, Any],
 ) -> dict[str, Any] | None:
-    """Concurrently verify reachability, valid content, final redirect URL, and body SHA-256."""
+    """
+    Concurrently verify reachability, valid content, final redirect URL, and body SHA-256,
+    preserving the fetched `HttpResponse` objects to avoid re-downloading during `sync_one()`.
+    """
     web_url = prop["web_url"]
     ext = prop["ext"]
     title_en = prop.get("hint_title", "").strip()
     verified_raw_url: str | None = None
+    verified_raw_resp: HttpResponse | None = None
+    verified_web_resp: HttpResponse | None = None
     body_hash = ""
     final_web_url = web_url
 
     # 1. Try candidate raw URLs first
-    raw_candidates = []
+    raw_candidates: list[str] = []
     if prop.get("raw_url"):
         raw_candidates.append(prop["raw_url"])
     for cand in candidate_native_markdown_urls(web_url):
@@ -372,6 +560,7 @@ def _verify_single_proposal(
                     ok, _ = validate_raw_markdown_bytes(r_resp.body, r_resp.content_type)
                 if ok:
                     verified_raw_url = r_url
+                    verified_raw_resp = r_resp
                     body_hash = sha256_hex(r_resp.body)
                     if not title_en and ext == "md":
                         for ln in r_resp.body.decode("utf-8", errors="replace").splitlines()[:15]:
@@ -400,6 +589,7 @@ def _verify_single_proposal(
                     return None
                 if not title_en:
                     title_en = _extract_html_title(w_resp.body)
+            verified_web_resp = w_resp
             if not body_hash:
                 body_hash = sha256_hex(w_resp.body)
         except Exception:
@@ -418,6 +608,8 @@ def _verify_single_proposal(
         "ext": ext,
         "title_en": title_en,
         "body_sha256": body_hash,
+        "_prefetched_raw_resp": verified_raw_resp,
+        "_prefetched_web_resp": verified_web_resp,
     }
 
 
@@ -430,10 +622,13 @@ def discover_new_resources(
     workers: int = 8,
     auto_categorize: bool = False,
     today: str | None = None,
+    prefetched_out: dict[str, dict[str, Any]] | None = None,
 ) -> tuple[list[dict[str, Any]], list[str]]:
     """
     Scan all official Google documentation indexes, sitemaps, sidebars, and GitHub Git Trees,
     verify candidates concurrently, and deduplicate by URL alias, redirect target, and body hash.
+    If `prefetched_out` dict is provided, populates `prefetched_out[item_id]` with verified
+    `HttpResponse` objects so `sync_mirrors.py` materializes new files with zero re-downloads.
     Returns `(accepted_new_items, discovery_warnings)`.
     """
     known_keys: set[str] = set()
@@ -449,6 +644,7 @@ def discover_new_resources(
         known_ids.add(it["id"])
 
     warnings: list[str] = []
+    tree_warnings: list[str] = []
     raw_proposals: list[dict[str, Any]] = []
 
     collectors = [
@@ -473,6 +669,7 @@ def discover_new_resources(
                 repo="generative-ai",
                 prefix="auto-nb-gcp",
                 path_prefixes=("gemini/prompts/",),
+                warnings_out=tree_warnings,
             ),
         ),
         (
@@ -483,6 +680,7 @@ def discover_new_resources(
                 repo="cookbook",
                 prefix="auto-nb-cookbook",
                 path_prefixes=("examples/prompting/",),
+                warnings_out=tree_warnings,
             ),
         ),
     ]
@@ -496,6 +694,8 @@ def discover_new_resources(
                 raw_proposals.extend(fut.result())
             except Exception as exc:
                 warnings.append(f"{src_name}: {exc}")
+
+    warnings.extend(sorted(tree_warnings))
 
     # Deterministic pre-filtering & deduplication before network verification
     pending_by_key: dict[str, dict[str, Any]] = {}
@@ -539,7 +739,8 @@ def discover_new_resources(
         if ver["body_sha256"] and ver["body_sha256"] in known_hashes:
             continue
 
-        url_path = urllib.parse.urlsplit(ver["web_url"]).path
+        parsed_web = urllib.parse.urlsplit(ver["web_url"])
+        url_path = parsed_web.path
         candidate_id = slugify_id(ver["prefix"], url_path)
         if candidate_id in known_ids:
             candidate_id = slugify_id(ver["prefix"], url_path, collision_key=k)
@@ -552,6 +753,14 @@ def discover_new_resources(
 
         suggested_cat = infer_category(ver["web_url"], ver["ext"], default_auto=False)
         target_cat = suggested_cat if auto_categorize else "09-auto-discovered"
+
+        if prefetched_out is not None:
+            prefetched_out[candidate_id] = {
+                "raw_url": ver["raw_url"],
+                "raw_resp": ver.get("_prefetched_raw_resp"),
+                "web_url": ver["web_url"].split("#")[0],
+                "web_resp": ver.get("_prefetched_web_resp"),
+            }
 
         accepted.append(
             {

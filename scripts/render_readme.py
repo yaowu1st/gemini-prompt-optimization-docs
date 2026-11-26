@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Deterministic generator for `README.md`, `data/catalog.csv`, and GitHub Actions
-`$GITHUB_STEP_SUMMARY` reports.
+`$GITHUB_STEP_SUMMARY` reports (including per-domain HTTP/cache/circuit telemetry).
 """
 
 from __future__ import annotations
@@ -10,6 +10,7 @@ import argparse
 import csv
 import io
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -80,6 +81,14 @@ CAT_META = [
     ),
 ]
 
+VALID_CATEGORY_KEYS: frozenset[str] = frozenset(k for k, _, _ in CAT_META)
+
+
+def _clean_csv_field(val: Any) -> Any:
+    if isinstance(val, str):
+        return re.sub(r"[\r\n\t]+", " ", val).strip()
+    return val
+
 
 def _write_if_changed_bytes(path: Path, data: bytes) -> bool:
     if path.exists() and path.read_bytes() == data:
@@ -97,10 +106,11 @@ def _write_if_changed_text(path: Path, text: str) -> bool:
     return True
 
 
-def render_all(root: Path = ROOT) -> None:
-    """Deterministically render `data/catalog.csv` and `README.md` from `data/catalog.json`."""
-    catalog_path = root / "data" / "catalog.json"
-    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+def build_expected_outputs(catalog: dict[str, Any]) -> tuple[bytes, bytes]:
+    """
+    Deterministically compute `(csv_bytes_utf8_bom, readme_bytes_utf8)` from a parsed
+    `catalog.json` object without touching disk (reused by `sync_mirrors.py --check`).
+    """
     resources: list[dict[str, Any]] = catalog.get("resources", [])
     portal_only: list[dict[str, Any]] = catalog.get("portal_only_links", [])
 
@@ -123,25 +133,25 @@ def render_all(root: Path = ROOT) -> None:
     for r in resources:
         writer.writerow(
             [
-                r["id"],
-                r["cat"],
-                r["title_zh"],
-                r["title_en"],
-                r["web_url"],
-                r.get("local_path", ""),
-                r.get("source_mode", ""),
+                _clean_csv_field(r["id"]),
+                _clean_csv_field(r["cat"]),
+                _clean_csv_field(r["title_zh"]),
+                _clean_csv_field(r["title_en"]),
+                _clean_csv_field(r["web_url"]),
+                _clean_csv_field(r.get("local_path", "")),
+                _clean_csv_field(r.get("source_mode", "")),
                 r.get("bytes", 0),
-                r.get("sha256", ""),
+                _clean_csv_field(r.get("sha256", "")),
             ]
         )
     for p in portal_only:
         writer.writerow(
             [
-                p["id"],
-                p["cat"],
-                p["title_zh"],
-                p["title_en"],
-                p["web_url"],
+                _clean_csv_field(p["id"]),
+                _clean_csv_field(p["cat"]),
+                _clean_csv_field(p["title_zh"]),
+                _clean_csv_field(p["title_en"]),
+                _clean_csv_field(p["web_url"]),
                 "",
                 "online_portal",
                 0,
@@ -149,13 +159,14 @@ def render_all(root: Path = ROOT) -> None:
             ]
         )
     csv_bytes = csv_buf.getvalue().encode("utf-8-sig")
-    _write_if_changed_bytes(root / "data" / "catalog.csv", csv_bytes)
 
     # 2. Deterministic README.md generation with safe table cell & link escaping
     total_entries = len(resources) + len(portal_only)
     mirrored_ok = sum(1 for r in resources if r.get("status") == "ok")
     nb_count = sum(1 for r in resources if r.get("ext") == "ipynb")
-    native_md_count = sum(1 for r in resources if r.get("source_mode") == "raw_markdown_or_ipynb" and r.get("ext") == "md")
+    native_md_count = sum(
+        1 for r in resources if r.get("source_mode") == "raw_markdown_or_ipynb" and r.get("ext") == "md"
+    )
 
     lines: list[str] = []
     lines.append("# Gemini 官方提示词设计与自动优化全量文档库（全景导航 + 自动追更镜像）\n")
@@ -277,7 +288,25 @@ def render_all(root: Path = ROOT) -> None:
     lines.append("python scripts/verify_links.py")
     lines.append("```\n")
 
-    _write_if_changed_text(root / "README.md", "\n".join(lines) + "\n")
+    readme_text = ("\n".join(lines) + "\n").replace("\r\n", "\n").replace("\r", "\n")
+    return csv_bytes, readme_text.encode("utf-8")
+
+
+def render_all(root: Path = ROOT) -> None:
+    """Deterministically render `data/catalog.csv` and `README.md` from `data/catalog.json`."""
+    catalog_path = root / "data" / "catalog.json"
+    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    csv_bytes, readme_bytes = build_expected_outputs(catalog)
+    _write_if_changed_bytes(root / "data" / "catalog.csv", csv_bytes)
+    _write_if_changed_text(root / "README.md", readme_bytes.decode("utf-8"))
+
+
+def _format_bytes_human(num_bytes: int) -> str:
+    if num_bytes < 1024:
+        return f"{num_bytes} B"
+    if num_bytes < 1024 * 1024:
+        return f"{num_bytes / 1024.0:.1f} KB"
+    return f"{num_bytes / (1024.0 * 1024.0):.2f} MB"
 
 
 def format_step_summary(report: dict[str, Any]) -> str:
@@ -303,18 +332,54 @@ def format_step_summary(report: dict[str, Any]) -> str:
         "",
     ]
 
+    telemetry = report.get("domain_telemetry", [])
+    if telemetry:
+        md.append("### 🌐 Per-Domain HTTP & Cache Telemetry\n")
+        md.append(
+            "| Domain | Requests | Keep-Alive Reuse | `304` Hit Rate | Downloaded | Avg Latency | Errors / 429 / Breaker |"
+        )
+        md.append("| :--- | ---: | ---: | ---: | ---: | ---: | ---: |")
+        for t in telemetry:
+            domain = escape_markdown_table_cell(t.get("domain", "unknown"))
+            reqs = t.get("requests", 0)
+            reused = f"{t.get('reused_connections', 0)} ({t.get('reuse_rate_pct', 0.0)}%)"
+            hits_304 = f"{t.get('status_304', 0)} ({t.get('hit_304_rate_pct', 0.0)}%)"
+            dl = _format_bytes_human(int(t.get("bytes_downloaded", 0)))
+            avg_lat = f"{t.get('avg_latency_ms', 0.0)} ms"
+            err_col = f"{t.get('errors', 0)} / {t.get('rate_limited', 0)} / {t.get('circuit_breaker_trips', 0)}"
+            md.append(f"| `{domain}` | `{reqs}` | `{reused}` | `{hits_304}` | `{dl}` | `{avg_lat}` | `{err_col}` |")
+        md.append("")
+
     newly = report.get("newly_discovered_items", [])
     if newly:
         md.append("### ✨ Newly Discovered Official Pages\n")
         for item in newly:
-            md.append(f"- **`{item['id']}`** ({item['cat']}): [{escape_markdown_table_cell(item['title_en'])}]({item['web_url']})")
+            md.append(
+                f"- **`{item['id']}`** ({item['cat']}): [{escape_markdown_table_cell(item['title_en'])}]({item['web_url']})"
+            )
         md.append("")
 
     updated = report.get("updated_items", [])
     if updated:
         md.append("### 📝 Updated / Created Mirrors\n")
         for item in updated:
-            md.append(f"- **`{item['id']}`** (`{item['action']}`, `{item['bytes']} B`): [{escape_markdown_table_cell(item['title_zh'])}]({item['url']})")
+            md.append(
+                f"- **`{item['id']}`** (`{item['action']}`, `{item['bytes']} B`): [{escape_markdown_table_cell(item['title_zh'])}]({item['url']})"
+            )
+        md.append("")
+
+    healed = report.get("healed_redirects", [])
+    if healed:
+        md.append("### 🔧 Self-Healed Permanent Redirects (`--fix-redirects`)\n")
+        for h in healed:
+            md.append(f"- **`{h['id']}`** (`{h.get('field', 'web_url')}`): `{h['from']}` → `{h['to']}`")
+        md.append("")
+
+    backfilled = report.get("backfilled_raw_urls", [])
+    if backfilled:
+        md.append("### 📌 Backfilled Native Raw Markdown URLs (`--backfill-raw-urls`)\n")
+        for b in backfilled:
+            md.append(f"- **`{b['id']}`**: `{b['raw_url']}`")
         md.append("")
 
     for section_title, key in (
@@ -336,6 +401,13 @@ def format_step_summary(report: dict[str, Any]) -> str:
             md.append(f"- **`{d['id']}`**: `{d['from']}` → `{d['to']}`")
         md.append("")
 
+    disc_warns = report.get("discovery_warnings", [])
+    if disc_warns:
+        md.append("### 🔎 Discovery Source Warnings\n")
+        for w in disc_warns:
+            md.append(f"- `{escape_markdown_table_cell(w)}`")
+        md.append("")
+
     orphans = report.get("orphan_files", [])
     if orphans:
         md.append("### 🧹 Untracked Orphan Mirror Files\n")
@@ -348,7 +420,12 @@ def format_step_summary(report: dict[str, Any]) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Render README.md, catalog.csv, or GitHub Step Summary.")
-    ap.add_argument("--step-summary-from", type=Path, default=None, help="Read sync report JSON and print Markdown summary to stdout")
+    ap.add_argument(
+        "--step-summary-from",
+        type=Path,
+        default=None,
+        help="Read sync report JSON and print Markdown summary to stdout",
+    )
     args = ap.parse_args(argv)
 
     if args.step_summary_from:
