@@ -3,7 +3,7 @@ title_zh: "Gemini CLI 模型行为引导指南 (Model Steering)"
 title_en: "Model steering - Gemini CLI"
 official_url: "https://geminicli.com/docs/cli/model-steering/"
 raw_source_url: "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/model-steering.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

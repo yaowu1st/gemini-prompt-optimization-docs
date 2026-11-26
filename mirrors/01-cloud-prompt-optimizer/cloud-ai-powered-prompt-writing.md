@@ -3,7 +3,7 @@ title_zh: "使用 AI 辅助提示词编写工具"
 title_en: "Use AI-powered prompt writing tools"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/ai-powered-prompt-writing"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/ai-powered-prompt-writing.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

@@ -3,7 +3,7 @@ title_zh: "零样本实时提示词优化器"
 title_en: "Zero-shot optimizer"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/zero-shot-optimizer"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/zero-shot-optimizer.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

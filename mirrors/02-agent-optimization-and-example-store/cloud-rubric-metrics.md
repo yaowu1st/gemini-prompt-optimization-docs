@@ -3,7 +3,7 @@ title_zh: "自适应评分量表指标详情 (Rubric metrics)"
 title_en: "Rubric metric details"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/rubric-metric-details"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/rubric-metric-details.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

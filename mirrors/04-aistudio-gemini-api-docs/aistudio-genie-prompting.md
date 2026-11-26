@@ -3,7 +3,7 @@ title_zh: "Genie 4 交互世界提示词与控制指南"
 title_en: "Genie 4 prompt and controls guide"
 official_url: "https://aistudio.google.com/docs/genie-prompting"
 raw_source_url: "https://aistudio.google.com/docs/genie-prompting.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

@@ -3,7 +3,7 @@ title_zh: "Veo 视频生成提示词指南"
 title_en: "Veo video generation prompt guide"
 official_url: "https://aistudio.google.com/docs/veo#prompt-guide"
 raw_source_url: "https://aistudio.google.com/docs/veo.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

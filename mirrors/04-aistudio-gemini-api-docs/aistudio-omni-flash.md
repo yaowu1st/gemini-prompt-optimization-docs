@@ -3,7 +3,7 @@ title_zh: "Gemini Omni Flash 对话式视频编辑提示词指南"
 title_en: "Gemini Omni Flash prompt guide"
 official_url: "https://aistudio.google.com/docs/omni#prompt-guide"
 raw_source_url: "https://aistudio.google.com/docs/omni.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

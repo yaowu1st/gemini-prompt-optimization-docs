@@ -3,7 +3,7 @@ title_zh: "Dialogflow CX Playbook 高层目标提示定义"
 title_en: "Playbook goals - Dialogflow CX"
 official_url: "https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/goal"
 raw_source_url: "https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/goal.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

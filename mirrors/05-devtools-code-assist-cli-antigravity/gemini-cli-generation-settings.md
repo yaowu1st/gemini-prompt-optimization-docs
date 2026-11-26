@@ -3,7 +3,7 @@ title_zh: "Gemini CLI 高级模型采样与思考参数配置"
 title_en: "Advanced Model Configuration - Gemini CLI"
 official_url: "https://geminicli.com/docs/cli/generation-settings/"
 raw_source_url: "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/generation-settings.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

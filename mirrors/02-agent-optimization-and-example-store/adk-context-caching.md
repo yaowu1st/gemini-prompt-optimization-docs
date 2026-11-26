@@ -3,7 +3,7 @@ title_zh: "ADK 上下文缓存优化 (Context Caching)"
 title_en: "ADK Context Caching"
 official_url: "https://adk.dev/context/caching/"
 raw_source_url: "https://raw.githubusercontent.com/google/adk-docs/main/docs/context/caching.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

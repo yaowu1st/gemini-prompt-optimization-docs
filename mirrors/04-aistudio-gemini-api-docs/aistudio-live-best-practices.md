@@ -3,7 +3,7 @@ title_zh: "Gemini Live API 实时交互最佳实践"
 title_en: "Live API best practices"
 official_url: "https://aistudio.google.com/docs/live-api/best-practices"
 raw_source_url: "https://aistudio.google.com/docs/live-api/best-practices.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

@@ -3,7 +3,7 @@ title_zh: "面向 Agentic AI 的系统指令与提示词工程"
 title_en: "System instructions and prompt engineering for agentic AI"
 official_url: "https://docs.cloud.google.com/gemini/docs/discover/engineer-agentic-prompts"
 raw_source_url: "https://docs.cloud.google.com/gemini/docs/discover/engineer-agentic-prompts.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

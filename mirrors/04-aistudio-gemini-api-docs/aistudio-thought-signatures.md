@@ -3,7 +3,7 @@ title_zh: "思考签名与多步推理上下文保持"
 title_en: "Thought signatures"
 official_url: "https://aistudio.google.com/docs/thought-signatures"
 raw_source_url: "https://aistudio.google.com/docs/thought-signatures.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

@@ -3,7 +3,7 @@ title_zh: "Gemini CLI 底层系统提示词覆写指南 (GEMINI_SYSTEM_MD)"
 title_en: "System Prompt Override (GEMINI_SYSTEM_MD)"
 official_url: "https://geminicli.com/docs/cli/system-prompt/"
 raw_source_url: "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/system-prompt.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

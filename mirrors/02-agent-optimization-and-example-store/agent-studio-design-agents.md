@@ -3,7 +3,7 @@ title_zh: "在 Agent Studio 中设计智能体指令"
 title_en: "Design agents in Agent Studio"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/design-agents"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/design-agents.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

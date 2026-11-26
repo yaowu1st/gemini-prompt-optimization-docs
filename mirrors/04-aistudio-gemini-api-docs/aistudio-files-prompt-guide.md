@@ -3,7 +3,7 @@ title_zh: "多模态媒体文件提示词技巧"
 title_en: "Prompting with media files"
 official_url: "https://aistudio.google.com/docs/files#prompt-guide"
 raw_source_url: "https://aistudio.google.com/docs/files.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

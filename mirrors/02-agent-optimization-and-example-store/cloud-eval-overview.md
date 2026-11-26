@@ -3,7 +3,7 @@ title_zh: "Gen AI 评估服务总览 (提示词调优基准)"
 title_en: "Gen AI evaluation service overview"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

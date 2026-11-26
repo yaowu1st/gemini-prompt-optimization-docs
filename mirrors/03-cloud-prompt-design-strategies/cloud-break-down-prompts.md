@@ -3,7 +3,7 @@ title_zh: "将复杂任务拆解为更简单的提示词链"
 title_en: "Break down complex tasks into simpler prompts"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/break-down-prompts"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/break-down-prompts.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

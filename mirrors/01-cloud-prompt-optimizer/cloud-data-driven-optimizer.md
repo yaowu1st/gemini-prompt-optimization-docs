@@ -3,7 +3,7 @@ title_zh: "数据驱动提示词优化器 (APO)"
 title_en: "Data-driven prompt optimizer"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/data-driven-optimizer"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/data-driven-optimizer.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

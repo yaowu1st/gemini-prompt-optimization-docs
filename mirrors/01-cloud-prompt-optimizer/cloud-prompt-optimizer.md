@@ -3,7 +3,7 @@ title_zh: "提示词优化器总览"
 title_en: "Optimize prompts"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-optimizer"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-optimizer.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

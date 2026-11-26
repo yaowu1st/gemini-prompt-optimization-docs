@@ -3,7 +3,7 @@ title_zh: "Cloud 平台级智能体轨迹与响应评估"
 title_en: "Agent evaluation"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

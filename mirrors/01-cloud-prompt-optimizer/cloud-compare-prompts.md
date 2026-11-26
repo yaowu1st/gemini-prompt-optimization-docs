@@ -3,7 +3,7 @@ title_zh: "对比与评估不同提示词"
 title_en: "Compare prompts"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/compare-prompts"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/compare-prompts.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

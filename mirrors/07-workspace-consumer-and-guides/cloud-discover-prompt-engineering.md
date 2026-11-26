@@ -2,7 +2,7 @@
 title_zh: "Google Cloud 什么是提示词工程科普指南"
 title_en: "Prompt Engineering for AI Guide"
 official_url: "https://cloud.google.com/discover/what-is-prompt-engineering"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "html_extracted_snapshot"
 ---
 
@@ -13,23 +13,28 @@ Prompt Engineering for AI Guide | Google Cloud
 # Prompt engineering: overview and guide
 
 Last Updated: 05/04/2026
-The rise of large language models (LLMs) has brought forth exciting possibilities for human-computer interaction. However, harnessing the full potential of these powerful AI models requires a crucial skill: prompt engineering. This burgeoning field focuses on crafting effective prompts that unlock the capabilities of LLMs, enabling them to understand intent, follow instructions, and generate desired outputs. As we increasingly interact with AI in various applications, prompt engineering plays a vital role in ensuring accurate, relevant, and safe interactions.
+
+The rise of large language models (LLMs) has brought forth exciting possibilities for human-computer interaction. However, harnessing the full potential of these powerful AI models requires a crucial skill: prompt engineering. This burgeoning field focuses on crafting effective prompts that unlock the [capabilities of LLMs](https://cloud.google.com/ai/llms), enabling them to understand intent, follow instructions, and generate desired outputs. As we increasingly interact with AI in various applications, prompt engineering plays a vital role in ensuring accurate, relevant, and safe interactions.
 
 Get started for free
 
-1:53
+[
+
+1:53](https://www.youtube.com/watch?v=RywP7cCYUWE)
 
  Tips to becoming a world-class Prompt Engineer
 
 ## What is prompt engineering?
 
 Prompt engineering is the art and science of designing and optimizing prompts to guide AI models, particularly LLMs, towards generating the desired responses. By carefully crafting prompts, you provide the model with context, instructions, and examples that help it understand your intent and respond in a meaningful way. Think of it as providing a roadmap for the AI, steering it towards the specific output you have in mind.
-To dive deeper into the world of prompt design and explore its applications, check out the Introduction to Prompt Design on Google Cloud.
-Ready to experiment with LLMs and prompt engineering firsthand? Try the Gemini platform free trial and experience the power of this technology.
+
+To dive deeper into the world of prompt design and explore its applications, check out the [Introduction to Prompt Design](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/introduction-prompt-design) on Google Cloud.
+
+Ready to experiment with LLMs and prompt engineering firsthand? Try the [Gemini platform](https://cloud.google.com/products/gemini-enterprise-agent-platform) free trial and experience the power of this technology.
 
 ## What is a prompt for AI?
 
-In the context of AI, a prompt is the input you provide to the model to elicit a specific response. This can take various forms, ranging from simple questions or keywords to complex instructions, code snippets, or even creative writing samples. The effectiveness of your prompt directly influences the quality and relevance of the AI's output.
+In the [context of AI](https://cloud.google.com/learn/what-is-artificial-intelligence), a prompt is the input you provide to the model to elicit a specific response. This can take various forms, ranging from simple questions or keywords to complex instructions, code snippets, or even creative writing samples. The effectiveness of your prompt directly influences the quality and relevance of the AI's output.
 
 ## What do you need for prompt engineering?
 
@@ -37,7 +42,7 @@ Several key elements contribute to effective prompt engineering. Mastering these
 
 ### Prompt format
 
-The format of your prompt plays a significant role in how the AI interprets your request. Different models may respond better to specific formats, such as natural language questions, direct commands, or structured inputs with specific fields. Understanding the model's capabilities and preferred format is essential for crafting effective prompts.
+The format of your prompt plays a significant role in how the AI interprets your request. Different models may respond better to specific formats, such as [natural language questions](https://cloud.google.com/learn/what-is-natural-language-processing), direct commands, or structured inputs with specific fields. Understanding the model's capabilities and preferred format is essential for crafting effective prompts.
 
 ### Context and examples
 
@@ -58,6 +63,7 @@ There are various types of prompts used in AI, each serving a specific purpose:
 ### Direct prompts (Zero-shot)
 
 Zero-shot prompting involves providing the model with a direct instruction or question without any additional context or examples. 
+
 An example of this is idea generation, where the model is prompted to generate creative ideas or brainstorming solutions. Another example is summarization, or translation, where the model is asked to summarize or translate some piece of content.
 
 ### One-, few- and multi-shot prompts
@@ -78,137 +84,40 @@ Here are some specific examples and use cases showing how prompt engineering hel
 
 ### Language and Text Generation
 
-Scenario
-
-Instructions
-
-Example prompt
-
-Creative writing
-
-Craft prompts that specify genre, tone, style, and plot points to guide the AI in generating engaging narratives.
-
-"Write a short story about a young woman who discovers a magical portal in her attic."
-
-Summarization
-
-Provide the AI with text and instruct it to generate concise summaries that capture key information.
-
-“Summarize the main points of the following news article on climate change."
-
-Translation
-
-Specify the source and target languages to enable the AI to accurately translate text while preserving meaning and context.
-
-"Translate the following text from English to Spanish: 'The quick brown fox jumps over the lazy dog.'"
-
-Dialogue
-
-Design prompts that simulate conversations, allowing the AI to generate responses that mimic human interaction and maintain context.
-
-   "You are a friendly chatbot helping users troubleshoot their computer problems. Respond to the user's query: 'My computer won't turn on.'"
+| **Scenario** | **Instructions** | **Example prompt** |
+| --- | --- | --- |
+| Creative writing | Craft prompts that specify genre, tone, style, and plot points to guide the AI in generating engaging narratives. | "Write a short story about a young woman who discovers a magical portal in her attic." |
+| Summarization | Provide the AI with text and instruct it to generate concise summaries that capture key information. | “Summarize the main points of the following news article on climate change." |
+| Translation | Specify the source and target languages to enable the AI to accurately translate text while preserving meaning and context. | "Translate the following text from English to Spanish: 'The quick brown fox jumps over the lazy dog.'" |
+| Dialogue | Design prompts that simulate conversations, allowing the AI to generate responses that mimic human interaction and maintain context. | "You are a friendly chatbot helping users troubleshoot their computer problems. Respond to the user's query: 'My computer won't turn on.'" |
 
 ### Question answering
 
-Scenario
-
-Instructions
-
-Example prompt
-
-Open-ended questions
-
-Formulate prompts that encourage the AI to provide comprehensive and informative answers based on its knowledge base.
-
-"Explain the concept of quantum computing and its potential impact on the future of technology."
-
-Specific questions
-
-Design prompts that target specific information, enabling the AI to retrieve precise answers from the provided context or its internal knowledge base.
-
-"What is the capital of France?" or "According to the provided text, what are the main causes of deforestation?"
-
-Multiple choice questions
-
-Present prompts with options, prompting the AI to analyze and select the most appropriate answer based on its understanding of the context.
-
-"Who wrote the Harry Potter series? A) J.R.R. Tolkien, B) J.K. Rowling, C) Stephen King"
-
-Hypothetical questions
-
-Craft prompts that explore hypothetical situations, allowing the AI to reason, speculate, and provide potential outcomes or solutions.
-
-"What would happen if humans could travel at the speed of light?"
-
-Opinion-based questions
-
-Design prompts that elicit the AI's perspective or opinion on a specific topic, encouraging it to provide reasoning and justification for its stance.
-
-   "Do you believe that artificial intelligence will eventually surpass human intelligence? Why or why not?"
+| **Scenario** | **Instructions** | **Example prompt** |
+| --- | --- | --- |
+| Open-ended questions | Formulate prompts that encourage the AI to provide comprehensive and informative answers based on its knowledge base. | "Explain the concept of quantum computing and its potential impact on the future of technology." |
+| Specific questions | Design prompts that target specific information, enabling the AI to retrieve precise answers from the provided context or its internal knowledge base. | "What is the capital of France?" or "According to the provided text, what are the main causes of deforestation?" |
+| Multiple choice questions | Present prompts with options, prompting the AI to analyze and select the most appropriate answer based on its understanding of the context. | "Who wrote the Harry Potter series? A) J.R.R. Tolkien, B) J.K. Rowling, C) Stephen King" |
+| Hypothetical questions | Craft prompts that explore hypothetical situations, allowing the AI to reason, speculate, and provide potential outcomes or solutions. | "What would happen if humans could travel at the speed of light?" |
+| Opinion-based questions | Design prompts that elicit the AI's perspective or opinion on a specific topic, encouraging it to provide reasoning and justification for its stance. | "Do you believe that artificial intelligence will eventually surpass human intelligence? Why or why not?" |
 
 ### Code generation
 
-Scenario
-
-Instructions
-
-Example prompt
-
-Code completion
-
-Provide the AI with a partial code snippet and prompt it to suggest or complete the remaining code based on the context and programming language.
-
-"Write a Python function to calculate the factorial of a given number."
-
-Code translation
-
-Specify the source and target programming languages to enable the AI to translate code while preserving functionality and syntax.
-
-"Translate the following Python code to JavaScript: def greet(name): print('Hello,', name)"
-
-Code optimization
-
-Prompt the AI to analyze existing code and suggest improvements for efficiency, readability, or performance.
-
-"Optimize the following Python code to reduce its execution time."
-
-Code debugging
-
-Provide the AI with code containing errors and prompt it to identify and suggest potential solutions for the identified issues.
-
-   "Debug the following Java code and explain why it is throwing a NullPointerException."
+| **Scenario** | **Instructions** | **Example prompt** |
+| --- | --- | --- |
+| Code completion | Provide the AI with a partial code snippet and prompt it to suggest or complete the remaining code based on the context and programming language. | "Write a Python function to calculate the factorial of a given number." |
+| Code translation | Specify the source and target programming languages to enable the AI to translate code while preserving functionality and syntax. | "Translate the following Python code to JavaScript: def greet(name): print('Hello,', name)" |
+| Code optimization | Prompt the AI to analyze existing code and suggest improvements for efficiency, readability, or performance. | "Optimize the following Python code to reduce its execution time." |
+| Code debugging | Provide the AI with code containing errors and prompt it to identify and suggest potential solutions for the identified issues. | "Debug the following Java code and explain why it is throwing a NullPointerException." |
 
 ### Image generation
 
-Scenario
-
-Instructions
-
-Example prompt
-
-Photorealistic images
-
-Craft prompts that describe the desired image in detail, including objects, scenery, lighting, and style, to generate realistic and high-quality images.
-
-"A photorealistic image of a sunset over the ocean with palm trees silhouetted against the sky."
-
-Artistic images
-
-Design prompts that specify art styles, techniques, and subject matter to guide the AI in creating images that mimic specific artistic movements or evoke certain emotions.
-
-"An impressionist painting of a bustling city street with people walking under umbrellas in the rain."
-
-Abstract images
-
-Formulate prompts that encourage the AI to generate images that are open to interpretation, utilizing shapes, colors, and textures to evoke feelings or concepts.
-
-"An abstract image representing the concept of hope, using bright colors and flowing shapes."
-
-Image editing
-
-Provide the AI with an existing image and specify desired modifications, enabling it to edit and enhance the image according to the given instructions.
-
-   "Change the background of this photo to a starry night sky and add a full moon." or "Remove the person from this image and replace them with a cat."
+| **Scenario** | **Instructions** | **Example prompt** |
+| --- | --- | --- |
+| Photorealistic images | Craft prompts that describe the desired image in detail, including objects, scenery, lighting, and style, to generate realistic and high-quality images. | "A photorealistic image of a sunset over the ocean with palm trees silhouetted against the sky." |
+| Artistic images | Design prompts that specify art styles, techniques, and subject matter to guide the AI in creating images that mimic specific artistic movements or evoke certain emotions. | "An impressionist painting of a bustling city street with people walking under umbrellas in the rain." |
+| Abstract images | Formulate prompts that encourage the AI to generate images that are open to interpretation, utilizing shapes, colors, and textures to evoke feelings or concepts. | "An abstract image representing the concept of hope, using bright colors and flowing shapes." |
+| Image editing | Provide the AI with an existing image and specify desired modifications, enabling it to edit and enhance the image according to the given instructions. | "Change the background of this photo to a starry night sky and add a full moon." or "Remove the person from this image and replace them with a cat." |
 
 ## Strategies for writing better prompts
 
@@ -216,113 +125,53 @@ Developing effective prompts requires a strategic approach. Consider these strat
 
 ### 1. Set clear goals and objectives:
 
-Tactic
-
-Prompt example
-
-Use action verbs to specify the desired action
-
-"Write a bulleted list that summarizes the key findings of the attached research paper"
-
-Define the desired length and format of the output
-
-"Compose a 500-word essay discussing the impact of climate change on coastal communities."
-
-Specify the target audience
-
-   "Write a product description for a new line of organic skincare products, targeting young adults concerned with sustainability."
+| **Tactic** | **Prompt example** |
+| --- | --- |
+| Use action verbs to specify the desired action | "Write a bulleted list that summarizes the key findings of the attached research paper" |
+| Define the desired length and format of the output | "Compose a 500-word essay discussing the impact of climate change on coastal communities." |
+| Specify the target audience | "Write a product description for a new line of organic skincare products, targeting young adults concerned with sustainability." |
 
 ### 2. Provide context and background information:
 
-Tactic
-
-Prompt example
-
-Include relevant facts and data
-
-"Given that global temperatures have risen by 1 degree Celsius since the pre-industrial era, discuss the potential consequences for sea level rise."
-
-Reference specific sources or documents
-
-"Based on the attached financial report, analyze the company's profitability over the past five years."
-
-Define key terms and concepts
-
-   "Explain the concept of quantum computing in simple terms, suitable for a non-technical audience."
+| **Tactic** | **Prompt example** |
+| --- | --- |
+| Include relevant facts and data | "Given that global temperatures have risen by 1 degree Celsius since the pre-industrial era, discuss the potential consequences for sea level rise." |
+| Reference specific sources or documents | "Based on the attached financial report, analyze the company's profitability over the past five years." |
+| Define key terms and concepts | "Explain the concept of quantum computing in simple terms, suitable for a non-technical audience." |
 
 ### 3. Use few-shot prompting:
 
-Tactic
-
-Prompt example
-
-Provide a few examples of desired input-output pairs
-
-Input: "Cat" Output: "A small furry mammal with whiskers." Input: "Dog" Output: "A domesticated canine known for its loyalty." Prompt: "Elephant"
-
-Demonstrate the desired style or tone
-
-Example 1 (humorous): "The politician's speech was so dull, it could cure insomnia." Example 2 (formal): "The dignitary delivered an address that was both informative and engaging." Prompt: "Write a sentence describing the comedian's stand-up routine."
-
-Show the desired level of detail
-
-   Example 1 (brief): "The movie was about a young boy who befriends an alien." Example 2 (detailed): "The science fiction film follows the story of Elliot, a lonely boy who discovers and forms a unique bond with an extraterrestrial stranded on Earth." Prompt: "Summarize the plot of the novel you just finished reading."
+| **Tactic** | **Prompt example** |
+| --- | --- |
+| Provide a few examples of desired input-output pairs | Input: "Cat" Output: "A small furry mammal with whiskers." Input: "Dog" Output: "A domesticated canine known for its loyalty." Prompt: "Elephant" |
+| Demonstrate the desired style or tone | Example 1 (humorous): "The politician's speech was so dull, it could cure insomnia." Example 2 (formal): "The dignitary delivered an address that was both informative and engaging." Prompt: "Write a sentence describing the comedian's stand-up routine." |
+| Show the desired level of detail | Example 1 (brief): "The movie was about a young boy who befriends an alien." Example 2 (detailed): "The science fiction film follows the story of Elliot, a lonely boy who discovers and forms a unique bond with an extraterrestrial stranded on Earth." Prompt: "Summarize the plot of the novel you just finished reading." |
 
 ### 4. Be specific:
 
-Tactic
-
-Prompt example
-
-Use precise language and avoid ambiguity
-
-Instead of: "Write something about climate change," use: "Write a persuasive essay arguing for the implementation of stricter carbon emission regulations."
-
-Quantify your requests whenever possible
-
-Instead of: "Write a long poem," use: "Write a sonnet with 14 lines that explores themes of love and loss."
-
-Break down complex tasks into smaller steps
-
-   Instead of: "Create a marketing plan," use: "1. Identify the target audience. 2. Develop key marketing messages. 3. Choose appropriate marketing channels."
+| **Tactic** | **Prompt example** |
+| --- | --- |
+| Use precise language and avoid ambiguity | Instead of: "Write something about climate change," use: "Write a persuasive essay arguing for the implementation of stricter carbon emission regulations." |
+| Quantify your requests whenever possible | Instead of: "Write a long poem," use: "Write a sonnet with 14 lines that explores themes of love and loss." |
+| Break down complex tasks into smaller steps | Instead of: "Create a marketing plan," use: "1. Identify the target audience. 2. Develop key marketing messages. 3. Choose appropriate marketing channels." |
 
 ### 5. Iterate and experiment:
 
-Tactic
-
-Action
-
-Try different phrasings and keywords
-
-Rephrase your prompt using synonyms or alternative sentence structures.
-
-Adjust the level of detail and specificity
-
-Add or remove information to fine-tune the output.
-
-Test different prompt lengths
-
-   Experiment with both shorter and longer prompts to find the optimal balance.
+| **Tactic** | **Action** |
+| --- | --- |
+| Try different phrasings and keywords | Rephrase your prompt using synonyms or alternative sentence structures. |
+| Adjust the level of detail and specificity | Add or remove information to fine-tune the output. |
+| Test different prompt lengths | Experiment with both shorter and longer prompts to find the optimal balance. |
 
 ### 6. Leverage chain of thought prompting:
 
-Tactic
+| **Tactic** | **Prompt example** |
+| --- | --- |
+| Encourage step-by-step reasoning | "Solve this problem step-by-step: John has 5 apples, he eats 2. How many apples does he have left? Step 1: John starts with 5 apples. Step 2: He eats 2 apples, so we need to subtract 2 from 5. Step 3: 5 - 2 = 3. Answer: John has 3 apples left." |
+| Ask the model to explain its reasoning process | "Explain your thought process in determining the sentiment of this movie review: 'The acting was superb, but the plot was predictable.'" |
+| Guide the model through a logical sequence of thought | "To classify this email as spam or not spam, consider the following: 1. Is the sender known? 2. Does the subject line contain suspicious keywords? 3. Is the email offering something too good to be true?" |
 
-Prompt example
-
-Encourage step-by-step reasoning
-
-"Solve this problem step-by-step: John has 5 apples, he eats 2. How many apples does he have left? Step 1: John starts with 5 apples. Step 2: He eats 2 apples, so we need to subtract 2 from 5. Step 3: 5 - 2 = 3. Answer: John has 3 apples left."
-
-Ask the model to explain its reasoning process
-
-"Explain your thought process in determining the sentiment of this movie review: 'The acting was superb, but the plot was predictable.'"
-
-Guide the model through a logical sequence of thought
-
-   "To classify this email as spam or not spam, consider the following: 1. Is the sender known? 2. Does the subject line contain suspicious keywords? 3. Is the email offering something too good to be true?"
-
-For further guidance on prompt engineering best practices, explore the Five Best Practices for Prompt Engineering on Google Cloud.
+For further guidance on prompt engineering best practices, explore the [Five Best Practices for Prompt Engineering](https://cloud.google.com/blog/products/application-development/five-best-practices-for-prompt-engineering) on Google Cloud.
 
 ## Benefits of prompt engineering
 
@@ -345,6 +194,7 @@ Prompt engineering empowers you to influence the AI's behavior and ensure consis
 Clear and concise prompts make it easier for users to interact effectively with AI models, leading to more intuitive and satisfying experiences.
 
 ###
+
 Start your AI journey with Google Cloud
 
 New customers get $300 in free credits to spend on Google Cloud.
@@ -356,39 +206,61 @@ Talk to a Google Cloud sales specialist to discuss your unique challenge in more
 Contact us
 
 ##
+
 Related Google Cloud products and services
 
-See all AI products and solutions 
--
+[See all AI products and solutions](https://cloud.google.com/products/ai) 
+- [
 
 Gemini platform
+
 A single platform for data scientists and engineers to create, train, test, monitor, tune, and deploy ML and AI models.
 
--
+](https://cloud.google.com/products/gemini-enterprise-agent-platform)
+- [
 
 AI APIs
+
 Easily integrate AI into your applications with Google Cloud's AI and machine learning APIs.
 
--
+](https://cloud.google.com/ai/apis)
+- [
 
 Solution
+
 Model Garden in Gemini platform
+
 Jumpstart your ML project with a single place to discover, customize, and deploy a wide variety of models from Google and Google partners.
+
+](https://cloud.google.com/model-garden)
 
 #### Additional learning resources to get started
 
-New to Google Cloud or generative AI? New customers get $300 in free credits to run, test, and deploy workloads. 
+New to Google Cloud or generative AI? New customers get [$300 in free credits](https://cloud.google.com/free/docs/free-cloud-features) to run, test, and deploy workloads. 
 
-- Training: No cost generative AI fundamentals course 
-- Documentation: Introduction to prompt design
-- Documentation: General prompt design strategies
-- Documentation: Generative AI prompt samples
+- [Training: No cost generative AI fundamentals course](https://www.cloudskillsboost.google/paths/118) 
+- [Documentation: Introduction to prompt design](https://cloud.google.com/vertex-ai/docs/generative-ai/learn/introduction-prompt-design)
+- [Documentation: General prompt design strategies](https://cloud.google.com/vertex-ai/docs/generative-ai/learn/prompt-design-strategies)
+- [Documentation: Generative AI prompt samples](https://cloud.google.com/vertex-ai/docs/generative-ai/learn/prompt-samples)
 
 #### Take the next step
+
 Start building on Google Cloud with $300 in free credits and 20+ always free products.
 
 Get started for free
 
-- Need help getting started?Contact sales
-- Work with a trusted partnerFind a partner
-- Continue browsingSee all products
+-
+
+##### Need help getting started?
+
+[Contact sales](https://cloud.google.com/contact/)
+-
+
+##### Work with a trusted partner
+
+[Find a partner](https://cloud.google.com/find-a-partner/)
+-
+
+##### Continue browsing
+
+[See all products](https://cloud.google.com/products/)

@@ -3,7 +3,7 @@ title_zh: "结构化 JSON 输出控制"
 title_en: "Structured outputs"
 official_url: "https://aistudio.google.com/docs/structured-output"
 raw_source_url: "https://aistudio.google.com/docs/structured-output.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

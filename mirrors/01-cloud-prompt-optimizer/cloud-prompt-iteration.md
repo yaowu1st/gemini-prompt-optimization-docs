@@ -3,7 +3,7 @@ title_zh: "提示词迭代策略"
 title_en: "Prompt iteration strategies"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-iteration"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-iteration.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

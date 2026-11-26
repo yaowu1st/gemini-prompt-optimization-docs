@@ -1,13 +1,13 @@
-# Gemini 官方提示词设计与自动优化全量文档库（全景导航 + 离线镜像）
+# Gemini 官方提示词设计与自动优化全量文档库（全景导航 + 自动追更镜像）
 
-> **仓库定位**：一站式收录 Google 全生态（**Google Cloud / Vertex AI**、**Google AI Studio / Gemini API**、**Agent Development Kit (ADK)**、**Google Antigravity**、**Gemini Code Assist / CLI**、**Firebase / Genkit**、**Chrome / Android 端侧 Gemini Nano**、**Google Workspace & Gemini Apps**）中**所有与提示词设计（Prompt Design）、提示词工程（Prompt Engineering）及自动化提示词优化（Automated Prompt Optimization）相关的官方网页链接与原版离线镜像**。
+> **仓库定位**：一站式收录并**每日自动巡检追更** Google 全生态（**Google Cloud / Vertex AI**、**Google AI Studio / Gemini API**、**Agent Development Kit (ADK)**、**Google Antigravity**、**Gemini Code Assist / CLI**、**Firebase / Genkit**、**Chrome / Android 端侧 Gemini Nano**、**Google Workspace & Gemini Apps**）中**所有与提示词设计（Prompt Design）、提示词工程（Prompt Engineering）及自动化提示词优化（Automated Prompt Optimization）相关的官方网页链接与原版离线镜像**。
 
-## 📊 收录统计
+## 📊 收录统计与自动化状态
 
-- **收录官方网页/资源总数**：**162 项**（全部经过实测校验可访问）
-- **本地离线归档文件数**：**159 份**（位于 [`mirrors/`](./mirrors/) 目录，优先拉取官方原生 `.md` 源码与 `.ipynb` Notebook 原件，无原生 Markdown 的页面已提取正文快照归档）
-- **机器可读索引**：[`data/catalog.json`](./data/catalog.json) ｜ Excel/表格友好书签索引：[`data/catalog.csv`](./data/catalog.csv)
-- **维护脚本**：[`scripts/sync_mirrors.py`](./scripts/sync_mirrors.py)（一键重新拉取最新官方文档镜像）｜[`scripts/verify_links.py`](./scripts/verify_links.py)（并发巡检全部官方 URL 存活状态）
+- **收录官方网页/资源总数**：**162 项**（含 **23 份**官方 `.ipynb` 实战 Notebook 原件）
+- **本地离线归档文件数**：**159 份**（位于 [`mirrors/`](./mirrors/) 目录，支持 `ETag` / `Last-Modified` 条件请求与正文 `SHA-256` 去重增量更新）
+- **云端定时自动追更**：通过 GitHub Actions（[`.github/workflows/daily-sync.yml`](./.github/workflows/daily-sync.yml)）于**北京时间每天凌晨 04:00** 自动扫描各大官方文档站索引，发现新发布的提示词文档/Notebook 后自动拉取归档并更新本目录
+- **配置与机器可读索引**：数据源定义 [`data/sources.json`](./data/sources.json) ｜ 完整元数据 [`data/catalog.json`](./data/catalog.json) ｜ Excel 书签表 [`data/catalog.csv`](./data/catalog.csv)
 
 ---
 
@@ -15,9 +15,9 @@
 
 如果您不想纯靠人工反复试错，Google 官方目前在不同层级提供了 **5 套原生自动提示词优化能力**：
 
-1. **Vertex AI / Cloud Prompt Optimizer（模型级自动优化器）**：支持 **Zero-shot**（零样本毫秒级重写提示词/系统指令，含 `gemini_nano` 端侧压缩模式）、**Few-shot**（根据错误样例与反馈修正指令）和 **Data-driven APO**（基于评估数据集与自定义指标批量迭代寻优）。详见 [第一章](#一自动提示词优化器与底层-sdk-参考vertex-ai--cloud-prompt-optimizer) 与 [第八章专项 Notebook](#八官方实战-jupyter-notebooksavertex-ai-prompt-optimizer-专项代码集)。
-2. **ADK Agent Optimizer（智能体级系统指令自动进化）**：在 Google Agent Development Kit 中通过 `adk optimize` 命令、`SimplePromptOptimizer` 或基于遗传帕累托反射进化的 **`GEPA` (`GEPARootAgentPromptOptimizer`)** 自动重写与演化 Agent 的根级 System Instructions。详见 [第二章](#二智能体提示词进化优化adk--gepa与动态示例库example-store)。
-3. **Example Store（动态 Few-Shot 检索优化）**：将高质量示例存入向量库，每次推理时按语义动态检索最匹配的 Few-Shot 示例注入提示词，兼顾准确率与 Token 成本。详见 [第二章](#二智能体提示词进化优化adk--gepa与动态示例库example-store)。
+1. **Vertex AI / Cloud Prompt Optimizer（模型级自动优化器）**：支持 **Zero-shot**（零样本毫秒级重写提示词/系统指令，含 `gemini_nano` 端侧压缩模式）、**Few-shot**（根据错误样例与反馈修正指令）和 **Data-driven APO**（基于评估数据集与自定义指标批量迭代寻优）。详见 [第一章](#一自动提示词优化器与底层-sdk-参考vertex-ai--cloud-prompt-optimizer) 与 [第八章专项 Notebook](#八官方实战-jupyter-notebooksavertex-ai-prompt-optimizer-与安全防护代码集)。
+2. **ADK Agent Optimizer（智能体级系统指令自动进化）**：在 Google Agent Development Kit 中通过 `adk optimize` 命令、`SimplePromptOptimizer` 或基于遗传帕累托反射进化的 **`GEPA` (`GEPARootAgentPromptOptimizer`)** 自动重写与演化 Agent 的根级 System Instructions，并配合 `Context Compaction` 自动压缩长对话上下文。详见 [第二章](#二智能体提示词进化优化adk--gepa上下文压缩与动态示例库example-store)。
+3. **Example Store（动态 Few-Shot 检索优化）**：将高质量示例存入向量库，每次推理时按语义动态检索最匹配的 Few-Shot 示例注入提示词，兼顾准确率与 Token 成本。详见 [第二章](#二智能体提示词进化优化adk--gepa上下文压缩与动态示例库example-store)。
 4. **Firebase Server Prompt Templates + Remote Config / Genkit Dotprompt**：将提示词与代码解耦、存储在服务端防泄露，并结合线上指标做多版本提示词 A/B 实验。详见 [第六章](#六移动端--web-全栈firebase--genkit与端侧小模型gemini-nano--gemma)。
 5. **Gemini Apps 内置 Gems 指令重写器（消费级一键扩写）**：在创建自定义 Gem 时点击指令框右下角的重写图标，由 Gemini 按角色/任务/格式结构自动扩写优化提示词。详见 [第七章](#七日常办公google-workspace消费级-gems-指令重写实训课与白皮书)。
 
@@ -46,9 +46,9 @@
 | 13 | **Python SDK OptimizeConfig 配置类参考** | Python SDK OptimizeConfig | [官方网页](https://docs.cloud.google.com/python/docs/reference/vertexai/latest/vertexai._genai.types.OptimizeConfig.html) | [`sdk-python-optimize-config.md`](./mirrors/01-cloud-prompt-optimizer/sdk-python-optimize-config.md) |
 | 14 | **Python SDK OptimizeTarget 目标类参考** | Python SDK OptimizeTarget | [官方网页](https://docs.cloud.google.com/python/docs/reference/vertexai/latest/vertexai._genai.types.OptimizeTarget.html) | [`sdk-python-optimize-target.md`](./mirrors/01-cloud-prompt-optimizer/sdk-python-optimize-target.md) |
 
-### 二、智能体提示词进化优化（ADK / GEPA）与动态示例库（Example Store）
+### 二、智能体提示词进化优化（ADK / GEPA）、上下文压缩与动态示例库（Example Store）
 
-涵盖 Agent 系统指令自动进化算法（`adk optimize`、`SimplePromptOptimizer`、`GEPARootAgentPromptOptimizer`）、动态 Few-Shot 检索注入及配套评估基准。
+涵盖 Agent 系统指令自动进化算法（`adk optimize`、`SimplePromptOptimizer`、`GEPARootAgentPromptOptimizer`）、ADK 上下文自动压缩与渐进式加载、CX Agent Studio、动态 Few-Shot 检索注入及配套评估基准。
 
 | # | 中文名称 | 英文标题 | 官方网页链接 | 本地离线镜像 |
 | :-: | :--- | :--- | :--- | :--- |
@@ -76,9 +76,9 @@
 | 22 | **Cloud 平台级智能体轨迹与响应评估** | Agent evaluation | [官方网页](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation) | [`cloud-agent-evaluation.md`](./mirrors/02-agent-optimization-and-example-store/cloud-agent-evaluation.md) |
 | 23 | **模型评估指标底层裁判提示词模板库 (Metric prompt templates)** | Metric prompt templates for model-based evaluation | [官方网页](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/metrics-templates) | [`cloud-metrics-prompt-templates.md`](./mirrors/02-agent-optimization-and-example-store/cloud-metrics-prompt-templates.md) |
 
-### 三、Google Cloud 企业级提示词设计与调优全套指南（含 Gemini 4 / 3.8 规范）
+### 三、Google Cloud 企业级提示词设计与调优全套指南（含 Model Armor 与 Gemini 4 / 3.8 规范）
 
-将提示词调优拆解为清晰指令、XML/Markdown 结构化分隔、上下文、Few-Shot、任务拆解、CoT 推理、思考模式、System Instructions、参数实验、多模态及 Gemini 4 / 3.8 专属行为约定。
+将提示词调优拆解为清晰指令、XML/Markdown 结构化分隔、上下文、Few-Shot、任务拆解、CoT 推理、思考模式、System Instructions、参数实验、多模态、提示注入防护及 Gemini 4 / 3.8 专属行为约定。
 
 | # | 中文名称 | 英文标题 | 官方网页链接 | 本地离线镜像 |
 | :-: | :--- | :--- | :--- | :--- |
@@ -142,12 +142,12 @@
 | 21 | **为编程 Agent 配置官方 Gemini 上下文与 Skills** | Coding agent setup | [官方网页](https://aistudio.google.com/docs/coding-agents) | [`aistudio-coding-agents.md`](./mirrors/04-aistudio-gemini-api-docs/aistudio-coding-agents.md) |
 | 22 | **Gemini 4 Carbon 新特性与思考层级指南** | Gemini 4 Carbon - what's new | [官方网页](https://aistudio.google.com/docs/whats-new-gemini-4-carbon) | [`aistudio-whats-new-gemini-4-carbon.md`](./mirrors/04-aistudio-gemini-api-docs/aistudio-whats-new-gemini-4-carbon.md) |
 | 23 | **AI Studio 官方机器可读文档总索引 (llms.txt)** | AI Studio llms.txt index | [官方网页](https://aistudio.google.com/llms.txt) | [`aistudio-llms-index.txt`](./mirrors/04-aistudio-gemini-api-docs/aistudio-llms-index.txt) |
-| 24 | **Google AI Studio 官方提示词示例画廊 (交互式 Web 应用)** | Google AI Studio Prompt Gallery | [官方入口](https://aistudio.google.com/gallery) | *(在线交互入口/大文件)* |
-| 25 | **AI Studio 全站文档单文件完整语料库 (llms-full.txt, 供大模型上下文缓存使用)** | Full documentation corpus (llms-full.txt) | [官方入口](https://aistudio.google.com/llms-full.txt) | *(在线交互入口/大文件)* |
+| 24 | **Google AI Studio 官方提示词示例画廊 (交互式 Web 应用)** | Google AI Studio Prompt Gallery | [官方入口](https://aistudio.google.com/gallery) | *(在线交互入口/超大语料)* |
+| 25 | **AI Studio 全站文档单文件完整语料库 (llms-full.txt, 供大模型上下文缓存使用)** | Full documentation corpus (llms-full.txt) | [官方入口](https://aistudio.google.com/llms-full.txt) | *(在线交互入口/超大语料)* |
 
-### 五、开发者工具链：Antigravity、Gemini for Cloud、Code Assist 与 Gemini CLI
+### 五、开发者工具链：Antigravity、Gemini CLI、Code Assist、Playbooks 与云数据库 SQL
 
-涵盖 Google Antigravity 四要素指令法、云架构与 BigQuery SQL 提示词、Agentic AI 系统指令设计、Code Assist 结对与代码审查规则（`styleguide.md`）、Gemini CLI `GEMINI.md` 及 Android Studio 提示词库。
+涵盖 Google Antigravity 全套 CLI/Rules/Skills/Personas 规范、Gemini CLI 底层系统提示覆写（`GEMINI_SYSTEM_MD`）与引导、Code Assist、Dialogflow Playbook 指令及 BigQuery/AlloyDB SQL 提示词。
 
 | # | 中文名称 | 英文标题 | 官方网页链接 | 本地离线镜像 |
 | :-: | :--- | :--- | :--- | :--- |
@@ -181,7 +181,7 @@
 
 ### 六、移动端 / Web 全栈（Firebase & Genkit）与端侧小模型（Gemini Nano / Gemma）
 
-涵盖 Firebase 服务端提示词安全托管模板与 Remote Config 灰度调优、Genkit `Dotprompt`（提示词即代码）、Chrome 内置 AI Prompt API、ML Kit Gemini Nano 端侧提示词及 Gemma 控制标记规范。
+涵盖 Firebase 服务端提示词安全托管模板全集与 Remote Config 灰度调优、Genkit `Dotprompt`（提示词即代码）、Chrome 内置 AI Prompt API、ML Kit Gemini Nano 端侧提示词及 Gemma 控制标记规范。
 
 | # | 中文名称 | 英文标题 | 官方网页链接 | 本地离线镜像 |
 | :-: | :--- | :--- | :--- | :--- |
@@ -211,11 +211,11 @@
 | 3 | **Gemini App 生成与编辑图像提示词帮助** | Generate & edit images with Gemini Apps | [官方网页](https://support.google.com/gemini/answer/14286560?hl=en) | [`gemini-app-image-prompts.md`](./mirrors/07-workspace-consumer-and-guides/gemini-app-image-prompts.md) |
 | 4 | **Google Cloud 什么是提示词工程科普指南** | Prompt Engineering for AI Guide | [官方网页](https://cloud.google.com/discover/what-is-prompt-engineering) | [`cloud-discover-prompt-engineering.md`](./mirrors/07-workspace-consumer-and-guides/cloud-discover-prompt-engineering.md) |
 | 5 | **Google Skills 官方实验课：Prompt Design in Agent Platform** | Prompt Design in Agent Platform (Course 976) | [官方网页](https://www.skills.google/course_templates/976) | [`google-skills-course-976.md`](./mirrors/07-workspace-consumer-and-guides/google-skills-course-976.md) |
-| 6 | **Google × Kaggle 官方《Prompt Engineering》68页深度技术白皮书** | Google Prompt Engineering Whitepaper (Kaggle) | [官方入口](https://www.kaggle.com/whitepaper-prompt-engineering) | *(在线交互入口/大文件)* |
+| 6 | **Google × Kaggle 官方《Prompt Engineering》68页深度技术白皮书** | Google Prompt Engineering Whitepaper (Kaggle) | [官方入口](https://www.kaggle.com/whitepaper-prompt-engineering) | *(在线交互入口/超大语料)* |
 
-### 八、官方实战 Jupyter Notebooks（A）：Vertex AI Prompt Optimizer 专项代码集
+### 八、官方实战 Jupyter Notebooks（A）：Vertex AI Prompt Optimizer 与安全防护代码集
 
-包含基础调优、自定义评估指标、超长提示词优化、多模态提示词优化、Function Calling 工具调用提示词优化及可视化 UI 面板共 7 份完整 `.ipynb` 原件。
+包含基础调优、自定义评估指标、超长提示词优化、多模态提示词优化、Function Calling 工具调用提示词优化、可视化 UI 面板及提示词注入防御实战 `.ipynb` 原件。
 
 | # | 中文名称 | 英文标题 | 官方网页链接 | 本地离线镜像 |
 | :-: | :--- | :--- | :--- | :--- |
@@ -228,9 +228,9 @@
 | 7 | **Google Cloud Gemini 提示词设计导论实战 Notebook** | Intro to Prompt Design (GCP) | [官方网页](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/prompts/intro_prompt_design.ipynb) | [`nb-gcp-intro-prompt-design.ipynb`](./mirrors/08-notebooks/vertex-prompt-optimizer/nb-gcp-intro-prompt-design.ipynb) |
 | 8 | **Gemini 提示词攻击与注入防御实战 Notebook** | Gemini Prompt Attacks Mitigation Examples | [官方网页](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/responsible-ai/gemini_prompt_attacks_mitigation_examples.ipynb) | [`nb-prompt-attacks-mitigation.ipynb`](./mirrors/08-notebooks/vertex-prompt-optimizer/nb-prompt-attacks-mitigation.ipynb) |
 
-### 九、官方实战 Jupyter Notebooks（B）：Gemini API Cookbook 15 篇提示词技法全集
+### 九、官方实战 Jupyter Notebooks（B）：Gemini API Cookbook 提示词技法全集
 
-包含 CoT 思维链、Self-Ask 自我追问、前缀引导、防幻觉边界基准、角色扮演、Few-Shot / Zero-Shot 及分类/抽取/推理/代码生成/代码审查共 15 份完整 `.ipynb` 原件。
+包含 CoT 思维链、Self-Ask 自我追问、前缀引导、防幻觉边界基准、角色扮演、Few-Shot / Zero-Shot 及分类/抽取/推理/代码生成/代码审查完整 `.ipynb` 原件。
 
 | # | 中文名称 | 英文标题 | 官方网页链接 | 本地离线镜像 |
 | :-: | :--- | :--- | :--- | :--- |
@@ -250,15 +250,24 @@
 | 14 | **代码生成提示词模板 (Basic Code Generation)** | Basic Code Generation | [官方网页](https://github.com/google-gemini/cookbook/blob/main/examples/prompting/Basic_Code_Generation.ipynb) | [`nb-cookbook-basic-codegen.ipynb`](./mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-basic-codegen.ipynb) |
 | 15 | **代码审查提示词模板 (Basic Code Review)** | Basic Code Review | [官方网页](https://github.com/google-gemini/cookbook/blob/main/examples/prompting/Basic_Code_Review.ipynb) | [`nb-cookbook-basic-codereview.ipynb`](./mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-basic-codereview.ipynb) |
 
+### 十、定时爬虫自动发现的最新官方提示词文档（Auto-Discovered）
+
+由每日凌晨 04:00（北京时间）运行的自动巡检爬虫从 Google 各大官方文档站索引、导航树与 GitHub 官方仓库中新捕获并自动归档的网页与 Notebook。
+
+> 当前所有已知官方页面均已归入上方 1～9 章分类目录；后续每日定时任务新捕获的页面将自动追加在此处。
+
 ---
 
-## 🛠️ 仓库目录结构与日常更新方法
+## 🛠️ 仓库架构与自动化运维命令
 
 ```text
 gemini-prompt-optimization-docs/
-├── README.md                                   # 全景分类导航手册（中英对照 + 官方直链 + 离线镜像映射）
+├── .github/workflows/
+│   └── daily-sync.yml                          # GitHub Actions 每日 04:00 (UTC+8) 自动发现新链接与增量同步工作流
+├── README.md                                   # 全景分类导航手册（由 render_readme.py 自动生成）
 ├── data/
-│   ├── catalog.json                            # 162 项官方资源的完整结构化元数据索引
+│   ├── sources.json                            # 核心数据源配置（人工精选列表 + 自动发现列表）
+│   ├── catalog.json                            # 162 项官方资源的完整结构化元数据与 SHA-256/ETag 缓存索引
 │   └── catalog.csv                             # UTF-8-BOM 编码表格索引（可直接用 Excel 打开筛选）
 ├── mirrors/                                    # 159 份官方原版文档与实战 Notebook 离线镜像
 │   ├── 01-cloud-prompt-optimizer/              # Cloud / Vertex AI 自动提示词优化器与 Python SDK 参考
@@ -268,20 +277,29 @@ gemini-prompt-optimization-docs/
 │   ├── 05-devtools-code-assist-cli-antigravity/# Antigravity 全套、Gemini CLI 系统提示覆写、Code Assist、Playbook 与 SQL
 │   ├── 06-firebase-genkit-and-on-device-nano/  # Firebase 服务端模板全套、Genkit Dotprompt 与端侧 Gemini Nano
 │   ├── 07-workspace-consumer-and-guides/       # Workspace P.T.C.F. 指南、Gems 重写器与 Google Skills 课程
-│   └── 08-notebooks/                           # 23 份官方 Jupyter Notebook (.ipynb) 实战源码
-│       ├── vertex-prompt-optimizer/            # 8 份 Vertex AI Prompt Optimizer 与防提示词攻击专项 Notebook
-│       └── gemini-cookbook-prompting/          # 15 份 Gemini API Cookbook 提示词技法 Notebook
+│   ├── 08-notebooks/                           # 官方 Jupyter Notebook (.ipynb) 实战源码
+│   └── 09-auto-discovered/                     # 定时爬虫新发现的官方提示词文档归档区
 └── scripts/
-    ├── sync_mirrors.py                         # 一键从 Google 官方同步最新 Markdown / Notebook 离线副本
-    └── verify_links.py                         # 一键并发校验全部 162 个官方网页 HTTP 状态码
+    ├── sync_mirrors.py                         # 核心增量爬虫（支持 --discover 自动发现新链接、ETag 条件请求、指数退避重试）
+    ├── render_readme.py                        # 根据 catalog.json 自动重绘 README.md 与 catalog.csv
+    └── verify_links.py                         # 并发巡检所有官方链接存活状态并输出 JSON/控制台报告
 ```
 
-### 常用维护命令
+### 本地手动运行命令
 
 ```bash
-# 1. 巡检所有官方链接是否发生迁移或失效
-python scripts/verify_links.py
+# 1. 自动扫描 Google 各大文档站发现新链接 + 增量更新有变动的镜像 + 自动重绘 README/CSV
+python scripts/sync_mirrors.py --discover
 
-# 2. 重新拉取并刷新本地 mirrors/ 目录下的所有官方离线文档与 Notebook
+# 2. 仅执行增量同步（利用 ETag / Last-Modified 秒级跳过未修改页面）
 python scripts/sync_mirrors.py
+
+# 3. 强制全量重抓所有镜像（忽略本地 HTTP 缓存头）
+python scripts/sync_mirrors.py --force
+
+# 4. 仅预览可发现哪些新链接（不写入文件）
+python scripts/sync_mirrors.py --discover --dry-run
+
+# 5. 并发巡检全部官方链接的 HTTP 状态码
+python scripts/verify_links.py
 ```

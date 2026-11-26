@@ -3,7 +3,7 @@ title_zh: "Gemini 4 Argon 开发者行为规范与迁移指南"
 title_en: "Developer's guide to Gemini 4 Argon"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-4-argon"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-4-argon.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

@@ -3,7 +3,7 @@ title_zh: "TTS 自然语言音色设计提示词指南"
 title_en: "Text-to-speech Voice design"
 official_url: "https://aistudio.google.com/docs/voice-design"
 raw_source_url: "https://aistudio.google.com/docs/voice-design.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

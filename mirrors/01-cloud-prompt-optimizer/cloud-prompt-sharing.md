@@ -3,7 +3,7 @@ title_zh: "提示词管理与共享"
 title_en: "Prompt sharing"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompt-sharing"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompt-sharing.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

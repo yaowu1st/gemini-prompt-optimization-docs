@@ -3,7 +3,7 @@ title_zh: "AlloyDB 使用 Gemini 自然语言提示词编写与优化 SQL"
 title_en: "Write SQL with Gemini assistance in AlloyDB"
 official_url: "https://docs.cloud.google.com/alloydb/docs/write-sql-gemini"
 raw_source_url: "https://docs.cloud.google.com/alloydb/docs/write-sql-gemini.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

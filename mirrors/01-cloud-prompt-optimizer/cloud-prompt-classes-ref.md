@@ -3,7 +3,7 @@ title_zh: "Prompt Management 类参考总览"
 title_en: "Prompt management classes reference"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/prompt-classes"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/prompt-classes.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

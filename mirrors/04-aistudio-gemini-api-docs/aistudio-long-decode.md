@@ -3,7 +3,7 @@ title_zh: "Gemini 4 超长输出解码指南 (Long decode)"
 title_en: "Long decode"
 official_url: "https://aistudio.google.com/docs/long-decode"
 raw_source_url: "https://aistudio.google.com/docs/long-decode.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

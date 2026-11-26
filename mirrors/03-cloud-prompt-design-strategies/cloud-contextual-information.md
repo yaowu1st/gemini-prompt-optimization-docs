@@ -3,7 +3,7 @@ title_zh: "添加上下文背景信息"
 title_en: "Add contextual information"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/contextual-information"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/contextual-information.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

@@ -3,7 +3,7 @@ title_zh: "Gemini Code Assist Agent 模式结对编程提示指南"
 title_en: "Use the Gemini Code Assist agent mode"
 official_url: "https://docs.cloud.google.com/gemini/docs/codeassist/use-agentic-chat-pair-programmer"
 raw_source_url: "https://docs.cloud.google.com/gemini/docs/codeassist/use-agentic-chat-pair-programmer.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

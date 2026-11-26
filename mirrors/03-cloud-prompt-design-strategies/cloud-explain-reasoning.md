@@ -3,7 +3,7 @@ title_zh: "引导模型解释推理过程 (CoT)"
 title_en: "Instruct the model to explain its reasoning"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/explain-reasoning"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/explain-reasoning.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

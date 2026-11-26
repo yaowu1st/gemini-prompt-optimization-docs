@@ -3,7 +3,7 @@ title_zh: "内容生成采样参数完整参考"
 title_en: "Content generation parameters"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/content-generation-parameters"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/content-generation-parameters.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

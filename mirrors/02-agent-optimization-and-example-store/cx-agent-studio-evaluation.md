@@ -3,7 +3,7 @@ title_zh: "CX Agent Studio 智能体效果评估"
 title_en: "CX Agent Studio Evaluation"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/evaluation"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/evaluation.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

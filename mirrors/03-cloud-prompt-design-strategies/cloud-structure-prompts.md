@@ -3,7 +3,7 @@ title_zh: "结构化提示词设计 (XML/分隔符)"
 title_en: "Structure prompts"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/structure-prompts"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/structure-prompts.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

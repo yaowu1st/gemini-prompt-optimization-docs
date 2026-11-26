@@ -3,7 +3,7 @@ title_zh: "Apigee AI 网关提示词 Token 限流保护策略"
 title_en: "Apigee PromptTokenLimit policy"
 official_url: "https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/prompt-token-limit-policy"
 raw_source_url: "https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/prompt-token-limit-policy.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

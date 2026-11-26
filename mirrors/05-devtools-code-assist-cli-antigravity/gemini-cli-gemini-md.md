@@ -3,7 +3,7 @@ title_zh: "Gemini CLI 使用 GEMINI.md 提供持久化上下文与指令"
 title_en: "Provide context with GEMINI.md files"
 official_url: "https://geminicli.com/docs/cli/gemini-md/"
 raw_source_url: "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/gemini-md.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

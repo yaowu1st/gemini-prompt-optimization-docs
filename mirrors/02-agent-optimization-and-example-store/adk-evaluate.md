@@ -3,7 +3,7 @@ title_zh: "ADK 智能体与指令评估体系 (adk eval)"
 title_en: "ADK Agent Evaluation"
 official_url: "https://adk.dev/evaluate/"
 raw_source_url: "https://raw.githubusercontent.com/google/adk-docs/main/docs/evaluate/index.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

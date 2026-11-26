@@ -3,7 +3,7 @@ title_zh: "音乐生成提示词指南"
 title_en: "Music generation prompt guide"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/music/music-gen-prompt-guide"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/music/music-gen-prompt-guide.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

@@ -3,7 +3,7 @@ title_zh: "Gemini CLI 编写高质量 Agent Skill 指令最佳实践"
 title_en: "Agent Skill best practices - Gemini CLI"
 official_url: "https://geminicli.com/docs/cli/skills-best-practices/"
 raw_source_url: "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/skills-best-practices.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

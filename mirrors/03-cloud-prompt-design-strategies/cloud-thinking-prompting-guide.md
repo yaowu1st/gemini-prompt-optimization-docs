@@ -3,7 +3,7 @@ title_zh: "思考模型专属提示词指南"
 title_en: "Thinking models prompting guide"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking/prompting-guide"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking/prompting-guide.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

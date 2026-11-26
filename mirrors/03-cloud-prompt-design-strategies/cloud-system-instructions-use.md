@@ -3,7 +3,7 @@ title_zh: "使用系统指令实战配置"
 title_en: "Use system instructions"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instructions"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instructions.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

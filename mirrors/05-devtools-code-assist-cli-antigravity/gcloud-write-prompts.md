@@ -3,7 +3,7 @@ title_zh: "为 Gemini in Google Cloud 编写更优质的提示词"
 title_en: "Write better prompts for Gemini in Google Cloud"
 official_url: "https://docs.cloud.google.com/gemini/docs/discover/write-prompts"
 raw_source_url: "https://docs.cloud.google.com/gemini/docs/discover/write-prompts.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

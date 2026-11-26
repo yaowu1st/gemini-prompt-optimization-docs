@@ -3,7 +3,7 @@ title_zh: "Dialogflow CX Playbook 步骤化提示指令规范"
 title_en: "Playbook instructions - Dialogflow CX"
 official_url: "https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/instruction"
 raw_source_url: "https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/instruction.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

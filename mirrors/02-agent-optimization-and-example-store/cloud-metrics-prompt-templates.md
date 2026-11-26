@@ -3,7 +3,7 @@ title_zh: "模型评估指标底层裁判提示词模板库 (Metric prompt templ
 title_en: "Metric prompt templates for model-based evaluation"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/metrics-templates"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/metrics-templates.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

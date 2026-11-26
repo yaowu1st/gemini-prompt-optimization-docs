@@ -3,7 +3,7 @@ title_zh: "ADK LLM Agents 系统指令与动态模板设计"
 title_en: "ADK LLM Agents & Instructions"
 official_url: "https://adk.dev/agents/llm-agents/"
 raw_source_url: "https://raw.githubusercontent.com/google/adk-docs/main/docs/agents/llm-agents.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

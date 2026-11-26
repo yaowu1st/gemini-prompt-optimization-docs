@@ -3,7 +3,7 @@ title_zh: "Dialogflow CX Playbook 少样本对话轨迹示例设计"
 title_en: "Playbook examples - Dialogflow CX"
 official_url: "https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/example"
 raw_source_url: "https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/example.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

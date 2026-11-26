@@ -3,7 +3,7 @@ title_zh: "Gemini CLI 自定义复用提示词命令 (.toml)"
 title_en: "Custom commands - Gemini CLI"
 official_url: "https://geminicli.com/docs/cli/custom-commands/"
 raw_source_url: "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/custom-commands.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

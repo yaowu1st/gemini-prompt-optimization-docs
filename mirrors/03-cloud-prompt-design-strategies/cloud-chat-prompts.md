@@ -3,7 +3,7 @@ title_zh: "多轮对话提示词设计"
 title_en: "Multi-turn chat prompts"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/chat/chat-prompts"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/chat/chat-prompts.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

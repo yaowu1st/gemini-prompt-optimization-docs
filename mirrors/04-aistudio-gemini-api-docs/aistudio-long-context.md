@@ -3,7 +3,7 @@ title_zh: "百万级长上下文提示词排布与优化"
 title_en: "Long context"
 official_url: "https://aistudio.google.com/docs/long-context"
 raw_source_url: "https://aistudio.google.com/docs/long-context.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

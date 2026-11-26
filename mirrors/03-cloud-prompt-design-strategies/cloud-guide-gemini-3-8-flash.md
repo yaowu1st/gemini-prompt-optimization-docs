@@ -3,7 +3,7 @@ title_zh: "Gemini 3.8 Flash 开发者行为规范指南"
 title_en: "Developer's guide to Gemini 3.8 Flash"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-8-flash"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-8-flash.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

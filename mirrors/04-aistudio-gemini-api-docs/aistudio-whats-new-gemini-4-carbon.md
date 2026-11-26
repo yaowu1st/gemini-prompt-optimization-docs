@@ -3,7 +3,7 @@ title_zh: "Gemini 4 Carbon 新特性与思考层级指南"
 title_en: "Gemini 4 Carbon - what's new"
 official_url: "https://aistudio.google.com/docs/whats-new-gemini-4-carbon"
 raw_source_url: "https://aistudio.google.com/docs/whats-new-gemini-4-carbon.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

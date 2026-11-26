@@ -3,7 +3,7 @@ title_zh: "BigQuery 中使用 Gemini 辅助编写 SQL 提示词指南"
 title_en: "Write queries with Gemini assistance in BigQuery"
 official_url: "https://docs.cloud.google.com/bigquery/docs/write-sql-gemini"
 raw_source_url: "https://docs.cloud.google.com/bigquery/docs/write-sql-gemini.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

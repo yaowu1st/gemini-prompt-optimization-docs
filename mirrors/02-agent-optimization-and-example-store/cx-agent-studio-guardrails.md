@@ -3,7 +3,7 @@ title_zh: "CX Agent Studio 提示词安全护栏配置"
 title_en: "CX Agent Studio Guardrails"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/guardrail"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/guardrail.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

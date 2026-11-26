@@ -3,7 +3,7 @@ title_zh: "ADK Skills 渐进式指令按需加载优化"
 title_en: "ADK Skills (Progressive Instruction Loading)"
 official_url: "https://adk.dev/skills/"
 raw_source_url: "https://raw.githubusercontent.com/google/adk-docs/main/docs/skills/index.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

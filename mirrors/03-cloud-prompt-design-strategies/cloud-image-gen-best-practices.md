@@ -3,7 +3,7 @@ title_zh: "Gemini 图像生成提示词最佳实践"
 title_en: "Gemini image generation best practices"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/gemini-image-generation-best-practices"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/gemini-image-generation-best-practices.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

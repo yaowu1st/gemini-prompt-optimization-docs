@@ -3,7 +3,7 @@ title_zh: "动态 Few-Shot 示例库总览"
 title_en: "Example Store overview"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/overview"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/overview.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

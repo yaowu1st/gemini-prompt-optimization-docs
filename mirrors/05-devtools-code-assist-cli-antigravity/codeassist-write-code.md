@@ -3,7 +3,7 @@ title_zh: "使用 Gemini Code Assist 编写代码提示词技巧"
 title_en: "Code with Gemini Code Assist"
 official_url: "https://docs.cloud.google.com/gemini/docs/codeassist/write-code-gemini"
 raw_source_url: "https://docs.cloud.google.com/gemini/docs/codeassist/write-code-gemini.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

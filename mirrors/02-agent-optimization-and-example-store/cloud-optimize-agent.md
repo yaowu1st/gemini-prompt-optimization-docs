@@ -3,7 +3,7 @@ title_zh: "智能体提示词自动优化"
 title_en: "Optimize agent prompts"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/optimize-agent"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/optimize-agent.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

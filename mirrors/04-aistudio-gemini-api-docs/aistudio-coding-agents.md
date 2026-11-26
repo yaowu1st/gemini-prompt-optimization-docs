@@ -3,7 +3,7 @@ title_zh: "为编程 Agent 配置官方 Gemini 上下文与 Skills"
 title_en: "Coding agent setup"
 official_url: "https://aistudio.google.com/docs/coding-agents"
 raw_source_url: "https://aistudio.google.com/docs/coding-agents.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

@@ -3,7 +3,7 @@ title_zh: "函数调用提示词与工具声明最佳实践"
 title_en: "Function calling best practices"
 official_url: "https://aistudio.google.com/docs/function-calling#best-practices"
 raw_source_url: "https://aistudio.google.com/docs/function-calling.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

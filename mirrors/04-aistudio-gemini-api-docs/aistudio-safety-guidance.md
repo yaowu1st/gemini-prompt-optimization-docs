@@ -3,7 +3,7 @@ title_zh: "缓解安全与幻觉风险的提示词调整指南"
 title_en: "Safety and factuality guidance"
 official_url: "https://aistudio.google.com/docs/safety-guidance"
 raw_source_url: "https://aistudio.google.com/docs/safety-guidance.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

@@ -3,7 +3,7 @@ title_zh: "将 Agent Studio 提示词部署为应用"
 title_en: "Deploy Agent Studio prompt as a web application"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/deploy-vais-prompt"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/deploy-vais-prompt.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

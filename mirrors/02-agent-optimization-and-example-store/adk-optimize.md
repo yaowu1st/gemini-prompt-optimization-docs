@@ -3,7 +3,7 @@ title_zh: "ADK 智能体提示词自动优化器 (SimplePromptOptimizer & GEPA)"
 title_en: "ADK Optimization (adk optimize)"
 official_url: "https://adk.dev/optimize/"
 raw_source_url: "https://raw.githubusercontent.com/google/adk-docs/main/docs/optimize/index.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

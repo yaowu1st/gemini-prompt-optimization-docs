@@ -3,7 +3,7 @@ title_zh: "ADK 上下文工程总览 (Context Management)"
 title_en: "ADK Context Overview"
 official_url: "https://adk.dev/context/"
 raw_source_url: "https://raw.githubusercontent.com/google/adk-docs/main/docs/context/index.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

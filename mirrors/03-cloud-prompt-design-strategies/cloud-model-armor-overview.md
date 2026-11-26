@@ -3,7 +3,7 @@ title_zh: "Model Armor 提示词注入检测与输入输出安全防护"
 title_en: "Model Armor overview (Prompt Injection Defense)"
 official_url: "https://docs.cloud.google.com/model-armor/overview"
 raw_source_url: "https://docs.cloud.google.com/model-armor/overview.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

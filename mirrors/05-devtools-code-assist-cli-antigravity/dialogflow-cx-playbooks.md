@@ -3,7 +3,7 @@ title_zh: "Dialogflow CX Playbooks 自然语言指令设计"
 title_en: "Dialogflow CX Playbooks"
 official_url: "https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook"
 raw_source_url: "https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

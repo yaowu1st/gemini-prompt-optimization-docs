@@ -3,7 +3,7 @@ title_zh: "自定义代码审查提示规则 (styleguide.md)"
 title_en: "Code review style guide"
 official_url: "https://docs.cloud.google.com/gemini/docs/code-review/style-guide"
 raw_source_url: "https://docs.cloud.google.com/gemini/docs/code-review/style-guide.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

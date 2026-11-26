@@ -3,7 +3,7 @@ title_zh: "LearnLM 教育教学法系统指令模板指南"
 title_en: "LearnLM pedagogical system instructions"
 official_url: "https://aistudio.google.com/docs/learnlm"
 raw_source_url: "https://aistudio.google.com/docs/learnlm.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

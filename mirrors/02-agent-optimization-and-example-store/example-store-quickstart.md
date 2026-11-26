@@ -3,7 +3,7 @@ title_zh: "Example Store 快速入门"
 title_en: "Example Store quickstart"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/quickstart"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/quickstart.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

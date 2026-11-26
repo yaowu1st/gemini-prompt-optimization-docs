@@ -1,379 +1,757 @@
+#!/usr/bin/env python3
+"""
+Enterprise-grade incremental crawler & auto-discovery engine for official Google Gemini
+Prompt Design, Prompt Engineering, and Automated Prompt Optimization documentation.
+
+Key capabilities:
+1. Auto-Discovery (`--discover`): Scans official indexes, sitemaps, sidebars, and GitHub trees
+   (AI Studio `llms.txt`, Google Cloud `/models/prompts/` & `/optimize/`, ADK `sitemap.xml`,
+   Antigravity docs, Gemini CLI docs, and `GoogleCloudPlatform/generative-ai` + `google-gemini/cookbook`)
+   to automatically detect newly published prompt engineering / optimization pages and notebooks.
+2. Incremental Sync (`ETag` / `Last-Modified` + `SHA-256`): Sends conditional HTTP requests (`304 Not Modified`)
+   and compares body `SHA-256` hashes so unchanged files never rewrite metadata or pollute Git history.
+3. Resilient Networking: Per-host concurrency semaphores, exponential backoff with jitter on `429`/`5xx`/timeouts,
+   and safe preservation of existing local mirrors if an upstream endpoint temporarily fails.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import html
 import json
 import os
+import random
 import re
+import sys
+import threading
 import time
-import urllib.request
 import urllib.error
+import urllib.parse
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ROOT.mkdir(parents=True, exist_ok=True)
+DATA_DIR = ROOT / "data"
+SOURCES_PATH = DATA_DIR / "sources.json"
+CATALOG_PATH = DATA_DIR / "catalog.json"
 
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) GeminiPromptDocsArchiver/1.0"
-}
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) "
+    "GeminiPromptDocsSync/2.0"
+)
 
-class SimpleHTMLToText(HTMLParser):
-    def __init__(self):
-        super().__init__()
+# Per-domain rate-limiting semaphores to avoid triggering 429 rate limits
+HOST_LOCKS: dict[str, threading.Semaphore] = {}
+HOST_LOCKS_GUARD = threading.Lock()
+
+
+def get_host_semaphore(url: str, max_per_host: int = 4) -> threading.Semaphore:
+    host = urllib.parse.urlparse(url).netloc.lower()
+    with HOST_LOCKS_GUARD:
+        if host not in HOST_LOCKS:
+            limit = 2 if "api.github.com" in host else max_per_host
+            HOST_LOCKS[host] = threading.Semaphore(limit)
+        return HOST_LOCKS[host]
+
+
+class ArticleHTMLToMarkdown(HTMLParser):
+    """Lightweight, zero-dependency HTML-to-Markdown converter with table, heading, list, link, and code support."""
+
+    IGNORE_TAGS = {"script", "style", "noscript", "svg", "nav", "header", "footer", "aside", "button", "form"}
+
+    def __init__(self, base_url: str = "") -> None:
+        super().__init__(convert_charrefs=True)
+        self.base_url = base_url
         self.in_ignore = 0
-        self.in_main = False
-        self.has_main = False
-        self.chunks = []
-        self.current_tag = None
+        self.in_pre = False
+        self.in_code = False
+        self.in_table_row = False
+        self.row_cells: list[str] = []
+        self.current_cell: list[str] = []
+        self.in_cell = False
+        self.table_row_idx = 0
+        self.link_Stack: list[str | None] = []
+        self.chunks: list[str] = []
 
-    def handle_starttag(self, tag, attrs):
-        attrs_dict = dict(attrs)
-        if tag in ("script", "style", "noscript", "svg", "nav", "header", "footer"):
+    def _emit(self, text: str) -> None:
+        if self.in_cell:
+            self.current_cell.append(text)
+        else:
+            self.chunks.append(text)
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        tag = tag.lower()
+        attrs_dict = {k.lower(): (v or "") for k, v in attrs}
+        cls = attrs_dict.get("class", "").lower()
+        if tag in self.IGNORE_TAGS:
             self.in_ignore += 1
             return
-        if tag in ("main", "article") or attrs_dict.get("role") == "main" or "devsite-article-body" in attrs_dict.get("class", ""):
-            self.in_main = True
-            self.has_main = True
         if self.in_ignore > 0:
             return
-        if tag in ("h1", "h2", "h3", "h4"):
-            level = int(tag[1])
-            self.chunks.append(f"\n\n{'#' * level} ")
-        elif tag == "li":
-            self.chunks.append("\n- ")
-        elif tag in ("p", "div", "section", "tr", "br"):
-            self.chunks.append("\n")
-        elif tag == "pre":
-            self.chunks.append("\n```\n")
-        elif tag == "code":
-            self.chunks.append("`")
 
-    def handle_endtag(self, tag):
-        if tag in ("script", "style", "noscript", "svg", "nav", "header", "footer"):
-            if self.in_ignore > 0:
+        if tag in ("h1", "h2", "h3", "h4", "h5"):
+            level = int(tag[1])
+            self._emit(f"\n\n{'#' * level} ")
+        elif tag == "li":
+            self._emit("\n- ")
+        elif tag in ("p", "div", "section", "article"):
+            if not self.in_pre and not self.in_cell:
+                self._emit("\n\n")
+        elif tag == "br":
+            self._emit(" " if self.in_cell else "\n")
+        elif tag == "pre":
+            self.in_pre = True
+            self._emit("\n\n```\n")
+        elif tag == "code":
+            self.in_code = True
+            if not self.in_pre:
+                self._emit("`")
+        elif tag in ("strong", "b") and not self.in_pre:
+            self._emit("**")
+        elif tag == "tr":
+            self.in_table_row = True
+            self.row_cells = []
+        elif tag in ("th", "td") and self.in_table_row:
+            self.in_cell = True
+            self.current_cell = []
+        elif tag == "a" and not self.in_pre:
+            href = attrs_dict.get("href", "").strip()
+            if href and not href.startswith(("javascript:", "#")):
+                href = urllib.parse.urljoin(self.base_url, href)
+                self.link_Stack.append(href)
+                self._emit("[")
+            else:
+                self.link_Stack.append(None)
+
+    def handle_endtag(self, tag: str) -> None:
+        tag = tag.lower()
+        if self.in_ignore > 0:
+            if tag in self.IGNORE_TAGS:
                 self.in_ignore -= 1
             return
-        if self.in_ignore > 0:
-            return
+
         if tag == "pre":
-            self.chunks.append("\n```\n")
+            self.in_pre = False
+            self._emit("\n```\n\n")
         elif tag == "code":
-            self.chunks.append("`")
-        elif tag in ("main", "article"):
-            self.in_main = False
+            if not self.in_pre:
+                self._emit("`")
+            self.in_code = False
+        elif tag in ("strong", "b") and not self.in_pre:
+            self._emit("**")
+        elif tag in ("h1", "h2", "h3", "h4", "h5"):
+            self._emit("\n\n")
+        elif tag in ("th", "td") and self.in_cell:
+            cell_txt = re.sub(r"\s+", " ", "".join(self.current_cell)).strip().replace("|", "\\|")
+            self.row_cells.append(cell_txt)
+            self.in_cell = False
+        elif tag == "tr" and self.in_table_row:
+            if any(self.row_cells):
+                self.chunks.append("\n| " + " | ".join(self.row_cells) + " |")
+                if self.table_row_idx == 0:
+                    self.chunks.append("\n| " + " | ".join(["---"] * len(self.row_cells)) + " |")
+                self.table_row_idx += 1
+            self.in_table_row = False
+        elif tag == "table":
+            self.table_row_idx = 0
+            self.chunks.append("\n\n")
+        elif tag == "a" and self.link_Stack:
+            href = self.link_Stack.pop()
+            if href:
+                self._emit(f"]({href})")
 
-    def handle_data(self, data):
+    def handle_data(self, data: str) -> None:
         if self.in_ignore > 0:
             return
-        self.chunks.append(data)
+        if self.in_pre:
+            self._emit(data)
+        else:
+            cleaned = re.sub(r"[ \t\r\n]+", " ", data)
+            self._emit(cleaned)
 
-    def get_markdown(self):
+    def get_markdown(self) -> str:
         raw = "".join(self.chunks)
+        raw = re.sub(r"\[\s*\]\([^)]+\)", "", raw)
         raw = re.sub(r"`\s*```", "```", raw)
         raw = re.sub(r"```\s*`", "```", raw)
         raw = re.sub(r"[ \t]+\n", "\n", raw)
         raw = re.sub(r"\n{3,}", "\n\n", raw)
         return raw.strip()
 
-def fetch_bytes(url, timeout=20):
-    req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read(), resp.geturl(), resp.status, resp.headers.get("Content-Type", "")
 
-RESOURCES = [
-    # === 1. Google Cloud Prompt Optimizer & Prompt Design (/models/prompts/) ===
-    {"id": "cloud-prompt-optimizer", "cat": "01-cloud-prompt-optimizer", "title_zh": "提示词优化器总览", "title_en": "Optimize prompts", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-optimizer", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-optimizer.md.txt", "ext": "md"},
-    {"id": "cloud-zero-shot-optimizer", "cat": "01-cloud-prompt-optimizer", "title_zh": "零样本实时提示词优化器", "title_en": "Zero-shot optimizer", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/zero-shot-optimizer", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/zero-shot-optimizer.md.txt", "ext": "md"},
-    {"id": "cloud-few-shot-optimizer", "cat": "01-cloud-prompt-optimizer", "title_zh": "少样本提示词优化器", "title_en": "Few-shot prompt optimizer", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/few-shot-optimizer", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/few-shot-optimizer.md.txt", "ext": "md"},
-    {"id": "cloud-data-driven-optimizer", "cat": "01-cloud-prompt-optimizer", "title_zh": "数据驱动提示词优化器 (APO)", "title_en": "Data-driven prompt optimizer", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/data-driven-optimizer", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/data-driven-optimizer.md.txt", "ext": "md"},
-    {"id": "cloud-ai-powered-prompt-writing", "cat": "01-cloud-prompt-optimizer", "title_zh": "使用 AI 辅助提示词编写工具", "title_en": "Use AI-powered prompt writing tools", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/ai-powered-prompt-writing", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/ai-powered-prompt-writing.md.txt", "ext": "md"},
-    {"id": "cloud-prompt-iteration", "cat": "01-cloud-prompt-optimizer", "title_zh": "提示词迭代策略", "title_en": "Prompt iteration strategies", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-iteration", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-iteration.md.txt", "ext": "md"},
-    {"id": "cloud-compare-prompts", "cat": "01-cloud-prompt-optimizer", "title_zh": "对比与评估不同提示词", "title_en": "Compare prompts", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/compare-prompts", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/compare-prompts.md.txt", "ext": "md"},
-    {"id": "cloud-prompt-templates", "cat": "01-cloud-prompt-optimizer", "title_zh": "使用提示词模板", "title_en": "Use prompt templates", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-templates", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-templates.md.txt", "ext": "md"},
-    {"id": "cloud-prompt-sharing", "cat": "01-cloud-prompt-optimizer", "title_zh": "提示词管理与共享", "title_en": "Prompt sharing", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompt-sharing", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompt-sharing.md.txt", "ext": "md"},
-    {"id": "cloud-prompt-classes-ref", "cat": "01-cloud-prompt-optimizer", "title_zh": "Prompt Management 类参考总览", "title_en": "Prompt management classes reference", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/prompt-classes", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/prompt-classes.md.txt", "ext": "md"},
-    {"id": "sdk-python-prompt-optimizer", "cat": "01-cloud-prompt-optimizer", "title_zh": "Python SDK prompt_optimizer 模块参考", "title_en": "Python SDK vertexai._genai.prompt_optimizer", "web_url": "https://docs.cloud.google.com/python/docs/reference/vertexai/latest/vertexai._genai.prompt_optimizer.html", "raw_url": None, "ext": "md"},
-    {"id": "sdk-python-prompts", "cat": "01-cloud-prompt-optimizer", "title_zh": "Python SDK prompts 版本管理模块参考", "title_en": "Python SDK vertexai._genai.prompts", "web_url": "https://docs.cloud.google.com/python/docs/reference/vertexai/latest/vertexai._genai.prompts.html", "raw_url": None, "ext": "md"},
-    {"id": "sdk-python-optimize-config", "cat": "01-cloud-prompt-optimizer", "title_zh": "Python SDK OptimizeConfig 配置类参考", "title_en": "Python SDK OptimizeConfig", "web_url": "https://docs.cloud.google.com/python/docs/reference/vertexai/latest/vertexai._genai.types.OptimizeConfig.html", "raw_url": None, "ext": "md"},
-    {"id": "sdk-python-optimize-target", "cat": "01-cloud-prompt-optimizer", "title_zh": "Python SDK OptimizeTarget 目标类参考", "title_en": "Python SDK OptimizeTarget", "web_url": "https://docs.cloud.google.com/python/docs/reference/vertexai/latest/vertexai._genai.types.OptimizeTarget.html", "raw_url": None, "ext": "md"},
+def http_fetch(
+    url: str,
+    *,
+    etag: str | None = None,
+    last_modified: str | None = None,
+    timeout: int = 25,
+    retries: int = 3,
+    extra_headers: dict[str, str] | None = None,
+) -> dict:
+    """Fetch URL with conditional headers, per-host throttling, and exponential backoff."""
+    headers = {"User-Agent": USER_AGENT}
+    if extra_headers:
+        headers.update(extra_headers)
+    if etag:
+        headers["If-None-Match"] = etag
+    if last_modified:
+        headers["If-Modified-Since"] = last_modified
 
-    # === 2. Agent Optimization, ADK GEPA & Example Store ===
-    {"id": "cloud-optimize-agent", "cat": "02-agent-optimization-and-example-store", "title_zh": "智能体提示词自动优化", "title_en": "Optimize agent prompts", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/optimize-agent", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/optimize-agent.md.txt", "ext": "md"},
-    {"id": "adk-optimize", "cat": "02-agent-optimization-and-example-store", "title_zh": "ADK 智能体提示词自动优化器 (SimplePromptOptimizer & GEPA)", "title_en": "ADK Optimization (adk optimize)", "web_url": "https://adk.dev/optimize/", "raw_url": "https://raw.githubusercontent.com/google/adk-docs/main/docs/optimize/index.md", "ext": "md"},
-    {"id": "example-store-overview", "cat": "02-agent-optimization-and-example-store", "title_zh": "动态 Few-Shot 示例库总览", "title_en": "Example Store overview", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/overview", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/overview.md.txt", "ext": "md"},
-    {"id": "example-store-quickstart", "cat": "02-agent-optimization-and-example-store", "title_zh": "Example Store 快速入门", "title_en": "Example Store quickstart", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/quickstart", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/quickstart.md.txt", "ext": "md"},
-    {"id": "example-store-create", "cat": "02-agent-optimization-and-example-store", "title_zh": "创建 Example Store 实例", "title_en": "Create an Example Store", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/create-examplestore", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/create-examplestore.md.txt", "ext": "md"},
-    {"id": "example-store-upload", "cat": "02-agent-optimization-and-example-store", "title_zh": "上传动态 Few-Shot 示例", "title_en": "Upload examples to Example Store", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/upload-examples", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/upload-examples.md.txt", "ext": "md"},
-    {"id": "example-store-retrieve", "cat": "02-agent-optimization-and-example-store", "title_zh": "检索动态示例注入提示词", "title_en": "Retrieve examples from Example Store", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/retrieve-examples", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/retrieve-examples.md.txt", "ext": "md"},
-    {"id": "agent-studio-design-agents", "cat": "02-agent-optimization-and-example-store", "title_zh": "在 Agent Studio 中设计智能体指令", "title_en": "Design agents in Agent Studio", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/design-agents", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/design-agents.md.txt", "ext": "md"},
-    {"id": "agent-studio-deploy-prompt", "cat": "02-agent-optimization-and-example-store", "title_zh": "将 Agent Studio 提示词部署为应用", "title_en": "Deploy Agent Studio prompt as a web application", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/deploy-vais-prompt", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/deploy-vais-prompt.md.txt", "ext": "md"},
-    {"id": "cloud-eval-overview", "cat": "02-agent-optimization-and-example-store", "title_zh": "Gen AI 评估服务总览 (提示词调优基准)", "title_en": "Gen AI evaluation service overview", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview.md.txt", "ext": "md"},
-    {"id": "cloud-side-by-side-eval", "cat": "02-agent-optimization-and-example-store", "title_zh": "双盲并排对比评估 (Side-by-side eval)", "title_en": "Side-by-side evaluation", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/side-by-side-eval", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/side-by-side-eval.md.txt", "ext": "md"},
-    {"id": "cloud-rubric-metrics", "cat": "02-agent-optimization-and-example-store", "title_zh": "自适应评分量表指标详情 (Rubric metrics)", "title_en": "Rubric metric details", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/rubric-metric-details", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/rubric-metric-details.md.txt", "ext": "md"},
+    gh_token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if not gh_token and ("api.github.com" in url or "raw.githubusercontent.com" in url):
+        try:
+            import subprocess
+            res = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, timeout=3)
+            if res.returncode == 0 and res.stdout.strip():
+                gh_token = res.stdout.strip()
+                os.environ["GH_TOKEN"] = gh_token
+        except Exception:
+            pass
+    if gh_token and ("api.github.com" in url or "raw.githubusercontent.com" in url):
+        headers["Authorization"] = f"Bearer {gh_token}"
 
-    # === 3. Cloud Enterprise Prompt Design Strategies ===
-    {"id": "cloud-intro-prompt-design", "cat": "03-cloud-prompt-design-strategies", "title_zh": "提示词设计导论", "title_en": "Introduction to prompting", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/introduction-prompt-design", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/introduction-prompt-design.md.txt", "ext": "md"},
-    {"id": "cloud-prompt-design-strategies", "cat": "03-cloud-prompt-design-strategies", "title_zh": "提示词策略总览", "title_en": "Overview of prompting strategies", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies.md.txt", "ext": "md"},
-    {"id": "cloud-clear-instructions", "cat": "03-cloud-prompt-design-strategies", "title_zh": "提供清晰具体的指令", "title_en": "Give clear and specific instructions", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/clear-instructions", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/clear-instructions.md.txt", "ext": "md"},
-    {"id": "cloud-structure-prompts", "cat": "03-cloud-prompt-design-strategies", "title_zh": "结构化提示词设计 (XML/分隔符)", "title_en": "Structure prompts", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/structure-prompts", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/structure-prompts.md.txt", "ext": "md"},
-    {"id": "cloud-contextual-information", "cat": "03-cloud-prompt-design-strategies", "title_zh": "添加上下文背景信息", "title_en": "Add contextual information", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/contextual-information", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/contextual-information.md.txt", "ext": "md"},
-    {"id": "cloud-few-shot-examples", "cat": "03-cloud-prompt-design-strategies", "title_zh": "引入少样本示例 (Few-shot)", "title_en": "Include few-shot examples", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/few-shot-examples", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/few-shot-examples.md.txt", "ext": "md"},
-    {"id": "cloud-break-down-prompts", "cat": "03-cloud-prompt-design-strategies", "title_zh": "将复杂任务拆解为更简单的提示词链", "title_en": "Break down complex tasks into simpler prompts", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/break-down-prompts", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/break-down-prompts.md.txt", "ext": "md"},
-    {"id": "cloud-explain-reasoning", "cat": "03-cloud-prompt-design-strategies", "title_zh": "引导模型解释推理过程 (CoT)", "title_en": "Instruct the model to explain its reasoning", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/explain-reasoning", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/explain-reasoning.md.txt", "ext": "md"},
-    {"id": "cloud-thinking-prompting-guide", "cat": "03-cloud-prompt-design-strategies", "title_zh": "思考模型专属提示词指南", "title_en": "Thinking models prompting guide", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking/prompting-guide", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking/prompting-guide.md.txt", "ext": "md"},
-    {"id": "cloud-system-instruction-intro", "cat": "03-cloud-prompt-design-strategies", "title_zh": "系统指令概念介绍", "title_en": "System instructions introduction", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instruction-introduction", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instruction-introduction.md.txt", "ext": "md"},
-    {"id": "cloud-system-instructions-use", "cat": "03-cloud-prompt-design-strategies", "title_zh": "使用系统指令实战配置", "title_en": "Use system instructions", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instructions", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instructions.md.txt", "ext": "md"},
-    {"id": "cloud-safety-system-instructions", "cat": "03-cloud-prompt-design-strategies", "title_zh": "安全边界系统指令设计", "title_en": "Safety system instructions", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/safety-system-instructions", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/safety-system-instructions.md.txt", "ext": "md"},
-    {"id": "cloud-adjust-parameter-values", "cat": "03-cloud-prompt-design-strategies", "title_zh": "调整生成参数优化输出", "title_en": "Experiment with parameter values", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/adjust-parameter-values", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/adjust-parameter-values.md.txt", "ext": "md"},
-    {"id": "cloud-content-gen-params", "cat": "03-cloud-prompt-design-strategies", "title_zh": "内容生成采样参数完整参考", "title_en": "Content generation parameters", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/content-generation-parameters", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/content-generation-parameters.md.txt", "ext": "md"},
-    {"id": "cloud-control-generated-output", "cat": "03-cloud-prompt-design-strategies", "title_zh": "控制结构化生成输出 (Response Schema)", "title_en": "Structured output / Control generated output", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/control-generated-output", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/control-generated-output.md.txt", "ext": "md"},
-    {"id": "cloud-chat-prompts", "cat": "03-cloud-prompt-design-strategies", "title_zh": "多轮对话提示词设计", "title_en": "Multi-turn chat prompts", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/chat/chat-prompts", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/chat/chat-prompts.md.txt", "ext": "md"},
-    {"id": "cloud-design-multimodal-prompts", "cat": "03-cloud-prompt-design-strategies", "title_zh": "设计多模态提示词", "title_en": "Design multimodal prompts", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/design-multimodal-prompts", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/design-multimodal-prompts.md.txt", "ext": "md"},
-    {"id": "cloud-image-gen-best-practices", "cat": "03-cloud-prompt-design-strategies", "title_zh": "Gemini 图像生成提示词最佳实践", "title_en": "Gemini image generation best practices", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/gemini-image-generation-best-practices", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/gemini-image-generation-best-practices.md.txt", "ext": "md"},
-    {"id": "cloud-video-gen-prompt-guide", "cat": "03-cloud-prompt-design-strategies", "title_zh": "视频生成提示词指南", "title_en": "Video generation prompt guide", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/video-gen-prompt-guide", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/video-gen-prompt-guide.md.txt", "ext": "md"},
-    {"id": "cloud-video-best-practice", "cat": "03-cloud-prompt-design-strategies", "title_zh": "视频生成最佳实践", "title_en": "Best practices for generating videos", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/best-practice", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/best-practice.md.txt", "ext": "md"},
-    {"id": "cloud-music-gen-prompt-guide", "cat": "03-cloud-prompt-design-strategies", "title_zh": "音乐生成提示词指南", "title_en": "Music generation prompt guide", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/music/music-gen-prompt-guide", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/music/music-gen-prompt-guide.md.txt", "ext": "md"},
-    {"id": "cloud-tts-prompting-guide", "cat": "03-cloud-prompt-design-strategies", "title_zh": "语音合成 (TTS) 提示词指南", "title_en": "Text-to-speech prompting guide", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/text-to-speech/prompting-guide", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/text-to-speech/prompting-guide.md.txt", "ext": "md"},
-    {"id": "cloud-guide-gemini-4-carbon", "cat": "03-cloud-prompt-design-strategies", "title_zh": "Gemini 4 Carbon 开发者行为规范与迁移指南", "title_en": "Developer's guide to Gemini 4 Carbon", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-4-carbon", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-4-carbon.md.txt", "ext": "md"},
-    {"id": "cloud-guide-gemini-4-argon", "cat": "03-cloud-prompt-design-strategies", "title_zh": "Gemini 4 Argon 开发者行为规范与迁移指南", "title_en": "Developer's guide to Gemini 4 Argon", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-4-argon", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-4-argon.md.txt", "ext": "md"},
-    {"id": "cloud-guide-gemini-4-neon", "cat": "03-cloud-prompt-design-strategies", "title_zh": "Gemini 4 Neon 开发者行为规范与迁移指南", "title_en": "Developer's guide to Gemini 4 Neon", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-4-neon", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-4-neon.md.txt", "ext": "md"},
-    {"id": "cloud-guide-gemini-4-hydrogen", "cat": "03-cloud-prompt-design-strategies", "title_zh": "Gemini 4 Hydrogen 开发者行为规范与迁移指南", "title_en": "Developer's guide to Gemini 4 Hydrogen", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-4-hydrogen", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-4-hydrogen.md.txt", "ext": "md"},
-    {"id": "cloud-guide-gemini-3-8-flash", "cat": "03-cloud-prompt-design-strategies", "title_zh": "Gemini 3.8 Flash 开发者行为规范指南", "title_en": "Developer's guide to Gemini 3.8 Flash", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-8-flash", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-8-flash.md.txt", "ext": "md"},
-    {"id": "cloud-guide-gemini-3-8-live", "cat": "03-cloud-prompt-design-strategies", "title_zh": "Gemini 3.8 Live 开发者行为规范指南", "title_en": "Developer's guide to Gemini 3.8 Live", "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-8-live", "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-8-live.md.txt", "ext": "md"},
+    sem = get_host_semaphore(url)
+    last_err: Exception | None = None
 
-    # === 4. AI Studio & Gemini Developer API Docs ===
-    {"id": "aistudio-prompting-strategies", "cat": "04-aistudio-gemini-api-docs", "title_zh": "Gemini API 提示词工程与设计策略总指南", "title_en": "Prompt design strategies", "web_url": "https://aistudio.google.com/docs/prompting-strategies", "raw_url": "https://aistudio.google.com/docs/prompting-strategies.md", "ext": "md"},
-    {"id": "aistudio-thinking", "cat": "04-aistudio-gemini-api-docs", "title_zh": "思考与推理能力调优指南", "title_en": "Thinking capabilities", "web_url": "https://aistudio.google.com/docs/thinking", "raw_url": "https://aistudio.google.com/docs/thinking.md", "ext": "md"},
-    {"id": "aistudio-thought-signatures", "cat": "04-aistudio-gemini-api-docs", "title_zh": "思考签名与多步推理上下文保持", "title_en": "Thought signatures", "web_url": "https://aistudio.google.com/docs/thought-signatures", "raw_url": "https://aistudio.google.com/docs/thought-signatures.md", "ext": "md"},
-    {"id": "aistudio-long-context", "cat": "04-aistudio-gemini-api-docs", "title_zh": "百万级长上下文提示词排布与优化", "title_en": "Long context", "web_url": "https://aistudio.google.com/docs/long-context", "raw_url": "https://aistudio.google.com/docs/long-context.md", "ext": "md"},
-    {"id": "aistudio-long-decode", "cat": "04-aistudio-gemini-api-docs", "title_zh": "Gemini 4 超长输出解码指南 (Long decode)", "title_en": "Long decode", "web_url": "https://aistudio.google.com/docs/long-decode", "raw_url": "https://aistudio.google.com/docs/long-decode.md", "ext": "md"},
-    {"id": "aistudio-structured-output", "cat": "04-aistudio-gemini-api-docs", "title_zh": "结构化 JSON 输出控制", "title_en": "Structured outputs", "web_url": "https://aistudio.google.com/docs/structured-output", "raw_url": "https://aistudio.google.com/docs/structured-output.md", "ext": "md"},
-    {"id": "aistudio-function-calling", "cat": "04-aistudio-gemini-api-docs", "title_zh": "函数调用提示词与工具声明最佳实践", "title_en": "Function calling best practices", "web_url": "https://aistudio.google.com/docs/function-calling#best-practices", "raw_url": "https://aistudio.google.com/docs/function-calling.md", "ext": "md"},
-    {"id": "aistudio-optimization", "cat": "04-aistudio-gemini-api-docs", "title_zh": "API 推理成本与延迟优化总览", "title_en": "Optimization overview", "web_url": "https://aistudio.google.com/docs/optimization", "raw_url": "https://aistudio.google.com/docs/optimization.md", "ext": "md"},
-    {"id": "aistudio-caching", "cat": "04-aistudio-gemini-api-docs", "title_zh": "上下文缓存优化 (Context caching)", "title_en": "Context caching", "web_url": "https://aistudio.google.com/docs/caching", "raw_url": "https://aistudio.google.com/docs/caching.md", "ext": "md"},
-    {"id": "aistudio-files-prompt-guide", "cat": "04-aistudio-gemini-api-docs", "title_zh": "多模态媒体文件提示词技巧", "title_en": "Prompting with media files", "web_url": "https://aistudio.google.com/docs/files#prompt-guide", "raw_url": "https://aistudio.google.com/docs/files.md", "ext": "md"},
-    {"id": "aistudio-image-generation", "cat": "04-aistudio-gemini-api-docs", "title_zh": "Nano Banana 图像生成提示词指南", "title_en": "Image generation prompt guide", "web_url": "https://aistudio.google.com/docs/image-generation#prompt-guide", "raw_url": "https://aistudio.google.com/docs/image-generation.md", "ext": "md"},
-    {"id": "aistudio-veo", "cat": "04-aistudio-gemini-api-docs", "title_zh": "Veo 视频生成提示词指南", "title_en": "Veo video generation prompt guide", "web_url": "https://aistudio.google.com/docs/veo#prompt-guide", "raw_url": "https://aistudio.google.com/docs/veo.md", "ext": "md"},
-    {"id": "aistudio-omni-flash", "cat": "04-aistudio-gemini-api-docs", "title_zh": "Gemini Omni Flash 对话式视频编辑提示词指南", "title_en": "Gemini Omni Flash prompt guide", "web_url": "https://aistudio.google.com/docs/omni#prompt-guide", "raw_url": "https://aistudio.google.com/docs/omni.md", "ext": "md"},
-    {"id": "aistudio-genie-prompting", "cat": "04-aistudio-gemini-api-docs", "title_zh": "Genie 4 交互世界提示词与控制指南", "title_en": "Genie 4 prompt and controls guide", "web_url": "https://aistudio.google.com/docs/genie-prompting", "raw_url": "https://aistudio.google.com/docs/genie-prompting.md", "ext": "md"},
-    {"id": "aistudio-lyria-prompt-guide", "cat": "04-aistudio-gemini-api-docs", "title_zh": "Lyria 3.5 音乐生成提示词指南", "title_en": "Lyria prompt guide", "web_url": "https://aistudio.google.com/docs/lyria-prompt-guide", "raw_url": "https://aistudio.google.com/docs/lyria-prompt-guide.md", "ext": "md"},
-    {"id": "aistudio-voice-design", "cat": "04-aistudio-gemini-api-docs", "title_zh": "TTS 自然语言音色设计提示词指南", "title_en": "Text-to-speech Voice design", "web_url": "https://aistudio.google.com/docs/voice-design", "raw_url": "https://aistudio.google.com/docs/voice-design.md", "ext": "md"},
-    {"id": "aistudio-voice-remixing", "cat": "04-aistudio-gemini-api-docs", "title_zh": "TTS 自然语言音色混音指令指南", "title_en": "Text-to-speech Voice remixing", "web_url": "https://aistudio.google.com/docs/voice-remixing", "raw_url": "https://aistudio.google.com/docs/voice-remixing.md", "ext": "md"},
-    {"id": "aistudio-live-best-practices", "cat": "04-aistudio-gemini-api-docs", "title_zh": "Gemini Live API 实时交互最佳实践", "title_en": "Live API best practices", "web_url": "https://aistudio.google.com/docs/live-api/best-practices", "raw_url": "https://aistudio.google.com/docs/live-api/best-practices.md", "ext": "md"},
-    {"id": "aistudio-learnlm", "cat": "04-aistudio-gemini-api-docs", "title_zh": "LearnLM 教育教学法系统指令模板指南", "title_en": "LearnLM pedagogical system instructions", "web_url": "https://aistudio.google.com/docs/learnlm", "raw_url": "https://aistudio.google.com/docs/learnlm.md", "ext": "md"},
-    {"id": "aistudio-safety-guidance", "cat": "04-aistudio-gemini-api-docs", "title_zh": "缓解安全与幻觉风险的提示词调整指南", "title_en": "Safety and factuality guidance", "web_url": "https://aistudio.google.com/docs/safety-guidance", "raw_url": "https://aistudio.google.com/docs/safety-guidance.md", "ext": "md"},
-    {"id": "aistudio-coding-agents", "cat": "04-aistudio-gemini-api-docs", "title_zh": "为编程 Agent 配置官方 Gemini 上下文与 Skills", "title_en": "Coding agent setup", "web_url": "https://aistudio.google.com/docs/coding-agents", "raw_url": "https://aistudio.google.com/docs/coding-agents.md", "ext": "md"},
-    {"id": "aistudio-whats-new-gemini-4-carbon", "cat": "04-aistudio-gemini-api-docs", "title_zh": "Gemini 4 Carbon 新特性与思考层级指南", "title_en": "Gemini 4 Carbon - what's new", "web_url": "https://aistudio.google.com/docs/whats-new-gemini-4-carbon", "raw_url": "https://aistudio.google.com/docs/whats-new-gemini-4-carbon.md", "ext": "md"},
-    {"id": "aistudio-llms-index", "cat": "04-aistudio-gemini-api-docs", "title_zh": "AI Studio 官方机器可读文档总索引 (llms.txt)", "title_en": "AI Studio llms.txt index", "web_url": "https://aistudio.google.com/llms.txt", "raw_url": "https://aistudio.google.com/llms.txt", "ext": "txt"},
+    for attempt in range(retries):
+        try:
+            with sem:
+                req = urllib.request.Request(url, headers=headers)
+                with urllib.request.urlopen(req, timeout=timeout) as resp:
+                    body = resp.read()
+                    return {
+                        "status_code": resp.status,
+                        "final_url": resp.geturl(),
+                        "body": body,
+                        "etag": resp.headers.get("ETag"),
+                        "last_modified": resp.headers.get("Last-Modified"),
+                        "content_type": resp.headers.get("Content-Type", ""),
+                    }
+        except urllib.error.HTTPError as e:
+            if e.code == 304:
+                return {
+                    "status_code": 304,
+                    "final_url": url,
+                    "body": b"",
+                    "etag": e.headers.get("ETag") or etag,
+                    "last_modified": e.headers.get("Last-Modified") or last_modified,
+                    "content_type": "",
+                }
+            last_err = e
+            if e.code in (429, 500, 502, 503, 504) and attempt < retries - 1:
+                retry_after = e.headers.get("Retry-After")
+                wait = float(retry_after) if (retry_after and retry_after.isdigit()) else (1.5 * (2**attempt) + random.uniform(0.1, 0.6))
+                time.sleep(min(wait, 15.0))
+                continue
+            raise
+        except Exception as e:
+            last_err = e
+            if attempt < retries - 1:
+                time.sleep(1.2 * (2**attempt) + random.uniform(0.1, 0.5))
+                continue
+            raise
 
-    # === 5. Cloud DevTools, Code Assist, CLI & Antigravity ===
-    {"id": "antigravity-prompting", "cat": "05-devtools-code-assist-cli-antigravity", "title_zh": "Google Antigravity 官方提示词与指令编写规范", "title_en": "Prompting and instructions - Google Antigravity", "web_url": "https://antigravity.google/docs/learn/prompting/", "raw_url": None, "ext": "md"},
-    {"id": "gcloud-write-prompts", "cat": "05-devtools-code-assist-cli-antigravity", "title_zh": "为 Gemini in Google Cloud 编写更优质的提示词", "title_en": "Write better prompts for Gemini in Google Cloud", "web_url": "https://docs.cloud.google.com/gemini/docs/discover/write-prompts", "raw_url": "https://docs.cloud.google.com/gemini/docs/discover/write-prompts.md.txt", "ext": "md"},
-    {"id": "gcloud-engineer-agentic-prompts", "cat": "05-devtools-code-assist-cli-antigravity", "title_zh": "面向 Agentic AI 的系统指令与提示词工程", "title_en": "System instructions and prompt engineering for agentic AI", "web_url": "https://docs.cloud.google.com/gemini/docs/discover/engineer-agentic-prompts", "raw_url": "https://docs.cloud.google.com/gemini/docs/discover/engineer-agentic-prompts.md.txt", "ext": "md"},
-    {"id": "gcloud-bigquery-sql-gemini", "cat": "05-devtools-code-assist-cli-antigravity", "title_zh": "BigQuery 中使用 Gemini 辅助编写 SQL 提示词指南", "title_en": "Write queries with Gemini assistance in BigQuery", "web_url": "https://docs.cloud.google.com/bigquery/docs/write-sql-gemini", "raw_url": "https://docs.cloud.google.com/bigquery/docs/write-sql-gemini.md.txt", "ext": "md"},
-    {"id": "codeassist-agent-mode", "cat": "05-devtools-code-assist-cli-antigravity", "title_zh": "Gemini Code Assist Agent 模式结对编程提示指南", "title_en": "Use the Gemini Code Assist agent mode", "web_url": "https://docs.cloud.google.com/gemini/docs/codeassist/use-agentic-chat-pair-programmer", "raw_url": "https://docs.cloud.google.com/gemini/docs/codeassist/use-agentic-chat-pair-programmer.md.txt", "ext": "md"},
-    {"id": "codeassist-write-code", "cat": "05-devtools-code-assist-cli-antigravity", "title_zh": "使用 Gemini Code Assist 编写代码提示词技巧", "title_en": "Code with Gemini Code Assist", "web_url": "https://docs.cloud.google.com/gemini/docs/codeassist/write-code-gemini", "raw_url": "https://docs.cloud.google.com/gemini/docs/codeassist/write-code-gemini.md.txt", "ext": "md"},
-    {"id": "codeassist-review-style-guide", "cat": "05-devtools-code-assist-cli-antigravity", "title_zh": "自定义代码审查提示规则 (styleguide.md)", "title_en": "Code review style guide", "web_url": "https://docs.cloud.google.com/gemini/docs/code-review/style-guide", "raw_url": "https://docs.cloud.google.com/gemini/docs/code-review/style-guide.md.txt", "ext": "md"},
-    {"id": "gemini-cli-gemini-md", "cat": "05-devtools-code-assist-cli-antigravity", "title_zh": "Gemini CLI 使用 GEMINI.md 提供持久化上下文与指令", "title_en": "Provide context with GEMINI.md files", "web_url": "https://geminicli.com/docs/cli/gemini-md/", "raw_url": "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/gemini-md.md", "ext": "md"},
-    {"id": "dialogflow-cx-playbooks", "cat": "05-devtools-code-assist-cli-antigravity", "title_zh": "Dialogflow CX Playbooks 自然语言指令设计", "title_en": "Dialogflow CX Playbooks", "web_url": "https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook", "raw_url": "https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook.md.txt", "ext": "md"},
-    {"id": "android-studio-prompt-library", "cat": "05-devtools-code-assist-cli-antigravity", "title_zh": "Android Studio 使用提示词库保存与管理提示词", "title_en": "Save and manage prompts with the Prompt Library", "web_url": "https://developer.android.com/studio/gemini/prompt-library", "raw_url": None, "ext": "md"},
+    raise RuntimeError(f"Exhausted retries for {url}: {last_err}")
 
-    # === 6. Firebase AI Logic, Genkit & On-Device Gemini Nano ===
-    {"id": "firebase-prompt-design", "cat": "06-firebase-genkit-and-on-device-nano", "title_zh": "Firebase AI Logic 理解提示词设计", "title_en": "Understand prompt design - Firebase AI Logic", "web_url": "https://firebase.google.com/docs/ai-logic/prompt-design", "raw_url": None, "ext": "md"},
-    {"id": "firebase-system-instructions", "cat": "06-firebase-genkit-and-on-device-nano", "title_zh": "Firebase AI Logic 使用系统指令引导模型", "title_en": "Use system instructions - Firebase AI Logic", "web_url": "https://firebase.google.com/docs/ai-logic/system-instructions", "raw_url": None, "ext": "md"},
-    {"id": "firebase-server-templates-start", "cat": "06-firebase-genkit-and-on-device-nano", "title_zh": "Firebase 服务端提示词模板快速入门", "title_en": "Get started with server prompt templates", "web_url": "https://firebase.google.com/docs/ai-logic/server-prompt-templates/get-started", "raw_url": None, "ext": "md"},
-    {"id": "firebase-server-templates-best-practices", "cat": "06-firebase-genkit-and-on-device-nano", "title_zh": "Firebase 服务端提示词模板最佳实践", "title_en": "Best practices for server prompt templates", "web_url": "https://firebase.google.com/docs/ai-logic/server-prompt-templates/best-practices-and-considerations", "raw_url": None, "ext": "md"},
-    {"id": "firebase-server-templates-syntax", "cat": "06-firebase-genkit-and-on-device-nano", "title_zh": "Firebase 服务端提示词模板语法与示例", "title_en": "Server prompt templates syntax and examples", "web_url": "https://firebase.google.com/docs/ai-logic/server-prompt-templates/syntax-and-examples", "raw_url": None, "ext": "md"},
-    {"id": "firebase-server-templates-versioning", "cat": "06-firebase-genkit-and-on-device-nano", "title_zh": "结合 Remote Config 进行提示词版本控制与实验", "title_en": "Prompt versioning with Remote Config", "web_url": "https://firebase.google.com/docs/ai-logic/server-prompt-templates/versioning-with-remote-config", "raw_url": None, "ext": "md"},
-    {"id": "genkit-dotprompt", "cat": "06-firebase-genkit-and-on-device-nano", "title_zh": "Genkit Dotprompt 提示词即代码管理指南", "title_en": "Managing prompts with Dotprompt - Genkit", "web_url": "https://genkit.dev/docs/js/dotprompt/", "raw_url": None, "ext": "md"},
-    {"id": "chrome-prompt-api", "cat": "06-firebase-genkit-and-on-device-nano", "title_zh": "Chrome 内置 AI (Gemini Nano) Prompt API 指南", "title_en": "Chrome Built-in AI - The Prompt API", "web_url": "https://developer.chrome.com/docs/ai/prompt-api", "raw_url": None, "ext": "md"},
-    {"id": "chrome-built-in-ai-dos-donts", "cat": "06-firebase-genkit-and-on-device-nano", "title_zh": "Chrome 端侧 AI 提示词与调用准则 (Do's and don'ts)", "title_en": "Built-in AI APIs: Do's and don'ts", "web_url": "https://developer.chrome.com/docs/ai/built-in-ai-dos-donts", "raw_url": None, "ext": "md"},
-    {"id": "chrome-prompt-api-structured-output", "cat": "06-firebase-genkit-and-on-device-nano", "title_zh": "Chrome Prompt API JSON Schema 结构化输出支持", "title_en": "Structured output support for the Prompt API", "web_url": "https://developer.chrome.com/docs/ai/structured-output-for-prompt-api", "raw_url": None, "ext": "md"},
-    {"id": "mlkit-gemini-nano-prompt", "cat": "06-firebase-genkit-and-on-device-nano", "title_zh": "ML Kit Android 端侧 Gemini Nano 自定义提示词指南", "title_en": "ML Kit GenAI Prompt API (Gemini Nano)", "web_url": "https://developers.google.com/ml-kit/genai/prompt/android", "raw_url": None, "ext": "md"},
-    {"id": "gemma-prompt-formatting", "cat": "06-firebase-genkit-and-on-device-nano", "title_zh": "Gemma 控制标记与提示词底层结构指南", "title_en": "Gemma prompt formatting and system instructions", "web_url": "https://gemma.ai/get-started/prompt-formatting/", "raw_url": None, "ext": "md"},
 
-    # === 7. Workspace, Consumer Apps, Courses & Whitepapers ===
-    {"id": "workspace-writing-effective-prompts", "cat": "07-workspace-consumer-and-guides", "title_zh": "Gemini for Workspace 高效商业提示词指南 (P.T.C.F. 法则)", "title_en": "Writing effective AI prompts - Gemini for Workspace", "web_url": "https://workspace.google.com/resources/ai/writing-effective-prompts/", "raw_url": None, "ext": "md"},
-    {"id": "gemini-app-gems-rewrite", "cat": "07-workspace-consumer-and-guides", "title_zh": "Gemini App 自定义 Gems 与内置指令重写工具帮助", "title_en": "Use Gems in Gemini Apps (Instruction Rewrite)", "web_url": "https://support.google.com/gemini/answer/15146780?hl=en", "raw_url": None, "ext": "md"},
-    {"id": "gemini-app-image-prompts", "cat": "07-workspace-consumer-and-guides", "title_zh": "Gemini App 生成与编辑图像提示词帮助", "title_en": "Generate & edit images with Gemini Apps", "web_url": "https://support.google.com/gemini/answer/14286560?hl=en", "raw_url": None, "ext": "md"},
-    {"id": "cloud-discover-prompt-engineering", "cat": "07-workspace-consumer-and-guides", "title_zh": "Google Cloud 什么是提示词工程科普指南", "title_en": "Prompt Engineering for AI Guide", "web_url": "https://cloud.google.com/discover/what-is-prompt-engineering", "raw_url": None, "ext": "md"},
-    {"id": "google-skills-course-976", "cat": "07-workspace-consumer-and-guides", "title_zh": "Google Skills 官方实验课：Prompt Design in Agent Platform", "title_en": "Prompt Design in Agent Platform (Course 976)", "web_url": "https://www.skills.google/course_templates/976", "raw_url": None, "ext": "md"},
+def sha256_hex(payload: bytes) -> str:
+    return hashlib.sha256(payload).hexdigest()
 
-    # === 8. Official GitHub Notebooks (.ipynb) ===
-    {"id": "nb-optimizer-getting-started", "cat": "08-notebooks/vertex-prompt-optimizer", "title_zh": "Vertex AI Prompt Optimizer 快速入门 Notebook", "title_en": "Get Started with Vertex AI Prompt Optimizer", "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/prompts/prompt_optimizer/get_started_with_vertex_ai_prompt_optimizer.ipynb", "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/prompts/prompt_optimizer/get_started_with_vertex_ai_prompt_optimizer.ipynb", "ext": "ipynb"},
-    {"id": "nb-optimizer-custom-metric", "cat": "08-notebooks/vertex-prompt-optimizer", "title_zh": "Vertex AI Prompt Optimizer 自定义评估指标优化 Notebook", "title_en": "Vertex AI Prompt Optimizer - Custom Metric", "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/prompts/prompt_optimizer/get_started_with_vertex_ai_prompt_optimizer_custom_metric.ipynb", "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/prompts/prompt_optimizer/get_started_with_vertex_ai_prompt_optimizer_custom_metric.ipynb", "ext": "ipynb"},
-    {"id": "nb-optimizer-long-prompt", "cat": "08-notebooks/vertex-prompt-optimizer", "title_zh": "Vertex AI Prompt Optimizer 长提示词自动优化 Notebook", "title_en": "Vertex AI Prompt Optimizer - Long Prompt", "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/prompts/prompt_optimizer/get_started_with_vertex_ai_prompt_optimizer_long_prompt.ipynb", "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/prompts/prompt_optimizer/get_started_with_vertex_ai_prompt_optimizer_long_prompt.ipynb", "ext": "ipynb"},
-    {"id": "nb-optimizer-multimodality", "cat": "08-notebooks/vertex-prompt-optimizer", "title_zh": "Vertex AI Prompt Optimizer 多模态提示词自动优化 Notebook", "title_en": "Vertex AI Prompt Optimizer - Multimodality", "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/prompts/prompt_optimizer/get_started_with_vertex_ai_prompt_optimizer_multimodality.ipynb", "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/prompts/prompt_optimizer/get_started_with_vertex_ai_prompt_optimizer_multimodality.ipynb", "ext": "ipynb"},
-    {"id": "nb-optimizer-tool-usage", "cat": "08-notebooks/vertex-prompt-optimizer", "title_zh": "Vertex AI Prompt Optimizer 工具调用提示词自动优化 Notebook", "title_en": "Vertex AI Prompt Optimizer - Tool Usage", "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/prompts/prompt_optimizer/get_started_with_vertex_ai_prompt_optimizer_tool_usage.ipynb", "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/prompts/prompt_optimizer/get_started_with_vertex_ai_prompt_optimizer_tool_usage.ipynb", "ext": "ipynb"},
-    {"id": "nb-optimizer-ui", "cat": "08-notebooks/vertex-prompt-optimizer", "title_zh": "Vertex AI Prompt Optimizer 可视化 UI 调优面板 Notebook", "title_en": "Vertex AI Prompt Optimizer UI", "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/prompts/prompt_optimizer/vertex_ai_prompt_optimizer_ui.ipynb", "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/prompts/prompt_optimizer/vertex_ai_prompt_optimizer_ui.ipynb", "ext": "ipynb"},
-    {"id": "nb-gcp-intro-prompt-design", "cat": "08-notebooks/vertex-prompt-optimizer", "title_zh": "Google Cloud Gemini 提示词设计导论实战 Notebook", "title_en": "Intro to Prompt Design (GCP)", "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/prompts/intro_prompt_design.ipynb", "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/prompts/intro_prompt_design.ipynb", "ext": "ipynb"},
 
-    # Gemini Cookbook 14 Prompting Notebooks + Quickstart
-    {"id": "nb-cookbook-quickstart-prompting", "cat": "08-notebooks/gemini-cookbook-prompting", "title_zh": "Gemini Cookbook 提示词快速入门", "title_en": "Prompting Quickstart", "web_url": "https://github.com/google-gemini/cookbook/blob/main/quickstarts/Prompting.ipynb", "raw_url": "https://raw.githubusercontent.com/google-gemini/cookbook/main/quickstarts/Prompting.ipynb", "ext": "ipynb"},
-    {"id": "nb-cookbook-cot", "cat": "08-notebooks/gemini-cookbook-prompting", "title_zh": "思维链提示词 (Chain-of-thought prompting)", "title_en": "Chain-of-thought prompting", "web_url": "https://github.com/google-gemini/cookbook/blob/main/examples/prompting/Chain_of_thought_prompting.ipynb", "raw_url": "https://raw.githubusercontent.com/google-gemini/cookbook/main/examples/prompting/Chain_of_thought_prompting.ipynb", "ext": "ipynb"},
-    {"id": "nb-cookbook-self-ask", "cat": "08-notebooks/gemini-cookbook-prompting", "title_zh": "自我追问拆解提示词 (Self-ask prompting)", "title_en": "Self-ask prompting", "web_url": "https://github.com/google-gemini/cookbook/blob/main/examples/prompting/Self_ask_prompting.ipynb", "raw_url": "https://raw.githubusercontent.com/google-gemini/cookbook/main/examples/prompting/Self_ask_prompting.ipynb", "ext": "ipynb"},
-    {"id": "nb-cookbook-add-prefixes", "cat": "08-notebooks/gemini-cookbook-prompting", "title_zh": "输出前缀引导技巧 (Add prefixes)", "title_en": "Add prefixes", "web_url": "https://github.com/google-gemini/cookbook/blob/main/examples/prompting/Add_prefixes.ipynb", "raw_url": "https://raw.githubusercontent.com/google-gemini/cookbook/main/examples/prompting/Add_prefixes.ipynb", "ext": "ipynb"},
-    {"id": "nb-cookbook-base-cases", "cat": "08-notebooks/gemini-cookbook-prompting", "title_zh": "提供基准边界条件防幻觉 (Providing base cases)", "title_en": "Providing base cases", "web_url": "https://github.com/google-gemini/cookbook/blob/main/examples/prompting/Providing_base_cases.ipynb", "raw_url": "https://raw.githubusercontent.com/google-gemini/cookbook/main/examples/prompting/Providing_base_cases.ipynb", "ext": "ipynb"},
-    {"id": "nb-cookbook-role-prompting", "cat": "08-notebooks/gemini-cookbook-prompting", "title_zh": "角色扮演提示词 (Role prompting)", "title_en": "Role prompting", "web_url": "https://github.com/google-gemini/cookbook/blob/main/examples/prompting/Role_prompting.ipynb", "raw_url": "https://raw.githubusercontent.com/google-gemini/cookbook/main/examples/prompting/Role_prompting.ipynb", "ext": "ipynb"},
-    {"id": "nb-cookbook-few-shot", "cat": "08-notebooks/gemini-cookbook-prompting", "title_zh": "少样本提示词 (Few-shot prompting)", "title_en": "Few-shot prompting", "web_url": "https://github.com/google-gemini/cookbook/blob/main/examples/prompting/Few_shot_prompting.ipynb", "raw_url": "https://raw.githubusercontent.com/google-gemini/cookbook/main/examples/prompting/Few_shot_prompting.ipynb", "ext": "ipynb"},
-    {"id": "nb-cookbook-zero-shot", "cat": "08-notebooks/gemini-cookbook-prompting", "title_zh": "零样本提示词 (Zero-shot prompting)", "title_en": "Zero-shot prompting", "web_url": "https://github.com/google-gemini/cookbook/blob/main/examples/prompting/Zero_shot_prompting.ipynb", "raw_url": "https://raw.githubusercontent.com/google-gemini/cookbook/main/examples/prompting/Zero_shot_prompting.ipynb", "ext": "ipynb"},
-    {"id": "nb-cookbook-adding-context", "cat": "08-notebooks/gemini-cookbook-prompting", "title_zh": "添加背景上下文信息 (Adding context information)", "title_en": "Adding context information", "web_url": "https://github.com/google-gemini/cookbook/blob/main/examples/prompting/Adding_context_information.ipynb", "raw_url": "https://raw.githubusercontent.com/google-gemini/cookbook/main/examples/prompting/Adding_context_information.ipynb", "ext": "ipynb"},
-    {"id": "nb-cookbook-basic-eval", "cat": "08-notebooks/gemini-cookbook-prompting", "title_zh": "基础模型输出评估 (Basic Evaluation)", "title_en": "Basic Evaluation", "web_url": "https://github.com/google-gemini/cookbook/blob/main/examples/prompting/Basic_Evaluation.ipynb", "raw_url": "https://raw.githubusercontent.com/google-gemini/cookbook/main/examples/prompting/Basic_Evaluation.ipynb", "ext": "ipynb"},
-    {"id": "nb-cookbook-basic-classification", "cat": "08-notebooks/gemini-cookbook-prompting", "title_zh": "分类任务提示词模板 (Basic Classification)", "title_en": "Basic Classification", "web_url": "https://github.com/google-gemini/cookbook/blob/main/examples/prompting/Basic_Classification.ipynb", "raw_url": "https://raw.githubusercontent.com/google-gemini/cookbook/main/examples/prompting/Basic_Classification.ipynb", "ext": "ipynb"},
-    {"id": "nb-cookbook-basic-extraction", "cat": "08-notebooks/gemini-cookbook-prompting", "title_zh": "信息抽取提示词模板 (Basic Information Extraction)", "title_en": "Basic Information Extraction", "web_url": "https://github.com/google-gemini/cookbook/blob/main/examples/prompting/Basic_Information_Extraction.ipynb", "raw_url": "https://raw.githubusercontent.com/google-gemini/cookbook/main/examples/prompting/Basic_Information_Extraction.ipynb", "ext": "ipynb"},
-    {"id": "nb-cookbook-basic-reasoning", "cat": "08-notebooks/gemini-cookbook-prompting", "title_zh": "逻辑推理提示词模板 (Basic Reasoning)", "title_en": "Basic Reasoning", "web_url": "https://github.com/google-gemini/cookbook/blob/main/examples/prompting/Basic_Reasoning.ipynb", "raw_url": "https://raw.githubusercontent.com/google-gemini/cookbook/main/examples/prompting/Basic_Reasoning.ipynb", "ext": "ipynb"},
-    {"id": "nb-cookbook-basic-codegen", "cat": "08-notebooks/gemini-cookbook-prompting", "title_zh": "代码生成提示词模板 (Basic Code Generation)", "title_en": "Basic Code Generation", "web_url": "https://github.com/google-gemini/cookbook/blob/main/examples/prompting/Basic_Code_Generation.ipynb", "raw_url": "https://raw.githubusercontent.com/google-gemini/cookbook/main/examples/prompting/Basic_Code_Generation.ipynb", "ext": "ipynb"},
-    {"id": "nb-cookbook-basic-codereview", "cat": "08-notebooks/gemini-cookbook-prompting", "title_zh": "代码审查提示词模板 (Basic Code Review)", "title_en": "Basic Code Review", "web_url": "https://github.com/google-gemini/cookbook/blob/main/examples/prompting/Basic_Code_Review.ipynb", "raw_url": "https://raw.githubusercontent.com/google-gemini/cookbook/main/examples/prompting/Basic_Code_Review.ipynb", "ext": "ipynb"},
+def build_frontmatter(item: dict, archived_at: str, source_type: str, include_raw: bool = False) -> bytes:
+    lines = [
+        "---",
+        f'title_zh: "{item["title_zh"].replace(chr(34), chr(39))}"',
+        f'title_en: "{item["title_en"].replace(chr(34), chr(39))}"',
+        f'official_url: "{item["web_url"]}"',
+    ]
+    if include_raw and item.get("raw_url"):
+        lines.append(f'raw_source_url: "{item["raw_url"]}"')
+    lines.extend(
+        [
+            f'archived_at: "{archived_at}"',
+            f'source_type: "{source_type}"',
+            "---",
+            "",
+            "",
+        ]
+    )
+    return "\n".join(lines).encode("utf-8")
 
-    # === Round 4 Deep-Audit Additions ===
-    {'id': 'adk-llm-agents-instructions', 'cat': '02-agent-optimization-and-example-store', 'title_zh': 'ADK LLM Agents 系统指令与动态模板设计', 'title_en': 'ADK LLM Agents & Instructions', 'web_url': 'https://adk.dev/agents/llm-agents/', 'raw_url': 'https://raw.githubusercontent.com/google/adk-docs/main/docs/agents/llm-agents.md', 'ext': 'md'},
-    {'id': 'adk-context-management', 'cat': '02-agent-optimization-and-example-store', 'title_zh': 'ADK 上下文工程总览 (Context Management)', 'title_en': 'ADK Context Overview', 'web_url': 'https://adk.dev/context/', 'raw_url': 'https://raw.githubusercontent.com/google/adk-docs/main/docs/context/index.md', 'ext': 'md'},
-    {'id': 'adk-context-compaction', 'cat': '02-agent-optimization-and-example-store', 'title_zh': 'ADK 上下文自动压缩优化 (Context Compaction)', 'title_en': 'ADK Context Compaction', 'web_url': 'https://adk.dev/context/compaction/', 'raw_url': 'https://raw.githubusercontent.com/google/adk-docs/main/docs/context/compaction.md', 'ext': 'md'},
-    {'id': 'adk-context-caching', 'cat': '02-agent-optimization-and-example-store', 'title_zh': 'ADK 上下文缓存优化 (Context Caching)', 'title_en': 'ADK Context Caching', 'web_url': 'https://adk.dev/context/caching/', 'raw_url': 'https://raw.githubusercontent.com/google/adk-docs/main/docs/context/caching.md', 'ext': 'md'},
-    {'id': 'adk-skills-progressive-disclosure', 'cat': '02-agent-optimization-and-example-store', 'title_zh': 'ADK Skills 渐进式指令按需加载优化', 'title_en': 'ADK Skills (Progressive Instruction Loading)', 'web_url': 'https://adk.dev/skills/', 'raw_url': 'https://raw.githubusercontent.com/google/adk-docs/main/docs/skills/index.md', 'ext': 'md'},
-    {'id': 'adk-evaluate', 'cat': '02-agent-optimization-and-example-store', 'title_zh': 'ADK 智能体与指令评估体系 (adk eval)', 'title_en': 'ADK Agent Evaluation', 'web_url': 'https://adk.dev/evaluate/', 'raw_url': 'https://raw.githubusercontent.com/google/adk-docs/main/docs/evaluate/index.md', 'ext': 'md'},
-    {'id': 'cx-agent-studio-instructions', 'cat': '02-agent-optimization-and-example-store', 'title_zh': 'CX Agent Studio 智能体指令编写规范', 'title_en': 'CX Agent Studio Instructions', 'web_url': 'https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/instruction', 'raw_url': 'https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/instruction.md.txt', 'ext': 'md'},
-    {'id': 'cx-agent-studio-guardrails', 'cat': '02-agent-optimization-and-example-store', 'title_zh': 'CX Agent Studio 提示词安全护栏配置', 'title_en': 'CX Agent Studio Guardrails', 'web_url': 'https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/guardrail', 'raw_url': 'https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/guardrail.md.txt', 'ext': 'md'},
-    {'id': 'cx-agent-studio-evaluation', 'cat': '02-agent-optimization-and-example-store', 'title_zh': 'CX Agent Studio 智能体效果评估', 'title_en': 'CX Agent Studio Evaluation', 'web_url': 'https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/evaluation', 'raw_url': 'https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/evaluation.md.txt', 'ext': 'md'},
-    {'id': 'cloud-agent-evaluation', 'cat': '02-agent-optimization-and-example-store', 'title_zh': 'Cloud 平台级智能体轨迹与响应评估', 'title_en': 'Agent evaluation', 'web_url': 'https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation', 'raw_url': 'https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation.md.txt', 'ext': 'md'},
-    {'id': 'cloud-metrics-prompt-templates', 'cat': '02-agent-optimization-and-example-store', 'title_zh': '模型评估指标底层裁判提示词模板库 (Metric prompt templates)', 'title_en': 'Metric prompt templates for model-based evaluation', 'web_url': 'https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/metrics-templates', 'raw_url': 'https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/metrics-templates.md.txt', 'ext': 'md'},
-    {'id': 'vertex-prompt-gallery-samples', 'cat': '03-cloud-prompt-design-strategies', 'title_zh': 'Vertex AI 官方生成式 AI 提示词模板样例库', 'title_en': 'Generative AI prompt samples (Prompt Gallery)', 'web_url': 'https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery', 'raw_url': None, 'ext': 'md'},
-    {'id': 'cloud-model-armor-overview', 'cat': '03-cloud-prompt-design-strategies', 'title_zh': 'Model Armor 提示词注入检测与输入输出安全防护', 'title_en': 'Model Armor overview (Prompt Injection Defense)', 'web_url': 'https://docs.cloud.google.com/model-armor/overview', 'raw_url': 'https://docs.cloud.google.com/model-armor/overview.md.txt', 'ext': 'md'},
-    {'id': 'antigravity-cli-prompting', 'cat': '05-devtools-code-assist-cli-antigravity', 'title_zh': 'Antigravity CLI 终端提示词与交互指南', 'title_en': 'Prompting and interaction - Antigravity CLI', 'web_url': 'https://antigravity.google/docs/cli/prompting/', 'raw_url': None, 'ext': 'md'},
-    {'id': 'antigravity-cli-best-practices', 'cat': '05-devtools-code-assist-cli-antigravity', 'title_zh': 'Antigravity CLI 提示与工作流最佳实践', 'title_en': 'CLI best practices - Antigravity CLI', 'web_url': 'https://antigravity.google/docs/cli/best-practices/', 'raw_url': None, 'ext': 'md'},
-    {'id': 'antigravity-context-and-tokens', 'cat': '05-devtools-code-assist-cli-antigravity', 'title_zh': 'Antigravity 上下文窗口与 Token 优化指南', 'title_en': 'Context windows and tokens - Google Antigravity', 'web_url': 'https://antigravity.google/docs/learn/context-and-tokens/', 'raw_url': None, 'ext': 'md'},
-    {'id': 'antigravity-verification-guardrails', 'cat': '05-devtools-code-assist-cli-antigravity', 'title_zh': 'Antigravity 验证闭环与提示护栏指南', 'title_en': 'Verification and guardrails - Google Antigravity', 'web_url': 'https://antigravity.google/docs/learn/verification-and-guardrails/', 'raw_url': None, 'ext': 'md'},
-    {'id': 'antigravity-rules', 'cat': '05-devtools-code-assist-cli-antigravity', 'title_zh': 'Antigravity Rules 持久化规则指令配置', 'title_en': 'Rules - Google Antigravity', 'web_url': 'https://antigravity.google/docs/rules/', 'raw_url': None, 'ext': 'md'},
-    {'id': 'antigravity-skills', 'cat': '05-devtools-code-assist-cli-antigravity', 'title_zh': 'Antigravity Agent Skills 模块化指令封装规范', 'title_en': 'Agent skills - Google Antigravity', 'web_url': 'https://antigravity.google/docs/skills/', 'raw_url': None, 'ext': 'md'},
-    {'id': 'antigravity-sdk-personas', 'cat': '05-devtools-code-assist-cli-antigravity', 'title_zh': 'Antigravity SDK Personas 角色系统提示词设计', 'title_en': 'Personas - Antigravity SDK', 'web_url': 'https://antigravity.google/docs/sdk/personas/', 'raw_url': None, 'ext': 'md'},
-    {'id': 'gemini-cli-system-prompt-override', 'cat': '05-devtools-code-assist-cli-antigravity', 'title_zh': 'Gemini CLI 底层系统提示词覆写指南 (GEMINI_SYSTEM_MD)', 'title_en': 'System Prompt Override (GEMINI_SYSTEM_MD)', 'web_url': 'https://geminicli.com/docs/cli/system-prompt/', 'raw_url': 'https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/system-prompt.md', 'ext': 'md'},
-    {'id': 'gemini-cli-model-steering', 'cat': '05-devtools-code-assist-cli-antigravity', 'title_zh': 'Gemini CLI 模型行为引导指南 (Model Steering)', 'title_en': 'Model steering - Gemini CLI', 'web_url': 'https://geminicli.com/docs/cli/model-steering/', 'raw_url': 'https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/model-steering.md', 'ext': 'md'},
-    {'id': 'gemini-cli-generation-settings', 'cat': '05-devtools-code-assist-cli-antigravity', 'title_zh': 'Gemini CLI 高级模型采样与思考参数配置', 'title_en': 'Advanced Model Configuration - Gemini CLI', 'web_url': 'https://geminicli.com/docs/cli/generation-settings/', 'raw_url': 'https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/generation-settings.md', 'ext': 'md'},
-    {'id': 'gemini-cli-custom-commands', 'cat': '05-devtools-code-assist-cli-antigravity', 'title_zh': 'Gemini CLI 自定义复用提示词命令 (.toml)', 'title_en': 'Custom commands - Gemini CLI', 'web_url': 'https://geminicli.com/docs/cli/custom-commands/', 'raw_url': 'https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/custom-commands.md', 'ext': 'md'},
-    {'id': 'gemini-cli-skills-best-practices', 'cat': '05-devtools-code-assist-cli-antigravity', 'title_zh': 'Gemini CLI 编写高质量 Agent Skill 指令最佳实践', 'title_en': 'Agent Skill best practices - Gemini CLI', 'web_url': 'https://geminicli.com/docs/cli/skills-best-practices/', 'raw_url': 'https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/skills-best-practices.md', 'ext': 'md'},
-    {'id': 'dialogflow-playbook-instructions', 'cat': '05-devtools-code-assist-cli-antigravity', 'title_zh': 'Dialogflow CX Playbook 步骤化提示指令规范', 'title_en': 'Playbook instructions - Dialogflow CX', 'web_url': 'https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/instruction', 'raw_url': 'https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/instruction.md.txt', 'ext': 'md'},
-    {'id': 'dialogflow-playbook-examples', 'cat': '05-devtools-code-assist-cli-antigravity', 'title_zh': 'Dialogflow CX Playbook 少样本对话轨迹示例设计', 'title_en': 'Playbook examples - Dialogflow CX', 'web_url': 'https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/example', 'raw_url': 'https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/example.md.txt', 'ext': 'md'},
-    {'id': 'dialogflow-playbook-goals', 'cat': '05-devtools-code-assist-cli-antigravity', 'title_zh': 'Dialogflow CX Playbook 高层目标提示定义', 'title_en': 'Playbook goals - Dialogflow CX', 'web_url': 'https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/goal', 'raw_url': 'https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/goal.md.txt', 'ext': 'md'},
-    {'id': 'alloydb-write-sql-gemini', 'cat': '05-devtools-code-assist-cli-antigravity', 'title_zh': 'AlloyDB 使用 Gemini 自然语言提示词编写与优化 SQL', 'title_en': 'Write SQL with Gemini assistance in AlloyDB', 'web_url': 'https://docs.cloud.google.com/alloydb/docs/write-sql-gemini', 'raw_url': 'https://docs.cloud.google.com/alloydb/docs/write-sql-gemini.md.txt', 'ext': 'md'},
-    {'id': 'apigee-prompt-token-limit-policy', 'cat': '05-devtools-code-assist-cli-antigravity', 'title_zh': 'Apigee AI 网关提示词 Token 限流保护策略', 'title_en': 'Apigee PromptTokenLimit policy', 'web_url': 'https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/prompt-token-limit-policy', 'raw_url': 'https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/prompt-token-limit-policy.md.txt', 'ext': 'md'},
-    {'id': 'firebase-server-templates-multiturn', 'cat': '06-firebase-genkit-and-on-device-nano', 'title_zh': 'Firebase 服务端提示词模板多轮对话集成', 'title_en': 'Multi-turn interactions with server prompt templates', 'web_url': 'https://firebase.google.com/docs/ai-logic/server-prompt-templates/multi-turn-interactions', 'raw_url': None, 'ext': 'md'},
-    {'id': 'firebase-server-templates-advanced', 'cat': '06-firebase-genkit-and-on-device-nano', 'title_zh': 'Firebase 服务端提示词模板高阶工作流', 'title_en': 'Advanced workflows for server prompt templates', 'web_url': 'https://firebase.google.com/docs/ai-logic/server-prompt-templates/advanced-workflows', 'raw_url': None, 'ext': 'md'},
-    {'id': 'nb-prompt-attacks-mitigation', 'cat': '08-notebooks/vertex-prompt-optimizer', 'title_zh': 'Gemini 提示词攻击与注入防御实战 Notebook', 'title_en': 'Gemini Prompt Attacks Mitigation Examples', 'web_url': 'https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/responsible-ai/gemini_prompt_attacks_mitigation_examples.ipynb', 'raw_url': 'https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/responsible-ai/gemini_prompt_attacks_mitigation_examples.ipynb', 'ext': 'ipynb'},
-]
 
-# Also include portal-only / interactive URLs in catalog (not static articles, or interactive web apps)
-PORTAL_ONLY = [
-    {"id": "aistudio-prompt-gallery", "cat": "04-aistudio-gemini-api-docs", "title_zh": "Google AI Studio 官方提示词示例画廊 (交互式 Web 应用)", "title_en": "Google AI Studio Prompt Gallery", "web_url": "https://aistudio.google.com/gallery"},
-    {"id": "kaggle-prompt-eng-whitepaper", "cat": "07-workspace-consumer-and-guides", "title_zh": "Google × Kaggle 官方《Prompt Engineering》68页深度技术白皮书", "title_en": "Google Prompt Engineering Whitepaper (Kaggle)", "web_url": "https://www.kaggle.com/whitepaper-prompt-engineering"},
-    {"id": "aistudio-llms-full-corpus", "cat": "04-aistudio-gemini-api-docs", "title_zh": "AI Studio 全站文档单文件完整语料库 (llms-full.txt, 供大模型上下文缓存使用)", "title_en": "Full documentation corpus (llms-full.txt)", "web_url": "https://aistudio.google.com/llms-full.txt"},
-]
+def extract_article_html(html_str: str) -> str:
+    for pattern in (
+        r'<div[^>]*class="[^"]*devsite-article-body[^"]*"[^>]*>(.*?)</div>\s*</article>',
+        r"<article[^>]*>(.*?)</article>",
+        r"<main[^>]*>(.*?)</main>",
+    ):
+        m = re.search(pattern, html_str, flags=re.DOTALL | re.IGNORECASE)
+        if m and len(m.group(1)) > 200:
+            return m.group(1)
+    return html_str
 
-def download_one(item):
+
+def sync_one(item: dict, prev_meta: dict | None, *, force: bool = False, today: str) -> dict:
     out_dir = ROOT / "mirrors" / item["cat"]
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / f"{item['id']}.{item['ext']}"
-    result = dict(item)
-    result["local_path"] = f"mirrors/{item['cat']}/{item['id']}.{item['ext']}"
-    result["source_mode"] = None
-    result["status"] = "failed"
-    result["bytes"] = 0
+    rel_path = f"mirrors/{item['cat']}/{item['id']}.{item['ext']}"
+    out_path = ROOT / rel_path
 
-    # Try raw_url first if provided
+    has_local = out_path.exists() and out_path.stat().st_size > 80
+    prev_sha = (prev_meta or {}).get("body_sha256") or (prev_meta or {}).get("sha256")
+    prev_archived_at = (prev_meta or {}).get("archived_at", today)
+
+    res_record = {
+        "id": item["id"],
+        "cat": item["cat"],
+        "title_zh": item["title_zh"],
+        "title_en": item["title_en"],
+        "web_url": item["web_url"],
+        "raw_url": item.get("raw_url"),
+        "ext": item["ext"],
+        "local_path": rel_path,
+        "source_mode": (prev_meta or {}).get("source_mode"),
+        "status": "failed",
+        "sync_action": "failed",
+        "bytes": out_path.stat().st_size if has_local else 0,
+        "sha256": (prev_meta or {}).get("sha256", ""),
+        "body_sha256": prev_sha or "",
+        "etag": (prev_meta or {}).get("etag"),
+        "last_modified": (prev_meta or {}).get("last_modified"),
+        "archived_at": prev_archived_at,
+    }
+
+    # 1. Preferred path: Raw official Markdown / Notebook / TXT
     if item.get("raw_url"):
         try:
-            data, final_u, code, ctype = fetch_bytes(item["raw_url"], timeout=20)
-            if code == 200 and len(data) > 80 and b"<!DOCTYPE html>" not in data[:300] and b"<html" not in data[:300].lower():
+            use_cond = has_local and not force and (prev_meta or {}).get("source_mode") == "raw_markdown_or_ipynb"
+            resp = http_fetch(
+                item["raw_url"],
+                etag=(prev_meta or {}).get("etag") if use_cond else None,
+                last_modified=(prev_meta or {}).get("last_modified") if use_cond else None,
+            )
+            if resp["status_code"] == 304 and has_local:
+                res_record["status"] = "ok"
+                res_record["sync_action"] = "not_modified_304"
+                if not res_record["sha256"]:
+                    res_record["sha256"] = sha256_hex(out_path.read_bytes())
+                return res_record
+
+            data: bytes = resp["body"]
+            if (
+                resp["status_code"] == 200
+                and len(data) > 80
+                and b"<!doctype html>" not in data[:300].lower()
+                and b"<html" not in data[:300].lower()
+            ):
+                new_body_sha = sha256_hex(data)
+                content_changed = (new_body_sha != prev_sha) or not has_local
+                archived_date = today if (content_changed and prev_sha) else prev_archived_at
+
                 if item["ext"] == "md":
-                    header = (
-                        f"---\n"
-                        f"title_zh: \"{item['title_zh']}\"\n"
-                        f"title_en: \"{item['title_en']}\"\n"
-                        f"official_url: \"{item['web_url']}\"\n"
-                        f"raw_source_url: \"{item['raw_url']}\"\n"
-                        f"archived_at: \"2026-11-25\"\n"
-                        f"source_type: \"official_markdown\"\n"
-                        f"---\n\n"
-                    ).encode("utf-8")
-                    final_bytes = header + data
+                    final_bytes = build_frontmatter(item, archived_date, "official_markdown", include_raw=True) + data
                 else:
                     final_bytes = data
-                out_path.write_bytes(final_bytes)
-                result["source_mode"] = "raw_markdown_or_ipynb"
-                result["status"] = "ok"
-                result["bytes"] = len(final_bytes)
-                return result
-        except Exception as e:
-            result["raw_err"] = str(e)
 
-    # Fallback to web_url HTML extraction
+                if content_changed or force or not has_local:
+                    # Only rewrite disk if actual bytes changed
+                    if not has_local or sha256_hex(out_path.read_bytes()) != sha256_hex(final_bytes):
+                        out_path.write_bytes(final_bytes)
+                        res_record["sync_action"] = "updated" if has_local else "created"
+                    else:
+                        res_record["sync_action"] = "unchanged_hash"
+                else:
+                    res_record["sync_action"] = "unchanged_hash"
+
+                res_record.update(
+                    {
+                        "source_mode": "raw_markdown_or_ipynb",
+                        "status": "ok",
+                        "bytes": out_path.stat().st_size,
+                        "sha256": sha256_hex(out_path.read_bytes()),
+                        "body_sha256": new_body_sha,
+                        "etag": resp.get("etag"),
+                        "last_modified": resp.get("last_modified"),
+                        "archived_at": archived_date,
+                    }
+                )
+                return res_record
+        except Exception as exc:
+            res_record["raw_err"] = str(exc)
+
+    # 2. Fallback path: Web URL HTML extraction / direct download
     try:
         clean_web = item["web_url"].split("#")[0]
-        data, final_u, code, ctype = fetch_bytes(clean_web, timeout=25)
-        if code == 200 and len(data) > 100:
+        use_cond = has_local and not force and (prev_meta or {}).get("source_mode") in ("html_extracted", "direct_download")
+        resp = http_fetch(
+            clean_web,
+            etag=(prev_meta or {}).get("etag") if use_cond else None,
+            last_modified=(prev_meta or {}).get("last_modified") if use_cond else None,
+        )
+        if resp["status_code"] == 304 and has_local:
+            res_record["status"] = "ok"
+            res_record["sync_action"] = "not_modified_304"
+            if not res_record["sha256"]:
+                res_record["sha256"] = sha256_hex(out_path.read_bytes())
+            return res_record
+
+        data = resp["body"]
+        if resp["status_code"] == 200 and len(data) > 100:
             if item["ext"] in ("ipynb", "txt"):
-                out_path.write_bytes(data)
-                result["source_mode"] = "direct_download"
-                result["status"] = "ok"
-                result["bytes"] = len(data)
-                return result
+                new_body_sha = sha256_hex(data)
+                if not has_local or sha256_hex(out_path.read_bytes()) != new_body_sha:
+                    out_path.write_bytes(data)
+                    res_record["sync_action"] = "updated" if has_local else "created"
+                else:
+                    res_record["sync_action"] = "unchanged_hash"
+                res_record.update(
+                    {
+                        "source_mode": "direct_download",
+                        "status": "ok",
+                        "bytes": out_path.stat().st_size,
+                        "sha256": new_body_sha,
+                        "body_sha256": new_body_sha,
+                        "etag": resp.get("etag"),
+                        "last_modified": resp.get("last_modified"),
+                    }
+                )
+                return res_record
+
             html_str = data.decode("utf-8", errors="replace")
-            # Try extracting article/main if present
-            main_match = re.search(r"<(?:article|main)[^>]*>(.*?)</(?:article|main)>", html_str, flags=re.DOTALL | re.IGNORECASE)
-            target_html = main_match.group(1) if main_match else html_str
-            parser = SimpleHTMLToText()
-            parser.feed(target_html)
-            md_body = parser.get_markdown()
-            header = (
-                f"---\n"
-                f"title_zh: \"{item['title_zh']}\"\n"
-                f"title_en: \"{item['title_en']}\"\n"
-                f"official_url: \"{item['web_url']}\"\n"
-                f"archived_at: \"2026-11-25\"\n"
-                f"source_type: \"html_extracted_snapshot\"\n"
-                f"---\n\n"
-                f"> 原文官方链接：{item['web_url']}\n\n"
+            article_html = extract_article_html(html_str)
+            parser = ArticleHTMLToMarkdown(base_url=clean_web)
+            parser.feed(article_html)
+            md_body = f"> 原文官方链接：{item['web_url']}\n\n" + parser.get_markdown() + "\n"
+            body_bytes = md_body.encode("utf-8")
+            new_body_sha = sha256_hex(body_bytes)
+
+            content_changed = (new_body_sha != prev_sha) or not has_local
+            archived_date = today if (content_changed and prev_sha) else prev_archived_at
+            final_bytes = build_frontmatter(item, archived_date, "html_extracted_snapshot", include_raw=False) + body_bytes
+
+            if content_changed or not has_local:
+                if not has_local or sha256_hex(out_path.read_bytes()) != sha256_hex(final_bytes):
+                    out_path.write_bytes(final_bytes)
+                    res_record["sync_action"] = "updated" if has_local else "created"
+                else:
+                    res_record["sync_action"] = "unchanged_hash"
+            else:
+                res_record["sync_action"] = "unchanged_hash"
+
+            res_record.update(
+                {
+                    "source_mode": "html_extracted",
+                    "status": "ok",
+                    "bytes": out_path.stat().st_size,
+                    "sha256": sha256_hex(out_path.read_bytes()),
+                    "body_sha256": new_body_sha,
+                    "etag": resp.get("etag"),
+                    "last_modified": resp.get("last_modified"),
+                    "archived_at": archived_date,
+                }
             )
-            full_text = (header + md_body + "\n").encode("utf-8")
-            out_path.write_bytes(full_text)
-            result["source_mode"] = "html_extracted"
-            result["status"] = "ok"
-            result["bytes"] = len(full_text)
-            return result
+            return res_record
+    except Exception as exc:
+        res_record["web_err"] = str(exc)
+
+    # 3. Graceful degradation: keep existing valid mirror if upstream had a transient outage
+    if has_local:
+        res_record["status"] = "ok"
+        res_record["sync_action"] = "kept_cached_on_error"
+        if not res_record["sha256"]:
+            res_record["sha256"] = sha256_hex(out_path.read_bytes())
+    return res_record
+
+
+# ============================================================================
+# AUTO-DISCOVERY ENGINE (`--discover`)
+# ============================================================================
+
+PROMPT_KEYWORDS_STRICT = re.compile(
+    r"(?:prompt[-_]?(?:design|strateg|optimiz|engineer|guide|library|gallery|template|api|attack|format|tun|shar|iterat|class)|"
+    r"(?:zero|few)[-_]?shot|system[-_]?instruct|example[-_]?store|dotprompt|gemini[-_]md|optimize[-_]?agent)",
+    re.IGNORECASE,
+)
+
+EXCLUDED_URL_PATTERNS = re.compile(
+    r"(?:\?generate-content=true|\?api-version=v1|/partner-models/|/reference/rest/|/reference/rpc/|/reference/mcp/|"
+    r"/deprecations|/changelog|/release-notes|/terms|/billing|/pricing|/quotas|/rate-limits|"
+    r"create-token|count-tokens|/api-reference/|/models/open-models/use-gemma)",
+    re.IGNORECASE,
+)
+
+
+def normalize_url_key(url: str) -> str:
+    u = url.strip().split("#")[0].split("?")[0].rstrip("/")
+    u = re.sub(r"\.md(?:\.txt)?$", "", u)
+    u = u.replace("https://ai.google.dev/gemini-api/docs/", "https://aistudio.google.com/docs/")
+    u = u.replace("https://cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/", "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/")
+    return u.lower()
+
+
+def slugify_id(prefix: str, url_path: str) -> str:
+    slug = re.sub(r"\.(?:ipynb|md|txt|html)$", "", url_path.strip("/").split("/")[-1])
+    slug = re.sub(r"[^a-z0-9]+", "-", slug.lower()).strip("-")
+    return f"{prefix}-{slug}"[:68]
+
+
+def fetch_page_title(url: str) -> str:
+    try:
+        resp = http_fetch(url, timeout=12, retries=2)
+        if resp["status_code"] == 200:
+            text = resp["body"].decode("utf-8", errors="replace")
+            m = re.search(r"<title>([^<]+)</title>", text, flags=re.IGNORECASE)
+            if m:
+                t = html.unescape(m.group(1)).split("|")[0].split(" - ")[0].strip()
+                if t and "404" not in t and "not found" not in t.lower():
+                    return t
+    except Exception:
+        pass
+    return ""
+
+
+def discover_new_resources(existing_items: list[dict], portal_items: list[dict]) -> list[dict]:
+    """Scan official Google documentation indexes & GitHub repos for newly published prompt optimization docs."""
+    known_keys: set[str] = set()
+    known_ids: set[str] = set()
+    for it in existing_items + portal_items:
+        known_keys.add(normalize_url_key(it["web_url"]))
+        if it.get("raw_url"):
+            known_keys.add(normalize_url_key(it["raw_url"]))
+        known_ids.add(it["id"])
+
+    candidates: list[dict] = []
+
+    def _propose(prefix: str, web_url: str, raw_url: str | None, ext: str, hint_title: str = "") -> None:
+        if EXCLUDED_URL_PATTERNS.search(web_url):
+            return
+        key = normalize_url_key(web_url)
+        if key in known_keys:
+            return
+        item_id = slugify_id(prefix, urllib.parse.urlparse(web_url).path)
+        if item_id in known_ids:
+            item_id = f"{item_id}-{abs(hash(key)) % 1000}"
+
+        # Verify reachability (HTTP 200) before accepting
+        title_en = hint_title.strip()
+        if not title_en:
+            title_en = fetch_page_title(web_url)
+            if not title_en:
+                return
+        else:
+            try:
+                probe = http_fetch(raw_url or web_url, timeout=12, retries=2)
+                if probe["status_code"] != 200:
+                    return
+            except Exception:
+                return
+
+        known_keys.add(key)
+        known_ids.add(item_id)
+        candidates.append(
+            {
+                "id": item_id,
+                "cat": "09-auto-discovered",
+                "title_zh": f"[自动发现] {title_en}",
+                "title_en": title_en,
+                "web_url": web_url,
+                "raw_url": raw_url,
+                "ext": ext,
+                "discovered_at": date.today().isoformat(),
+            }
+        )
+
+    print("Scanning official Google indexes for newly published prompt optimization resources...")
+
+    # Source 1: Google AI Studio official `llms.txt` index
+    try:
+        txt = http_fetch("https://aistudio.google.com/llms.txt", timeout=15)["body"].decode("utf-8", errors="replace")
+        for m in re.finditer(r"^- \[([^\]]+)\]\((https://aistudio\.google\.com/docs/[^)\s]+)\)", txt, flags=re.MULTILINE):
+            title, md_url = m.group(1).strip(), m.group(2).strip()
+            if PROMPT_KEYWORDS_STRICT.search(md_url) or PROMPT_KEYWORDS_STRICT.search(title):
+                web_u = re.sub(r"\.md$", "", md_url)
+                _propose("auto-aistudio", web_u, md_url if md_url.endswith(".md") else f"{web_u}.md", "md", title)
     except Exception as e:
-        result["web_err"] = str(e)
+        print(f"  [Discovery warn] AI Studio llms.txt: {e}")
 
-    return result
+    # Source 2: Google Cloud Gemini Enterprise Agent Platform `/models/prompts/` & `/optimize/`
+    for seed_url in (
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-optimizer",
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/optimize-agent",
+        "https://docs.cloud.google.com/gemini/docs/discover/write-prompts",
+    ):
+        try:
+            html_str = http_fetch(seed_url, timeout=15)["body"].decode("utf-8", errors="replace")
+            for m in re.finditer(r'href="(/(?:gemini-enterprise-agent-platform|gemini/docs)/[^"#?]+)"', html_str):
+                path = m.group(1).rstrip("/")
+                if "/models/prompts/" in path or "/optimize/example-store/" in path or PROMPT_KEYWORDS_STRICT.search(path):
+                    web_u = f"https://docs.cloud.google.com{path}"
+                    _propose("auto-cloud", web_u, f"{web_u}.md.txt", "md")
+        except Exception as e:
+            print(f"  [Discovery warn] Cloud seed {seed_url}: {e}")
 
-def main():
-    print(f"Archiving {len(RESOURCES)} downloadable official resources...")
-    results = []
-    with ThreadPoolExecutor(max_workers=10) as ex:
-        fut_map = {ex.submit(download_one, item): item for item in RESOURCES}
+    # Source 3: ADK (`adk.dev/sitemap.xml`)
+    try:
+        sm = http_fetch("https://adk.dev/sitemap.xml", timeout=15)["body"].decode("utf-8", errors="replace")
+        for m in re.finditer(r"<loc>(https://adk\.dev/[^<]+)</loc>", sm):
+            u = m.group(1).strip()
+            if "/optimize/" in u or PROMPT_KEYWORDS_STRICT.search(u):
+                rel = urllib.parse.urlparse(u).path.strip("/")
+                raw_u = f"https://raw.githubusercontent.com/google/adk-docs/main/docs/{rel}/index.md"
+                _propose("auto-adk", u, raw_u, "md")
+    except Exception as e:
+        print(f"  [Discovery warn] ADK sitemap: {e}")
+
+    # Source 4: Antigravity (`antigravity.google`) & Gemini CLI (`geminicli.com`)
+    for prefix, seed, domain in (
+        ("auto-antigravity", "https://antigravity.google/docs/learn/prompting/", "https://antigravity.google"),
+        ("auto-geminicli", "https://geminicli.com/docs/cli/gemini-md/", "https://geminicli.com"),
+    ):
+        try:
+            html_str = http_fetch(seed, timeout=15)["body"].decode("utf-8", errors="replace")
+            for m in re.finditer(r'href="(/docs/[^"#?]+)"', html_str):
+                path = m.group(1)
+                if PROMPT_KEYWORDS_STRICT.search(path):
+                    web_u = f"{domain}{path}"
+                    raw_u = None
+                    if "geminicli.com" in domain:
+                        sub = path.replace("/docs/", "").strip("/")
+                        raw_u = f"https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/{sub}.md"
+                    _propose(prefix, web_u, raw_u, "md")
+        except Exception as e:
+            print(f"  [Discovery warn] {domain}: {e}")
+
+    # Source 5: Official GitHub Prompting & Prompt Optimizer Notebook Directories
+    gh_dirs = [
+        (
+            "auto-nb-optimizer",
+            "https://api.github.com/repos/GoogleCloudPlatform/generative-ai/contents/gemini/prompts/prompt_optimizer",
+        ),
+        (
+            "auto-nb-gcp-prompts",
+            "https://api.github.com/repos/GoogleCloudPlatform/generative-ai/contents/gemini/prompts",
+        ),
+        (
+            "auto-nb-cookbook",
+            "https://api.github.com/repos/google-gemini/cookbook/contents/examples/prompting",
+        ),
+    ]
+    for prefix, api_url in gh_dirs:
+        try:
+            entries = json.loads(http_fetch(api_url, timeout=15)["body"].decode("utf-8"))
+            if isinstance(entries, list):
+                for entry in entries:
+                    if entry.get("type") == "file" and str(entry.get("name", "")).endswith(".ipynb"):
+                        html_u = entry["html_url"]
+                        dl_u = entry["download_url"]
+                        nb_title = entry["name"].replace(".ipynb", "").replace("_", " ")
+                        _propose(prefix, html_u, dl_u, "ipynb", nb_title)
+        except Exception as e:
+            print(f"  [Discovery warn] GitHub {api_url}: {e}")
+
+    return candidates
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Sync & auto-discover official Gemini prompt optimization docs.")
+    ap.add_argument("--discover", action="store_true", help="Scan official sitemaps/indexes/repos for newly published prompt docs")
+    ap.add_argument("--force", action="store_true", help="Bypass HTTP ETag/Last-Modified cache headers and re-fetch all sources")
+    ap.add_argument("--dry-run", action="store_true", help="Preview discovery without writing changes to disk")
+    ap.add_argument("--workers", type=int, default=10, help="Concurrent worker threads (default: 10)")
+    args = ap.parse_args()
+
+    if not SOURCES_PATH.exists():
+        print(f"ERROR: Missing {SOURCES_PATH}", file=sys.stderr)
+        return 1
+
+    sources_data = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
+    curated = sources_data.get("curated_resources", [])
+    discovered = sources_data.get("discovered_resources", [])
+    portal_only = sources_data.get("portal_only_links", [])
+
+    prev_catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8")) if CATALOG_PATH.exists() else {}
+    prev_map = {r["id"]: r for r in prev_catalog.get("resources", [])}
+
+    newly_found: list[dict] = []
+    if args.discover:
+        newly_found = discover_new_resources(curated + discovered, portal_only)
+        if newly_found:
+            print(f"\n[DISCOVERY] Found {len(newly_found)} brand-new official resource(s):")
+            for nf in newly_found:
+                print(f"  + {nf['id']}: {nf['title_en']} -> {nf['web_url']}")
+            if not args.dry_run:
+                discovered.extend(newly_found)
+                sources_data["discovered_resources"] = discovered
+                SOURCES_PATH.write_text(json.dumps(sources_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        else:
+            print("[DISCOVERY] 0 new unindexed pages found — catalog is 100% up to date.")
+
+    if args.dry_run:
+        return 0
+
+    all_resources = curated + discovered
+    today = date.today().isoformat()
+    print(f"\nSyncing {len(all_resources)} downloadable official resources (force={args.force}, workers={args.workers})...")
+
+    results: list[dict] = []
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        fut_map = {
+            pool.submit(sync_one, item, prev_map.get(item["id"]), force=args.force, today=today): item
+            for item in all_resources
+        }
         for fut in as_completed(fut_map):
             r = fut.result()
             results.append(r)
-            print(f"[{r['status'].upper()}] {r['id']} ({r['source_mode']}, {r['bytes']} bytes)")
+            print(f"[{r['status'].upper():4s} | {r['sync_action']:20s}] {r['id']} ({r['bytes']} bytes)")
 
-    # Sort results in original RESOURCES order
-    order_map = {item["id"]: idx for idx, item in enumerate(RESOURCES)}
+    order_map = {item["id"]: idx for idx, item in enumerate(all_resources)}
     results.sort(key=lambda x: order_map[x["id"]])
 
-    data_dir = ROOT / "data"
-    data_dir.mkdir(parents=True, exist_ok=True)
-    catalog = {
-        "generated_at": "2026-11-25",
-        "total_mirrored_files": sum(1 for r in results if r["status"] == "ok"),
-        "total_portal_links": len(PORTAL_ONLY),
-        "total_entries": len(results) + len(PORTAL_ONLY),
-        "resources": results,
-        "portal_only_links": PORTAL_ONLY,
+    stats = {
+        "created": sum(1 for r in results if r["sync_action"] == "created"),
+        "updated": sum(1 for r in results if r["sync_action"] == "updated"),
+        "not_modified_304": sum(1 for r in results if r["sync_action"] == "not_modified_304"),
+        "unchanged_hash": sum(1 for r in results if r["sync_action"] == "unchanged_hash"),
+        "kept_cached_on_error": sum(1 for r in results if r["sync_action"] == "kept_cached_on_error"),
+        "failed": sum(1 for r in results if r["status"] != "ok"),
     }
-    (data_dir / "catalog.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2), encoding="utf-8")
-    ok_cnt = sum(1 for r in results if r["status"] == "ok")
-    fail_cnt = len(results) - ok_cnt
-    print(f"\nSUMMARY: {ok_cnt} OK, {fail_cnt} FAILED out of {len(RESOURCES)}")
-    if fail_cnt:
-        for r in results:
-            if r["status"] != "ok":
-                print("FAILED ITEM:", r)
+
+    # Preserve catalog `last_content_updated_at` if no content changed so scheduled CI runs produce 0 noisy git diffs!
+    any_content_change = bool(newly_found) or stats["created"] > 0 or stats["updated"] > 0
+    last_updated = today if any_content_change else prev_catalog.get("last_content_updated_at", prev_catalog.get("generated_at", today))
+
+    # Strip transient sync_action before saving deterministic catalog.json
+    clean_records = []
+    for r in results:
+        rec = {k: v for k, v in r.items() if k not in ("sync_action", "raw_err", "web_err")}
+        clean_records.append(rec)
+
+    catalog = {
+        "last_content_updated_at": last_updated,
+        "total_mirrored_files": sum(1 for r in clean_records if r["status"] == "ok"),
+        "total_portal_links": len(portal_only),
+        "total_entries": len(clean_records) + len(portal_only),
+        "resources": clean_records,
+        "portal_only_links": portal_only,
+    }
+    CATALOG_PATH.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    # Automatically re-render README.md and data/catalog.csv
+    from render_readme import render_all
+    render_all(ROOT)
+
+    print(
+        f"\nSYNC SUMMARY: total={len(results)} | created={stats['created']} | updated={stats['updated']} | "
+        f"304_not_modified={stats['not_modified_304']} | unchanged_hash={stats['unchanged_hash']} | "
+        f"cached_fallback={stats['kept_cached_on_error']} | failed={stats['failed']}"
+    )
+    return 1 if stats["failed"] == len(results) else 0
+
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

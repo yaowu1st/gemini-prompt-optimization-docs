@@ -3,7 +3,7 @@ title_zh: "ADK 上下文自动压缩优化 (Context Compaction)"
 title_en: "ADK Context Compaction"
 official_url: "https://adk.dev/context/compaction/"
 raw_source_url: "https://raw.githubusercontent.com/google/adk-docs/main/docs/context/compaction.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

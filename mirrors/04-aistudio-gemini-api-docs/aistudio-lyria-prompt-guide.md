@@ -3,7 +3,7 @@ title_zh: "Lyria 3.5 音乐生成提示词指南"
 title_en: "Lyria prompt guide"
 official_url: "https://aistudio.google.com/docs/lyria-prompt-guide"
 raw_source_url: "https://aistudio.google.com/docs/lyria-prompt-guide.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

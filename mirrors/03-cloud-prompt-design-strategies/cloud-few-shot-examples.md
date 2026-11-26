@@ -3,7 +3,7 @@ title_zh: "引入少样本示例 (Few-shot)"
 title_en: "Include few-shot examples"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/few-shot-examples"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/few-shot-examples.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

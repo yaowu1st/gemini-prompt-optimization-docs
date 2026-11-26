@@ -3,7 +3,7 @@ title_zh: "上下文缓存优化 (Context caching)"
 title_en: "Context caching"
 official_url: "https://aistudio.google.com/docs/caching"
 raw_source_url: "https://aistudio.google.com/docs/caching.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

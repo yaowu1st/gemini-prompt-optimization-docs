@@ -2,7 +2,7 @@
 title_zh: "Antigravity SDK Personas 角色系统提示词设计"
 title_en: "Personas - Antigravity SDK"
 official_url: "https://antigravity.google/docs/sdk/personas/"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "html_extracted_snapshot"
 ---
 
@@ -10,24 +10,24 @@ source_type: "html_extracted_snapshot"
 
 Personas - Antigravity SDKsdkAntigravity SDKAntigravity SDKPersonas - Antigravity SDK Antigravity SDK Antigravity SDKAntigravity SDK
 
-Markdown
-Copy MarkdownView Markdown
+View Markdown
 
-# Personas and system instructionsSection titled “Personas and system instructions”
+# Personas and system instructions
 
-The SDK allows you to customize your agent’s identity, behavioral constraints,
-and instructions using templated or custom system instructions.
+Section titled “Personas and system instructions”
 
-## Templated system instructionsSection titled “Templated system instructions”
+The SDK allows you to customize your agent’s identity, behavioral constraints, and instructions using templated or custom system instructions.
 
-Templated system instructions are recommended for most applications. This
-approach preserves default SDK scaffolding and environment context while
-overriding the persona identity and appending custom structured sections.
+## Templated system instructions
 
-For example, you can template system instructions to define an agent that
-focuses on reviewing a pull request for code quality:
+Section titled “Templated system instructions”
 
-```from google.antigravity import Agent, LocalAgentConfig, types
+Templated system instructions are recommended for most applications. This approach preserves default SDK scaffolding and environment context while overriding the persona identity and appending custom structured sections.
+
+For example, you can template system instructions to define an agent that focuses on reviewing a pull request for code quality:
+
+```
+from google.antigravity import Agent, LocalAgentConfig, types
 
 identity = "You are an expert Code Quality Reviewer."
 review_criteria = types.SystemInstructionSection(
@@ -44,18 +44,19 @@ config = LocalAgentConfig(system_instructions=templated_si)
 
 async with Agent(config) as agent:
     response = await agent.chat("Review the latest pull request.")
-    print(await response.text())```
+    print(await response.text())
+```
 
-## Custom system instructionsSection titled “Custom system instructions”
+## Custom system instructions
 
-For complete control, custom system instructions bypass all default SDK
-scaffolding and environment context, allowing you to pass raw system prompts
-directly.
+Section titled “Custom system instructions”
 
-For example, you can customize the system instructions to set an identity of a
-“Custom Code Reviewer”:
+For complete control, custom system instructions bypass all default SDK scaffolding and environment context, allowing you to pass raw system prompts directly.
 
-```from google.antigravity import Agent, LocalAgentConfig, types
+For example, you can customize the system instructions to set an identity of a “Custom Code Reviewer”:
+
+```
+from google.antigravity import Agent, LocalAgentConfig, types
 
 custom_si = types.CustomSystemInstructions(
     text="<identity>Custom Code Reviewer</identity>"
@@ -65,10 +66,12 @@ config = LocalAgentConfig(system_instructions=custom_si)
 
 async with Agent(config) as agent:
     response = await agent.chat("Audit this file.")
-    print(await response.text())```
+    print(await response.text())
+```
 
-## Sample codeSection titled “Sample code”
+## Sample code
+
+Section titled “Sample code”
 
 For full working code examples, check out the GitHub repository:
-
-- `persona_config.py`
+- [`persona_config.py`](https://github.com/google-antigravity/antigravity-sdk-python/blob/main/examples/getting_started/persona_config.py)

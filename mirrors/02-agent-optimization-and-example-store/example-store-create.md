@@ -3,7 +3,7 @@ title_zh: "创建 Example Store 实例"
 title_en: "Create an Example Store"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/create-examplestore"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/create-examplestore.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

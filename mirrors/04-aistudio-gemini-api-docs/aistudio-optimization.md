@@ -3,7 +3,7 @@ title_zh: "API 推理成本与延迟优化总览"
 title_en: "Optimization overview"
 official_url: "https://aistudio.google.com/docs/optimization"
 raw_source_url: "https://aistudio.google.com/docs/optimization.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

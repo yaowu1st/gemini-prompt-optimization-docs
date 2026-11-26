@@ -3,7 +3,7 @@ title_zh: "Gemini API 提示词工程与设计策略总指南"
 title_en: "Prompt design strategies"
 official_url: "https://aistudio.google.com/docs/prompting-strategies"
 raw_source_url: "https://aistudio.google.com/docs/prompting-strategies.md"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

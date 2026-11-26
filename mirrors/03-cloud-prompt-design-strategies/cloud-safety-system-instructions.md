@@ -3,7 +3,7 @@ title_zh: "安全边界系统指令设计"
 title_en: "Safety system instructions"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/safety-system-instructions"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/safety-system-instructions.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

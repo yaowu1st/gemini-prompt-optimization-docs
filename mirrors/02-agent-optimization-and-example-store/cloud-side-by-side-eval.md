@@ -3,7 +3,7 @@ title_zh: "双盲并排对比评估 (Side-by-side eval)"
 title_en: "Side-by-side evaluation"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/side-by-side-eval"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/side-by-side-eval.md.txt"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "official_markdown"
 ---
 

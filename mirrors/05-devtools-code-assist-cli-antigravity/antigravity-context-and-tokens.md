@@ -2,146 +2,117 @@
 title_zh: "Antigravity 上下文窗口与 Token 优化指南"
 title_en: "Context windows and tokens - Google Antigravity"
 official_url: "https://antigravity.google/docs/learn/context-and-tokens/"
-archived_at: "2026-11-25"
+archived_at: "2026-11-26"
 source_type: "html_extracted_snapshot"
 ---
 
 > 原文官方链接：https://antigravity.google/docs/learn/context-and-tokens/
 
-Context windows and tokensallAllLearnContext windows and tokens  LearnAllAntigravity AppAntigravity CLIAntigravity IDEIDE ExtensionsAntigravity SDK
+Context windows and tokensallAllLearnContext windows and tokens LearnAllAntigravity AppAntigravity CLIAntigravity IDEIDE ExtensionsAntigravity SDK
 
-Markdown
-Copy MarkdownView Markdown
+View Markdown
 
-# Context windows and tokensSection titled “Context windows and tokens”
+# Context windows and tokens
 
-Every language model reads and writes text in chunks called tokens. Each
-model has a maximum context window it can hold at once. Even with a large
-window, clean context makes replies faster, more accurate, and lighter on quota.
+Section titled “Context windows and tokens”
 
-## What is a token?Section titled “What is a token?”
+Every language model reads and writes text in chunks called **tokens**. Each model has a maximum **context window** it can hold at once. Even with a large window, clean context makes replies faster, more accurate, and lighter on quota.
+
+## What is a token?
+
+Section titled “What is a token?”
 
 Models split text and code into subword units before processing them:
-
 - In English prose, 1 token is roughly 4 characters or three-quarters of a word.
+- In source code, indentation, brackets, and punctuation often count as separate tokens. A 100-line TypeScript file usually uses 400 to 800 tokens.
+- Every turn shares one context window across system instructions, built-in tools, MCP tool schemas, and active rules. Conversation history, file contents, command outputs, and model reasoning tokens share that same window.
 
-- In source code, indentation, brackets, and punctuation often count as separate
-tokens. A 100-line TypeScript file usually uses 400 to 800 tokens.
+Antigravity reduces background overhead automatically. Connected [MCP](https://antigravity.google/docs/mcp) tools are **lazy-loaded** by default so full parameter schemas stay on disk until needed. Always-on [rules](https://antigravity.google/docs/rules) share a **20,000-token budget**, automatically demoting the largest files to on-demand pointers if exceeded.
 
-- Every turn shares one context window across system instructions, built-in
-tools, MCP tool schemas, and active rules. Conversation history, file
-contents, command outputs, and model reasoning tokens share that same window.
+For exact token-counting behavior on Gemini models, see [Understand and count tokens](https://ai.google.dev/gemini-api/docs/tokens).
 
-Antigravity reduces background overhead automatically. Connected MCP
-tools are lazy-loaded by default so full parameter schemas stay on disk
-until needed. Always-on rules share a 20,000-token budget,
-automatically demoting the largest files to on-demand pointers if exceeded.
+## Why stuffing the context backfires
 
-For exact token-counting behavior on Gemini models, see
-Understand and count tokens.
-
-## Why stuffing the context backfiresSection titled “Why stuffing the context backfires”
+Section titled “Why stuffing the context backfires”
 
 Dumping dozens of unrelated files into a single prompt rarely improves quality:
+- **Diluted attention**: Irrelevant logs, old stack traces, and unrelated files compete with the lines that matter for your edit.
+- **Higher latency and quota use**: Larger prompts take longer to process on every turn and consume more model quota.
+- **Stale assumptions**: Long threads accumulate outdated file snapshots and abandoned ideas that can confuse later turns.
 
-- Diluted attention: Irrelevant logs, old stack traces, and unrelated files
-compete with the lines that matter for your edit.
+## Active working set vs. on-demand search
 
-- Higher latency and quota use: Larger prompts take longer to process on
-every turn and consume more model quota.
+Section titled “Active working set vs. on-demand search”
 
-- Stale assumptions: Long threads accumulate outdated file snapshots and
-abandoned ideas that can confuse later turns.
+Treat context like RAM, not a hard drive. Keep a small active working set and let the agent fetch reference code only when needed.
 
-## Active working set vs. on-demand searchSection titled “Active working set vs. on-demand search”
+| Context layer | What belongs here | How to manage it |
+| --- | --- | --- |
+| **Active working set** | Target files, failing test output, and specs for the current task. | Reference files with [@-mentions](https://antigravity.google/docs/at-mentions) or paste only the failing error lines. |
+| **Reference codebase** | Neighboring packages, utilities, and documentation. | Let the agent search and read files on demand instead of pasting whole folders. |
+| **Durable rules** | Repo conventions and repeatable workflows. | Store in [Rules](https://antigravity.google/docs/rules) and [Skills](https://antigravity.google/docs/skills) rather than long chat intros. |
 
-Treat context like RAM, not a hard drive. Keep a small active working set and
-let the agent fetch reference code only when needed.
+[@-mentions](https://antigravity.google/docs/at-mentions) pass the file or folder **path**, not its raw contents, so the agent reads only what it needs. In the Antigravity App, use **Quote** to send exact selected lines (Cmd + L on macOS; Ctrl + L on Windows and Linux).
 
-CardsTable
+## Keep long sessions sharp in Antigravity
 
-Context layerWhat belongs hereHow to manage it
-Active working setTarget files, failing test output, and specs for the current task.Reference files with @-mentions or paste only the failing error lines.
-Reference codebaseNeighboring packages, utilities, and documentation.Let the agent search and read files on demand instead of pasting whole folders.
-Durable rulesRepo conventions and repeatable workflows.Store in Rules and Skills rather than long chat intros.
+Section titled “Keep long sessions sharp in Antigravity”
 
-@-mentions pass the file or folder path, not its raw
-contents, so the agent reads only what it needs. In the Antigravity App, use
-Quote to send exact selected lines (Cmd + L on macOS;
-Ctrl + L on Windows and Linux).
-
-## Keep long sessions sharp in AntigravitySection titled “Keep long sessions sharp in Antigravity”
-
-Antigravity compacts older turns automatically as a thread nears the context
-limit. You can also manage context directly on both surfaces:
+Antigravity compacts older turns automatically as a thread nears the context limit. You can also manage context directly on both surfaces:
 
 - Antigravity App
 - Antigravity CLI
 
-### Antigravity AppSection titled “Antigravity App”
+### Antigravity App
 
-- Mention and quote: Type `@` to reference files, folders, rules, or past
-conversations. Select text in a response, diff, or artifact and click
-Quote (Cmd + L or Ctrl + L).
+Section titled “Antigravity App”
+- **Mention and quote**: Type `@` to reference files, folders, rules, or past conversations. Select text in a response, diff, or artifact and click **Quote** (Cmd + L or Ctrl + L).
+- **Compact on demand**: Run [`/compact`](https://antigravity.google/docs/commands/compact) (`v2.21.0+`) to checkpoint earlier turns. Pass `/compact <focus>` to summarize and continue in one turn.
+- **Ask side questions**: Run [`/btw`](https://antigravity.google/docs/commands/btw) (`v2.32.0+` with tools) to open a read-only **Side Question** tab. Its lookups stay out of your main thread.
+- **Revert or fork**: Click **Revert** on an earlier prompt to drop a dead end. Click **Fork** to test another approach in a new thread.
 
-- Compact on demand: Run `/compact` (`v2.21.0+`)
-to checkpoint earlier turns. Pass `/compact <focus>` to summarize and continue
-in one turn.
+### Antigravity CLI
 
-- Ask side questions: Run `/btw` (`v2.32.0+` with
-tools) to open a read-only Side Question tab. Its lookups stay out of your
-main thread.
+Section titled “Antigravity CLI”
+- **Inspect token usage**: Run [`/context`](https://antigravity.google/docs/cli/commands/context) to open the visual **Context Usage** grid. Check how tokens split across messages, tool calls, rules, skills, MCP tools, and checkpoints.
+- **Mention paths**: Type `@` to fuzzy-search workspace files and directories without pasting their contents.
+- **Compact on demand**: Run [`/compact`](https://antigravity.google/docs/commands/compact) (`v1.2.15+`) or `/compact <focus>` to shrink context and view the token savings summary.
+- **Ask side questions**: Run [`/btw`](https://antigravity.google/docs/commands/btw) (`v1.5.0+`) for a read-only lookup above the prompt box that never enters main history.
+- **Rewind, fork, or clear**: Run `/rewind` (`/undo`) to roll back a wrong turn. Run `/fork` to branch an experiment, or `/clear` (`/new`) between unrelated tasks.
 
-- Revert or fork: Click Revert on an earlier prompt to drop a dead end.
-Click Fork to test another approach in a new thread.
+### Choose the right context tool
 
-### Antigravity CLISection titled “Antigravity CLI”
+Section titled “Choose the right context tool”
 
-- Inspect token usage: Run `/context` to open
-the visual Context Usage grid. Check how tokens split across messages,
-tool calls, rules, skills, MCP tools, and checkpoints.
-
-- Mention paths: Type `@` to fuzzy-search workspace files and directories
-without pasting their contents.
-
-- Compact on demand: Run `/compact` (`v1.2.15+`)
-or `/compact <focus>` to shrink context and view the token savings summary.
-
-- Ask side questions: Run `/btw` (`v1.5.0+`) for a
-read-only lookup above the prompt box that never enters main history.
-
-- Rewind, fork, or clear: Run `/rewind` (`/undo`) to roll back a wrong turn.
-Run `/fork` to branch an experiment, or `/clear` (`/new`) between unrelated
-tasks.
-
-### Choose the right context toolSection titled “Choose the right context tool”
-
-CardsTable
-
-Symptom or goalAntigravity toolWhat happens to context
-Long thread after exploration or a milestone`/compact <focus>`Summarizes earlier turns into a checkpoint and continues with your focus.
-Quick tangential question while the agent works`/btw <question>`Answers in a read-only fork without adding to main history.
-Unexpectedly high token usage (CLI)`/context`Breaks down token share across messages, tools, rules, and MCP servers.
-Dead-end debugging tangent`/rewind` (CLI) or Revert (App)Drops failed turns so stale assumptions do not linger.
-Switching to an unrelated task`/clear` (CLI) or New Conversation (App)Starts a clean thread with empty history.
-Multi-module task across separate filesSubagents or `/swarm`Gives each worker a fresh context focused only on its own files.
+| Symptom or goal | Antigravity tool | What happens to context |
+| --- | --- | --- |
+| Long thread after exploration or a milestone | [`/compact <focus>`](https://antigravity.google/docs/commands/compact) | Summarizes earlier turns into a checkpoint and continues with your focus. |
+| Quick tangential question while the agent works | [`/btw <question>`](https://antigravity.google/docs/commands/btw) | Answers in a read-only fork without adding to main history. |
+| Unexpectedly high token usage (CLI) | [`/context`](https://antigravity.google/docs/cli/commands/context) | Breaks down token share across messages, tools, rules, and MCP servers. |
+| Dead-end debugging tangent | `/rewind` (CLI) or **Revert** (App) | Drops failed turns so stale assumptions do not linger. |
+| Switching to an unrelated task | `/clear` (CLI) or **New Conversation** (App) | Starts a clean thread with empty history. |
+| Multi-module task across separate files | Subagents or [`/swarm`](https://antigravity.google/docs/swarm) | Gives each worker a fresh context focused only on its own files. |
 
 Run compact-and-continue right after finishing codebase exploration:
 
-```/compact Keep the key architecture decisions, target file paths, and failing test names, and now implement the next step.```
+```
+/compact Keep the key architecture decisions, target file paths, and failing test names, and now implement the next step.
+```
 
-Trim noisy logs and unused MCP servers
+## Next steps
 
-Run targeted tests (one test file or `--bail`) so passing logs do not flood your
-context. Disable unused MCP servers in Customizations > Installed (App)
-or `/mcp` (CLI). Reserve `"eager": true` for tools you call on nearly every
-turn.
+Section titled “Next steps”
 
-## Next stepsSection titled “Next steps”
+[
 
 Next in LearnHow AI agents work
-Understand the agent loop, tool calling, MCP, and multi-agent coordination.
+
+Understand the agent loop, tool calling, MCP, and multi-agent coordination.](https://antigravity.google/docs/learn/how-agents-work/)[
+
 CommandCompact (/compact)
-Summarize conversation history to reclaim context space during long sessions.
+
+Summarize conversation history to reclaim context space during long sessions.](https://antigravity.google/docs/commands/compact/)[
+
 AntigravityMentions and quoting
-Reference specific files, folders, and quoted passages directly inside your prompt.
+
+Reference specific files, folders, and quoted passages directly inside your prompt.](https://antigravity.google/docs/at-mentions/)
