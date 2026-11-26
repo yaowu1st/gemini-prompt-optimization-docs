@@ -2,7 +2,7 @@
 title_zh: "Gemini App 自定义 Gems 与内置指令重写工具帮助"
 title_en: "Use Gems in Gemini Apps (Instruction Rewrite)"
 official_url: "https://support.google.com/gemini/answer/15146780?hl=en"
-archived_at: "2026-11-26"
+archived_at: "2026-11-27"
 source_type: "html_extracted_snapshot"
 ---
 
@@ -14,7 +14,7 @@ You can create and save Gems to customize responses in Gemini Apps to your speci
 
 ---
 
-| ! | Gems will soon transition to skills Starting in November 2026, Gems will go away on personal Google accounts and automatically transition to skills. [Learn more about the Gems transition](https://support.google.com/gemini/answer/18560919). |
+| ! | Gems will soon transition to skills<br>Starting in November 2026, Gems will go away on personal Google accounts and automatically transition to skills. [Learn more about the Gems transition](https://support.google.com/gemini/answer/18560919). |
 | --- | --- |
 
 ---
@@ -27,7 +27,7 @@ To use this feature, you must be signed in to Gemini Apps. [Learn how to sign in
 
 **Important:** When you create or chat with a Gem, remember that you agreed to Google's [Terms of Service](https://policies.google.com/terms), including the [Prohibited Use Policy](https://policies.google.com/terms/generative-ai/use-policy). Be sure not to violate others' rights. Use your discretion before you rely on, publish, or use content that Gemini Apps generate. Users with a work or school account may be subject to different terms. [Learn more about how to use Gemini Apps with your work or school Google Account](https://support.google.com/gemini/answer/14620100?sjid=11338487797924397540-AP).
 
-| ! | **Learn how to get started with Gems** Use the Gems guide to get ideas for how to use Gems, learn how to get a quick start with premade Gems, and find suggestions for writing great Gem instructions. [Get started](https://support.google.com/gemini?p=gems_guide_hc) |
+| ! | **Learn how to get started with Gems**<br>Use the Gems guide to get ideas for how to use Gems, learn how to get a quick start with premade Gems, and find suggestions for writing great Gem instructions.<br>[Get started](https://support.google.com/gemini?p=gems_guide_hc) |
 | --- | --- |
 
 ## Create, use & manage Gems

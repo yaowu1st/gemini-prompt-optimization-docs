@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Dual-channel (`web_url` + `raw_url`) concurrent link health, HTTP-200 soft-404 / meta-refresh /
-auth-wall inspector, permanent redirect (`301`/`308`) self-healer, and orphan mirror verifier.
+auth-wall inspector, retired-model & upcoming-deprecation detector, permanent redirect (`301`/`308`)
+self-healer (guarded against retirement redirects), and orphan mirror verifier.
 """
 
 from __future__ import annotations
@@ -22,9 +23,11 @@ from mirror_lib.atomic_io import atomic_write_json
 from mirror_lib.discovery import normalize_url_key
 from mirror_lib.http_client import HttpClient, HttpFetchError
 from mirror_lib.markdown_parser import detect_html_corruption, detect_url_corruption
+from mirror_lib.model_lifecycle import ModelLifecycleRegistry
 from render_readme import render_all
 from sync_mirrors import (
     _decode_html_bytes,
+    _extract_local_lifecycle_signals,
     _nontrivial_url_identity,
     _rewrite_mirror_frontmatter_for_healed_item,
     find_orphan_mirrors,
@@ -66,7 +69,6 @@ def _probe_url(client: HttpClient, url: str, *, channel: str = "web") -> dict[st
 
             ctype = resp.content_type.lower()
             if method == "HEAD":
-                # If a binary URL unexpectedly returned text/html (or omitted Content-Type), inspect via GET!
                 if "html" in ctype or not ctype:
                     continue
             else:
@@ -157,13 +159,19 @@ def verify_entry(client: HttpClient, item: dict[str, Any], *, check_raw: bool = 
 def _apply_redirect_fixes(
     root: Path,
     results: list[dict[str, Any]],
+    *,
+    skip_ids: set[str] | None = None,
 ) -> list[dict[str, str]]:
-    """Atomically heal permanent `301`/`308` drifted URLs across `sources.json`, `catalog.json`, mirrors, and `README.md`."""
+    """
+    Atomically heal permanent `301`/`308` drifted URLs across `sources.json`, `catalog.json`,
+    mirrors, and `README.md`, strictly skipping any entry flagged as a retirement redirect!
+    """
     sources_path = root / "data" / "sources.json"
     catalog_path = root / "data" / "catalog.json"
     if not sources_path.exists():
         return []
 
+    blocked = skip_ids or set()
     sources_data = json.loads(sources_path.read_text(encoding="utf-8"))
     catalog_data = json.loads(catalog_path.read_text(encoding="utf-8")) if catalog_path.exists() else None
     cat_res_map = (
@@ -191,7 +199,7 @@ def _apply_redirect_fixes(
 
     healed: list[dict[str, str]] = []
     for r in results:
-        if not r["ok"]:
+        if not r["ok"] or r["id"] in blocked:
             continue
         iid = r["id"]
         src_item = src_by_id.get(iid)
@@ -231,23 +239,71 @@ def run_link_verification(
     report_path: Path | None = None,
     workers: int = 12,
     client: HttpClient | None = None,
+    lifecycle_registry: ModelLifecycleRegistry | None = None,
+    fetch_live_lifecycle: bool = True,
 ) -> tuple[int, dict[str, Any]]:
-    """Run concurrent dual-channel link verification with optional `301`/`308` redirect self-healing."""
+    """Run concurrent dual-channel link verification, lifecycle audit, and guarded redirect self-healing."""
     catalog_path = root / "data" / "catalog.json"
     sources_path = root / "data" / "sources.json"
     catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
     items = catalog.get("resources", []) + catalog.get("portal_only_links", [])
+    item_by_id = {it["id"]: it for it in items}
+    norm_by_id = {it["id"]: normalize_url_key(it["web_url"]) for it in items if it.get("web_url")}
     print(f"Verifying {len(items)} official entries (dual_channel_raw={check_raw}, workers={workers})...")
 
     owns_client = client is None
     http_client = client if client is not None else HttpClient(max_per_host=4)
     try:
+        registry = lifecycle_registry or ModelLifecycleRegistry.from_official_feeds(
+            http_client, fetch_live=fetch_live_lifecycle
+        )
         with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
             results = list(pool.map(lambda it: verify_entry(http_client, it, check_raw=check_raw), items))
         telemetry = http_client.get_telemetry_summary()
     finally:
         if owns_client:
             http_client.close()
+
+    # Evaluate lifecycle state BEFORE redirect healing so retired redirects are never overwritten as valid URLs!
+    retired_entries: list[dict[str, Any]] = []
+    deprecated_upcoming_entries: list[dict[str, Any]] = []
+    retired_ids: set[str] = set()
+
+    for r in results:
+        iid = r["id"]
+        it = item_by_id[iid]
+        h1_loc, md_loc = _extract_local_lifecycle_signals(root, it)
+        other_norms = {u for k, u in norm_by_id.items() if k != iid and u}
+        ev = registry.evaluate_resource(
+            it,
+            h1_title=h1_loc,
+            md_body_text=md_loc,
+            had_permanent_redirect=bool(r["web"].get("permanent_redirect")),
+            redirect_final_url=r["web"].get("final_url"),
+            other_known_norm_urls=other_norms,
+            normalize_url_fn=normalize_url_key,
+        )
+        if ev.decision == "prune_retired":
+            retired_ids.add(iid)
+            retired_entries.append(
+                {
+                    "id": iid,
+                    "url": it["web_url"],
+                    "subject_models": ev.subject_models,
+                    "evidence": ev.evidence_code,
+                    "reason": ev.reason,
+                }
+            )
+        elif ev.decision == "deprecated_upcoming":
+            deprecated_upcoming_entries.append(
+                {
+                    "id": iid,
+                    "url": it["web_url"],
+                    "subject_models": ev.subject_models,
+                    "shutdown_date": ev.shutdown_date,
+                    "replacement": ev.replacement,
+                }
+            )
 
     ok_count = sum(1 for r in results if r["ok"])
     broken = [r for r in results if not r["ok"]]
@@ -258,7 +314,7 @@ def run_link_verification(
         or (r["raw"] is not None and not r["raw"]["ok"] and not r["raw"]["is_transient"])
     ]
     transient_broken = [r for r in broken if r not in permanent_broken]
-    redirect_drifts = [r for r in results if r["web"].get("permanent_redirect")]
+    redirect_drifts = [r for r in results if r["web"].get("permanent_redirect") and r["id"] not in retired_ids]
 
     for r in results:
         w = r["web"]
@@ -267,12 +323,13 @@ def run_link_verification(
         if raw is not None:
             raw_tag = f" | raw:{raw['code']}" if raw["ok"] else f" | raw:ERR({raw['code']})"
         drift_tag = f" [301-> {w['final_url']}]" if w.get("permanent_redirect") else ""
+        ret_tag = " [RETIRED-MODEL]" if r["id"] in retired_ids else ""
         status_label = f"OK {w['code']}" if r["ok"] else f"WARN {w['code']}"
-        print(f"[{status_label:8s}] {r['id']} -> {w['url']}{raw_tag}{drift_tag}")
+        print(f"[{status_label:8s}] {r['id']} -> {w['url']}{raw_tag}{drift_tag}{ret_tag}")
 
     healed_redirects: list[dict[str, str]] = []
     if fix_redirects and redirect_drifts:
-        healed_redirects = _apply_redirect_fixes(root, results)
+        healed_redirects = _apply_redirect_fixes(root, results, skip_ids=retired_ids)
 
     orphans: list[str] = []
     if sources_path.exists():
@@ -286,6 +343,8 @@ def run_link_verification(
         "broken_total": len(broken),
         "permanent_broken": permanent_broken,
         "transient_broken": transient_broken,
+        "retired_entries": retired_entries,
+        "deprecated_upcoming_entries": deprecated_upcoming_entries,
         "redirect_drifts": [
             {"id": r["id"], "from": r["web"]["url"], "to": r["web"]["final_url"]} for r in redirect_drifts
         ],
@@ -299,16 +358,25 @@ def run_link_verification(
     print(
         f"\nLink Verification Summary: {ok_count}/{len(results)} OK | "
         f"permanent_errors={len(permanent_broken)} | transient_errors={len(transient_broken)} | "
+        f"retired_models={len(retired_entries)} | upcoming_deprecations={len(deprecated_upcoming_entries)} | "
         f"301_drifts={len(redirect_drifts)} | healed={len(healed_redirects)} | orphans={len(orphans)}"
     )
+    if retired_entries:
+        print("  [🗑️ Retired Model Entries Detected (run `sync_mirrors.py --prune-retired` to remove)]:")
+        for re_it in retired_entries:
+            print(f"      - {re_it['id']} ({re_it['evidence']}): {re_it['reason']}")
+    if deprecated_upcoming_entries:
+        print("  [⏳ Upcoming Model Deprecation Warnings]:")
+        for up_it in deprecated_upcoming_entries:
+            print(f"      - {up_it['id']}: {up_it['subject_models']} -> shutdown={up_it['shutdown_date']}")
     return (0 if not permanent_broken else 1), summary_payload
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Verify official Gemini prompt optimization URLs (web + raw channels).")
+    ap = argparse.ArgumentParser(description="Verify official Gemini prompt optimization URLs & model lifecycle status.")
     ap.add_argument("--report", type=Path, default=None, help="Optional path to write JSON health report")
     ap.add_argument("--web-only", action="store_true", help="Skip checking raw_url endpoints")
-    ap.add_argument("--fix-redirects", action="store_true", help="Atomically update 301/308 drifted URLs in sources.json and catalog.json")
+    ap.add_argument("--fix-redirects", action="store_true", help="Atomically update non-retired 301/308 drifted URLs in sources.json and catalog.json")
     ap.add_argument("--workers", type=int, default=12, help="Concurrent worker threads (default: 12)")
     args = ap.parse_args(argv)
 

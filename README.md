@@ -1,12 +1,12 @@
 # Gemini 官方提示词设计与自动优化全量文档库（全景导航 + 自动追更镜像）
 
-> **仓库定位**：一站式收录并**每日自动巡检追更** Google 全生态（**Google Cloud / Vertex AI**、**Google AI Studio / Gemini API**、**Agent Development Kit (ADK)**、**Google Antigravity**、**Gemini Code Assist / CLI**、**Firebase / Genkit**、**Chrome / Android 端侧 Gemini Nano**、**Google Workspace & Gemini Apps**）中**所有与提示词设计（Prompt Design）、提示词工程（Prompt Engineering）及自动化提示词优化（Automated Prompt Optimization）相关的官方网页链接与原版离线镜像**。
+> **仓库定位**：一站式收录并**每日自动巡检追更** Google 全生态（**Google Cloud / Vertex AI**、**Google AI Studio / Gemini API**、**Agent Development Kit (ADK)**、**Google Antigravity**、**Gemini Code Assist / CLI**、**Firebase / Genkit**、**Chrome / Android 端侧 Gemini Nano**、**Google Workspace & Gemini Apps**）中**所有在服（Active）的提示词设计（Prompt Design）、提示词工程（Prompt Engineering）及自动化提示词优化（Automated Prompt Optimization）官方网页链接与原版离线镜像**，并自动拦截与净除全网已下线停服（Retired / Shut down）的旧模型专属文档。
 
 ## 📊 收录统计与自动化状态
 
-- **收录官方网页/资源总数**：**193 项**（含 **146 份**官方原生 Markdown 源码与 **37 份**官方 `.ipynb` 实战 Notebook 原件）
-- **本地离线归档文件数**：**190 份**（位于 [`mirrors/`](./mirrors/) 目录，支持 HTTP Keep-Alive 连接复用、原生 `.md.txt`/`.md` 自动探测、`ETag`/`Last-Modified` 条件请求、正文 `SHA-256` 零噪声去重与防缩水污染保护）
-- **云端定时自动追更**：通过 GitHub Actions（[`.github/workflows/daily-sync.yml`](./.github/workflows/daily-sync.yml)）于**北京时间每天凌晨 04:00** 先运行全套离线单元测试门禁，再自动扫描 15 个官方索引/站点地图/GitHub 树，发现新文档后原子归档并输出可视化 `$GITHUB_STEP_SUMMARY` 巡检报表
+- **收录在服官方网页/资源总数**：**198 项**（含 **150 份**官方原生 Markdown 源码与 **38 份**官方 `.ipynb` 实战 Notebook 原件）
+- **本地离线归档文件数**：**195 份**（位于 [`mirrors/`](./mirrors/) 目录，支持 HTTP Keep-Alive 连接复用、原生 `.md.txt`/`.md` 自动探测、`ETag`/`Last-Modified` 条件请求、正文 `SHA-256` 零噪声去重、已下线模型全生命周期净除与防灾难熔断保护）
+- **云端定时自动追更与退役净除**：通过 GitHub Actions（[`.github/workflows/daily-sync.yml`](./.github/workflows/daily-sync.yml)）于**北京时间每天凌晨 04:00** 先运行离线单测门禁，再同步拉取官方模型生命周期表、扫描 15 个官方源归档新文档、清理已正式停服模型专属条目并输出 `$GITHUB_STEP_SUMMARY` 巡检报表
 - **配置与机器可读索引**：数据源定义 [`data/sources.json`](./data/sources.json) ｜ 完整元数据 [`data/catalog.json`](./data/catalog.json) ｜ Excel 书签表 [`data/catalog.csv`](./data/catalog.csv)
 
 ---
@@ -115,7 +115,7 @@
 
 ### 四、Gemini Developer API / Google AI Studio 官方提示词与推理优化文档
 
-涵盖核心提示词工程策略、Thinking 思考控制、百万长上下文排布、长解码续航、Structured Outputs、上下文缓存及全模态（图像/视频/世界模型/音乐/语音/Live/LearnLM）提示词指南。
+涵盖核心提示词工程策略、Thinking 思考控制、百万长上下文排布、长解码续航、Structured Outputs、上下文缓存及全模态（图像/视频/世界模型/音乐/语音/Live）提示词指南。
 
 | # | 中文名称 | 英文标题 | 官方网页链接 | 本地离线镜像 |
 | :-: | :--- | :--- | :--- | :--- |
@@ -130,20 +130,18 @@
 | 9 | **上下文缓存优化 (Context caching)** | Context caching | [官方网页](https://aistudio.google.com/docs/caching) | [`aistudio-caching.md`](./mirrors/04-aistudio-gemini-api-docs/aistudio-caching.md) |
 | 10 | **多模态媒体文件提示词技巧** | Prompting with media files | [官方网页](https://aistudio.google.com/docs/files#prompt-guide) | [`aistudio-files-prompt-guide.md`](./mirrors/04-aistudio-gemini-api-docs/aistudio-files-prompt-guide.md) |
 | 11 | **Nano Banana 图像生成提示词指南** | Image generation prompt guide | [官方网页](https://aistudio.google.com/docs/image-generation#prompt-guide) | [`aistudio-image-generation.md`](./mirrors/04-aistudio-gemini-api-docs/aistudio-image-generation.md) |
-| 12 | **Veo 视频生成提示词指南** | Veo video generation prompt guide | [官方网页](https://aistudio.google.com/docs/veo#prompt-guide) | [`aistudio-veo.md`](./mirrors/04-aistudio-gemini-api-docs/aistudio-veo.md) |
-| 13 | **Gemini Omni Flash 对话式视频编辑提示词指南** | Gemini Omni Flash prompt guide | [官方网页](https://aistudio.google.com/docs/omni#prompt-guide) | [`aistudio-omni-flash.md`](./mirrors/04-aistudio-gemini-api-docs/aistudio-omni-flash.md) |
-| 14 | **Genie 4 交互世界提示词与控制指南** | Genie 4 prompt and controls guide | [官方网页](https://aistudio.google.com/docs/genie-prompting) | [`aistudio-genie-prompting.md`](./mirrors/04-aistudio-gemini-api-docs/aistudio-genie-prompting.md) |
-| 15 | **Lyria 3.5 音乐生成提示词指南** | Lyria prompt guide | [官方网页](https://aistudio.google.com/docs/lyria-prompt-guide) | [`aistudio-lyria-prompt-guide.md`](./mirrors/04-aistudio-gemini-api-docs/aistudio-lyria-prompt-guide.md) |
-| 16 | **TTS 自然语言音色设计提示词指南** | Text-to-speech Voice design | [官方网页](https://aistudio.google.com/docs/voice-design) | [`aistudio-voice-design.md`](./mirrors/04-aistudio-gemini-api-docs/aistudio-voice-design.md) |
-| 17 | **TTS 自然语言音色混音指令指南** | Text-to-speech Voice remixing | [官方网页](https://aistudio.google.com/docs/voice-remixing) | [`aistudio-voice-remixing.md`](./mirrors/04-aistudio-gemini-api-docs/aistudio-voice-remixing.md) |
-| 18 | **Gemini Live API 实时交互最佳实践** | Live API best practices | [官方网页](https://aistudio.google.com/docs/live-api/best-practices) | [`aistudio-live-best-practices.md`](./mirrors/04-aistudio-gemini-api-docs/aistudio-live-best-practices.md) |
-| 19 | **LearnLM 教育教学法系统指令模板指南** | LearnLM pedagogical system instructions | [官方网页](https://aistudio.google.com/docs/learnlm) | [`aistudio-learnlm.md`](./mirrors/04-aistudio-gemini-api-docs/aistudio-learnlm.md) |
-| 20 | **缓解安全与幻觉风险的提示词调整指南** | Safety and factuality guidance | [官方网页](https://aistudio.google.com/docs/safety-guidance) | [`aistudio-safety-guidance.md`](./mirrors/04-aistudio-gemini-api-docs/aistudio-safety-guidance.md) |
-| 21 | **为编程 Agent 配置官方 Gemini 上下文与 Skills** | Coding agent setup | [官方网页](https://aistudio.google.com/docs/coding-agents) | [`aistudio-coding-agents.md`](./mirrors/04-aistudio-gemini-api-docs/aistudio-coding-agents.md) |
-| 22 | **Gemini 4 Carbon 新特性与思考层级指南** | Gemini 4 Carbon - what's new | [官方网页](https://aistudio.google.com/docs/whats-new-gemini-4-carbon) | [`aistudio-whats-new-gemini-4-carbon.md`](./mirrors/04-aistudio-gemini-api-docs/aistudio-whats-new-gemini-4-carbon.md) |
-| 23 | **AI Studio 官方机器可读文档总索引 (llms.txt)** | AI Studio llms.txt index | [官方网页](https://aistudio.google.com/llms.txt) | [`aistudio-llms-index.txt`](./mirrors/04-aistudio-gemini-api-docs/aistudio-llms-index.txt) |
-| 24 | **Google AI Studio 官方提示词示例画廊 (交互式 Web 应用)** | Google AI Studio Prompt Gallery | [官方入口](https://aistudio.google.com/gallery) | *(在线交互入口/超大语料)* |
-| 25 | **AI Studio 全站文档单文件完整语料库 (llms-full.txt, 供大模型上下文缓存使用)** | Full documentation corpus (llms-full.txt) | [官方入口](https://aistudio.google.com/llms-full.txt) | *(在线交互入口/超大语料)* |
+| 12 | **Gemini Omni Flash 对话式视频编辑提示词指南** | Gemini Omni Flash prompt guide | [官方网页](https://aistudio.google.com/docs/omni#prompt-guide) | [`aistudio-omni-flash.md`](./mirrors/04-aistudio-gemini-api-docs/aistudio-omni-flash.md) |
+| 13 | **Genie 4 交互世界提示词与控制指南** | Genie 4 prompt and controls guide | [官方网页](https://aistudio.google.com/docs/genie-prompting) | [`aistudio-genie-prompting.md`](./mirrors/04-aistudio-gemini-api-docs/aistudio-genie-prompting.md) |
+| 14 | **Lyria 3.5 音乐生成提示词指南** | Lyria prompt guide | [官方网页](https://aistudio.google.com/docs/lyria-prompt-guide) | [`aistudio-lyria-prompt-guide.md`](./mirrors/04-aistudio-gemini-api-docs/aistudio-lyria-prompt-guide.md) |
+| 15 | **TTS 自然语言音色设计提示词指南** | Text-to-speech Voice design | [官方网页](https://aistudio.google.com/docs/voice-design) | [`aistudio-voice-design.md`](./mirrors/04-aistudio-gemini-api-docs/aistudio-voice-design.md) |
+| 16 | **TTS 自然语言音色混音指令指南** | Text-to-speech Voice remixing | [官方网页](https://aistudio.google.com/docs/voice-remixing) | [`aistudio-voice-remixing.md`](./mirrors/04-aistudio-gemini-api-docs/aistudio-voice-remixing.md) |
+| 17 | **Gemini Live API 实时交互最佳实践** | Live API best practices | [官方网页](https://aistudio.google.com/docs/live-api/best-practices) | [`aistudio-live-best-practices.md`](./mirrors/04-aistudio-gemini-api-docs/aistudio-live-best-practices.md) |
+| 18 | **缓解安全与幻觉风险的提示词调整指南** | Safety and factuality guidance | [官方网页](https://aistudio.google.com/docs/safety-guidance) | [`aistudio-safety-guidance.md`](./mirrors/04-aistudio-gemini-api-docs/aistudio-safety-guidance.md) |
+| 19 | **为编程 Agent 配置官方 Gemini 上下文与 Skills** | Coding agent setup | [官方网页](https://aistudio.google.com/docs/coding-agents) | [`aistudio-coding-agents.md`](./mirrors/04-aistudio-gemini-api-docs/aistudio-coding-agents.md) |
+| 20 | **Gemini 4 Carbon 新特性与思考层级指南** | Gemini 4 Carbon - what's new | [官方网页](https://aistudio.google.com/docs/whats-new-gemini-4-carbon) | [`aistudio-whats-new-gemini-4-carbon.md`](./mirrors/04-aistudio-gemini-api-docs/aistudio-whats-new-gemini-4-carbon.md) |
+| 21 | **AI Studio 官方机器可读文档总索引 (llms.txt)** | AI Studio llms.txt index | [官方网页](https://aistudio.google.com/llms.txt) | [`aistudio-llms-index.txt`](./mirrors/04-aistudio-gemini-api-docs/aistudio-llms-index.txt) |
+| 22 | **Google AI Studio 官方提示词示例画廊 (交互式 Web 应用)** | Google AI Studio Prompt Gallery | [官方入口](https://aistudio.google.com/gallery) | *(在线交互入口/超大语料)* |
+| 23 | **AI Studio 全站文档单文件完整语料库 (llms-full.txt, 供大模型上下文缓存使用)** | Full documentation corpus (llms-full.txt) | [官方入口](https://aistudio.google.com/llms-full.txt) | *(在线交互入口/超大语料)* |
 
 ### 五、开发者工具链：Antigravity、Gemini CLI、Code Assist、Playbooks 与云数据库 SQL
 
@@ -252,7 +250,7 @@
 
 ### 十、定时爬虫自动发现的最新官方提示词文档（Auto-Discovered）
 
-由每日凌晨 04:00（北京时间）运行的自动巡检爬虫从 Google 各大官方文档站索引、导航树与 GitHub 官方仓库中新捕获并自动归档的网页与 Notebook。
+由每日凌晨 04:00（北京时间）运行的自动巡检爬虫从 Google 各大官方文档站索引、导航树与 GitHub 官方仓库中新捕获并自动归档的网页与 Notebook（已退役模型自动拦截净除）。
 
 | # | 中文名称 | 英文标题 | 官方网页链接 | 本地离线镜像 |
 | :-: | :--- | :--- | :--- | :--- |
@@ -287,6 +285,13 @@
 | 29 | **[自动发现] text summarization** | text summarization | [官方网页](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/prompts/examples/text_summarization.ipynb) | [`auto-nb-gcp-text-summarization.ipynb`](./mirrors/09-auto-discovered/auto-nb-gcp-text-summarization.ipynb) |
 | 30 | **[自动发现] intro thought signatures** | intro thought signatures | [官方网页](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/thinking/intro_thought_signatures.ipynb) | [`auto-nb-gcp-intro-thought-signatures.ipynb`](./mirrors/09-auto-discovered/auto-nb-gcp-intro-thought-signatures.ipynb) |
 | 31 | **[自动发现] intro thought signatures rest** | intro thought signatures rest | [官方网页](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/thinking/intro_thought_signatures_rest.ipynb) | [`auto-nb-gcp-intro-thought-signatures-rest.ipynb`](./mirrors/09-auto-discovered/auto-nb-gcp-intro-thought-signatures-rest.ipynb) |
+| 32 | **[自动发现] Latest Gemini models — Gemini 3.5 Flash - what's new** | Latest Gemini models — Gemini 3.5 Flash - what's new | [官方网页](https://aistudio.google.com/docs/whats-new-gemini-3.5) | [`auto-aistudio-whats-new-gemini-3-5.md`](./mirrors/09-auto-discovered/auto-aistudio-whats-new-gemini-3-5.md) |
+| 33 | **[自动发现] Latest Gemini models — Gemini 3.6 & 3.5 Flash-Lite - what's new** | Latest Gemini models — Gemini 3.6 & 3.5 Flash-Lite - what's new | [官方网页](https://aistudio.google.com/docs/whats-new-gemini-3.6) | [`auto-aistudio-whats-new-gemini-3-6.md`](./mirrors/09-auto-discovered/auto-aistudio-whats-new-gemini-3-6.md) |
+| 34 | **[自动发现] Latest Gemini models — Gemini 3.7 Flash - what's new** | Latest Gemini models — Gemini 3.7 Flash - what's new | [官方网页](https://aistudio.google.com/docs/whats-new-gemini-3.7) | [`auto-aistudio-whats-new-gemini-3-7.md`](./mirrors/09-auto-discovered/auto-aistudio-whats-new-gemini-3-7.md) |
+| 35 | **[自动发现] Latest Gemini models — Gemini 3.8 Flash - what's new** | Latest Gemini models — Gemini 3.8 Flash - what's new | [官方网页](https://aistudio.google.com/docs/whats-new-gemini-3.8) | [`auto-aistudio-whats-new-gemini-3-8.md`](./mirrors/09-auto-discovered/auto-aistudio-whats-new-gemini-3-8.md) |
+| 36 | **[自动发现] Developer's guide to Gemini 3.5 Flash** | Developer's guide to Gemini 3.5 Flash | [官方网页](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-5-flash) | [`auto-cloud-gemini-3-5-flash.md`](./mirrors/09-auto-discovered/auto-cloud-gemini-3-5-flash.md) |
+| 37 | **[自动发现] Developer's guide to Gemini 3.7 Flash** | Developer's guide to Gemini 3.7 Flash | [官方网页](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-7-flash) | [`auto-cloud-gemini-3-7-flash.md`](./mirrors/09-auto-discovered/auto-cloud-gemini-3-7-flash.md) |
+| 38 | **[自动发现] gemini 4 thinking and orchestration** | gemini 4 thinking and orchestration | [官方网页](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/thinking/gemini_4_thinking_and_orchestration.ipynb) | [`auto-nb-gcp-gemini-4-thinking-and-orchestration.ipynb`](./mirrors/09-auto-discovered/auto-nb-gcp-gemini-4-thinking-and-orchestration.ipynb) |
 
 ---
 
@@ -295,13 +300,13 @@
 ```text
 gemini-prompt-optimization-docs/
 ├── .github/workflows/
-│   └── daily-sync.yml                          # GitHub Actions 每日 04:00 (UTC+8) 单测门禁 + 自动发现同步 + Step Summary 报表
-├── README.md                                   # 全景分类导航手册（由 render_readme.py 确定性生成）
+│   └── daily-sync.yml                          # GitHub Actions 每日 04:00 (UTC+8) 单测门禁 + 自动发现同步 + 退役清理
+├── README.md                                   # 全景分类导航手册（由 render_readme.py 动态无硬编码确定性生成）
 ├── data/
 │   ├── sources.json                            # 核心数据源配置（人工精选列表 + 自动发现列表）
-│   ├── catalog.json                            # 193 项官方资源的完整结构化元数据与 SHA-256/ETag 缓存索引
+│   ├── catalog.json                            # 198 项官方资源的完整结构化元数据与 SHA-256/ETag 缓存索引
 │   └── catalog.csv                             # UTF-8-BOM 编码表格索引（可直接用 Excel 打开筛选）
-├── mirrors/                                    # 190 份官方原版文档与实战 Notebook 离线镜像
+├── mirrors/                                    # 195 份官方原版文档与实战 Notebook 离线镜像
 │   ├── 01-cloud-prompt-optimizer/              # Cloud / Vertex AI 自动提示词优化器与 Python SDK 参考
 │   ├── 02-agent-optimization-and-example-store/# ADK GEPA 指令优化、上下文压缩、CX Agent Studio 与 Example Store
 │   ├── 03-cloud-prompt-design-strategies/      # Cloud 企业级提示词设计策略、Model Armor 防注入与 Gemini 4 / 3.8 规范
@@ -310,12 +315,12 @@ gemini-prompt-optimization-docs/
 │   ├── 06-firebase-genkit-and-on-device-nano/  # Firebase 服务端模板全套、Genkit Dotprompt 与端侧 Gemini Nano
 │   ├── 07-workspace-consumer-and-guides/       # Workspace P.T.C.F. 指南、Gems 重写器与 Google Skills 课程
 │   ├── 08-notebooks/                           # 官方 Jupyter Notebook (.ipynb) 实战源码
-│   └── 09-auto-discovered/                     # 定时爬虫新发现的官方提示词文档归档区
+│   └── 09-auto-discovered/                     # 定时爬虫新发现的在服官方提示词文档归档区
 ├── scripts/
-│   ├── mirror_lib/                             # 生产级核心库（Keep-Alive 连接池、DOM 状态机解析器、防污染护栏、原子 I/O）
-│   ├── sync_mirrors.py                         # 增量同步与自动发现 CLI（支持 --discover / --only / --category / --check）
+│   ├── mirror_lib/                             # 核心库（Keep-Alive 连接池、模型生命周期引擎、DOM 解析器、防污染护栏、原子 I/O）
+│   ├── sync_mirrors.py                         # 增量同步、自动发现与下线模型净除 CLI（支持 --discover / --prune-retired / --check）
 │   ├── render_readme.py                        # 确定性 README/CSV 渲染器与 GitHub Step Summary 报表生成器
-│   └── verify_links.py                         # 双通道（web_url + raw_url）并发存活与 301/308 迁移巡检器
+│   └── verify_links.py                         # 双通道（web_url + raw_url）并发存活、下线预警与 301/308 迁移巡检器
 └── tests/                                      # 零网络依赖自动化单元测试套件（unittest）
 ```
 
@@ -325,20 +330,23 @@ gemini-prompt-optimization-docs/
 # 1. 运行全量离线单元测试套件（零警告严格模式）
 python -W error -m unittest discover -s tests -v
 
-# 2. 自动扫描 15 个官方源发现新链接 + 增量更新有变动的镜像 + 自动重绘 README/CSV
+# 2. 自动扫描 15 个官方源发现新链接 + 增量更新镜像 + 自动清理已下线停服模型专属文档
 python scripts/sync_mirrors.py --discover
 
-# 3. 仅预览自动发现结果（不修改任何本地文件）
+# 3. 仅预览自动发现、拟清理下线模型与即将到期弃用预警（不修改任何本地文件）
 python scripts/sync_mirrors.py --discover --dry-run
 
-# 4. 单点调试指定 ID/关键词或指定分类目录（自动无损合并回 catalog.json）
+# 4. 独立执行下线模型清理检查（或使用 --no-prune-retired 临时跳过 / --force-prune 突破熔断阈值）
+python scripts/sync_mirrors.py --prune-retired
+
+# 5. 单点调试指定 ID/关键词或指定分类目录（自动无损合并回 catalog.json）
 python scripts/sync_mirrors.py --only prompt-optimizer --force
 python scripts/sync_mirrors.py --category 08-notebooks
 
-# 5. 离线一致性自检（校验本地文件存在性、SHA-256 哈希、Notebook JSON 结构及孤儿文件）
+# 6. 离线一致性自检（校验本地文件存在性、SHA-256/body_sha256、Schema 唯一性、README 同步与孤儿文件）
 python scripts/sync_mirrors.py --check
 
-# 6. 双通道（web_url + raw_url）并发巡检官方链接存活与 301/308 永久重定向漂移
+# 7. 双通道（web_url + raw_url）并发巡检官方链接存活、退役状态与 301/308 永久重定向漂移
 python scripts/verify_links.py
 ```
 

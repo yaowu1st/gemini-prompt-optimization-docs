@@ -586,15 +586,6 @@
       "ext": "md"
     },
     {
-      "id": "aistudio-veo",
-      "cat": "04-aistudio-gemini-api-docs",
-      "title_zh": "Veo 视频生成提示词指南",
-      "title_en": "Veo video generation prompt guide",
-      "web_url": "https://aistudio.google.com/docs/veo#prompt-guide",
-      "raw_url": "https://aistudio.google.com/docs/veo.md",
-      "ext": "md"
-    },
-    {
       "id": "aistudio-omni-flash",
       "cat": "04-aistudio-gemini-api-docs",
       "title_zh": "Gemini Omni Flash 对话式视频编辑提示词指南",
@@ -646,15 +637,6 @@
       "title_en": "Live API best practices",
       "web_url": "https://aistudio.google.com/docs/live-api/best-practices",
       "raw_url": "https://aistudio.google.com/docs/live-api/best-practices.md",
-      "ext": "md"
-    },
-    {
-      "id": "aistudio-learnlm",
-      "cat": "04-aistudio-gemini-api-docs",
-      "title_zh": "LearnLM 教育教学法系统指令模板指南",
-      "title_en": "LearnLM pedagogical system instructions",
-      "web_url": "https://aistudio.google.com/docs/learnlm",
-      "raw_url": "https://aistudio.google.com/docs/learnlm.md",
       "ext": "md"
     },
     {
@@ -1796,6 +1778,83 @@
       "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/thinking/intro_thought_signatures_rest.ipynb",
       "ext": "ipynb",
       "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-aistudio-whats-new-gemini-3-5",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "04-aistudio-gemini-api-docs",
+      "title_zh": "[自动发现] Latest Gemini models — Gemini 3.5 Flash - what's new",
+      "title_en": "Latest Gemini models — Gemini 3.5 Flash - what's new",
+      "web_url": "https://aistudio.google.com/docs/whats-new-gemini-3.5",
+      "raw_url": "https://aistudio.google.com/docs/whats-new-gemini-3.5.md",
+      "ext": "md",
+      "discovered_at": "2026-11-27"
+    },
+    {
+      "id": "auto-aistudio-whats-new-gemini-3-6",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "04-aistudio-gemini-api-docs",
+      "title_zh": "[自动发现] Latest Gemini models — Gemini 3.6 & 3.5 Flash-Lite - what's new",
+      "title_en": "Latest Gemini models — Gemini 3.6 & 3.5 Flash-Lite - what's new",
+      "web_url": "https://aistudio.google.com/docs/whats-new-gemini-3.6",
+      "raw_url": "https://aistudio.google.com/docs/whats-new-gemini-3.6.md",
+      "ext": "md",
+      "discovered_at": "2026-11-27"
+    },
+    {
+      "id": "auto-aistudio-whats-new-gemini-3-7",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "04-aistudio-gemini-api-docs",
+      "title_zh": "[自动发现] Latest Gemini models — Gemini 3.7 Flash - what's new",
+      "title_en": "Latest Gemini models — Gemini 3.7 Flash - what's new",
+      "web_url": "https://aistudio.google.com/docs/whats-new-gemini-3.7",
+      "raw_url": "https://aistudio.google.com/docs/whats-new-gemini-3.7.md",
+      "ext": "md",
+      "discovered_at": "2026-11-27"
+    },
+    {
+      "id": "auto-aistudio-whats-new-gemini-3-8",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "04-aistudio-gemini-api-docs",
+      "title_zh": "[自动发现] Latest Gemini models — Gemini 3.8 Flash - what's new",
+      "title_en": "Latest Gemini models — Gemini 3.8 Flash - what's new",
+      "web_url": "https://aistudio.google.com/docs/whats-new-gemini-3.8",
+      "raw_url": "https://aistudio.google.com/docs/whats-new-gemini-3.8.md",
+      "ext": "md",
+      "discovered_at": "2026-11-27"
+    },
+    {
+      "id": "auto-cloud-gemini-3-5-flash",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "03-cloud-prompt-design-strategies",
+      "title_zh": "[自动发现] Developer's guide to Gemini 3.5 Flash",
+      "title_en": "Developer's guide to Gemini 3.5 Flash",
+      "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-5-flash",
+      "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-5-flash.md.txt",
+      "ext": "md",
+      "discovered_at": "2026-11-27"
+    },
+    {
+      "id": "auto-cloud-gemini-3-7-flash",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "03-cloud-prompt-design-strategies",
+      "title_zh": "[自动发现] Developer's guide to Gemini 3.7 Flash",
+      "title_en": "Developer's guide to Gemini 3.7 Flash",
+      "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-7-flash",
+      "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-7-flash.md.txt",
+      "ext": "md",
+      "discovered_at": "2026-11-27"
+    },
+    {
+      "id": "auto-nb-gcp-gemini-4-thinking-and-orchestration",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "08-notebooks/vertex-prompt-optimizer",
+      "title_zh": "[自动发现] gemini 4 thinking and orchestration",
+      "title_en": "gemini 4 thinking and orchestration",
+      "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/thinking/gemini_4_thinking_and_orchestration.ipynb",
+      "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/thinking/gemini_4_thinking_and_orchestration.ipynb",
+      "ext": "ipynb",
+      "discovered_at": "2026-11-27"
     }
   ]
 }

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-Deterministic generator for `README.md`, `data/catalog.csv`, and GitHub Actions
-`$GITHUB_STEP_SUMMARY` reports (including per-domain HTTP/cache/circuit telemetry).
+Deterministic, generation-agnostic generator for `README.md`, `data/catalog.csv`, and
+GitHub Actions `$GITHUB_STEP_SUMMARY` reports (including retired-model pruning,
+upcoming deprecation alerts, circuit-breaker banners, and per-domain HTTP telemetry).
 """
 
 from __future__ import annotations
@@ -28,60 +29,128 @@ from mirror_lib.atomic_io import (
 
 ROOT = SCRIPT_DIR.parent
 
-CAT_META = [
-    (
+VALID_CATEGORY_KEYS: frozenset[str] = frozenset(
+    {
         "01-cloud-prompt-optimizer",
-        "一、自动提示词优化器与底层 SDK 参考（Vertex AI / Cloud Prompt Optimizer）",
-        "涵盖零样本实时重写、少样本修正、基于评估集的数据驱动迭代优化（APO）、AI 辅助编写、模板版本管理及底层 Python SDK API 参考。",
-    ),
-    (
         "02-agent-optimization-and-example-store",
-        "二、智能体提示词进化优化（ADK / GEPA）、上下文压缩与动态示例库（Example Store）",
-        "涵盖 Agent 系统指令自动进化算法（`adk optimize`、`SimplePromptOptimizer`、`GEPARootAgentPromptOptimizer`）、ADK 上下文自动压缩与渐进式加载、CX Agent Studio、动态 Few-Shot 检索注入及配套评估基准。",
-    ),
-    (
         "03-cloud-prompt-design-strategies",
-        "三、Google Cloud 企业级提示词设计与调优全套指南（含 Model Armor 与 Gemini 4 / 3.8 规范）",
-        "将提示词调优拆解为清晰指令、XML/Markdown 结构化分隔、上下文、Few-Shot、任务拆解、CoT 推理、思考模式、System Instructions、参数实验、多模态、提示注入防护及 Gemini 4 / 3.8 专属行为约定。",
-    ),
-    (
         "04-aistudio-gemini-api-docs",
-        "四、Gemini Developer API / Google AI Studio 官方提示词与推理优化文档",
-        "涵盖核心提示词工程策略、Thinking 思考控制、百万长上下文排布、长解码续航、Structured Outputs、上下文缓存及全模态（图像/视频/世界模型/音乐/语音/Live/LearnLM）提示词指南。",
-    ),
-    (
         "05-devtools-code-assist-cli-antigravity",
-        "五、开发者工具链：Antigravity、Gemini CLI、Code Assist、Playbooks 与云数据库 SQL",
-        "涵盖 Google Antigravity 全套 CLI/Rules/Skills/Personas 规范、Gemini CLI 底层系统提示覆写（`GEMINI_SYSTEM_MD`）与引导、Code Assist、Dialogflow Playbook 指令及 BigQuery/AlloyDB SQL 提示词。",
-    ),
-    (
         "06-firebase-genkit-and-on-device-nano",
-        "六、移动端 / Web 全栈（Firebase & Genkit）与端侧小模型（Gemini Nano / Gemma）",
-        "涵盖 Firebase 服务端提示词安全托管模板全集与 Remote Config 灰度调优、Genkit `Dotprompt`（提示词即代码）、Chrome 内置 AI Prompt API、ML Kit Gemini Nano 端侧提示词及 Gemma 控制标记规范。",
-    ),
-    (
         "07-workspace-consumer-and-guides",
-        "七、日常办公（Google Workspace）、消费级 Gems 指令重写、实训课与白皮书",
-        "涵盖著名的 P.T.C.F.（角色/任务/上下文/格式）法则、Gemini App 内置 Gems 指令重写器说明、Google Skills 官方实验课及 Google × Kaggle 68 页《Prompt Engineering》技术白皮书。",
-    ),
-    (
         "08-notebooks/vertex-prompt-optimizer",
-        "八、官方实战 Jupyter Notebooks（A）：Vertex AI Prompt Optimizer 与安全防护代码集",
-        "包含基础调优、自定义评估指标、超长提示词优化、多模态提示词优化、Function Calling 工具调用提示词优化、可视化 UI 面板及提示词注入防御实战 `.ipynb` 原件。",
-    ),
-    (
         "08-notebooks/gemini-cookbook-prompting",
-        "九、官方实战 Jupyter Notebooks（B）：Gemini API Cookbook 提示词技法全集",
-        "包含 CoT 思维链、Self-Ask 自我追问、前缀引导、防幻觉边界基准、角色扮演、Few-Shot / Zero-Shot 及分类/抽取/推理/代码生成/代码审查完整 `.ipynb` 原件。",
-    ),
-    (
         "09-auto-discovered",
-        "十、定时爬虫自动发现的最新官方提示词文档（Auto-Discovered）",
-        "由每日凌晨 04:00（北京时间）运行的自动巡检爬虫从 Google 各大官方文档站索引、导航树与 GitHub 官方仓库中新捕获并自动归档的网页与 Notebook。",
-    ),
-]
+    }
+)
 
-VALID_CATEGORY_KEYS: frozenset[str] = frozenset(k for k, _, _ in CAT_META)
+
+def _active_gemini_generations_label(resources: list[dict[str, Any]]) -> str:
+    """
+    Dynamically derive the active Gemini model generation tag (e.g., `Gemini 4 / 3.8`)
+    from currently surviving Chapter 3 Cloud model guides (falling back to all resources
+    if none exist in Chapter 3), eliminating hardcoded version text so `README.md`
+    automatically updates when legacy generations are retired or new ones launch.
+    """
+    ch3_resources = [r for r in resources if r.get("cat") == "03-cloud-prompt-design-strategies"]
+    scan_pool = ch3_resources if ch3_resources else resources
+
+    gens: set[tuple[int, int, str]] = set()
+    gen_re = re.compile(r"(?:guides/gemini-|whats-new-gemini-)(\d+)(?:[.-](\d+))?(?=-|$|\s|/|\.(?!\d))")
+    for r in scan_pool:
+        for field in (str(r.get("web_url", "")), str(r.get("id", ""))):
+            for m in gen_re.finditer(field.lower()):
+                major = int(m.group(1))
+                minor_str = m.group(2)
+                if minor_str is not None:
+                    minor = int(minor_str)
+                    label = f"{major}.{minor}"
+                else:
+                    minor = 0
+                    label = f"{major}"
+                gens.add((major, minor, label))
+
+    if not gens and scan_pool is ch3_resources:
+        for r in resources:
+            for field in (str(r.get("web_url", "")), str(r.get("id", ""))):
+                for m in gen_re.finditer(field.lower()):
+                    major = int(m.group(1))
+                    minor_str = m.group(2)
+                    if minor_str is not None:
+                        minor = int(minor_str)
+                        label = f"{major}.{minor}"
+                    else:
+                        minor = 0
+                        label = f"{major}"
+                    gens.add((major, minor, label))
+
+    if not gens:
+        return "现役旗舰模型"
+
+    ordered = [lbl for _, _, lbl in sorted(gens, key=lambda x: (x[0], x[1]), reverse=True)]
+    return "Gemini " + " / ".join(ordered)
+
+
+def _build_cat_meta(resources: list[dict[str, Any]]) -> list[tuple[str, str, str]]:
+    gen_label = _active_gemini_generations_label(resources)
+    has_learnlm = any("learnlm" in f"{r.get('id', '')} {r.get('web_url', '')}".lower() for r in resources)
+    modalities = (
+        "图像/视频/世界模型/音乐/语音/Live/LearnLM"
+        if has_learnlm
+        else "图像/视频/世界模型/音乐/语音/Live"
+    )
+    return [
+        (
+            "01-cloud-prompt-optimizer",
+            "一、自动提示词优化器与底层 SDK 参考（Vertex AI / Cloud Prompt Optimizer）",
+            "涵盖零样本实时重写、少样本修正、基于评估集的数据驱动迭代优化（APO）、AI 辅助编写、模板版本管理及底层 Python SDK API 参考。",
+        ),
+        (
+            "02-agent-optimization-and-example-store",
+            "二、智能体提示词进化优化（ADK / GEPA）、上下文压缩与动态示例库（Example Store）",
+            "涵盖 Agent 系统指令自动进化算法（`adk optimize`、`SimplePromptOptimizer`、`GEPARootAgentPromptOptimizer`）、ADK 上下文自动压缩与渐进式加载、CX Agent Studio、动态 Few-Shot 检索注入及配套评估基准。",
+        ),
+        (
+            "03-cloud-prompt-design-strategies",
+            f"三、Google Cloud 企业级提示词设计与调优全套指南（含 Model Armor 与 {gen_label} 规范）",
+            f"将提示词调优拆解为清晰指令、XML/Markdown 结构化分隔、上下文、Few-Shot、任务拆解、CoT 推理、思考模式、System Instructions、参数实验、多模态、提示注入防护及 {gen_label} 专属行为约定。",
+        ),
+        (
+            "04-aistudio-gemini-api-docs",
+            "四、Gemini Developer API / Google AI Studio 官方提示词与推理优化文档",
+            f"涵盖核心提示词工程策略、Thinking 思考控制、百万长上下文排布、长解码续航、Structured Outputs、上下文缓存及全模态（{modalities}）提示词指南。",
+        ),
+        (
+            "05-devtools-code-assist-cli-antigravity",
+            "五、开发者工具链：Antigravity、Gemini CLI、Code Assist、Playbooks 与云数据库 SQL",
+            "涵盖 Google Antigravity 全套 CLI/Rules/Skills/Personas 规范、Gemini CLI 底层系统提示覆写（`GEMINI_SYSTEM_MD`）与引导、Code Assist、Dialogflow Playbook 指令及 BigQuery/AlloyDB SQL 提示词。",
+        ),
+        (
+            "06-firebase-genkit-and-on-device-nano",
+            "六、移动端 / Web 全栈（Firebase & Genkit）与端侧小模型（Gemini Nano / Gemma）",
+            "涵盖 Firebase 服务端提示词安全托管模板全集与 Remote Config 灰度调优、Genkit `Dotprompt`（提示词即代码）、Chrome 内置 AI Prompt API、ML Kit Gemini Nano 端侧提示词及 Gemma 控制标记规范。",
+        ),
+        (
+            "07-workspace-consumer-and-guides",
+            "七、日常办公（Google Workspace）、消费级 Gems 指令重写、实训课与白皮书",
+            "涵盖著名的 P.T.C.F.（角色/任务/上下文/格式）法则、Gemini App 内置 Gems 指令重写器说明、Google Skills 官方实验课及 Google × Kaggle 68 页《Prompt Engineering》技术白皮书。",
+        ),
+        (
+            "08-notebooks/vertex-prompt-optimizer",
+            "八、官方实战 Jupyter Notebooks（A）：Vertex AI Prompt Optimizer 与安全防护代码集",
+            "包含基础调优、自定义评估指标、超长提示词优化、多模态提示词优化、Function Calling 工具调用提示词优化、可视化 UI 面板及提示词注入防御实战 `.ipynb` 原件。",
+        ),
+        (
+            "08-notebooks/gemini-cookbook-prompting",
+            "九、官方实战 Jupyter Notebooks（B）：Gemini API Cookbook 提示词技法全集",
+            "包含 CoT 思维链、Self-Ask 自我追问、前缀引导、防幻觉边界基准、角色扮演、Few-Shot / Zero-Shot 及分类/抽取/推理/代码生成/代码审查完整 `.ipynb` 原件。",
+        ),
+        (
+            "09-auto-discovered",
+            "十、定时爬虫自动发现的最新官方提示词文档（Auto-Discovered）",
+            "由每日凌晨 04:00（北京时间）运行的自动巡检爬虫从 Google 各大官方文档站索引、导航树与 GitHub 官方仓库中新捕获并自动归档的网页与 Notebook（已退役模型自动拦截净除）。",
+        ),
+    ]
 
 
 def _clean_csv_field(val: Any) -> Any:
@@ -160,28 +229,30 @@ def build_expected_outputs(catalog: dict[str, Any]) -> tuple[bytes, bytes]:
         )
     csv_bytes = csv_buf.getvalue().encode("utf-8-sig")
 
-    # 2. Deterministic README.md generation with safe table cell & link escaping
+    # 2. Deterministic README.md generation with dynamic active-generation headings
     total_entries = len(resources) + len(portal_only)
     mirrored_ok = sum(1 for r in resources if r.get("status") == "ok")
     nb_count = sum(1 for r in resources if r.get("ext") == "ipynb")
     native_md_count = sum(
         1 for r in resources if r.get("source_mode") == "raw_markdown_or_ipynb" and r.get("ext") == "md"
     )
+    gen_label = _active_gemini_generations_label(resources)
+    cat_meta = _build_cat_meta(resources)
 
     lines: list[str] = []
     lines.append("# Gemini 官方提示词设计与自动优化全量文档库（全景导航 + 自动追更镜像）\n")
     lines.append(
-        "> **仓库定位**：一站式收录并**每日自动巡检追更** Google 全生态（**Google Cloud / Vertex AI**、**Google AI Studio / Gemini API**、**Agent Development Kit (ADK)**、**Google Antigravity**、**Gemini Code Assist / CLI**、**Firebase / Genkit**、**Chrome / Android 端侧 Gemini Nano**、**Google Workspace & Gemini Apps**）中**所有与提示词设计（Prompt Design）、提示词工程（Prompt Engineering）及自动化提示词优化（Automated Prompt Optimization）相关的官方网页链接与原版离线镜像**。\n"
+        "> **仓库定位**：一站式收录并**每日自动巡检追更** Google 全生态（**Google Cloud / Vertex AI**、**Google AI Studio / Gemini API**、**Agent Development Kit (ADK)**、**Google Antigravity**、**Gemini Code Assist / CLI**、**Firebase / Genkit**、**Chrome / Android 端侧 Gemini Nano**、**Google Workspace & Gemini Apps**）中**所有在服（Active）的提示词设计（Prompt Design）、提示词工程（Prompt Engineering）及自动化提示词优化（Automated Prompt Optimization）官方网页链接与原版离线镜像**，并自动拦截与净除全网已下线停服（Retired / Shut down）的旧模型专属文档。\n"
     )
     lines.append("## 📊 收录统计与自动化状态\n")
     lines.append(
-        f"- **收录官方网页/资源总数**：**{total_entries} 项**（含 **{native_md_count} 份**官方原生 Markdown 源码与 **{nb_count} 份**官方 `.ipynb` 实战 Notebook 原件）"
+        f"- **收录在服官方网页/资源总数**：**{total_entries} 项**（含 **{native_md_count} 份**官方原生 Markdown 源码与 **{nb_count} 份**官方 `.ipynb` 实战 Notebook 原件）"
     )
     lines.append(
-        f"- **本地离线归档文件数**：**{mirrored_ok} 份**（位于 [`mirrors/`](./mirrors/) 目录，支持 HTTP Keep-Alive 连接复用、原生 `.md.txt`/`.md` 自动探测、`ETag`/`Last-Modified` 条件请求、正文 `SHA-256` 零噪声去重与防缩水污染保护）"
+        f"- **本地离线归档文件数**：**{mirrored_ok} 份**（位于 [`mirrors/`](./mirrors/) 目录，支持 HTTP Keep-Alive 连接复用、原生 `.md.txt`/`.md` 自动探测、`ETag`/`Last-Modified` 条件请求、正文 `SHA-256` 零噪声去重、已下线模型全生命周期净除与防灾难熔断保护）"
     )
     lines.append(
-        "- **云端定时自动追更**：通过 GitHub Actions（[`.github/workflows/daily-sync.yml`](./.github/workflows/daily-sync.yml)）于**北京时间每天凌晨 04:00** 先运行全套离线单元测试门禁，再自动扫描 15 个官方索引/站点地图/GitHub 树，发现新文档后原子归档并输出可视化 `$GITHUB_STEP_SUMMARY` 巡检报表"
+        "- **云端定时自动追更与退役净除**：通过 GitHub Actions（[`.github/workflows/daily-sync.yml`](./.github/workflows/daily-sync.yml)）于**北京时间每天凌晨 04:00** 先运行离线单测门禁，再同步拉取官方模型生命周期表、扫描 15 个官方源归档新文档、清理已正式停服模型专属条目并输出 `$GITHUB_STEP_SUMMARY` 巡检报表"
     )
     lines.append(
         "- **配置与机器可读索引**：数据源定义 [`data/sources.json`](./data/sources.json) ｜ 完整元数据 [`data/catalog.json`](./data/catalog.json) ｜ Excel 书签表 [`data/catalog.csv`](./data/catalog.csv)\n"
@@ -209,7 +280,7 @@ def build_expected_outputs(catalog: dict[str, Any]) -> tuple[bytes, bytes]:
     lines.append("---\n")
     lines.append("## 🧭 全量官方网页与本地离线镜像目录\n")
 
-    for cat_key, cat_title, cat_desc in CAT_META:
+    for cat_key, cat_title, cat_desc in cat_meta:
         cat_items = [r for r in resources if r["cat"] == cat_key]
         cat_portals = [p for p in portal_only if p["cat"] == cat_key]
         if not cat_items and not cat_portals and cat_key == "09-auto-discovered":
@@ -247,8 +318,8 @@ def build_expected_outputs(catalog: dict[str, Any]) -> tuple[bytes, bytes]:
     lines.append("```text")
     lines.append("gemini-prompt-optimization-docs/")
     lines.append("├── .github/workflows/")
-    lines.append("│   └── daily-sync.yml                          # GitHub Actions 每日 04:00 (UTC+8) 单测门禁 + 自动发现同步 + Step Summary 报表")
-    lines.append("├── README.md                                   # 全景分类导航手册（由 render_readme.py 确定性生成）")
+    lines.append("│   └── daily-sync.yml                          # GitHub Actions 每日 04:00 (UTC+8) 单测门禁 + 自动发现同步 + 退役清理")
+    lines.append("├── README.md                                   # 全景分类导航手册（由 render_readme.py 动态无硬编码确定性生成）")
     lines.append("├── data/")
     lines.append("│   ├── sources.json                            # 核心数据源配置（人工精选列表 + 自动发现列表）")
     lines.append(f"│   ├── catalog.json                            # {total_entries} 项官方资源的完整结构化元数据与 SHA-256/ETag 缓存索引")
@@ -256,18 +327,18 @@ def build_expected_outputs(catalog: dict[str, Any]) -> tuple[bytes, bytes]:
     lines.append(f"├── mirrors/                                    # {mirrored_ok} 份官方原版文档与实战 Notebook 离线镜像")
     lines.append("│   ├── 01-cloud-prompt-optimizer/              # Cloud / Vertex AI 自动提示词优化器与 Python SDK 参考")
     lines.append("│   ├── 02-agent-optimization-and-example-store/# ADK GEPA 指令优化、上下文压缩、CX Agent Studio 与 Example Store")
-    lines.append("│   ├── 03-cloud-prompt-design-strategies/      # Cloud 企业级提示词设计策略、Model Armor 防注入与 Gemini 4 / 3.8 规范")
+    lines.append(f"│   ├── 03-cloud-prompt-design-strategies/      # Cloud 企业级提示词设计策略、Model Armor 防注入与 {gen_label} 规范")
     lines.append("│   ├── 04-aistudio-gemini-api-docs/            # Google AI Studio / Gemini API 提示词与多模态指南")
     lines.append("│   ├── 05-devtools-code-assist-cli-antigravity/# Antigravity 全套、Gemini CLI 系统提示覆写、Code Assist、Playbook 与 SQL")
     lines.append("│   ├── 06-firebase-genkit-and-on-device-nano/  # Firebase 服务端模板全套、Genkit Dotprompt 与端侧 Gemini Nano")
     lines.append("│   ├── 07-workspace-consumer-and-guides/       # Workspace P.T.C.F. 指南、Gems 重写器与 Google Skills 课程")
     lines.append("│   ├── 08-notebooks/                           # 官方 Jupyter Notebook (.ipynb) 实战源码")
-    lines.append("│   └── 09-auto-discovered/                     # 定时爬虫新发现的官方提示词文档归档区")
+    lines.append("│   └── 09-auto-discovered/                     # 定时爬虫新发现的在服官方提示词文档归档区")
     lines.append("├── scripts/")
-    lines.append("│   ├── mirror_lib/                             # 生产级核心库（Keep-Alive 连接池、DOM 状态机解析器、防污染护栏、原子 I/O）")
-    lines.append("│   ├── sync_mirrors.py                         # 增量同步与自动发现 CLI（支持 --discover / --only / --category / --check）")
+    lines.append("│   ├── mirror_lib/                             # 核心库（Keep-Alive 连接池、模型生命周期引擎、DOM 解析器、防污染护栏、原子 I/O）")
+    lines.append("│   ├── sync_mirrors.py                         # 增量同步、自动发现与下线模型净除 CLI（支持 --discover / --prune-retired / --check）")
     lines.append("│   ├── render_readme.py                        # 确定性 README/CSV 渲染器与 GitHub Step Summary 报表生成器")
-    lines.append("│   └── verify_links.py                         # 双通道（web_url + raw_url）并发存活与 301/308 迁移巡检器")
+    lines.append("│   └── verify_links.py                         # 双通道（web_url + raw_url）并发存活、下线预警与 301/308 迁移巡检器")
     lines.append("└── tests/                                      # 零网络依赖自动化单元测试套件（unittest）")
     lines.append("```\n")
 
@@ -275,16 +346,18 @@ def build_expected_outputs(catalog: dict[str, Any]) -> tuple[bytes, bytes]:
     lines.append("```bash")
     lines.append("# 1. 运行全量离线单元测试套件（零警告严格模式）")
     lines.append("python -W error -m unittest discover -s tests -v\n")
-    lines.append("# 2. 自动扫描 15 个官方源发现新链接 + 增量更新有变动的镜像 + 自动重绘 README/CSV")
+    lines.append("# 2. 自动扫描 15 个官方源发现新链接 + 增量更新镜像 + 自动清理已下线停服模型专属文档")
     lines.append("python scripts/sync_mirrors.py --discover\n")
-    lines.append("# 3. 仅预览自动发现结果（不修改任何本地文件）")
+    lines.append("# 3. 仅预览自动发现、拟清理下线模型与即将到期弃用预警（不修改任何本地文件）")
     lines.append("python scripts/sync_mirrors.py --discover --dry-run\n")
-    lines.append("# 4. 单点调试指定 ID/关键词或指定分类目录（自动无损合并回 catalog.json）")
+    lines.append("# 4. 独立执行下线模型清理检查（或使用 --no-prune-retired 临时跳过 / --force-prune 突破熔断阈值）")
+    lines.append("python scripts/sync_mirrors.py --prune-retired\n")
+    lines.append("# 5. 单点调试指定 ID/关键词或指定分类目录（自动无损合并回 catalog.json）")
     lines.append("python scripts/sync_mirrors.py --only prompt-optimizer --force")
     lines.append("python scripts/sync_mirrors.py --category 08-notebooks\n")
-    lines.append("# 5. 离线一致性自检（校验本地文件存在性、SHA-256 哈希、Notebook JSON 结构及孤儿文件）")
+    lines.append("# 6. 离线一致性自检（校验本地文件存在性、SHA-256/body_sha256、Schema 唯一性、README 同步与孤儿文件）")
     lines.append("python scripts/sync_mirrors.py --check\n")
-    lines.append("# 6. 双通道（web_url + raw_url）并发巡检官方链接存活与 301/308 永久重定向漂移")
+    lines.append("# 7. 双通道（web_url + raw_url）并发巡检官方链接存活、退役状态与 301/308 永久重定向漂移")
     lines.append("python scripts/verify_links.py")
     lines.append("```\n")
 
@@ -315,13 +388,16 @@ def format_step_summary(report: dict[str, Any]) -> str:
     elapsed = report.get("elapsed_seconds", 0)
 
     md: list[str] = [
-        "## 🔄 Gemini Prompt Docs Daily Sync Summary\n",
+        "## 🔄 Gemini Prompt Docs Daily Sync & Lifecycle Summary\n",
         f"- **Elapsed Time**: `{elapsed}s`",
-        f"- **Total Registered Mirrors**: `{stats.get('total_registered', 0)}`",
+        f"- **Total Active Registered Mirrors**: `{stats.get('total_registered', 0)}`",
         "",
         "| Metric | Count |",
         "| :--- | ---: |",
-        f"| ✨ Newly Discovered Links | **{stats.get('newly_discovered', 0)}** |",
+        f"| ✨ Newly Discovered Active Links | **{stats.get('newly_discovered', 0)}** |",
+        f"| 🗑️ Pruned Retired Model Links | **{stats.get('pruned_retired', 0)}** |",
+        f"| 🚫 Blocked Retired Discovery Candidates | `{stats.get('skipped_retired_discovery', 0)}` |",
+        f"| ⏳ Upcoming Deprecation Warnings | `{stats.get('deprecated_upcoming', 0)}` |",
         f"| 🆕 Newly Created Mirrors | **{stats.get('created', 0)}** |",
         f"| 📝 Content Updated Mirrors | **{stats.get('updated', 0)}** |",
         f"| ⚡ HTTP `304 Not Modified` Hits | `{stats.get('not_modified_304', 0)}` |",
@@ -331,6 +407,51 @@ def format_step_summary(report: dict[str, Any]) -> str:
         f"| ❌ Unrecovered Failures | `{stats.get('failed', 0)}` |",
         "",
     ]
+
+    if report.get("prune_circuit_breaker_tripped"):
+        blocked = report.get("blocked_prune_candidates", [])
+        md.append("> [!CAUTION]")
+        md.append(
+            f"> **🛑 防灾难熔断已触发（Blast-Radius Circuit Breaker）**：单次拟清理条目数（`{len(blocked)}` 项）超过安全阈值，已自动拒绝执行破坏性删除并完整保留本地镜像！人工核实无误后可通过 `--force-prune` 确认执行。\n"
+        )
+        if blocked:
+            md.append("### 🛑 熔断拦截待人工复核清单\n")
+            for b in blocked:
+                md.append(
+                    f"- **`{b['id']}`** ({b['web_url']}) — `{b.get('evidence', '')}`: {escape_markdown_table_cell(b.get('reason', ''))}"
+                )
+            md.append("")
+
+    pruned = report.get("pruned_retired_items", [])
+    if pruned:
+        md.append("### 🗑️ 已自动清理下线模型链接\n")
+        for p in pruned:
+            models_str = ", ".join(p.get("subject_models", [])) or "N/A"
+            md.append(
+                f"- **`{p['id']}`** (`{models_str}`) — `{p.get('evidence', '')}`: {escape_markdown_table_cell(p.get('reason', ''))} ([原链接]({p['web_url']}))"
+            )
+        md.append("")
+
+    skipped_disc = report.get("skipped_retired_candidates", [])
+    if skipped_disc:
+        md.append("### 🚫 发现阶段已拦截下线模型候选\n")
+        for s in skipped_disc:
+            models_str = ", ".join(s.get("subject_models", [])) or "N/A"
+            md.append(
+                f"- `{s['web_url']}` (`{models_str}`) — `{s.get('evidence', '')}`: {escape_markdown_table_cell(s.get('reason', ''))}"
+            )
+        md.append("")
+
+    upcoming = report.get("deprecated_upcoming_items", [])
+    if upcoming:
+        md.append("### ⏳ 即将到期弃用模型预警\n")
+        for u in upcoming:
+            models_str = ", ".join(u.get("subject_models", []))
+            repl = f" → 建议迁移 `{u['replacement']}`" if u.get("replacement") else ""
+            md.append(
+                f"- **`{u['id']}`** (`{models_str}`, 预计停服/自动路由日期: `{u.get('shutdown_date') or '待定'}`{repl}): [官方网页]({u['web_url']})"
+            )
+        md.append("")
 
     telemetry = report.get("domain_telemetry", [])
     if telemetry:
@@ -403,7 +524,7 @@ def format_step_summary(report: dict[str, Any]) -> str:
 
     disc_warns = report.get("discovery_warnings", [])
     if disc_warns:
-        md.append("### 🔎 Discovery Source Warnings\n")
+        md.append("### 🔎 Discovery & Lifecycle Feed Warnings\n")
         for w in disc_warns:
             md.append(f"- `{escape_markdown_table_cell(w)}`")
         md.append("")

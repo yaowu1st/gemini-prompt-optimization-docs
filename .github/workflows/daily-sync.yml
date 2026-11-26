@@ -22,6 +22,14 @@ on:
         options:
           - 'false'
           - 'true'
+      force_prune:
+        description: 'Confirm retired-model pruning even if count exceeds blast-radius circuit-breaker cap'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
 
 permissions:
   contents: write
@@ -32,7 +40,7 @@ concurrency:
 
 jobs:
   discover-and-sync:
-    name: Test, Discover New Links & Sync Official Mirrors
+    name: Test, Discover New Links, Prune Retired Models & Sync Mirrors
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -51,20 +59,23 @@ jobs:
         run: |
           python -W error -m unittest discover -s tests -v
 
-      - name: Run Auto-Discovery & Incremental Mirror Sync
+      - name: Run Auto-Discovery, Retired-Model Pruning & Incremental Mirror Sync
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          SYNC_FLAGS=("--discover" "--report-json" "${RUNNER_TEMP}/sync-report.json")
+          SYNC_FLAGS=("--discover" "--prune-retired" "--report-json" "${RUNNER_TEMP}/sync-report.json")
           if [ "${{ inputs.force_refresh }}" = "true" ]; then
             SYNC_FLAGS+=("--force")
           fi
           if [ "${{ inputs.fix_redirects }}" = "true" ]; then
             SYNC_FLAGS+=("--fix-redirects")
           fi
+          if [ "${{ inputs.force_prune }}" = "true" ]; then
+            SYNC_FLAGS+=("--force-prune")
+          fi
           python scripts/sync_mirrors.py "${SYNC_FLAGS[@]}"
 
-      - name: Publish Sync Telemetry to GitHub Step Summary
+      - name: Publish Sync & Lifecycle Telemetry to GitHub Step Summary
         if: always()
         run: |
           if [ -f "${RUNNER_TEMP}/sync-report.json" ]; then
@@ -77,21 +88,40 @@ jobs:
         run: |
           python scripts/sync_mirrors.py --check
 
-      - name: Commit and push if official docs or newly discovered links changed
+      - name: Commit and push if official docs, newly discovered links, or retired prunes changed
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- data/sources.json data/catalog.json data/catalog.csv mirrors/ README.md
+          git add -A -- data/sources.json data/catalog.json data/catalog.csv mirrors/ README.md
           if git diff --cached --quiet; then
-            echo "No upstream changes or new links detected today. Zero-diff idempotency preserved."
+            echo "No upstream changes, new links, or retired prunes detected today. Zero-diff idempotency preserved."
             exit 0
           fi
 
           TODAY_UTC8=$(TZ=Asia/Shanghai date +'%Y-%m-%d')
-          CHANGED_COUNT=$(git diff --cached --name-only | wc -l | tr -d ' ')
-          git commit -m "chore(sync): auto-sync official Gemini prompt docs & newly discovered links (${TODAY_UTC8}, ${CHANGED_COUNT} files)"
+          build_commit_msg() {
+            local fcount
+            fcount=$(git diff --cached --name-only | wc -l | tr -d ' ')
+            if [ -f "${RUNNER_TEMP}/sync-report.json" ]; then
+              python -c '
+          import json, sys
+          s = json.load(open(sys.argv[1], encoding="utf-8")).get("stats", {})
+          parts = []
+          if s.get("newly_discovered"): parts.append(f"+{s[\"newly_discovered\"]} new")
+          if s.get("updated"): parts.append(f"~{s[\"updated\"]} updated")
+          if s.get("pruned_retired"): parts.append(f"-{s[\"pruned_retired\"]} retired")
+          detail = ", ".join(parts) if parts else f"{sys.argv[3]} files"
+          print(f"chore(sync): auto-sync Gemini prompt docs ({sys.argv[2]}: {detail})")
+          ' "${RUNNER_TEMP}/sync-report.json" "${TODAY_UTC8}" "${fcount}"
+            else
+              echo "chore(sync): auto-sync official Gemini prompt docs (${TODAY_UTC8}, ${fcount} files)"
+            fi
+          }
+
+          COMMIT_MSG=$(build_commit_msg)
+          git commit -m "${COMMIT_MSG}"
 
           for attempt in 1 2 3; do
             if git fetch origin main && git rebase origin/main; then
@@ -103,22 +133,25 @@ jobs:
               echo "::warning::Rebase conflict on attempt ${attempt}; aborting rebase and re-syncing cleanly atop origin/main..."
               git rebase --abort || true
               git reset --hard origin/main
-              SYNC_FLAGS=("--discover" "--report-json" "${RUNNER_TEMP}/sync-report.json")
+              SYNC_FLAGS=("--discover" "--prune-retired" "--report-json" "${RUNNER_TEMP}/sync-report.json")
               if [ "${{ inputs.force_refresh }}" = "true" ]; then
                 SYNC_FLAGS+=("--force")
               fi
               if [ "${{ inputs.fix_redirects }}" = "true" ]; then
                 SYNC_FLAGS+=("--fix-redirects")
               fi
+              if [ "${{ inputs.force_prune }}" = "true" ]; then
+                SYNC_FLAGS+=("--force-prune")
+              fi
               python scripts/sync_mirrors.py "${SYNC_FLAGS[@]}"
               python scripts/sync_mirrors.py --check
-              git add -- data/sources.json data/catalog.json data/catalog.csv mirrors/ README.md
+              git add -A -- data/sources.json data/catalog.json data/catalog.csv mirrors/ README.md
               if git diff --cached --quiet; then
                 echo "No remaining changes after rebasing onto latest origin/main."
                 exit 0
               fi
-              CHANGED_COUNT=$(git diff --cached --name-only | wc -l | tr -d ' ')
-              git commit -m "chore(sync): auto-sync official Gemini prompt docs & newly discovered links (${TODAY_UTC8}, ${CHANGED_COUNT} files)"
+              COMMIT_MSG=$(build_commit_msg)
+              git commit -m "${COMMIT_MSG}"
               if git push origin HEAD:main; then
                 echo "Pushed updated mirrors after conflict recovery on attempt ${attempt}."
                 exit 0

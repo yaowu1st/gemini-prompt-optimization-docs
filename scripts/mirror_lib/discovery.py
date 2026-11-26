@@ -2,7 +2,8 @@
 Multi-source official Google documentation auto-discovery engine (`--discover`),
 canonical cross-domain URL normalization (with semantic query-param allowlist),
 recursive `.xml` / `.xml.gz` `<sitemapindex>` expansion, truncated GitHub Tree fallback,
-deterministic SHA-256 slug generation, and prefetched response reuse.
+retired-model entry gate (`model_lifecycle`), deterministic SHA-256 slug generation,
+and prefetched response reuse.
 """
 
 from __future__ import annotations
@@ -24,8 +25,13 @@ from .markdown_parser import (
     validate_notebook_bytes,
     validate_raw_markdown_bytes,
 )
+from .model_lifecycle import (
+    ModelLifecycleRegistry,
+    extract_H1_from_markdown_or_notebook,
+)
 
-# Comprehensive topic matcher covering prompt engineering, optimization, context engineering, and Gemini 4 reasoning
+# Generation-agnostic topic matcher covering prompt engineering, optimization, context engineering,
+# and dedicated model guides (`guides/gemini-*`, `whats-new-gemini-*`) filtered via `ModelLifecycleRegistry`
 PROMPT_TOPIC_RE = re.compile(
     r"(?:"
     r"prompt[-_]?(?:design|strateg|optimiz|engineer|guide|library|gallery|template|api|attack|format|tun|shar|iterat|class|sample|writing|override)|"
@@ -34,7 +40,7 @@ PROMPT_TOPIC_RE = re.compile(
     r"optimize[-_]?agent|thinking(?:/prompting-guide)?|thought[-_]?signatures|long[-_]?(?:context|decode)|"
     r"context[-_]?(?:compaction|caching|and[-_]?tokens)|structured[-_]?output|"
     r"guardrail|rubric[-_]?metric|metrics[-_]?templates|model[-_]?steering|style[-_]?guide|"
-    r"guides/gemini-4-|whats-new-gemini-4-"
+    r"(?:models/)?guides/gemini-[a-z0-9._-]+|whats-new-gemini-[a-z0-9._-]+"
     r")",
     re.IGNORECASE,
 )
@@ -136,7 +142,9 @@ def normalize_url_key(url: str) -> str:
             host = "docs.cloud.google.com"
             slug = path.split("/")[-1]
             path = f"/gemini-enterprise-agent-platform/models/prompts/{slug}"
-        elif path.startswith(("/vertex-ai/", "/gemini-enterprise", "/gemini/", "/bigquery/", "/alloydb/", "/apigee/", "/dialogflow/")):
+        elif path.startswith(
+            ("/vertex-ai/", "/gemini-enterprise", "/gemini/", "/bigquery/", "/alloydb/", "/apigee/", "/dialogflow/")
+        ):
             host = "docs.cloud.google.com"
     elif host == "firebase.google.com" and path.startswith("/docs/vertex-ai/"):
         path = path.replace("/docs/vertex-ai/", "/docs/ai-logic/", 1)
@@ -219,7 +227,18 @@ def infer_category(web_url: str, ext: str = "md", *, default_auto: bool = False)
     ):
         return "01-cloud-prompt-optimizer"
 
-    if any(p in u for p in ("adk.dev/", "/optimize/", "/agent-studio/", "/gemini-enterprise-cx/", "evaluation", "rubric", "metrics-templates")):
+    if any(
+        p in u
+        for p in (
+            "adk.dev/",
+            "/optimize/",
+            "/agent-studio/",
+            "/gemini-enterprise-cx/",
+            "evaluation",
+            "rubric",
+            "metrics-templates",
+        )
+    ):
         return "02-agent-optimization-and-example-store"
 
     if "aistudio.google.com/" in u or "ai.google.dev/gemini-api/" in u:
@@ -398,11 +417,7 @@ def _collect_cloud_sidebar_proposals(client: HttpClient, seed_url: str) -> list[
         full_u = f"https://docs.cloud.google.com{path}"
         if EXCLUDED_URL_RE.search(full_u):
             continue
-        if (
-            "/models/prompts/" in path
-            or "/optimize/example-store/" in path
-            or PROMPT_TOPIC_RE.search(path)
-        ):
+        if "/models/prompts/" in path or "/optimize/example-store/" in path or PROMPT_TOPIC_RE.search(path):
             proposals.append(
                 {
                     "prefix": "auto-cloud",
@@ -467,6 +482,7 @@ def _collect_github_git_tree_proposals(
     prefix: str,
     path_prefixes: tuple[str, ...],
     warnings_out: list[str] | None = None,
+    repo_blob_paths_out: dict[str, set[str]] | None = None,
 ) -> list[dict[str, Any]]:
     """
     Use GitHub Git Trees API (`?recursive=1`) to scan an entire repository in ONE request.
@@ -480,11 +496,14 @@ def _collect_github_git_tree_proposals(
     if not isinstance(tree, list):
         tree = []
 
+    is_truncated = payload.get("truncated") is True
+    all_blobs: set[str] = set()
     matched_paths: dict[str, None] = {}
     for node in tree:
         if node.get("type") != "blob":
             continue
         rel_path = str(node.get("path", ""))
+        all_blobs.add(rel_path)
         if not rel_path.endswith(".ipynb"):
             continue
         if not rel_path.startswith(path_prefixes) and not (
@@ -493,7 +512,10 @@ def _collect_github_git_tree_proposals(
             continue
         matched_paths[rel_path] = None
 
-    if payload.get("truncated") is True:
+    if not is_truncated and repo_blob_paths_out is not None and all_blobs:
+        repo_blob_paths_out[f"{owner.lower()}/{repo.lower()}"] = all_blobs
+
+    if is_truncated:
         msg = (
             f"GitHub Git Tree {owner}/{repo} returned truncated=true; "
             f"executing subdirectory fallback for {', '.join(path_prefixes)}"
@@ -541,6 +563,9 @@ def _verify_single_proposal(
     verified_web_resp: HttpResponse | None = None
     body_hash = ""
     final_web_url = web_url
+    had_perm_redirect = False
+    h1_title = ""
+    md_body_preview = ""
 
     # 1. Try candidate raw URLs first
     raw_candidates: list[str] = []
@@ -562,11 +587,11 @@ def _verify_single_proposal(
                     verified_raw_url = r_url
                     verified_raw_resp = r_resp
                     body_hash = sha256_hex(r_resp.body)
-                    if not title_en and ext == "md":
-                        for ln in r_resp.body.decode("utf-8", errors="replace").splitlines()[:15]:
-                            if ln.strip().startswith("# "):
-                                title_en = re.sub(r"\{%.*?%\}", "", ln.strip()[2:]).strip()
-                                break
+                    h1_title = extract_H1_from_markdown_or_notebook(r_resp.body, ext)
+                    if ext == "md":
+                        md_body_preview = r_resp.body[:6144].decode("utf-8", errors="replace")
+                        if not title_en and h1_title:
+                            title_en = h1_title
                     break
         except Exception:
             continue
@@ -578,10 +603,13 @@ def _verify_single_proposal(
             if w_resp.status_code != 200:
                 return None
             final_web_url = w_resp.final_url
+            had_perm_redirect = w_resp.had_permanent_redirect
             if ext == "ipynb":
                 ok, _ = validate_notebook_bytes(w_resp.body)
                 if not ok:
                     return None
+                if not h1_title:
+                    h1_title = extract_H1_from_markdown_or_notebook(w_resp.body, ext)
             else:
                 html_str = w_resp.body.decode("utf-8", errors="replace")
                 ok, _ = detect_html_corruption(html_str, final_web_url)
@@ -604,9 +632,12 @@ def _verify_single_proposal(
         "prefix": prop["prefix"],
         "web_url": web_url,
         "final_url": final_web_url,
+        "had_permanent_redirect": had_perm_redirect,
         "raw_url": verified_raw_url,
         "ext": ext,
         "title_en": title_en,
+        "h1_title": h1_title,
+        "md_body_preview": md_body_preview,
         "body_sha256": body_hash,
         "_prefetched_raw_resp": verified_raw_resp,
         "_prefetched_web_resp": verified_web_resp,
@@ -623,14 +654,19 @@ def discover_new_resources(
     auto_categorize: bool = False,
     today: str | None = None,
     prefetched_out: dict[str, dict[str, Any]] | None = None,
+    lifecycle_registry: ModelLifecycleRegistry | None = None,
+    skipped_retired_out: list[dict[str, Any]] | None = None,
+    repo_blob_paths_out: dict[str, set[str]] | None = None,
 ) -> tuple[list[dict[str, Any]], list[str]]:
     """
     Scan all official Google documentation indexes, sitemaps, sidebars, and GitHub Git Trees,
-    verify candidates concurrently, and deduplicate by URL alias, redirect target, and body hash.
-    If `prefetched_out` dict is provided, populates `prefetched_out[item_id]` with verified
-    `HttpResponse` objects so `sync_mirrors.py` materializes new files with zero re-downloads.
+    intercept candidates dedicated to retired/shut-down models via `ModelLifecycleRegistry`,
+    verify surviving candidates concurrently, and deduplicate by URL alias, redirect target, and body hash.
     Returns `(accepted_new_items, discovery_warnings)`.
     """
+    discovered_date = today or date.today().isoformat()
+    registry = lifecycle_registry or ModelLifecycleRegistry(today=discovered_date)
+
     known_keys: set[str] = set()
     known_ids: set[str] = set()
     known_hashes: set[str] = set(existing_body_hashes or set())
@@ -670,6 +706,7 @@ def discover_new_resources(
                 prefix="auto-nb-gcp",
                 path_prefixes=("gemini/prompts/",),
                 warnings_out=tree_warnings,
+                repo_blob_paths_out=repo_blob_paths_out,
             ),
         ),
         (
@@ -681,6 +718,7 @@ def discover_new_resources(
                 prefix="auto-nb-cookbook",
                 path_prefixes=("examples/prompting/",),
                 warnings_out=tree_warnings,
+                repo_blob_paths_out=repo_blob_paths_out,
             ),
         ),
     ]
@@ -697,14 +735,38 @@ def discover_new_resources(
 
     warnings.extend(sorted(tree_warnings))
 
-    # Deterministic pre-filtering & deduplication before network verification
+    # Deterministic pre-filtering, deduplication & STAGE-1 RETIRED-MODEL INTERCEPTION (before network download!)
     pending_by_key: dict[str, dict[str, Any]] = {}
+    seen_skipped_keys: set[str] = set()
     for prop in raw_proposals:
         key = normalize_url_key(prop["web_url"])
-        if not key or key in known_keys or key in pending_by_key:
+        if not key or key in known_keys or key in pending_by_key or key in seen_skipped_keys:
             continue
         if prop.get("raw_url") and normalize_url_key(prop["raw_url"]) in known_keys:
             continue
+
+        pre_eval = registry.evaluate_resource(
+            {
+                "id": "",
+                "web_url": prop["web_url"],
+                "title_en": prop.get("hint_title", ""),
+                "title_zh": "",
+            }
+        )
+        if pre_eval.decision == "prune_retired":
+            seen_skipped_keys.add(key)
+            if skipped_retired_out is not None:
+                skipped_retired_out.append(
+                    {
+                        "web_url": prop["web_url"],
+                        "title_en": prop.get("hint_title", ""),
+                        "subject_models": pre_eval.subject_models,
+                        "evidence": pre_eval.evidence_code,
+                        "reason": pre_eval.reason,
+                    }
+                )
+            continue
+
         pending_by_key[key] = prop
 
     if not pending_by_key:
@@ -724,13 +786,39 @@ def discover_new_resources(
             except Exception:
                 pass
 
-    # Phase 3: Deterministic assembly with post-redirect & content-hash deduplication
-    discovered_date = today or date.today().isoformat()
+    # Phase 3: Deterministic assembly with STAGE-2 RETIRED-MODEL INTERCEPTION (H1, top callout & redirect check)
     accepted: list[dict[str, Any]] = []
 
     for k in ordered_keys:
         ver = verified_map.get(k)
         if ver is None:
+            continue
+
+        post_eval = registry.evaluate_resource(
+            {
+                "id": "",
+                "web_url": ver["web_url"],
+                "title_en": ver["title_en"],
+                "title_zh": "",
+            },
+            h1_title=ver.get("h1_title", ""),
+            md_body_text=ver.get("md_body_preview", ""),
+            had_permanent_redirect=bool(ver.get("had_permanent_redirect")),
+            redirect_final_url=ver.get("final_url"),
+            other_known_norm_urls=known_keys,
+            normalize_url_fn=normalize_url_key,
+        )
+        if post_eval.decision == "prune_retired":
+            if skipped_retired_out is not None:
+                skipped_retired_out.append(
+                    {
+                        "web_url": ver["web_url"],
+                        "title_en": ver["title_en"],
+                        "subject_models": post_eval.subject_models,
+                        "evidence": post_eval.evidence_code,
+                        "reason": post_eval.reason,
+                    }
+                )
             continue
 
         final_key = normalize_url_key(ver["final_url"])
