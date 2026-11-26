@@ -1,0 +1,10 @@
+# Enforce consistent LF line endings across Windows, macOS, and Linux CI runners
+* text=auto eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.txt text eol=lf
+*.ipynb text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf

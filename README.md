@@ -4,9 +4,9 @@
 
 ## 📊 收录统计与自动化状态
 
-- **收录官方网页/资源总数**：**162 项**（含 **23 份**官方 `.ipynb` 实战 Notebook 原件）
-- **本地离线归档文件数**：**159 份**（位于 [`mirrors/`](./mirrors/) 目录，支持 `ETag` / `Last-Modified` 条件请求与正文 `SHA-256` 去重增量更新）
-- **云端定时自动追更**：通过 GitHub Actions（[`.github/workflows/daily-sync.yml`](./.github/workflows/daily-sync.yml)）于**北京时间每天凌晨 04:00** 自动扫描各大官方文档站索引，发现新发布的提示词文档/Notebook 后自动拉取归档并更新本目录
+- **收录官方网页/资源总数**：**193 项**（含 **146 份**官方原生 Markdown 源码与 **37 份**官方 `.ipynb` 实战 Notebook 原件）
+- **本地离线归档文件数**：**190 份**（位于 [`mirrors/`](./mirrors/) 目录，支持 HTTP Keep-Alive 连接复用、原生 `.md.txt`/`.md` 自动探测、`ETag`/`Last-Modified` 条件请求、正文 `SHA-256` 零噪声去重与防缩水污染保护）
+- **云端定时自动追更**：通过 GitHub Actions（[`.github/workflows/daily-sync.yml`](./.github/workflows/daily-sync.yml)）于**北京时间每天凌晨 04:00** 先运行全套离线单元测试门禁，再自动扫描 15 个官方索引/站点地图/GitHub 树，发现新文档后原子归档并输出可视化 `$GITHUB_STEP_SUMMARY` 巡检报表
 - **配置与机器可读索引**：数据源定义 [`data/sources.json`](./data/sources.json) ｜ 完整元数据 [`data/catalog.json`](./data/catalog.json) ｜ Excel 书签表 [`data/catalog.csv`](./data/catalog.csv)
 
 ---
@@ -254,7 +254,39 @@
 
 由每日凌晨 04:00（北京时间）运行的自动巡检爬虫从 Google 各大官方文档站索引、导航树与 GitHub 官方仓库中新捕获并自动归档的网页与 Notebook。
 
-> 当前所有已知官方页面均已归入上方 1～9 章分类目录；后续每日定时任务新捕获的页面将自动追加在此处。
+| # | 中文名称 | 英文标题 | 官方网页链接 | 本地离线镜像 |
+| :-: | :--- | :--- | :--- | :--- |
+| 1 | **[自动发现] Agent Threat Rules (ATR) guardrail plugin for ADK** | Agent Threat Rules (ATR) guardrail plugin for ADK | [官方网页](https://adk.dev/integrations/atr-guardrail/) | [`auto-adk-atr-guardrail.md`](./mirrors/09-auto-discovered/auto-adk-atr-guardrail.md) |
+| 2 | **[自动发现] Guardrails for live agents** | Guardrails for live agents | [官方网页](https://adk.dev/live/guardrails/) | [`auto-adk-guardrails.md`](./mirrors/09-auto-discovered/auto-adk-guardrails.md) |
+| 3 | **[自动发现] Thinking** | Thinking | [官方网页](https://aistudio.google.com/docs/live-api/thinking) | [`auto-aistudio-thinking.md`](./mirrors/09-auto-discovered/auto-aistudio-thinking.md) |
+| 4 | **[自动发现] Gemini 3.8 Live Extended Thinking** | Gemini 3.8 Live Extended Thinking | [官方网页](https://aistudio.google.com/docs/models/gemini-3.8-live-extended-thinking) | [`auto-aistudio-gemini-3-8-live-extended-thinking.md`](./mirrors/09-auto-discovered/auto-aistudio-gemini-3-8-live-extended-thinking.md) |
+| 5 | **[自动发现] Latest Gemini models — Gemini 4 Argon - what's new** | Latest Gemini models — Gemini 4 Argon - what's new | [官方网页](https://aistudio.google.com/docs/whats-new-gemini-4-argon) | [`auto-aistudio-whats-new-gemini-4-argon.md`](./mirrors/09-auto-discovered/auto-aistudio-whats-new-gemini-4-argon.md) |
+| 6 | **[自动发现] Latest Gemini models — Gemini 4 Hydrogen - what's new** | Latest Gemini models — Gemini 4 Hydrogen - what's new | [官方网页](https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen) | [`auto-aistudio-whats-new-gemini-4-hydrogen.md`](./mirrors/09-auto-discovered/auto-aistudio-whats-new-gemini-4-hydrogen.md) |
+| 7 | **[自动发现] Latest Gemini models — Gemini 4 Neon - what's new** | Latest Gemini models — Gemini 4 Neon - what's new | [官方网页](https://aistudio.google.com/docs/whats-new-gemini-4-neon) | [`auto-aistudio-whats-new-gemini-4-neon.md`](./mirrors/09-auto-discovered/auto-aistudio-whats-new-gemini-4-neon.md) |
+| 8 | **[自动发现] Outputs, inputs, and streaming** | Outputs, inputs, and streaming | [官方网页](https://antigravity.google/docs/sdk/structured-output/) | [`auto-antigravity-structured-output.md`](./mirrors/09-auto-discovered/auto-antigravity-structured-output.md) |
+| 9 | **[自动发现] Thinking** | Thinking | [官方网页](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking) | [`auto-cloud-thinking.md`](./mirrors/09-auto-discovered/auto-cloud-thinking.md) |
+| 10 | **[自动发现] Thought signatures** | Thought signatures | [官方网页](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking/thought-signatures) | [`auto-cloud-thought-signatures.md`](./mirrors/09-auto-discovered/auto-cloud-thought-signatures.md) |
+| 11 | **[自动发现] Context caching in Firebase AI Logic** | Context caching in Firebase AI Logic | [官方网页](https://firebase.google.com/docs/ai-logic/context-caching) | [`auto-firebase-context-caching.md`](./mirrors/09-auto-discovered/auto-firebase-context-caching.md) |
+| 12 | **[自动发现] Generate structured output (like JSON and enums) using the Gemini API** | Generate structured output (like JSON and enums) using the Gemini API | [官方网页](https://firebase.google.com/docs/ai-logic/generate-structured-output) | [`auto-firebase-generate-structured-output.md`](./mirrors/09-auto-discovered/auto-firebase-generate-structured-output.md) |
+| 13 | **[自动发现] Generate structured output for hybrid experiences in Android apps** | Generate structured output for hybrid experiences in Android apps | [官方网页](https://firebase.google.com/docs/ai-logic/hybrid/android/generate-structured-output) | [`auto-firebase-generate-structured-output-b4af1e63.md`](./mirrors/09-auto-discovered/auto-firebase-generate-structured-output-b4af1e63.md) |
+| 14 | **[自动发现] Generate structured output for hybrid experiences in Web apps** | Generate structured output for hybrid experiences in Web apps | [官方网页](https://firebase.google.com/docs/ai-logic/hybrid/web/generate-structured-output) | [`auto-firebase-generate-structured-output-1d9853f0.md`](./mirrors/09-auto-discovered/auto-firebase-generate-structured-output-1d9853f0.md) |
+| 15 | **[自动发现] Manage templates** | Manage templates | [官方网页](https://firebase.google.com/docs/ai-logic/server-prompt-templates/manage-templates) | [`auto-firebase-manage-templates.md`](./mirrors/09-auto-discovered/auto-firebase-manage-templates.md) |
+| 16 | **[自动发现] Enforce template-only mode** | Enforce template-only mode | [官方网页](https://firebase.google.com/docs/ai-logic/server-prompt-templates/template-only-mode) | [`auto-firebase-template-only-mode.md`](./mirrors/09-auto-discovered/auto-firebase-template-only-mode.md) |
+| 17 | **[自动发现] Thinking** | Thinking | [官方网页](https://firebase.google.com/docs/ai-logic/thinking) | [`auto-firebase-thinking.md`](./mirrors/09-auto-discovered/auto-firebase-thinking.md) |
+| 18 | **[自动发现] guardrail-classifier** | guardrail-classifier | [官方网页](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/agents/genai-experience-concierge/agent-design-patterns/guardrail-classifier.ipynb) | [`auto-nb-gcp-guardrail-classifier.ipynb`](./mirrors/09-auto-discovered/auto-nb-gcp-guardrail-classifier.ipynb) |
+| 19 | **[自动发现] gemini 4 per model prompt caching** | gemini 4 per model prompt caching | [官方网页](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/context-caching/gemini_4_per_model_prompt_caching.ipynb) | [`auto-nb-gcp-gemini-4-per-model-prompt-caching.ipynb`](./mirrors/09-auto-discovered/auto-nb-gcp-gemini-4-per-model-prompt-caching.ipynb) |
+| 20 | **[自动发现] intro context caching** | intro context caching | [官方网页](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/context-caching/intro_context_caching.ipynb) | [`auto-nb-gcp-intro-context-caching.ipynb`](./mirrors/09-auto-discovered/auto-nb-gcp-intro-context-caching.ipynb) |
+| 21 | **[自动发现] prompt engineering gen ai evaluation service sdk** | prompt engineering gen ai evaluation service sdk | [官方网页](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/evaluation/evaltask_approach/prompt_engineering_gen_ai_evaluation_service_sdk.ipynb) | [`auto-nb-gcp-prompt-engineering-gen-ai-evaluation-service-s.ipynb`](./mirrors/09-auto-discovered/auto-nb-gcp-prompt-engineering-gen-ai-evaluation-service-s.ipynb) |
+| 22 | **[自动发现] evaluate gemini structured output** | evaluate gemini structured output | [官方网页](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/evaluation/evaluate_gemini_structured_output.ipynb) | [`auto-nb-gcp-evaluate-gemini-structured-output.ipynb`](./mirrors/09-auto-discovered/auto-nb-gcp-evaluate-gemini-structured-output.ipynb) |
+| 23 | **[自动发现] gemini 4 long decode** | gemini 4 long decode | [官方网页](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/long-context/gemini_4_long_decode.ipynb) | [`auto-nb-gcp-gemini-4-long-decode.ipynb`](./mirrors/09-auto-discovered/auto-nb-gcp-gemini-4-long-decode.ipynb) |
+| 24 | **[自动发现] intro long context** | intro long context | [官方网页](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/long-context/intro_long_context.ipynb) | [`auto-nb-gcp-intro-long-context.ipynb`](./mirrors/09-auto-discovered/auto-nb-gcp-intro-long-context.ipynb) |
+| 25 | **[自动发现] chain of thought react** | chain of thought react | [官方网页](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/prompts/examples/chain_of_thought_react.ipynb) | [`auto-nb-gcp-chain-of-thought-react.ipynb`](./mirrors/09-auto-discovered/auto-nb-gcp-chain-of-thought-react.ipynb) |
+| 26 | **[自动发现] question answering** | question answering | [官方网页](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/prompts/examples/question_answering.ipynb) | [`auto-nb-gcp-question-answering.ipynb`](./mirrors/09-auto-discovered/auto-nb-gcp-question-answering.ipynb) |
+| 27 | **[自动发现] text classification** | text classification | [官方网页](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/prompts/examples/text_classification.ipynb) | [`auto-nb-gcp-text-classification.ipynb`](./mirrors/09-auto-discovered/auto-nb-gcp-text-classification.ipynb) |
+| 28 | **[自动发现] text extraction** | text extraction | [官方网页](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/prompts/examples/text_extraction.ipynb) | [`auto-nb-gcp-text-extraction.ipynb`](./mirrors/09-auto-discovered/auto-nb-gcp-text-extraction.ipynb) |
+| 29 | **[自动发现] text summarization** | text summarization | [官方网页](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/prompts/examples/text_summarization.ipynb) | [`auto-nb-gcp-text-summarization.ipynb`](./mirrors/09-auto-discovered/auto-nb-gcp-text-summarization.ipynb) |
+| 30 | **[自动发现] intro thought signatures** | intro thought signatures | [官方网页](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/thinking/intro_thought_signatures.ipynb) | [`auto-nb-gcp-intro-thought-signatures.ipynb`](./mirrors/09-auto-discovered/auto-nb-gcp-intro-thought-signatures.ipynb) |
+| 31 | **[自动发现] intro thought signatures rest** | intro thought signatures rest | [官方网页](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/thinking/intro_thought_signatures_rest.ipynb) | [`auto-nb-gcp-intro-thought-signatures-rest.ipynb`](./mirrors/09-auto-discovered/auto-nb-gcp-intro-thought-signatures-rest.ipynb) |
 
 ---
 
@@ -263,13 +295,13 @@
 ```text
 gemini-prompt-optimization-docs/
 ├── .github/workflows/
-│   └── daily-sync.yml                          # GitHub Actions 每日 04:00 (UTC+8) 自动发现新链接与增量同步工作流
-├── README.md                                   # 全景分类导航手册（由 render_readme.py 自动生成）
+│   └── daily-sync.yml                          # GitHub Actions 每日 04:00 (UTC+8) 单测门禁 + 自动发现同步 + Step Summary 报表
+├── README.md                                   # 全景分类导航手册（由 render_readme.py 确定性生成）
 ├── data/
 │   ├── sources.json                            # 核心数据源配置（人工精选列表 + 自动发现列表）
-│   ├── catalog.json                            # 162 项官方资源的完整结构化元数据与 SHA-256/ETag 缓存索引
+│   ├── catalog.json                            # 193 项官方资源的完整结构化元数据与 SHA-256/ETag 缓存索引
 │   └── catalog.csv                             # UTF-8-BOM 编码表格索引（可直接用 Excel 打开筛选）
-├── mirrors/                                    # 159 份官方原版文档与实战 Notebook 离线镜像
+├── mirrors/                                    # 190 份官方原版文档与实战 Notebook 离线镜像
 │   ├── 01-cloud-prompt-optimizer/              # Cloud / Vertex AI 自动提示词优化器与 Python SDK 参考
 │   ├── 02-agent-optimization-and-example-store/# ADK GEPA 指令优化、上下文压缩、CX Agent Studio 与 Example Store
 │   ├── 03-cloud-prompt-design-strategies/      # Cloud 企业级提示词设计策略、Model Armor 防注入与 Gemini 4 / 3.8 规范
@@ -279,27 +311,34 @@ gemini-prompt-optimization-docs/
 │   ├── 07-workspace-consumer-and-guides/       # Workspace P.T.C.F. 指南、Gems 重写器与 Google Skills 课程
 │   ├── 08-notebooks/                           # 官方 Jupyter Notebook (.ipynb) 实战源码
 │   └── 09-auto-discovered/                     # 定时爬虫新发现的官方提示词文档归档区
-└── scripts/
-    ├── sync_mirrors.py                         # 核心增量爬虫（支持 --discover 自动发现新链接、ETag 条件请求、指数退避重试）
-    ├── render_readme.py                        # 根据 catalog.json 自动重绘 README.md 与 catalog.csv
-    └── verify_links.py                         # 并发巡检所有官方链接存活状态并输出 JSON/控制台报告
+├── scripts/
+│   ├── mirror_lib/                             # 生产级核心库（Keep-Alive 连接池、DOM 状态机解析器、防污染护栏、原子 I/O）
+│   ├── sync_mirrors.py                         # 增量同步与自动发现 CLI（支持 --discover / --only / --category / --check）
+│   ├── render_readme.py                        # 确定性 README/CSV 渲染器与 GitHub Step Summary 报表生成器
+│   └── verify_links.py                         # 双通道（web_url + raw_url）并发存活与 301/308 迁移巡检器
+└── tests/                                      # 零网络依赖自动化单元测试套件（unittest）
 ```
 
-### 本地手动运行命令
+### 本地运维与校验命令
 
 ```bash
-# 1. 自动扫描 Google 各大文档站发现新链接 + 增量更新有变动的镜像 + 自动重绘 README/CSV
+# 1. 运行全量离线单元测试套件（零警告严格模式）
+python -W error -m unittest discover -s tests -v
+
+# 2. 自动扫描 15 个官方源发现新链接 + 增量更新有变动的镜像 + 自动重绘 README/CSV
 python scripts/sync_mirrors.py --discover
 
-# 2. 仅执行增量同步（利用 ETag / Last-Modified 秒级跳过未修改页面）
-python scripts/sync_mirrors.py
-
-# 3. 强制全量重抓所有镜像（忽略本地 HTTP 缓存头）
-python scripts/sync_mirrors.py --force
-
-# 4. 仅预览可发现哪些新链接（不写入文件）
+# 3. 仅预览自动发现结果（不修改任何本地文件）
 python scripts/sync_mirrors.py --discover --dry-run
 
-# 5. 并发巡检全部官方链接的 HTTP 状态码
+# 4. 单点调试指定 ID/关键词或指定分类目录（自动无损合并回 catalog.json）
+python scripts/sync_mirrors.py --only prompt-optimizer --force
+python scripts/sync_mirrors.py --category 08-notebooks
+
+# 5. 离线一致性自检（校验本地文件存在性、SHA-256 哈希、Notebook JSON 结构及孤儿文件）
+python scripts/sync_mirrors.py --check
+
+# 6. 双通道（web_url + raw_url）并发巡检官方链接存活与 301/308 永久重定向漂移
 python scripts/verify_links.py
 ```
+

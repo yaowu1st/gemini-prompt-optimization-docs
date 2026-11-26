@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       force_refresh:
-        description: 'Force full re-download ignoring ETag/Last-Modified cache headers'
+        description: 'Force full re-download ignoring ETag/Last-Modified cache headers and shrinkage guards'
         required: false
         default: 'false'
         type: choice
@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   discover-and-sync:
-    name: Discover New Links & Sync Official Mirrors
+    name: Test, Discover New Links & Sync Official Mirrors
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -37,26 +37,51 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Run Offline Unit Test Gate (Zero-Warning Strict Mode)
+        run: |
+          python -W error -m unittest discover -s tests -v
+
       - name: Run Auto-Discovery & Incremental Mirror Sync
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ "${{ inputs.force_refresh }}" = "true" ]; then
-            python scripts/sync_mirrors.py --discover --force
+            python scripts/sync_mirrors.py --discover --force --report-json "${RUNNER_TEMP}/sync-report.json"
           else
-            python scripts/sync_mirrors.py --discover
+            python scripts/sync_mirrors.py --discover --report-json "${RUNNER_TEMP}/sync-report.json"
           fi
+
+      - name: Publish Sync Telemetry to GitHub Step Summary
+        if: always()
+        run: |
+          if [ -f "${RUNNER_TEMP}/sync-report.json" ]; then
+            python scripts/render_readme.py --step-summary-from "${RUNNER_TEMP}/sync-report.json" >> "${GITHUB_STEP_SUMMARY}"
+          else
+            echo "## ⚠️ Sync did not produce a report (check unit test or runner logs)" >> "${GITHUB_STEP_SUMMARY}"
+          fi
+
+      - name: Verify Local Mirror Integrity Gate
+        run: |
+          python scripts/sync_mirrors.py --check
 
       - name: Commit and push if official docs or newly discovered links changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ mirrors/ README.md
+          git add data/sources.json data/catalog.json data/catalog.csv mirrors/ README.md
           if git diff --cached --quiet; then
-            echo "No upstream changes or new links detected today. Skipping commit."
+            echo "No upstream changes or new links detected today. Zero-diff idempotency preserved."
           else
             CHANGED_COUNT=$(git diff --cached --name-only | wc -l | tr -d ' ')
             TODAY_UTC8=$(TZ=Asia/Shanghai date +'%Y-%m-%d')
             git commit -m "chore(sync): auto-sync official Gemini prompt docs & newly discovered links (${TODAY_UTC8}, ${CHANGED_COUNT} files)"
-            git push origin HEAD:main
+            for attempt in 1 2 3; do
+              if git pull --rebase origin main && git push origin HEAD:main; then
+                echo "Pushed updated mirrors on attempt ${attempt}."
+                exit 0
+              fi
+              sleep $((attempt * 3))
+            done
+            echo "Failed to push after 3 rebase attempts." >&2
+            exit 1
           fi

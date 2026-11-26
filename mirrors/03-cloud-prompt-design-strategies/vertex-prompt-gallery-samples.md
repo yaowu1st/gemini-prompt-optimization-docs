@@ -2,1151 +2,1174 @@
 title_zh: "Vertex AI 官方生成式 AI 提示词模板样例库"
 title_en: "Generative AI prompt samples (Prompt Gallery)"
 official_url: "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery"
+raw_source_url: "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery.md.txt"
 archived_at: "2026-11-26"
-source_type: "html_extracted_snapshot"
+source_type: "official_markdown"
 ---
 
-> 原文官方链接：https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery
+<br />
 
-Choose a sample to view an example of a prompt and a response from one of Google's generative AI models. Alternatively, you can view and test prompts in the Google Cloud console if you have a Google Cloud account:
+Choose a sample to view an example of a prompt and a response from one of
+Google's generative AI models. Alternatively, you can view and test prompts in
+the Google Cloud console if you have a Google Cloud account:
 
 [Go to Prompt gallery](https://console.cloud.google.com/vertex-ai/generative/prompt-gallery)
 
-For details on how to query a model with different parameter values and compare results, see one of the following topics based on your use case: [image understanding](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/image-understanding), [video understanding](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/video-understanding), [audio understanding](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/audio-understanding), or [document understanding](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/document-understanding).
+For details on how to query a model with different parameter values and compare
+results, see one of the following topics based on your use case:
+[image understanding](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/image-understanding),
+[video understanding](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/video-understanding),
+[audio understanding](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/audio-understanding), or
+[document understanding](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/document-understanding).
+**Use case:** Answer Question Classify Code Extract Summarize Transform Write/Generate
 
- **Use case:**    Answer Question Classify Code Extract Summarize Transform Write/Generate
+<br />
 
--
+- **[A rainbows and sunshine chatbot](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_a_rainbows_and_sunshine_chatbot.md.txt)**
 
- **[A rainbows and sunshine chatbot](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_a_rainbows_and_sunshine_chatbot)**
+  <br />
 
- Write/Generate
+  <br />
 
-A chatbot that provides positive and cheerful responses.
--
+  Write/Generate A chatbot that provides positive and cheerful responses.
+- **[Job post](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_job_post.md.txt)**
 
- **[Job post](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_job_post)**
+  <br />
 
- Write/Generate
+  <br />
 
-Write a job post and description.
--
+  Write/Generate Write a job post and description.
+- **[Ad copy from video](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_ad_copy_from_video.md.txt)**
 
- **[Ad copy from video](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_ad_copy_from_video)**
+  <br />
 
- Write/Generate
+  <br />
 
-Write a creative ad copy based on a video.
--
+  Write/Generate Write a creative ad copy based on a video.
+- **[Ad copy](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_ad_copy.md.txt)**
 
- **[Ad copy](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_ad_copy)**
+  <br />
 
- Write/Generate
+  <br />
 
-Write ad copy for different topics from a product description.
--
+  Write/Generate Write ad copy for different topics from a product description.
+- **[Advertising Campaign](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_advertising_campaign.md.txt)**
 
- **[Advertising Campaign](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_advertising_campaign)**
+  <br />
 
- Write/Generate
+  <br />
 
-The AI is tasked to create advertising campaigns for its clients.
--
+  Write/Generate The AI is tasked to create advertising campaigns for its clients.
+- **[Airline reviews](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_airline_reviews.md.txt)**
 
- **[Airline reviews](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_airline_reviews)**
+  <br />
 
- Write/Generate
+  <br />
 
-The prompt asks the model to write a summary based on customer reviews of an airline company called GoWhereYouLike.
--
+  Write/Generate The prompt asks the model to write a summary based on customer reviews of an airline company called GoWhereYouLike.
+- **[Analyze financial news](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_analyze_financial_news.md.txt)**
 
- **[Analyze financial news](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_analyze_financial_news)**
+  <br />
 
- Summarize
+  <br />
 
-Provide an overall investment rating on a company based on recent news.
--
+  Summarize Provide an overall investment rating on a company based on recent news.
+- **[Analyze market share](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_analyze_market_share.md.txt)**
 
- **[Analyze market share](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_analyze_market_share)**
+  <br />
 
- Answer Question
+  <br />
 
-Analyze the competitive landscape of the streaming service market based on financial data.
--
+  Answer Question Analyze the competitive landscape of the streaming service market based on financial data.
+- **[Animal facts](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_animal_facts.md.txt)**
 
- **[Animal facts](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_animal_facts)**
+  <br />
 
- Answer Question
+  <br />
 
-Answer questions about an animal only based on provided paragraphs.
--
+  Answer Question Answer questions about an animal only based on provided paragraphs.
+- **[Animal Information Chatbot](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_animal_information_chatbot.md.txt)**
 
- **[Animal Information Chatbot](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_animal_information_chatbot)**
+  <br />
 
- Write/Generate
+  <br />
 
-The animal assistant chatbot answers questions about animals.
--
+  Write/Generate The animal assistant chatbot answers questions about animals.
+- **[Application extraction](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_application_extraction.md.txt)**
 
- **[Application extraction](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_application_extraction)**
+  <br />
 
- Extract
+  <br />
 
-Extract the organization name and other data from an application.
--
+  Extract Extract the organization name and other data from an application.
+- **[Classify articles](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/classify_classify_articles.md.txt)**
 
- **[Classify articles](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/classify_classify_articles)**
+  <br />
 
- Classify
+  <br />
 
-Label articles with custom topics.
--
+  Classify Label articles with custom topics.
+- **[Audio Summarization](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_audio_summarization.md.txt)**
 
- **[Audio Summarization](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_audio_summarization)**
+  <br />
 
- Summarize
+  <br />
 
-Summarize an audio file
--
+  Summarize Summarize an audio file
+- **[Audio summary on clean energy](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_audio_summary_on_clean_energy.md.txt)**
 
- **[Audio summary on clean energy](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_audio_summary_on_clean_energy)**
+  <br />
 
- Summarize
+  <br />
 
-Summarize a piece of audio recording.
--
+  Summarize Summarize a piece of audio recording.
+- **[Audio transcription](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_audio_transcription.md.txt)**
 
- **[Audio transcription](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_audio_transcription)**
+  <br />
 
- Extract
+  <br />
 
-Generate the transcription for a piece of audio recording.
--
+  Extract Generate the transcription for a piece of audio recording.
+- **[Audio/video Q\&A](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_audio_video_q_and_a.md.txt)**
 
- **[Audio/video Q&A](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_audio_video_q_and_a)**
+  <br />
 
- Answer Question
+  <br />
 
-Audio/video Q&A
--
+  Answer Question Audio/video Q\&A
+- **[Hashtags for a video](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_hashtags_for_a_video.md.txt)**
 
- **[Hashtags for a video](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_hashtags_for_a_video)**
+  <br />
 
- Summarize
+  <br />
 
-Generate hashtags for a video ad
--
+  Summarize Generate hashtags for a video ad
+- **[Beach vacation](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_beach_vacation.md.txt)**
 
- **[Beach vacation](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_beach_vacation)**
+  <br />
 
- Write/Generate
+  <br />
 
-The prompt asks the model to write a summary based on customer reviews of a beach in California.
--
+  Write/Generate The prompt asks the model to write a summary based on customer reviews of a beach in California.
+- **[Blog post creator](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_blog_post_creator.md.txt)**
 
- **[Blog post creator](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_blog_post_creator)**
+  <br />
 
- Write/Generate
+  <br />
 
-Create a blog post
--
+  Write/Generate Create a blog post
+- **[Book Publishing and Editing](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_book_publishing_and_editing.md.txt)**
 
- **[Book Publishing and Editing](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_book_publishing_and_editing)**
+  <br />
 
- Write/Generate
+  <br />
 
-Take a verbose, subjective excerpt and distill it into a concise, objective list of facts
--
+  Write/Generate Take a verbose, subjective excerpt and distill it into a concise, objective list of facts
+- **[Brand extractor](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_brand_extractor.md.txt)**
 
- **[Brand extractor](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_brand_extractor)**
+  <br />
 
- Extract
+  <br />
 
-Extract product and brand names from text.
--
+  Extract Extract product and brand names from text.
+- **[Build a TensorFlow neural network](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_build_a_tensorflow_neural_network.md.txt)**
 
- **[Build a TensorFlow neural network](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_build_a_tensorflow_neural_network)**
+  <br />
 
- Code
+  <br />
 
-An example based tutorial on how to build Tensorflow neural network for better accuracy.
--
+  Code An example based tutorial on how to build Tensorflow neural network for better accuracy.
+- **[Business Development Writing](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_business_development_writing.md.txt)**
 
- **[Business Development Writing](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_business_development_writing)**
+  <br />
 
- Write/Generate
+  <br />
 
-Extract relevant information from the user input that can be used in business development initiatives.
--
+  Write/Generate Extract relevant information from the user input that can be used in business development initiatives.
+- **[Support call next steps](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_support_call_next_steps.md.txt)**
 
- **[Support call next steps](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_support_call_next_steps)**
+  <br />
 
- Summarize
+  <br />
 
-Summarize actions taken during a custom support call and agent next steps.
--
+  Summarize Summarize actions taken during a custom support call and agent next steps.
+- **[Support call summary](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_support_call_summary.md.txt)**
 
- **[Chatbot recommendations for courses](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_chatbot_recommendations_for_courses)**
+  <br />
 
- Write/Generate
+  <br />
 
-A chatbot suggests courses for a performing arts program.
--
+  Summarize Summarize a customer support call from the agent perspective.
+- **[Chatbot recommendations for courses](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_chatbot_recommendations_for_courses.md.txt)**
 
- **[Classify headlines](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/classify_classify_headlines)**
+  <br />
 
- Classify
+  <br />
 
-Label news headlines with custom topics using examples.
--
+  Write/Generate A chatbot suggests courses for a performing arts program.
+- **[Classify headlines](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/classify_classify_headlines.md.txt)**
 
- **[Code optimization explanation](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_code_optimization_explanation)**
+  <br />
 
- Code
+  <br />
 
-Optimize and explain C++ code, focusing on time complexity.
--
+  Classify Label news headlines with custom topics using examples.
+- **[Code optimization explanation](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_code_optimization_explanation.md.txt)**
 
- **[Company Financial Analysis](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_company_financial_analysis)**
+  <br />
 
- Answer Question
+  <br />
 
-Company Financial Analysis
--
+  Code Optimize and explain C++ code, focusing on time complexity.
+- **[Company Financial Analysis](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_company_financial_analysis.md.txt)**
 
- **[Completing Go functions](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_completing_go_functions)**
+  <br />
 
- Code
+  <br />
 
-Generate SQL scripts based on a CSV file using Go
--
+  Answer Question Company Financial Analysis
+- **[Company chatbot](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_company_chatbot.md.txt)**
 
- **[Contract analysis](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_contract_analysis)**
+  <br />
 
- Extract
+  <br />
 
-Find the governing law in a contract.
--
+  Answer Question Create a chatbot for customers with basic company information.
+- **[Completing Go functions](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_completing_go_functions.md.txt)**
 
- **[Grammar help](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_grammar_help)**
+  <br />
 
- Write/Generate
+  <br />
 
-Rewrite text with correct grammar.
--
+  Code Generate SQL scripts based on a CSV file using Go
+- **[Contract analysis](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_contract_analysis.md.txt)**
 
- **[Create job postings & emails](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_create_job_postings__and__emails)**
+  <br />
 
- Write/Generate
+  <br />
 
-Create job postings and marketing emails.
--
+  Extract Find the governing law in a contract.
+- **[Grammar help](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_grammar_help.md.txt)**
 
- **[Creative rewrite](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_creative_rewrite)**
+  <br />
 
- Write/Generate
+  <br />
 
-Rewrite a blog post for social media
--
+  Write/Generate Rewrite text with correct grammar.
+- **[Create job postings \& emails](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_create_job_postings__and__emails.md.txt)**
 
- **[Cuisine questions](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_cuisine_questions)**
+  <br />
 
- Answer Question
+  <br />
 
-Use the provided sources to answer questions about Vietnamese cuisine with citations.
--
+  Write/Generate Create job postings and marketing emails.
+- **[Creative rewrite](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_creative_rewrite.md.txt)**
 
- **[Culinary Dish Classification](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_culinary_dish_classification)**
+  <br />
 
- Extract
+  <br />
 
-Analyze popular Italian pasta by sorting them, identifying key ingredients, and presenting in a requested format.
--
+  Write/Generate Rewrite a blog post for social media
+- **[Cuisine questions](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_cuisine_questions.md.txt)**
 
- **[Classify help tickets](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/classify_classify_help_tickets)**
+  <br />
 
- Classify
+  <br />
 
-Label help tickets with custom categories using examples.
--
+  Answer Question Use the provided sources to answer questions about Vietnamese cuisine with citations.
+- **[Culinary Dish Classification](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_culinary_dish_classification.md.txt)**
 
- **[Customer review summarization](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_customer_review_summarization)**
+  <br />
 
- Summarize
+  <br />
 
-Summarize and assign a sentiment to customer restaurant reviews.
--
+  Extract Analyze popular Italian pasta by sorting them, identifying key ingredients, and presenting in a requested format.
+- **[Classify help tickets](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/classify_classify_help_tickets.md.txt)**
 
- **[Customer Service Assistance](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_customer_service_assistance)**
+  <br />
 
- Answer Question
+  <br />
 
-The prompt works to extract the main issues out from customer service complaints and suggest ways to resolve them.
--
+  Classify Label help tickets with custom categories using examples.
+- **[Customer review summarization](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_customer_review_summarization.md.txt)**
 
- **[Data science learning plan](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/transform_data_science_learning_plan)**
+  <br />
 
- Transform
+  <br />
 
-Create a tailored data science learning plan with specific resources for a user with given background, interests, and goals.
--
+  Summarize Summarize and assign a sentiment to customer restaurant reviews.
+- **[Customer Service Assistance](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_customer_service_assistance.md.txt)**
 
- **[Data sources and monitoring](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_data_sources_and_monitoring)**
+  <br />
 
- Code
+  <br />
 
-Specify different training data and add monitoring.
--
+  Answer Question The prompt works to extract the main issues out from customer service complaints and suggest ways to resolve them.
+- **[Data science learning plan](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/transform_data_science_learning_plan.md.txt)**
 
- **[Debug check sum parity](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_debug_check_sum_parity)**
+  <br />
 
- Code
+  <br />
 
-Debug the given C++ code.
--
+  Transform Create a tailored data science learning plan with specific resources for a user with given background, interests, and goals.
+- **[Data sources and monitoring](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_data_sources_and_monitoring.md.txt)**
 
- **[Debug nullptr error](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_debug_nullptr_error)**
+  <br />
 
- Code
+  <br />
 
-Debug C++ code with explanations.
--
+  Code Specify different training data and add monitoring.
+- **[Debug check sum parity](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_debug_check_sum_parity.md.txt)**
 
- **[Describe Python code](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_describe_python_code)**
+  <br />
 
- Code
+  <br />
 
-Provide a detailed description of Python timer code.
--
+  Code Debug the given C++ code.
+- **[Debug nullptr error](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_debug_nullptr_error.md.txt)**
 
- **[Describe video content](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_describe_video_content)**
+  <br />
 
- Write/Generate
+  <br />
 
-Get a description of the contents of a rock climbing video.
--
+  Code Debug C++ code with explanations.
+- **[Describe Python code](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_describe_python_code.md.txt)**
 
- **[Dialog summary](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_dialog_summary)**
+  <br />
 
- Summarize
+  <br />
 
-Summarize a conversation using examples.
--
+  Code Provide a detailed description of Python timer code.
+- **[Describe video content](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_describe_video_content.md.txt)**
 
- **[Django form debugging](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_django_form_debugging)**
+  <br />
 
- Code
+  <br />
 
-Evaluating Django form-handling code to identify bugs, inefficiencies, and security issues.
--
+  Write/Generate Get a description of the contents of a rock climbing video.
+- **[Dialog summary](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_dialog_summary.md.txt)**
 
- **[Docker script](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_docker_script)**
+  <br />
 
- Code
+  <br />
 
-Writing a script in Docker to set up your environment
--
+  Summarize Summarize a conversation using examples.
+- **[Django form debugging](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_django_form_debugging.md.txt)**
 
- **[Document classification](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/classify_document_classification)**
+  <br />
 
- Classify
+  <br />
 
-Find the category of a document among a list of categories.
--
+  Code Evaluating Django form-handling code to identify bugs, inefficiencies, and security issues.
+- **[Docker script](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_docker_script.md.txt)**
 
- **[Document comparison](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_document_comparison)**
+  <br />
 
- Summarize
+  <br />
 
-Compare the contents of 2 documents
--
+  Code Writing a script in Docker to set up your environment
+- **[Document classification](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/classify_document_classification.md.txt)**
 
- **[Extract entities from an invoice](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_extract_entities_from_an_invoice)**
+  <br />
 
- Extract
+  <br />
 
-Extract entities from an invoice document and return them in JSON.
--
+  Classify Find the category of a document among a list of categories.
+- **[Document comparison](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_document_comparison.md.txt)**
 
- **[Document entity extraction](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_document_entity_extraction)**
+  <br />
 
- Extract
+  <br />
 
-Extract a set of entities from a document and return them in JSON.
--
+  Summarize Compare the contents of 2 documents
+- **[Extract entities from an invoice](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_extract_entities_from_an_invoice.md.txt)**
 
- **[Document question answering](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_document_question_answering)**
+  <br />
 
- Answer Question
+  <br />
 
-Answer question(s) over a document.
--
+  Extract Extract entities from an invoice document and return them in JSON.
+- **[Document entity extraction](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_document_entity_extraction.md.txt)**
 
- **[Document summarization](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_document_summarization)**
+  <br />
 
- Summarize
+  <br />
 
-Summarize the content of a document.
--
+  Extract Extract a set of entities from a document and return them in JSON.
+- **[Document question answering](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_document_question_answering.md.txt)**
 
- **[Document translation](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/transform_document_translation)**
+  <br />
 
- Transform
+  <br />
 
-Translate the content of a document.
--
+  Answer Question Answer question(s) over a document.
+- **[Document summarization](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_document_summarization.md.txt)**
 
- **[E-commerce Business Report](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_e-commerce_business_report)**
+  <br />
 
- Write/Generate
+  <br />
 
-Analyze the product information provided to generate a report based on the category or categories input by the user.
--
+  Summarize Summarize the content of a document.
+- **[Document translation](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/transform_document_translation.md.txt)**
 
- **[Educational content generator](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_educational_content_generator)**
+  <br />
 
- Write/Generate
+  <br />
 
-This model is helping teachers with generating topics, open-ended and closed-ended multiple choice questions.
--
+  Transform Translate the content of a document.
+- **[E-commerce Business Report](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_e-commerce_business_report.md.txt)**
 
- **[Educational Lesson Planning](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_educational_lesson_planning)**
+  <br />
 
- Write/Generate
+  <br />
 
-The prompt creates an engaging and grade level appropriate lesson plan for teachers.
--
+  Write/Generate Analyze the product information provided to generate a report based on the category or categories input by the user.
+- **[Educational content generator](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_educational_content_generator.md.txt)**
 
- **[English text sample](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/transform_english_text_sample)**
+  <br />
 
- Transform
+  <br />
 
-English text sample
--
+  Write/Generate This model is helping teachers with generating topics, open-ended and closed-ended multiple choice questions.
+- **[Educational Lesson Planning](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_educational_lesson_planning.md.txt)**
 
- **[European Travel Itinerary](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_european_travel_itinerary)**
+  <br />
 
- Write/Generate
+  <br />
 
-The prompt guides the model to create a European travel itinerary with requests from the user.
--
+  Write/Generate The prompt creates an engaging and grade level appropriate lesson plan for teachers.
+- **[English text sample](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/transform_english_text_sample.md.txt)**
 
- **[Explain a SQL function](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_explain_a_sql_function)**
+  <br />
 
- Code
+  <br />
 
-Explain a SQL code snippet.
--
+  Transform English text sample
+- **[European Travel Itinerary](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_european_travel_itinerary.md.txt)**
 
- **[Explain JavaScript code](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_explain_javascript_code)**
+  <br />
 
- Code
+  <br />
 
-Walking through Javascript code block
--
+  Write/Generate The prompt guides the model to create a European travel itinerary with requests from the user.
+- **[Explain a SQL function](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_explain_a_sql_function.md.txt)**
 
- **[Extract from earnings report](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_extract_from_earnings_report)**
+  <br />
 
- Extract
+  <br />
 
-Extract insights of an earnings report.
--
+  Code Explain a SQL code snippet.
+- **[Explain JavaScript code](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_explain_javascript_code.md.txt)**
 
- **[Extract dates & events](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_extract_dates__and__events)**
+  <br />
 
- Extract
+  <br />
 
-Extract dates and description of events in chronological order from a paragraph.
--
+  Code Walking through Javascript code block
+- **[Extract from earnings report](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_extract_from_earnings_report.md.txt)**
 
- **[Extract information from a chart](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_extract_information_from_a_chart)**
+  <br />
 
- Extract
+  <br />
 
-Generate a description of a diagram, so that it can be indexed and searched over.
--
+  Extract Extract insights of an earnings report.
+- **[Extract dates \& events](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_extract_dates__and__events.md.txt)**
 
- **[Extract text from images](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_extract_text_from_images)**
+  <br />
 
- Extract
+  <br />
 
-Transcribe text from a handwritten note.
--
+  Extract Extract dates and description of events in chronological order from a paragraph.
+- **[Extract information from a chart](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_extract_information_from_a_chart.md.txt)**
 
- **[Extract video chapters](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_extract_video_chapters)**
+  <br />
 
- Extract
+  <br />
 
-Extract the chapters in a video as structured JSON
--
+  Extract Generate a description of a diagram, so that it can be indexed and searched over.
+- **[Extract text from images](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_extract_text_from_images.md.txt)**
 
- **[Fill an empty form](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_fill_an_empty_form)**
+  <br />
 
- Write/Generate
+  <br />
 
-Automatically fill a form field in a target form from a source document.
--
+  Extract Transcribe text from a handwritten note.
+- **[Extract video chapters](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_extract_video_chapters.md.txt)**
 
- **[Financial QA - Deductive](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_financial_qa_-_deductive)**
+  <br />
 
- Answer Question
+  <br />
 
-Ask deductive questions about a (long) financial document.
--
+  Extract Extract the chapters in a video as structured JSON
+- **[Fill an empty form](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_fill_an_empty_form.md.txt)**
 
- **[Financial QA - Extractive](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_financial_qa_-_extractive)**
+  <br />
 
- Answer Question
+  <br />
 
-Ask extractive questions about a (long) financial document.
--
+  Write/Generate Automatically fill a form field in a target form from a source document.
+- **[Financial QA - Deductive](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_financial_qa_-_deductive.md.txt)**
 
- **[Financial table summarization](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_financial_table_summarization)**
+  <br />
 
- Summarize
+  <br />
 
-Summarize key insights from a financial report table with heavy numerical info.
--
+  Answer Question Ask deductive questions about a (long) financial document.
+- **[Financial QA - Extractive](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_financial_qa_-_extractive.md.txt)**
 
- **[Translation](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/transform_translation)**
+  <br />
 
- Transform
+  <br />
 
-Translate text from English to French
--
+  Answer Question Ask extractive questions about a (long) financial document.
+- **[Financial table summarization](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_financial_table_summarization.md.txt)**
 
- **[Generate a web form](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_generate_a_web_form)**
+  <br />
 
- Code
+  <br />
 
-Generate a modern Web form using HTML and Javascript.
--
+  Summarize Summarize key insights from a financial report table with heavy numerical info.
+- **[Translation](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/transform_translation.md.txt)**
 
- **[Generate C++ test cases](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_generate_c++_test_cases)**
+  <br />
 
- Code
+  <br />
 
-Validate the behavior of a C++ class using varied assertions
--
+  Transform Translate text from English to French
+- **[Generate a web form](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_generate_a_web_form.md.txt)**
 
- **[Generate code from comments](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_generate_code_from_comments)**
+  <br />
 
- Code
+  <br />
 
-Generate Java code from natural-language comments
--
+  Code Generate a modern Web form using HTML and Javascript.
+- **[Generate C++ test cases](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_generate_c++_test_cases.md.txt)**
 
- **[Generate Go commit message](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_generate_go_commit_message)**
+  <br />
 
- Code
+  <br />
 
-Create a conventional commit message for Golang changes.
--
+  Code Validate the behavior of a C++ class using varied assertions
+- **[Generate code from comments](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_generate_code_from_comments.md.txt)**
 
- **[Generate Java changelogs](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_generate_java_changelogs)**
+  <br />
 
- Code
+  <br />
 
-Generate a concise code change-log entry based on a diff file for Java code.
--
+  Code Generate Java code from natural-language comments
+- **[Generate Go commit message](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_generate_go_commit_message.md.txt)**
 
- **[Generate Java classes](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_generate_java_classes)**
+  <br />
 
- Code
+  <br />
 
-Create an interface and class implementation in Java.
--
+  Code Create a conventional commit message for Golang changes.
+- **[Generate Java changelogs](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_generate_java_changelogs.md.txt)**
 
- **[Generate Java unit tests](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_generate_java_unit_tests)**
+  <br />
 
- Code
+  <br />
 
-Generate unit tests for legacy Java code
--
+  Code Generate a concise code change-log entry based on a diff file for Java code.
+- **[Generate Java classes](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_generate_java_classes.md.txt)**
 
- **[Generate Python docstrings & comments](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_generate_python_docstrings__and__comments)**
+  <br />
 
- Code
+  <br />
 
-Generate docstrings and comments for Python functions.
--
+  Code Create an interface and class implementation in Java.
+- **[Generate Java unit tests](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_generate_java_unit_tests.md.txt)**
 
- **[Generate quick sort unit test](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_generate_quick_sort_unit_test)**
+  <br />
 
- Code
+  <br />
 
-Generate unit tests for a given Python function.
--
+  Code Generate unit tests for legacy Java code
+- **[Generate Python docstrings \& comments](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_generate_python_docstrings__and__comments.md.txt)**
 
- **[Generate search tree tests](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_generate_search_tree_tests)**
+  <br />
 
- Code
+  <br />
 
-Create unit tests with edge cases for binary search trees
--
+  Code Generate docstrings and comments for Python functions.
+- **[Generate quick sort unit test](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_generate_quick_sort_unit_test.md.txt)**
 
- **[Generate Social Media Contents](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_generate_social_media_contents)**
+  <br />
 
- Summarize
+  <br />
 
-Provide an attractive caption and hashtags of your video for social media.
--
+  Code Generate unit tests for a given Python function.
+- **[Generate search tree tests](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_generate_search_tree_tests.md.txt)**
 
- **[Generate SQL query](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_generate_sql_query)**
+  <br />
 
- Code
+  <br />
 
-Generate a SQL query to count and sort unique logins in the last month
--
+  Code Create unit tests with edge cases for binary search trees
+- **[Generate Social Media Contents](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_generate_social_media_contents.md.txt)**
 
- **[Hashtag tokenization](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_hashtag_tokenization)**
+  <br />
 
- Summarize
+  <br />
 
-Create and tokenize hashtags.
--
+  Summarize Provide an attractive caption and hashtags of your video for social media.
+- **[Generate SQL query](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_generate_sql_query.md.txt)**
 
- **[Hedge unanswerable question](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_hedge_unanswerable_question)**
+  <br />
 
- Extract
+  <br />
 
-Ask an unanswerable question to the model.
--
+  Code Generate a SQL query to count and sort unique logins in the last month
+- **[Hashtag tokenization](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_hashtag_tokenization.md.txt)**
 
- **[Homework](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_homework)**
+  <br />
 
- Answer Question
+  <br />
 
-Solve a math question
--
+  Summarize Create and tokenize hashtags.
+- **[Hedge unanswerable question](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_hedge_unanswerable_question.md.txt)**
 
- **[Hotel brand strategy](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_hotel_brand_strategy)**
+  <br />
 
- Write/Generate
+  <br />
 
-Create a brand strategy for a boutique hotel chain for book lovers
--
+  Extract Ask an unanswerable question to the model.
+- **[Homework](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_homework.md.txt)**
 
- **[Hurricane chart identification](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_hurricane_chart_identification)**
+  <br />
 
- Answer Question
+  <br />
 
-Identify elements of a hurricane chart
--
+  Answer Question Solve a math question
+- **[Hotel brand strategy](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_hotel_brand_strategy.md.txt)**
 
- **[Few shot image to JSON](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_few_shot_image_to_json)**
+  <br />
 
- Answer Question
+  <br />
 
-Use world knowledge and the provided examples to answer questions.
--
+  Write/Generate Create a brand strategy for a boutique hotel chain for book lovers
+- **[Hurricane chart identification](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_hurricane_chart_identification.md.txt)**
 
- **[Image question answering](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_image_question_answering)**
+  <br />
 
- Answer Question
+  <br />
 
-Show the model an image of a fruit and find the price from another image.
--
+  Answer Question Identify elements of a hurricane chart
+- **[Few shot image to JSON](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_few_shot_image_to_json.md.txt)**
 
- **[Image text to JSON](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_image_text_to_json)**
+  <br />
 
- Extract
+  <br />
 
-Extract the items and prices from a fish market photo and output them in JSON.
--
+  Answer Question Use world knowledge and the provided examples to answer questions.
+- **[Image question answering](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_image_question_answering.md.txt)**
 
- **[Interview Prep QA](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_interview_prep_qa)**
+  <br />
 
- Answer Question
+  <br />
 
-This model helps prepare interviewers for various different interviews.
--
+  Answer Question Show the model an image of a fruit and find the price from another image.
+- **[Image text to JSON](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_image_text_to_json.md.txt)**
 
- **[Interview questions](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_interview_questions)**
+  <br />
 
- Write/Generate
+  <br />
 
-Create interview questions based on a job title.
--
+  Extract Extract the items and prices from a fish market photo and output them in JSON.
+- **[Interview Prep QA](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_interview_prep_qa.md.txt)**
 
- **[Japanese text sample](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/transform_japanese_text_sample)**
+  <br />
 
- Transform
+  <br />
 
-Japanese text sample
--
+  Answer Question This model helps prepare interviewers for various different interviews.
+- **[Interview questions](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_interview_questions.md.txt)**
 
- **[JavaScript physics simulation](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_javascript_physics_simulation)**
+  <br />
 
- Code
+  <br />
 
-Modifying and explaining a JavaScript marble simulation.
--
+  Write/Generate Create interview questions based on a job title.
+- **[Japanese text sample](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/transform_japanese_text_sample.md.txt)**
 
- **[Learn about dataset transformations](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_learn_about_dataset_transformations)**
+  <br />
 
- Code
+  <br />
 
-Understand preprocessing, balancing, stratification, and dataset suitability for machine learning.
--
+  Transform Japanese text sample
+- **[JavaScript physics simulation](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_javascript_physics_simulation.md.txt)**
 
- **[Legal QA - Extractive](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_legal_qa_-_extractive)**
+  <br />
 
- Answer Question
+  <br />
 
-Ask extractive questions about a (long) legal document.
--
+  Code Modifying and explaining a JavaScript marble simulation.
+- **[Learn about dataset transformations](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_learn_about_dataset_transformations.md.txt)**
 
- **[Logo Detection](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_logo_detection)**
+  <br />
 
- Extract
+  <br />
 
-Extract general Logos' appearance in the video with timestamps.
--
+  Code Understand preprocessing, balancing, stratification, and dataset suitability for machine learning.
+- **[Legal QA - Extractive](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_legal_qa_-_extractive.md.txt)**
 
- **[Marketing content generator](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_marketing_content_generator)**
+  <br />
 
- Write/Generate
+  <br />
 
-This prompt generates an article promoting a brand using a famous person and a pet.
--
+  Answer Question Ask extractive questions about a (long) legal document.
+- **[Logo Detection](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_logo_detection.md.txt)**
 
- **[Product announcement](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_product_announcement)**
+  <br />
 
- Write/Generate
+  <br />
 
-Write a marketing announcement highlighting product features.
--
+  Extract Extract general Logos' appearance in the video with timestamps.
+- **[Marketing content generator](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_marketing_content_generator.md.txt)**
 
- **[Mathematical Reasoning](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_mathematical_reasoning)**
+  <br />
 
- Answer Question
+  <br />
 
-Solve a math question
--
+  Write/Generate This prompt generates an article promoting a brand using a famous person and a pet.
+- **[Product announcement](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_product_announcement.md.txt)**
 
- **[Modify tone & writing style](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_modify_tone__and__writing_style)**
+  <br />
 
- Write/Generate
+  <br />
 
-Change the tone and writing style of a blurb.
--
+  Write/Generate Write a marketing announcement highlighting product features.
+- **[Mathematical Reasoning](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_mathematical_reasoning.md.txt)**
 
- **[Creative naming](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_creative_naming)**
+  <br />
 
- Write/Generate
+  <br />
 
-Generate an interesting name for a store.
--
+  Answer Question Solve a math question
+- **[Modify tone \& writing style](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_modify_tone__and__writing_style.md.txt)**
 
- **[Nonprofit Media Assistance](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_nonprofit_media_assistance)**
+  <br />
 
- Answer Question
+  <br />
 
-A media relations bot provides talking points extracted from a year-end report.
--
+  Write/Generate Change the tone and writing style of a blurb.
+- **[Creative naming](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_creative_naming.md.txt)**
 
- **[Classify objects](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/classify_classify_objects)**
+  <br />
 
- Classify
+  <br />
 
-Label objects with custom categories using examples.
--
+  Write/Generate Generate an interesting name for a store.
+- **[Nonprofit Media Assistance](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_nonprofit_media_assistance.md.txt)**
 
- **[Optimize uniqueness check](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_optimize_uniqueness_check)**
+  <br />
 
- Code
+  <br />
 
-Optimize the generation of unique identifiers.
--
+  Answer Question A media relations bot provides talking points extracted from a year-end report.
+- **[Classify objects](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/classify_classify_objects.md.txt)**
 
- **[Organize viewpoints and examples](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_organize_viewpoints_and_examples)**
+  <br />
 
- Extract
+  <br />
 
-Extract main viewpoints and examples into a table, given the provided template and user input.
--
+  Classify Label objects with custom categories using examples.
+- **[Optimize uniqueness check](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_optimize_uniqueness_check.md.txt)**
 
- **[Personalized development suggestions](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/transform_personalized_development_suggestions)**
+  <br />
 
- Transform
+  <br />
 
-Generate tailored educational and professional development suggestions in JSON format based on provided personal profile data.
--
+  Code Optimize the generation of unique identifiers.
+- **[Organize viewpoints and examples](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_organize_viewpoints_and_examples.md.txt)**
 
- **[Pet/animal needs](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_pet_animal_needs)**
+  <br />
 
- Write/Generate
+  <br />
 
-Help pet owners with their pets
--
+  Extract Extract main viewpoints and examples into a table, given the provided template and user input.
+- **[Personalized development suggestions](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/transform_personalized_development_suggestions.md.txt)**
 
- **[Tech specs](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_tech_specs)**
+  <br />
 
- Extract
+  <br />
 
-Generate technical specifications in JSON format.
--
+  Transform Generate tailored educational and professional development suggestions in JSON format based on provided personal profile data.
+- **[Pet/animal needs](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_pet_animal_needs.md.txt)**
 
- **[Predicting revenue](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_predicting_revenue)**
+  <br />
 
- Code
+  <br />
 
-Train and evaluate a Random Forest model using sales data.
--
+  Write/Generate Help pet owners with their pets
+- **[Tech specs](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_tech_specs.md.txt)**
 
- **[Procedural to OOP refactoring](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_procedural_to_oop_refactoring)**
+  <br />
 
- Code
+  <br />
 
-Convert procedural code to an object-oriented design
--
+  Extract Generate technical specifications in JSON format.
+- **[Predicting revenue](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_predicting_revenue.md.txt)**
 
- **[Product Advertisement Ideas](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_product_advertisement_ideas)**
+  <br />
 
- Write/Generate
+  <br />
 
-Decide on the best advertising method for the user-input product/company
--
+  Code Train and evaluate a Random Forest model using sales data.
+- **[Procedural to OOP refactoring](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_procedural_to_oop_refactoring.md.txt)**
 
- **[Product description classification](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/classify_product_description_classification)**
+  <br />
 
- Classify
+  <br />
 
-Name and categorize shoes in JSON format.
--
+  Code Convert procedural code to an object-oriented design
+- **[Product Advertisement Ideas](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_product_advertisement_ideas.md.txt)**
 
- **[Product Detection](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_product_detection)**
+  <br />
 
- Extract
+  <br />
 
-Extract a specific retail product with the reference image in the video with timestamps.
--
+  Write/Generate Decide on the best advertising method for the user-input product/company
+- **[Product description classification](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/classify_product_description_classification.md.txt)**
 
- **[Python algorithm](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_python_algorithm)**
+  <br />
 
- Code
+  <br />
 
-Generate codes for algorithm using context clues.
--
+  Classify Name and categorize shoes in JSON format.
+- **[Product Detection](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_product_detection.md.txt)**
 
- **[Python/ data science explanation](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_python__data_science_explanation)**
+  <br />
 
- Code
+  <br />
 
-Describe how Python code retrieves and visualizes data.
--
+  Extract Extract a specific retail product with the reference image in the video with timestamps.
+- **[Python algorithm](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_python_algorithm.md.txt)**
 
- **[Python from documentation](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_python_from_documentation)**
+  <br />
 
- Code
+  <br />
 
-Generate a Python function given its docstring
--
+  Code Generate codes for algorithm using context clues.
+- **[Python/ data science explanation](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_python__data_science_explanation.md.txt)**
 
- **[Python visualization](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_python_visualization)**
+  <br />
 
- Code
+  <br />
 
-Write Python code to visualize a weighted directed graph with example data
--
+  Code Describe how Python code retrieves and visualizes data.
+- **[Python from documentation](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_python_from_documentation.md.txt)**
 
- **[Question answering about a chart](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_question_answering_about_a_chart)**
+  <br />
 
- Answer Question
+  <br />
 
-Answer questions by analyzing a simple line chart.
--
+  Code Generate a Python function given its docstring
+- **[Python visualization](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_python_visualization.md.txt)**
 
- **[Question answering about an image](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_question_answering_about_an_image)**
+  <br />
 
- Answer Question
+  <br />
 
-Answer knowledge-extensive questions about an image
--
+  Code Write Python code to visualize a weighted directed graph with example data
+- **[Question answering about a chart](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_question_answering_about_a_chart.md.txt)**
 
- **[Refactoring Python code](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_refactoring_python_code)**
+  <br />
 
- Code
+  <br />
 
-Refactor Python code for better modularity and add functionality.
--
+  Answer Question Answer questions by analyzing a simple line chart.
+- **[Question answering about an image](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_question_answering_about_an_image.md.txt)**
 
- **[Regex completion and explanation](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_regex_completion_and_explanation)**
+  <br />
 
- Code
+  <br />
 
-Implement regex-based sentence splitting for function completion.
--
+  Answer Question Answer knowledge-extensive questions about an image
+- **[Refactoring Python code](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_refactoring_python_code.md.txt)**
 
- **[Regexed](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_regexed)**
+  <br />
 
- Code
+  <br />
 
-Convert natural language queries and constraints to regex constructs
--
+  Code Refactor Python code for better modularity and add functionality.
+- **[Regex completion and explanation](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_regex_completion_and_explanation.md.txt)**
 
- **[Research assistant](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_research_assistant)**
+  <br />
 
- Answer Question
+  <br />
 
-Understand the key attributes of the research paper's methodology
--
+  Code Implement regex-based sentence splitting for function completion.
+- **[Regexed](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_regexed.md.txt)**
 
- **[Rules' Effect on Profits](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_rules__effect_on_profits)**
+  <br />
 
- Write/Generate
+  <br />
 
-Generate content for a section of a college sports management textbook.
--
+  Code Convert natural language queries and constraints to regex constructs
+- **[Research assistant](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_research_assistant.md.txt)**
 
- **[Scene Improvement for Scriptwriting](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_scene_improvement_for_scriptwriting)**
+  <br />
 
- Write/Generate
+  <br />
 
-The model acts as a chatbot that helps improve scripts for television and film.
--
+  Answer Question Understand the key attributes of the research paper's methodology
+- **[Rules' Effect on Profits](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_rules__effect_on_profits.md.txt)**
 
- **[Screenwriting](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_screenwriting)**
+  <br />
 
- Write/Generate
+  <br />
 
-The prompt instructs the model to outline a movie plot and generate character ideas.
--
+  Write/Generate Generate content for a section of a college sports management textbook.
+- **[Scene Improvement for Scriptwriting](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_scene_improvement_for_scriptwriting.md.txt)**
 
- **[Sentiment analysis](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/classify_sentiment_analysis)**
+  <br />
 
- Classify
+  <br />
 
-Assign a positive or negative sentiment to text.
--
+  Write/Generate The model acts as a chatbot that helps improve scripts for television and film.
+- **[Screenwriting](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_screenwriting.md.txt)**
 
- **[Person sentiment](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/classify_person_sentiment)**
+  <br />
 
- Classify
+  <br />
 
-Assign a positive or negative sentiment to a person in a news article.
--
+  Write/Generate The prompt instructs the model to outline a movie plot and generate character ideas.
+- **[Sentiment analysis](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/classify_sentiment_analysis.md.txt)**
 
- **[Skin care questions](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_skin_care_questions)**
+  <br />
 
- Answer Question
+  <br />
 
-Use only the provided sources to answer questions without citations.
--
+  Classify Assign a positive or negative sentiment to text.
+- **[Person sentiment](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/classify_person_sentiment.md.txt)**
 
- **[Speech Writing](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_speech_writing)**
+  <br />
 
- Write/Generate
+  <br />
 
-A speech must be written adhering to the information input by the user.
--
+  Classify Assign a positive or negative sentiment to a person in a news article.
+- **[Skin care questions](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_skin_care_questions.md.txt)**
 
- **[SQL query explanation](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_sql_query_explanation)**
+  <br />
 
- Code
+  <br />
 
-Explain the components of two SQL queries, compare outputs, and assess efficiency.
--
+  Answer Question Use only the provided sources to answer questions without citations.
+- **[Speech Writing](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_speech_writing.md.txt)**
 
- **[Stock price table as JSON](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_stock_price_table_as_json)**
+  <br />
 
- Extract
+  <br />
 
-Generate key information from a stock data table and return as JSON
--
+  Write/Generate A speech must be written adhering to the information input by the user.
+- **[SQL query explanation](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_sql_query_explanation.md.txt)**
 
- **[Summarization of reviews](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_summarization_of_reviews)**
+  <br />
 
- Write/Generate
+  <br />
 
-Summarize reviews to understand pros and cons of businesses and provide relevant advice.
--
+  Code Explain the components of two SQL queries, compare outputs, and assess efficiency.
+- **[Stock price table as JSON](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_stock_price_table_as_json.md.txt)**
 
- **[Summarize hotel reviews](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_summarize_hotel_reviews)**
+  <br />
 
- Summarize
+  <br />
 
-Summarize the pros and cons from a set of hotel reviews.
--
+  Extract Generate key information from a stock data table and return as JSON
+- **[Summarization of reviews](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_summarization_of_reviews.md.txt)**
 
- **[Article summary](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_article_summary)**
+  <br />
 
- Summarize
+  <br />
 
-Summarize a news article.
--
+  Write/Generate Summarize reviews to understand pros and cons of businesses and provide relevant advice.
+- **[Summarize hotel reviews](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_summarize_hotel_reviews.md.txt)**
 
- **[Summarize video](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_summarize_video)**
+  <br />
 
- Summarize
+  <br />
 
-Summarize a video and extract important dialogue.
--
+  Summarize Summarize the pros and cons from a set of hotel reviews.
+- **[Article summary](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_article_summary.md.txt)**
 
- **[Support chat summary](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_support_chat_summary)**
+  <br />
 
- Summarize
+  <br />
 
-Summarize a customer support call.
--
+  Summarize Summarize a news article.
+- **[Summarize video](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_summarize_video.md.txt)**
 
- **[Support chat summary - French](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_support_chat_summary_-_french)**
+  <br />
 
- Summarize
+  <br />
 
-Summarize a customer support chat in French.
--
+  Summarize Summarize a video and extract important dialogue.
+- **[Support chat summary](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_support_chat_summary.md.txt)**
 
- **[Swimming Q&A](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_swimming_q_and_a)**
+  <br />
 
- Answer Question
+  <br />
 
-Questions & answers about learning swimming.
--
+  Summarize Summarize a customer support call.
+- **[Support chat summary - French](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_support_chat_summary_-_french.md.txt)**
 
- **[Synopsis assistance for writers](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_synopsis_assistance_for_writers)**
+  <br />
 
- Write/Generate
+  <br />
 
-The prompt is meant to create ideas for a writer to formulate a marketable synopsis of their submitted work.
--
+  Summarize Summarize a customer support chat in French.
+- **[Swimming Q\&A](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_swimming_q_and_a.md.txt)**
 
- **[Table parsing from document](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_table_parsing_from_document)**
+  <br />
 
- Answer Question
+  <br />
 
-Extract a table from a document and return it in a structured format (e.g., HTML).
--
+  Answer Question Questions \& answers about learning swimming.
+- **[Synopsis assistance for writers](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_synopsis_assistance_for_writers.md.txt)**
 
- **[Teaching Python decorators](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_teaching_python_decorators)**
+  <br />
 
- Code
+  <br />
 
-Identify and explain the decorators in code.
--
+  Write/Generate The prompt is meant to create ideas for a writer to formulate a marketable synopsis of their submitted work.
+- **[Table parsing from document](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_table_parsing_from_document.md.txt)**
 
- **[Classify text](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/classify_classify_text)**
+  <br />
 
- Classify
+  <br />
 
-Label short-form text with custom categories using examples.
--
+  Answer Question Extract a table from a document and return it in a structured format (e.g., HTML).
+- **[Teaching Python decorators](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_teaching_python_decorators.md.txt)**
 
- **[Title generation](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_title_generation)**
+  <br />
 
- Summarize
+  <br />
 
-Create a title for an article using examples.
--
+  Code Identify and explain the decorators in code.
+- **[Classify text](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/classify_classify_text.md.txt)**
 
- **[Transcript summary](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_transcript_summary)**
+  <br />
 
- Summarize
+  <br />
 
-Summarize a transcript using examples.
--
+  Classify Label short-form text with custom categories using examples.
+- **[Title generation](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_title_generation.md.txt)**
 
- **[Translate C++ to Java](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_translate_c++_to_java)**
+  <br />
 
- Code
+  <br />
 
-Convert C++ code to Java while preserving functionality
--
+  Summarize Create a title for an article using examples.
+- **[Transcript summary](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/summarize_transcript_summary.md.txt)**
 
- **[Travel tips](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_travel_tips)**
+  <br />
 
- Write/Generate
+  <br />
 
-The user wants the model to help a new traveler with travel tips for traveling.
--
+  Summarize Summarize a transcript using examples.
+- **[Translate C++ to Java](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_translate_c++_to_java.md.txt)**
 
- **[Typescript migration](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_typescript_migration)**
+  <br />
 
- Code
+  <br />
 
-Translate JavaScript to TypeScript.
--
+  Code Convert C++ code to Java while preserving functionality
+- **[Travel tips](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_travel_tips.md.txt)**
 
- **[User query assistance](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_user_query_assistance)**
+  <br />
 
- Extract
+  <br />
 
-This prompt uses website help center text to help users find answers to questions.
--
+  Write/Generate The user wants the model to help a new traveler with travel tips for traveling.
+- **[Typescript migration](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/code_typescript_migration.md.txt)**
 
- **[Vacation Planning](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_vacation_planning)**
+  <br />
 
- Write/Generate
+  <br />
 
-The model's goal is helping a client plan a family vacation.
--
+  Code Translate JavaScript to TypeScript.
+- **[User query assistance](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_user_query_assistance.md.txt)**
 
- **[Video Ad script writer](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_video_ad_script_writer)**
+  <br />
 
- Write/Generate
+  <br />
 
-Write social media style video ad scripts
--
+  Extract This prompt uses website help center text to help users find answers to questions.
+- **[Vacation Planning](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_vacation_planning.md.txt)**
 
- **[Video game categories](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/classify_video_game_categories)**
+  <br />
 
- Classify
+  <br />
 
-This is a multi-use prompt for generating terms and definitions and then placing them into categories.
--
+  Write/Generate The model's goal is helping a client plan a family vacation.
+- **[Video Ad script writer](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_video_ad_script_writer.md.txt)**
 
- **[Video Q&A](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_video_q_and_a)**
+  <br />
 
- Answer Question
+  <br />
 
-Answer questions about the key moments in the video.
--
+  Write/Generate Write social media style video ad scripts
+- **[Video game categories](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/classify_video_game_categories.md.txt)**
 
- **[Video QA - exercise](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_video_qa_-_exercise)**
+  <br />
 
- Answer Question
+  <br />
 
-Get the activity that's being performed in an exercise video by asking a question.
--
+  Classify This is a multi-use prompt for generating terms and definitions and then placing them into categories.
+- **[Video Q\&A](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_video_q_and_a.md.txt)**
 
- **[Vocabulary Quiz Administrating Bot](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_vocabulary_quiz_administrating_bot)**
+  <br />
 
- Write/Generate
+  <br />
 
-Generate quizzes about vocabulary words.
--
+  Answer Question Answer questions about the key moments in the video.
+- **[Video QA - exercise](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/answer_question_video_qa_-_exercise.md.txt)**
 
- **[Troubleshoot](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_troubleshoot)**
+  <br />
 
- Extract
+  <br />
 
-Suggest a solution to a technical issue using help documentation.
--
+  Answer Question Get the activity that's being performed in an exercise video by asking a question.
+- **[Vocabulary Quiz Administrating Bot](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_vocabulary_quiz_administrating_bot.md.txt)**
 
- **[Troubleshoot - German](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_troubleshoot_-_german)**
+  <br />
 
- Extract
+  <br />
 
-Suggest a solution to a technical issue using help documentation in German.
--
+  Write/Generate Generate quizzes about vocabulary words.
+- **[Troubleshoot](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_troubleshoot.md.txt)**
 
- **[Write story from image](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_write_story_from_image)**
+  <br />
 
- Write/Generate
+  <br />
 
-Write a story based on the image of a dog in the snow wearing ski goggles.
--
+  Extract Suggest a solution to a technical issue using help documentation.
+- **[Troubleshoot - German](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/extract_troubleshoot_-_german.md.txt)**
 
- **[Writing Assistant](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_writing_assistant)**
+  <br />
 
- Write/Generate
+  <br />
 
-Help turn a document into an engaging presentation.
--
+  Extract Suggest a solution to a technical issue using help documentation in German.
+- **[Write story from image](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_write_story_from_image.md.txt)**
 
- **[Writing Critique](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_writing_critique)**
+  <br />
 
- Write/Generate
+  <br />
 
-Help improve the quality of a presentation.
+  Write/Generate Write a story based on the image of a dog in the snow wearing ski goggles.
+- **[Writing Assistant](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_writing_assistant.md.txt)**
+
+  <br />
+
+  <br />
+
+  Write/Generate Help turn a document into an engaging presentation.
+- **[Writing Critique](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/prompt-gallery/samples/write_and_generate_writing_critique.md.txt)**
+
+  <br />
+
+  <br />
+
+  Write/Generate Help improve the quality of a presentation.

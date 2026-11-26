@@ -1,13 +1,31 @@
 #!/usr/bin/env python3
-"""Generate README.md and data/catalog.csv from data/catalog.json."""
+"""
+Deterministic generator for `README.md`, `data/catalog.csv`, and GitHub Actions
+`$GITHUB_STEP_SUMMARY` reports.
+"""
 
 from __future__ import annotations
 
+import argparse
 import csv
+import io
 import json
+import sys
 from pathlib import Path
+from typing import Any
 
-ROOT = Path(__file__).resolve().parent.parent
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from mirror_lib.atomic_io import (
+    atomic_write_bytes,
+    atomic_write_text,
+    escape_markdown_link_url,
+    escape_markdown_table_cell,
+)
+
+ROOT = SCRIPT_DIR.parent
 
 CAT_META = [
     (
@@ -63,62 +81,81 @@ CAT_META = [
 ]
 
 
+def _write_if_changed_bytes(path: Path, data: bytes) -> bool:
+    if path.exists() and path.read_bytes() == data:
+        return False
+    atomic_write_bytes(path, data)
+    return True
+
+
+def _write_if_changed_text(path: Path, text: str) -> bool:
+    normalized = text.replace("\r\n", "\n").replace("\r", "\n")
+    encoded = normalized.encode("utf-8")
+    if path.exists() and path.read_bytes() == encoded:
+        return False
+    atomic_write_text(path, normalized, encoding="utf-8", normalize_lf=False)
+    return True
+
+
 def render_all(root: Path = ROOT) -> None:
+    """Deterministically render `data/catalog.csv` and `README.md` from `data/catalog.json`."""
     catalog_path = root / "data" / "catalog.json"
     catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
-    resources = catalog.get("resources", [])
-    portal_only = catalog.get("portal_only_links", [])
+    resources: list[dict[str, Any]] = catalog.get("resources", [])
+    portal_only: list[dict[str, Any]] = catalog.get("portal_only_links", [])
 
-    # 1. Write data/catalog.csv (deterministic, no volatile timestamps)
-    csv_path = root / "data" / "catalog.csv"
-    with csv_path.open("w", encoding="utf-8-sig", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(
+    # 1. Deterministic LF UTF-8-BOM CSV generation
+    csv_buf = io.StringIO()
+    writer = csv.writer(csv_buf, lineterminator="\n")
+    writer.writerow(
+        [
+            "id",
+            "category",
+            "title_zh",
+            "title_en",
+            "official_url",
+            "local_mirror_path",
+            "source_mode",
+            "bytes",
+            "sha256",
+        ]
+    )
+    for r in resources:
+        writer.writerow(
             [
-                "id",
-                "category",
-                "title_zh",
-                "title_en",
-                "official_url",
-                "local_mirror_path",
-                "source_mode",
-                "bytes",
-                "sha256",
+                r["id"],
+                r["cat"],
+                r["title_zh"],
+                r["title_en"],
+                r["web_url"],
+                r.get("local_path", ""),
+                r.get("source_mode", ""),
+                r.get("bytes", 0),
+                r.get("sha256", ""),
             ]
         )
-        for r in resources:
-            w.writerow(
-                [
-                    r["id"],
-                    r["cat"],
-                    r["title_zh"],
-                    r["title_en"],
-                    r["web_url"],
-                    r.get("local_path", ""),
-                    r.get("source_mode", ""),
-                    r.get("bytes", 0),
-                    r.get("sha256", ""),
-                ]
-            )
-        for p in portal_only:
-            w.writerow(
-                [
-                    p["id"],
-                    p["cat"],
-                    p["title_zh"],
-                    p["title_en"],
-                    p["web_url"],
-                    "",
-                    "online_portal",
-                    0,
-                    "",
-                ]
-            )
+    for p in portal_only:
+        writer.writerow(
+            [
+                p["id"],
+                p["cat"],
+                p["title_zh"],
+                p["title_en"],
+                p["web_url"],
+                "",
+                "online_portal",
+                0,
+                "",
+            ]
+        )
+    csv_bytes = csv_buf.getvalue().encode("utf-8-sig")
+    _write_if_changed_bytes(root / "data" / "catalog.csv", csv_bytes)
 
-    # 2. Render README.md
+    # 2. Deterministic README.md generation with safe table cell & link escaping
     total_entries = len(resources) + len(portal_only)
     mirrored_ok = sum(1 for r in resources if r.get("status") == "ok")
     nb_count = sum(1 for r in resources if r.get("ext") == "ipynb")
+    native_md_count = sum(1 for r in resources if r.get("source_mode") == "raw_markdown_or_ipynb" and r.get("ext") == "md")
 
     lines: list[str] = []
     lines.append("# Gemini 官方提示词设计与自动优化全量文档库（全景导航 + 自动追更镜像）\n")
@@ -126,12 +163,14 @@ def render_all(root: Path = ROOT) -> None:
         "> **仓库定位**：一站式收录并**每日自动巡检追更** Google 全生态（**Google Cloud / Vertex AI**、**Google AI Studio / Gemini API**、**Agent Development Kit (ADK)**、**Google Antigravity**、**Gemini Code Assist / CLI**、**Firebase / Genkit**、**Chrome / Android 端侧 Gemini Nano**、**Google Workspace & Gemini Apps**）中**所有与提示词设计（Prompt Design）、提示词工程（Prompt Engineering）及自动化提示词优化（Automated Prompt Optimization）相关的官方网页链接与原版离线镜像**。\n"
     )
     lines.append("## 📊 收录统计与自动化状态\n")
-    lines.append(f"- **收录官方网页/资源总数**：**{total_entries} 项**（含 **{nb_count} 份**官方 `.ipynb` 实战 Notebook 原件）")
     lines.append(
-        f"- **本地离线归档文件数**：**{mirrored_ok} 份**（位于 [`mirrors/`](./mirrors/) 目录，支持 `ETag` / `Last-Modified` 条件请求与正文 `SHA-256` 去重增量更新）"
+        f"- **收录官方网页/资源总数**：**{total_entries} 项**（含 **{native_md_count} 份**官方原生 Markdown 源码与 **{nb_count} 份**官方 `.ipynb` 实战 Notebook 原件）"
     )
     lines.append(
-        "- **云端定时自动追更**：通过 GitHub Actions（[`.github/workflows/daily-sync.yml`](./.github/workflows/daily-sync.yml)）于**北京时间每天凌晨 04:00** 自动扫描各大官方文档站索引，发现新发布的提示词文档/Notebook 后自动拉取归档并更新本目录"
+        f"- **本地离线归档文件数**：**{mirrored_ok} 份**（位于 [`mirrors/`](./mirrors/) 目录，支持 HTTP Keep-Alive 连接复用、原生 `.md.txt`/`.md` 自动探测、`ETag`/`Last-Modified` 条件请求、正文 `SHA-256` 零噪声去重与防缩水污染保护）"
+    )
+    lines.append(
+        "- **云端定时自动追更**：通过 GitHub Actions（[`.github/workflows/daily-sync.yml`](./.github/workflows/daily-sync.yml)）于**北京时间每天凌晨 04:00** 先运行全套离线单元测试门禁，再自动扫描 15 个官方索引/站点地图/GitHub 树，发现新文档后原子归档并输出可视化 `$GITHUB_STEP_SUMMARY` 巡检报表"
     )
     lines.append(
         "- **配置与机器可读索引**：数据源定义 [`data/sources.json`](./data/sources.json) ｜ 完整元数据 [`data/catalog.json`](./data/catalog.json) ｜ Excel 书签表 [`data/catalog.csv`](./data/catalog.csv)\n"
@@ -163,7 +202,6 @@ def render_all(root: Path = ROOT) -> None:
         cat_items = [r for r in resources if r["cat"] == cat_key]
         cat_portals = [p for p in portal_only if p["cat"] == cat_key]
         if not cat_items and not cat_portals and cat_key == "09-auto-discovered":
-            # Only render section 10 once new auto-discovered items arrive, or show clean placeholder
             lines.append(f"### {cat_title}\n")
             lines.append(f"{cat_desc}\n")
             lines.append("> 当前所有已知官方页面均已归入上方 1～9 章分类目录；后续每日定时任务新捕获的页面将自动追加在此处。\n")
@@ -175,15 +213,21 @@ def render_all(root: Path = ROOT) -> None:
         lines.append("| :-: | :--- | :--- | :--- | :--- |")
         idx = 1
         for r in cat_items:
-            local_link = f"[`{r['id']}.{r['ext']}`](./{r['local_path']})" if r.get("local_path") else "*(待同步)*"
-            lines.append(
-                f"| {idx} | **{r['title_zh']}** | {r['title_en']} | [官方网页]({r['web_url']}) | {local_link} |"
-            )
+            t_zh = escape_markdown_table_cell(r["title_zh"])
+            t_en = escape_markdown_table_cell(r["title_en"])
+            w_url = escape_markdown_link_url(r["web_url"])
+            if r.get("local_path"):
+                l_path = escape_markdown_link_url(f"./{r['local_path']}")
+                local_link = f"[`{escape_markdown_table_cell(r['id'])}.{r['ext']}`]({l_path})"
+            else:
+                local_link = "*(待同步)*"
+            lines.append(f"| {idx} | **{t_zh}** | {t_en} | [官方网页]({w_url}) | {local_link} |")
             idx += 1
         for p in cat_portals:
-            lines.append(
-                f"| {idx} | **{p['title_zh']}** | {p['title_en']} | [官方入口]({p['web_url']}) | *(在线交互入口/超大语料)* |"
-            )
+            t_zh = escape_markdown_table_cell(p["title_zh"])
+            t_en = escape_markdown_table_cell(p["title_en"])
+            w_url = escape_markdown_link_url(p["web_url"])
+            lines.append(f"| {idx} | **{t_zh}** | {t_en} | [官方入口]({w_url}) | *(在线交互入口/超大语料)* |")
             idx += 1
         lines.append("")
 
@@ -192,8 +236,8 @@ def render_all(root: Path = ROOT) -> None:
     lines.append("```text")
     lines.append("gemini-prompt-optimization-docs/")
     lines.append("├── .github/workflows/")
-    lines.append("│   └── daily-sync.yml                          # GitHub Actions 每日 04:00 (UTC+8) 自动发现新链接与增量同步工作流")
-    lines.append("├── README.md                                   # 全景分类导航手册（由 render_readme.py 自动生成）")
+    lines.append("│   └── daily-sync.yml                          # GitHub Actions 每日 04:00 (UTC+8) 单测门禁 + 自动发现同步 + Step Summary 报表")
+    lines.append("├── README.md                                   # 全景分类导航手册（由 render_readme.py 确定性生成）")
     lines.append("├── data/")
     lines.append("│   ├── sources.json                            # 核心数据源配置（人工精选列表 + 自动发现列表）")
     lines.append(f"│   ├── catalog.json                            # {total_entries} 项官方资源的完整结构化元数据与 SHA-256/ETag 缓存索引")
@@ -208,29 +252,117 @@ def render_all(root: Path = ROOT) -> None:
     lines.append("│   ├── 07-workspace-consumer-and-guides/       # Workspace P.T.C.F. 指南、Gems 重写器与 Google Skills 课程")
     lines.append("│   ├── 08-notebooks/                           # 官方 Jupyter Notebook (.ipynb) 实战源码")
     lines.append("│   └── 09-auto-discovered/                     # 定时爬虫新发现的官方提示词文档归档区")
-    lines.append("└── scripts/")
-    lines.append("    ├── sync_mirrors.py                         # 核心增量爬虫（支持 --discover 自动发现新链接、ETag 条件请求、指数退避重试）")
-    lines.append("    ├── render_readme.py                        # 根据 catalog.json 自动重绘 README.md 与 catalog.csv")
-    lines.append("    └── verify_links.py                         # 并发巡检所有官方链接存活状态并输出 JSON/控制台报告")
+    lines.append("├── scripts/")
+    lines.append("│   ├── mirror_lib/                             # 生产级核心库（Keep-Alive 连接池、DOM 状态机解析器、防污染护栏、原子 I/O）")
+    lines.append("│   ├── sync_mirrors.py                         # 增量同步与自动发现 CLI（支持 --discover / --only / --category / --check）")
+    lines.append("│   ├── render_readme.py                        # 确定性 README/CSV 渲染器与 GitHub Step Summary 报表生成器")
+    lines.append("│   └── verify_links.py                         # 双通道（web_url + raw_url）并发存活与 301/308 迁移巡检器")
+    lines.append("└── tests/                                      # 零网络依赖自动化单元测试套件（unittest）")
     lines.append("```\n")
 
-    lines.append("### 本地手动运行命令\n")
+    lines.append("### 本地运维与校验命令\n")
     lines.append("```bash")
-    lines.append("# 1. 自动扫描 Google 各大文档站发现新链接 + 增量更新有变动的镜像 + 自动重绘 README/CSV")
+    lines.append("# 1. 运行全量离线单元测试套件（零警告严格模式）")
+    lines.append("python -W error -m unittest discover -s tests -v\n")
+    lines.append("# 2. 自动扫描 15 个官方源发现新链接 + 增量更新有变动的镜像 + 自动重绘 README/CSV")
     lines.append("python scripts/sync_mirrors.py --discover\n")
-    lines.append("# 2. 仅执行增量同步（利用 ETag / Last-Modified 秒级跳过未修改页面）")
-    lines.append("python scripts/sync_mirrors.py\n")
-    lines.append("# 3. 强制全量重抓所有镜像（忽略本地 HTTP 缓存头）")
-    lines.append("python scripts/sync_mirrors.py --force\n")
-    lines.append("# 4. 仅预览可发现哪些新链接（不写入文件）")
+    lines.append("# 3. 仅预览自动发现结果（不修改任何本地文件）")
     lines.append("python scripts/sync_mirrors.py --discover --dry-run\n")
-    lines.append("# 5. 并发巡检全部官方链接的 HTTP 状态码")
+    lines.append("# 4. 单点调试指定 ID/关键词或指定分类目录（自动无损合并回 catalog.json）")
+    lines.append("python scripts/sync_mirrors.py --only prompt-optimizer --force")
+    lines.append("python scripts/sync_mirrors.py --category 08-notebooks\n")
+    lines.append("# 5. 离线一致性自检（校验本地文件存在性、SHA-256 哈希、Notebook JSON 结构及孤儿文件）")
+    lines.append("python scripts/sync_mirrors.py --check\n")
+    lines.append("# 6. 双通道（web_url + raw_url）并发巡检官方链接存活与 301/308 永久重定向漂移")
     lines.append("python scripts/verify_links.py")
     lines.append("```\n")
 
-    (root / "README.md").write_text("\n".join(lines), encoding="utf-8")
+    _write_if_changed_text(root / "README.md", "\n".join(lines) + "\n")
+
+
+def format_step_summary(report: dict[str, Any]) -> str:
+    """Format a `sync_mirrors.py --report-json` payload into a rich GitHub Actions Step Summary."""
+    stats = report.get("stats", {})
+    elapsed = report.get("elapsed_seconds", 0)
+
+    md: list[str] = [
+        "## 🔄 Gemini Prompt Docs Daily Sync Summary\n",
+        f"- **Elapsed Time**: `{elapsed}s`",
+        f"- **Total Registered Mirrors**: `{stats.get('total_registered', 0)}`",
+        "",
+        "| Metric | Count |",
+        "| :--- | ---: |",
+        f"| ✨ Newly Discovered Links | **{stats.get('newly_discovered', 0)}** |",
+        f"| 🆕 Newly Created Mirrors | **{stats.get('created', 0)}** |",
+        f"| 📝 Content Updated Mirrors | **{stats.get('updated', 0)}** |",
+        f"| ⚡ HTTP `304 Not Modified` Hits | `{stats.get('not_modified_304', 0)}` |",
+        f"| 🔒 Unchanged `SHA-256` Skips | `{stats.get('unchanged_hash', 0)}` |",
+        f"| 🛡️ Anti-Shrinkage Guarded | `{stats.get('shrunk_guarded', 0)}` |",
+        f"| ♻️ Cached Fallback on Error | `{stats.get('kept_cached_on_error', 0)}` |",
+        f"| ❌ Unrecovered Failures | `{stats.get('failed', 0)}` |",
+        "",
+    ]
+
+    newly = report.get("newly_discovered_items", [])
+    if newly:
+        md.append("### ✨ Newly Discovered Official Pages\n")
+        for item in newly:
+            md.append(f"- **`{item['id']}`** ({item['cat']}): [{escape_markdown_table_cell(item['title_en'])}]({item['web_url']})")
+        md.append("")
+
+    updated = report.get("updated_items", [])
+    if updated:
+        md.append("### 📝 Updated / Created Mirrors\n")
+        for item in updated:
+            md.append(f"- **`{item['id']}`** (`{item['action']}`, `{item['bytes']} B`): [{escape_markdown_table_cell(item['title_zh'])}]({item['url']})")
+        md.append("")
+
+    for section_title, key in (
+        ("### ⚠️ Permanent Upstream Issues (404 / 410 / Soft-404)", "permanent_issues"),
+        ("### 🛡️ Anti-Corruption / Shrinkage Guard Alerts", "guarded_items"),
+        ("### ⏳ Transient Upstream Warnings (Cached Mirror Preserved)", "transient_warnings"),
+    ):
+        arr = report.get(key, [])
+        if arr:
+            md.append(f"{section_title}\n")
+            for entry in arr:
+                md.append(f"- **`{entry['id']}`** ({entry['url']}): `{entry['diagnostic']}`")
+            md.append("")
+
+    drifts = report.get("redirect_drifts", [])
+    if drifts:
+        md.append("### 🔀 Permanent Redirect Drifts (`301` / `308`)\n")
+        for d in drifts:
+            md.append(f"- **`{d['id']}`**: `{d['from']}` → `{d['to']}`")
+        md.append("")
+
+    orphans = report.get("orphan_files", [])
+    if orphans:
+        md.append("### 🧹 Untracked Orphan Mirror Files\n")
+        for o in orphans:
+            md.append(f"- `{o}`")
+        md.append("")
+
+    return "\n".join(md) + "\n"
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Render README.md, catalog.csv, or GitHub Step Summary.")
+    ap.add_argument("--step-summary-from", type=Path, default=None, help="Read sync report JSON and print Markdown summary to stdout")
+    args = ap.parse_args(argv)
+
+    if args.step_summary_from:
+        if not args.step_summary_from.exists():
+            print("## ⚠️ Sync report file not found\n")
+            return 0
+        rep = json.loads(args.step_summary_from.read_text(encoding="utf-8"))
+        sys.stdout.write(format_step_summary(rep))
+        return 0
+
+    render_all(ROOT)
+    print("Generated README.md and data/catalog.csv successfully!")
+    return 0
 
 
 if __name__ == "__main__":
-    render_all()
-    print("Generated README.md and data/catalog.csv successfully!")
+    sys.exit(main())

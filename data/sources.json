@@ -456,7 +456,7 @@
       "title_zh": "Gemini 4 Neon 开发者行为规范与迁移指南",
       "title_en": "Developer's guide to Gemini 4 Neon",
       "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-4-neon",
-      "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-4-neon.md.txt",
+      "raw_url": null,
       "ext": "md"
     },
     {
@@ -1455,5 +1455,347 @@
       "web_url": "https://aistudio.google.com/llms-full.txt"
     }
   ],
-  "discovered_resources": []
+  "discovered_resources": [
+    {
+      "id": "auto-adk-atr-guardrail",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "02-agent-optimization-and-example-store",
+      "title_zh": "[自动发现] Agent Threat Rules (ATR) guardrail plugin for ADK",
+      "title_en": "Agent Threat Rules (ATR) guardrail plugin for ADK",
+      "web_url": "https://adk.dev/integrations/atr-guardrail/",
+      "raw_url": "https://raw.githubusercontent.com/google/adk-docs/main/docs/integrations/atr-guardrail.md",
+      "ext": "md",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-adk-guardrails",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "02-agent-optimization-and-example-store",
+      "title_zh": "[自动发现] Guardrails for live agents",
+      "title_en": "Guardrails for live agents",
+      "web_url": "https://adk.dev/live/guardrails/",
+      "raw_url": "https://raw.githubusercontent.com/google/adk-docs/main/docs/live/guardrails.md",
+      "ext": "md",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-aistudio-thinking",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "04-aistudio-gemini-api-docs",
+      "title_zh": "[自动发现] Thinking",
+      "title_en": "Thinking",
+      "web_url": "https://aistudio.google.com/docs/live-api/thinking",
+      "raw_url": "https://aistudio.google.com/docs/live-api/thinking.md",
+      "ext": "md",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-aistudio-gemini-3-8-live-extended-thinking",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "04-aistudio-gemini-api-docs",
+      "title_zh": "[自动发现] Gemini 3.8 Live Extended Thinking",
+      "title_en": "Gemini 3.8 Live Extended Thinking",
+      "web_url": "https://aistudio.google.com/docs/models/gemini-3.8-live-extended-thinking",
+      "raw_url": "https://aistudio.google.com/docs/models/gemini-3.8-live-extended-thinking.md",
+      "ext": "md",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-aistudio-whats-new-gemini-4-argon",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "04-aistudio-gemini-api-docs",
+      "title_zh": "[自动发现] Latest Gemini models — Gemini 4 Argon - what's new",
+      "title_en": "Latest Gemini models — Gemini 4 Argon - what's new",
+      "web_url": "https://aistudio.google.com/docs/whats-new-gemini-4-argon",
+      "raw_url": "https://aistudio.google.com/docs/whats-new-gemini-4-argon.md",
+      "ext": "md",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-aistudio-whats-new-gemini-4-hydrogen",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "04-aistudio-gemini-api-docs",
+      "title_zh": "[自动发现] Latest Gemini models — Gemini 4 Hydrogen - what's new",
+      "title_en": "Latest Gemini models — Gemini 4 Hydrogen - what's new",
+      "web_url": "https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen",
+      "raw_url": "https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen.md",
+      "ext": "md",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-aistudio-whats-new-gemini-4-neon",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "04-aistudio-gemini-api-docs",
+      "title_zh": "[自动发现] Latest Gemini models — Gemini 4 Neon - what's new",
+      "title_en": "Latest Gemini models — Gemini 4 Neon - what's new",
+      "web_url": "https://aistudio.google.com/docs/whats-new-gemini-4-neon",
+      "raw_url": "https://aistudio.google.com/docs/whats-new-gemini-4-neon.md",
+      "ext": "md",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-antigravity-structured-output",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "05-devtools-code-assist-cli-antigravity",
+      "title_zh": "[自动发现] Outputs, inputs, and streaming",
+      "title_en": "Outputs, inputs, and streaming",
+      "web_url": "https://antigravity.google/docs/sdk/structured-output/",
+      "raw_url": "https://antigravity.google/docs/sdk/structured-output.md",
+      "ext": "md",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-cloud-thinking",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "03-cloud-prompt-design-strategies",
+      "title_zh": "[自动发现] Thinking",
+      "title_en": "Thinking",
+      "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking",
+      "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking.md.txt",
+      "ext": "md",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-cloud-thought-signatures",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "03-cloud-prompt-design-strategies",
+      "title_zh": "[自动发现] Thought signatures",
+      "title_en": "Thought signatures",
+      "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking/thought-signatures",
+      "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking/thought-signatures.md.txt",
+      "ext": "md",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-firebase-context-caching",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "06-firebase-genkit-and-on-device-nano",
+      "title_zh": "[自动发现] Context caching in Firebase AI Logic",
+      "title_en": "Context caching in Firebase AI Logic",
+      "web_url": "https://firebase.google.com/docs/ai-logic/context-caching",
+      "raw_url": "https://firebase.google.com/docs/ai-logic/context-caching.md.txt",
+      "ext": "md",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-firebase-generate-structured-output",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "06-firebase-genkit-and-on-device-nano",
+      "title_zh": "[自动发现] Generate structured output (like JSON and enums) using the Gemini API",
+      "title_en": "Generate structured output (like JSON and enums) using the Gemini API",
+      "web_url": "https://firebase.google.com/docs/ai-logic/generate-structured-output",
+      "raw_url": "https://firebase.google.com/docs/ai-logic/generate-structured-output.md.txt",
+      "ext": "md",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-firebase-generate-structured-output-b4af1e63",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "06-firebase-genkit-and-on-device-nano",
+      "title_zh": "[自动发现] Generate structured output for hybrid experiences in Android apps",
+      "title_en": "Generate structured output for hybrid experiences in Android apps",
+      "web_url": "https://firebase.google.com/docs/ai-logic/hybrid/android/generate-structured-output",
+      "raw_url": "https://firebase.google.com/docs/ai-logic/hybrid/android/generate-structured-output.md.txt",
+      "ext": "md",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-firebase-generate-structured-output-1d9853f0",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "06-firebase-genkit-and-on-device-nano",
+      "title_zh": "[自动发现] Generate structured output for hybrid experiences in Web apps",
+      "title_en": "Generate structured output for hybrid experiences in Web apps",
+      "web_url": "https://firebase.google.com/docs/ai-logic/hybrid/web/generate-structured-output",
+      "raw_url": "https://firebase.google.com/docs/ai-logic/hybrid/web/generate-structured-output.md.txt",
+      "ext": "md",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-firebase-manage-templates",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "06-firebase-genkit-and-on-device-nano",
+      "title_zh": "[自动发现] Manage templates",
+      "title_en": "Manage templates",
+      "web_url": "https://firebase.google.com/docs/ai-logic/server-prompt-templates/manage-templates",
+      "raw_url": "https://firebase.google.com/docs/ai-logic/server-prompt-templates/manage-templates.md.txt",
+      "ext": "md",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-firebase-template-only-mode",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "06-firebase-genkit-and-on-device-nano",
+      "title_zh": "[自动发现] Enforce template-only mode",
+      "title_en": "Enforce template-only mode",
+      "web_url": "https://firebase.google.com/docs/ai-logic/server-prompt-templates/template-only-mode",
+      "raw_url": "https://firebase.google.com/docs/ai-logic/server-prompt-templates/template-only-mode.md.txt",
+      "ext": "md",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-firebase-thinking",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "06-firebase-genkit-and-on-device-nano",
+      "title_zh": "[自动发现] Thinking",
+      "title_en": "Thinking",
+      "web_url": "https://firebase.google.com/docs/ai-logic/thinking",
+      "raw_url": "https://firebase.google.com/docs/ai-logic/thinking.md.txt",
+      "ext": "md",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-nb-gcp-guardrail-classifier",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "08-notebooks/vertex-prompt-optimizer",
+      "title_zh": "[自动发现] guardrail-classifier",
+      "title_en": "guardrail-classifier",
+      "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/agents/genai-experience-concierge/agent-design-patterns/guardrail-classifier.ipynb",
+      "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/agents/genai-experience-concierge/agent-design-patterns/guardrail-classifier.ipynb",
+      "ext": "ipynb",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-nb-gcp-gemini-4-per-model-prompt-caching",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "08-notebooks/vertex-prompt-optimizer",
+      "title_zh": "[自动发现] gemini 4 per model prompt caching",
+      "title_en": "gemini 4 per model prompt caching",
+      "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/context-caching/gemini_4_per_model_prompt_caching.ipynb",
+      "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/context-caching/gemini_4_per_model_prompt_caching.ipynb",
+      "ext": "ipynb",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-nb-gcp-intro-context-caching",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "08-notebooks/vertex-prompt-optimizer",
+      "title_zh": "[自动发现] intro context caching",
+      "title_en": "intro context caching",
+      "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/context-caching/intro_context_caching.ipynb",
+      "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/context-caching/intro_context_caching.ipynb",
+      "ext": "ipynb",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-nb-gcp-prompt-engineering-gen-ai-evaluation-service-s",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "08-notebooks/vertex-prompt-optimizer",
+      "title_zh": "[自动发现] prompt engineering gen ai evaluation service sdk",
+      "title_en": "prompt engineering gen ai evaluation service sdk",
+      "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/evaluation/evaltask_approach/prompt_engineering_gen_ai_evaluation_service_sdk.ipynb",
+      "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/evaluation/evaltask_approach/prompt_engineering_gen_ai_evaluation_service_sdk.ipynb",
+      "ext": "ipynb",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-nb-gcp-evaluate-gemini-structured-output",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "08-notebooks/vertex-prompt-optimizer",
+      "title_zh": "[自动发现] evaluate gemini structured output",
+      "title_en": "evaluate gemini structured output",
+      "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/evaluation/evaluate_gemini_structured_output.ipynb",
+      "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/evaluation/evaluate_gemini_structured_output.ipynb",
+      "ext": "ipynb",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-nb-gcp-gemini-4-long-decode",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "08-notebooks/vertex-prompt-optimizer",
+      "title_zh": "[自动发现] gemini 4 long decode",
+      "title_en": "gemini 4 long decode",
+      "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/long-context/gemini_4_long_decode.ipynb",
+      "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/long-context/gemini_4_long_decode.ipynb",
+      "ext": "ipynb",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-nb-gcp-intro-long-context",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "08-notebooks/vertex-prompt-optimizer",
+      "title_zh": "[自动发现] intro long context",
+      "title_en": "intro long context",
+      "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/long-context/intro_long_context.ipynb",
+      "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/long-context/intro_long_context.ipynb",
+      "ext": "ipynb",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-nb-gcp-chain-of-thought-react",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "08-notebooks/vertex-prompt-optimizer",
+      "title_zh": "[自动发现] chain of thought react",
+      "title_en": "chain of thought react",
+      "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/prompts/examples/chain_of_thought_react.ipynb",
+      "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/prompts/examples/chain_of_thought_react.ipynb",
+      "ext": "ipynb",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-nb-gcp-question-answering",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "08-notebooks/vertex-prompt-optimizer",
+      "title_zh": "[自动发现] question answering",
+      "title_en": "question answering",
+      "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/prompts/examples/question_answering.ipynb",
+      "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/prompts/examples/question_answering.ipynb",
+      "ext": "ipynb",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-nb-gcp-text-classification",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "08-notebooks/vertex-prompt-optimizer",
+      "title_zh": "[自动发现] text classification",
+      "title_en": "text classification",
+      "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/prompts/examples/text_classification.ipynb",
+      "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/prompts/examples/text_classification.ipynb",
+      "ext": "ipynb",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-nb-gcp-text-extraction",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "08-notebooks/vertex-prompt-optimizer",
+      "title_zh": "[自动发现] text extraction",
+      "title_en": "text extraction",
+      "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/prompts/examples/text_extraction.ipynb",
+      "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/prompts/examples/text_extraction.ipynb",
+      "ext": "ipynb",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-nb-gcp-text-summarization",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "08-notebooks/vertex-prompt-optimizer",
+      "title_zh": "[自动发现] text summarization",
+      "title_en": "text summarization",
+      "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/prompts/examples/text_summarization.ipynb",
+      "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/prompts/examples/text_summarization.ipynb",
+      "ext": "ipynb",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-nb-gcp-intro-thought-signatures",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "08-notebooks/vertex-prompt-optimizer",
+      "title_zh": "[自动发现] intro thought signatures",
+      "title_en": "intro thought signatures",
+      "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/thinking/intro_thought_signatures.ipynb",
+      "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/thinking/intro_thought_signatures.ipynb",
+      "ext": "ipynb",
+      "discovered_at": "2026-11-26"
+    },
+    {
+      "id": "auto-nb-gcp-intro-thought-signatures-rest",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "08-notebooks/vertex-prompt-optimizer",
+      "title_zh": "[自动发现] intro thought signatures rest",
+      "title_en": "intro thought signatures rest",
+      "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/thinking/intro_thought_signatures_rest.ipynb",
+      "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/thinking/intro_thought_signatures_rest.ipynb",
+      "ext": "ipynb",
+      "discovered_at": "2026-11-26"
+    }
+  ]
 }

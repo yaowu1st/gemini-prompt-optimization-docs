@@ -2,31 +2,22 @@
 title_zh: "Antigravity SDK Personas 角色系统提示词设计"
 title_en: "Personas - Antigravity SDK"
 official_url: "https://antigravity.google/docs/sdk/personas/"
+raw_source_url: "https://antigravity.google/docs/sdk/personas.md"
 archived_at: "2026-11-26"
-source_type: "html_extracted_snapshot"
+source_type: "official_markdown"
 ---
 
-> 原文官方链接：https://antigravity.google/docs/sdk/personas/
-
-Personas - Antigravity SDKsdkAntigravity SDKAntigravity SDKPersonas - Antigravity SDK Antigravity SDK Antigravity SDKAntigravity SDK
-
-View Markdown
-
 # Personas and system instructions
-
-Section titled “Personas and system instructions”
 
 The SDK allows you to customize your agent’s identity, behavioral constraints, and instructions using templated or custom system instructions.
 
 ## Templated system instructions
 
-Section titled “Templated system instructions”
-
 Templated system instructions are recommended for most applications. This approach preserves default SDK scaffolding and environment context while overriding the persona identity and appending custom structured sections.
 
 For example, you can template system instructions to define an agent that focuses on reviewing a pull request for code quality:
 
-```
+```python
 from google.antigravity import Agent, LocalAgentConfig, types
 
 identity = "You are an expert Code Quality Reviewer."
@@ -49,13 +40,11 @@ async with Agent(config) as agent:
 
 ## Custom system instructions
 
-Section titled “Custom system instructions”
-
 For complete control, custom system instructions bypass all default SDK scaffolding and environment context, allowing you to pass raw system prompts directly.
 
 For example, you can customize the system instructions to set an identity of a “Custom Code Reviewer”:
 
-```
+```python
 from google.antigravity import Agent, LocalAgentConfig, types
 
 custom_si = types.CustomSystemInstructions(
@@ -71,7 +60,6 @@ async with Agent(config) as agent:
 
 ## Sample code
 
-Section titled “Sample code”
-
 For full working code examples, check out the GitHub repository:
-- [`persona_config.py`](https://github.com/google-antigravity/antigravity-sdk-python/blob/main/examples/getting_started/persona_config.py)
+
+*   [`persona_config.py`](https://github.com/google-antigravity/antigravity-sdk-python/blob/main/examples/getting_started/persona_config.py)

@@ -8,19 +8,13 @@ source_type: "html_extracted_snapshot"
 
 > 原文官方链接：https://cloud.google.com/discover/what-is-prompt-engineering
 
-Prompt Engineering for AI Guide | Google Cloud
-
 # Prompt engineering: overview and guide
 
-Last Updated: 05/04/2026
+*Last Updated: 05/04/2026*
 
 The rise of large language models (LLMs) has brought forth exciting possibilities for human-computer interaction. However, harnessing the full potential of these powerful AI models requires a crucial skill: prompt engineering. This burgeoning field focuses on crafting effective prompts that unlock the [capabilities of LLMs](https://cloud.google.com/ai/llms), enabling them to understand intent, follow instructions, and generate desired outputs. As we increasingly interact with AI in various applications, prompt engineering plays a vital role in ensuring accurate, relevant, and safe interactions.
 
-Get started for free
-
-[
-
-1:53](https://www.youtube.com/watch?v=RywP7cCYUWE)
+[![prompt engineer](https://www.gstatic.com/bricks/image/MUr6Af94qU6gNwxBGhqRbRtFxnQEWtGi3kRcV9hPlNLT-YkIjpO1aD_HriuhwwzR0OilQTK8m497.png)1:53](https://www.youtube.com/watch?v=RywP7cCYUWE)
 
  Tips to becoming a world-class Prompt Engineer
 
@@ -84,7 +78,7 @@ Here are some specific examples and use cases showing how prompt engineering hel
 
 ### Language and Text Generation
 
-| **Scenario** | **Instructions** | **Example prompt** |
+| **Scenario**|**Instructions**|**Example prompt** |
 | --- | --- | --- |
 | Creative writing | Craft prompts that specify genre, tone, style, and plot points to guide the AI in generating engaging narratives. | "Write a short story about a young woman who discovers a magical portal in her attic." |
 | Summarization | Provide the AI with text and instruct it to generate concise summaries that capture key information. | “Summarize the main points of the following news article on climate change." |
@@ -93,7 +87,7 @@ Here are some specific examples and use cases showing how prompt engineering hel
 
 ### Question answering
 
-| **Scenario** | **Instructions** | **Example prompt** |
+| **Scenario**|**Instructions**|**Example prompt** |
 | --- | --- | --- |
 | Open-ended questions | Formulate prompts that encourage the AI to provide comprehensive and informative answers based on its knowledge base. | "Explain the concept of quantum computing and its potential impact on the future of technology." |
 | Specific questions | Design prompts that target specific information, enabling the AI to retrieve precise answers from the provided context or its internal knowledge base. | "What is the capital of France?" or "According to the provided text, what are the main causes of deforestation?" |
@@ -103,7 +97,7 @@ Here are some specific examples and use cases showing how prompt engineering hel
 
 ### Code generation
 
-| **Scenario** | **Instructions** | **Example prompt** |
+| **Scenario**|**Instructions**|**Example prompt** |
 | --- | --- | --- |
 | Code completion | Provide the AI with a partial code snippet and prompt it to suggest or complete the remaining code based on the context and programming language. | "Write a Python function to calculate the factorial of a given number." |
 | Code translation | Specify the source and target programming languages to enable the AI to translate code while preserving functionality and syntax. | "Translate the following Python code to JavaScript: def greet(name): print('Hello,', name)" |
@@ -112,7 +106,7 @@ Here are some specific examples and use cases showing how prompt engineering hel
 
 ### Image generation
 
-| **Scenario** | **Instructions** | **Example prompt** |
+| **Scenario**|**Instructions**|**Example prompt** |
 | --- | --- | --- |
 | Photorealistic images | Craft prompts that describe the desired image in detail, including objects, scenery, lighting, and style, to generate realistic and high-quality images. | "A photorealistic image of a sunset over the ocean with palm trees silhouetted against the sky." |
 | Artistic images | Design prompts that specify art styles, techniques, and subject matter to guide the AI in creating images that mimic specific artistic movements or evoke certain emotions. | "An impressionist painting of a bustling city street with people walking under umbrellas in the rain." |
@@ -125,7 +119,7 @@ Developing effective prompts requires a strategic approach. Consider these strat
 
 ### 1. Set clear goals and objectives:
 
-| **Tactic** | **Prompt example** |
+| **Tactic**|**Prompt example** |
 | --- | --- |
 | Use action verbs to specify the desired action | "Write a bulleted list that summarizes the key findings of the attached research paper" |
 | Define the desired length and format of the output | "Compose a 500-word essay discussing the impact of climate change on coastal communities." |
@@ -133,7 +127,7 @@ Developing effective prompts requires a strategic approach. Consider these strat
 
 ### 2. Provide context and background information:
 
-| **Tactic** | **Prompt example** |
+| **Tactic**|**Prompt example** |
 | --- | --- |
 | Include relevant facts and data | "Given that global temperatures have risen by 1 degree Celsius since the pre-industrial era, discuss the potential consequences for sea level rise." |
 | Reference specific sources or documents | "Based on the attached financial report, analyze the company's profitability over the past five years." |
@@ -141,7 +135,7 @@ Developing effective prompts requires a strategic approach. Consider these strat
 
 ### 3. Use few-shot prompting:
 
-| **Tactic** | **Prompt example** |
+| **Tactic**|**Prompt example** |
 | --- | --- |
 | Provide a few examples of desired input-output pairs | Input: "Cat" Output: "A small furry mammal with whiskers." Input: "Dog" Output: "A domesticated canine known for its loyalty." Prompt: "Elephant" |
 | Demonstrate the desired style or tone | Example 1 (humorous): "The politician's speech was so dull, it could cure insomnia." Example 2 (formal): "The dignitary delivered an address that was both informative and engaging." Prompt: "Write a sentence describing the comedian's stand-up routine." |
@@ -149,7 +143,7 @@ Developing effective prompts requires a strategic approach. Consider these strat
 
 ### 4. Be specific:
 
-| **Tactic** | **Prompt example** |
+| **Tactic**|**Prompt example** |
 | --- | --- |
 | Use precise language and avoid ambiguity | Instead of: "Write something about climate change," use: "Write a persuasive essay arguing for the implementation of stricter carbon emission regulations." |
 | Quantify your requests whenever possible | Instead of: "Write a long poem," use: "Write a sonnet with 14 lines that explores themes of love and loss." |
@@ -157,7 +151,7 @@ Developing effective prompts requires a strategic approach. Consider these strat
 
 ### 5. Iterate and experiment:
 
-| **Tactic** | **Action** |
+| **Tactic**|**Action** |
 | --- | --- |
 | Try different phrasings and keywords | Rephrase your prompt using synonyms or alternative sentence structures. |
 | Adjust the level of detail and specificity | Add or remove information to fine-tune the output. |
@@ -165,7 +159,7 @@ Developing effective prompts requires a strategic approach. Consider these strat
 
 ### 6. Leverage chain of thought prompting:
 
-| **Tactic** | **Prompt example** |
+| **Tactic**|**Prompt example** |
 | --- | --- |
 | Encourage step-by-step reasoning | "Solve this problem step-by-step: John has 5 apples, he eats 2. How many apples does he have left? Step 1: John starts with 5 apples. Step 2: He eats 2 apples, so we need to subtract 2 from 5. Step 3: 5 - 2 = 3. Answer: John has 3 apples left." |
 | Ask the model to explain its reasoning process | "Explain your thought process in determining the sentiment of this movie review: 'The acting was superb, but the plot was predictable.'" |
@@ -193,46 +187,19 @@ Prompt engineering empowers you to influence the AI's behavior and ensure consis
 
 Clear and concise prompts make it easier for users to interact effectively with AI models, leading to more intuitive and satisfying experiences.
 
-###
-
-Start your AI journey with Google Cloud
+### Start your AI journey with Google Cloud
 
 New customers get $300 in free credits to spend on Google Cloud.
 
-Get started
-
 Talk to a Google Cloud sales specialist to discuss your unique challenge in more detail.
 
-Contact us
-
-##
-
-Related Google Cloud products and services
+## Related Google Cloud products and services
 
 [See all AI products and solutions](https://cloud.google.com/products/ai) 
-- [
 
-Gemini platform
-
-A single platform for data scientists and engineers to create, train, test, monitor, tune, and deploy ML and AI models.
-
-](https://cloud.google.com/products/gemini-enterprise-agent-platform)
-- [
-
-AI APIs
-
-Easily integrate AI into your applications with Google Cloud's AI and machine learning APIs.
-
-](https://cloud.google.com/ai/apis)
-- [
-
-Solution
-
-Model Garden in Gemini platform
-
-Jumpstart your ML project with a single place to discover, customize, and deploy a wide variety of models from Google and Google partners.
-
-](https://cloud.google.com/model-garden)
+- [![Gemini icon](https://www.gstatic.com/bricks/image/e5ea2372-3a1e-46fe-a0a2-a7c8b418b462.png)Gemini platform A single platform for data scientists and engineers to create, train, test, monitor, tune, and deploy ML and AI models.](https://cloud.google.com/products/gemini-enterprise-agent-platform)
+- [![Ex: BigQuery icon](https://www.gstatic.com/bricks/image/rc7m6af1wpQO_v5GlttqQ_nbbC4jLY0EEN4aVof8WsJLmVyWrtPTHYb5XSm4sJY_142oDc1IsIs.png)AI APIs Easily integrate AI into your applications with Google Cloud's AI and machine learning APIs.](https://cloud.google.com/ai/apis)
+- [Solution Model Garden in Gemini platform Jumpstart your ML project with a single place to discover, customize, and deploy a wide variety of models from Google and Google partners.](https://cloud.google.com/model-garden)
 
 #### Additional learning resources to get started
 
@@ -247,20 +214,12 @@ New to Google Cloud or generative AI? New customers get [$300 in free credits](
 
 Start building on Google Cloud with $300 in free credits and 20+ always free products.
 
-Get started for free
-
--
-
 ##### Need help getting started?
 
 [Contact sales](https://cloud.google.com/contact/)
--
-
 ##### Work with a trusted partner
 
 [Find a partner](https://cloud.google.com/find-a-partner/)
--
-
 ##### Continue browsing
 
 [See all products](https://cloud.google.com/products/)

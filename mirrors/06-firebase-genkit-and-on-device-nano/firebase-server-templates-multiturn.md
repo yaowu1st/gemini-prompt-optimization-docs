@@ -2,85 +2,117 @@
 title_zh: "Firebase 服务端提示词模板多轮对话集成"
 title_en: "Multi-turn interactions with server prompt templates"
 official_url: "https://firebase.google.com/docs/ai-logic/server-prompt-templates/multi-turn-interactions"
+raw_source_url: "https://firebase.google.com/docs/ai-logic/server-prompt-templates/multi-turn-interactions.md.txt"
 archived_at: "2026-11-26"
-source_type: "html_extracted_snapshot"
+source_type: "official_markdown"
 ---
 
-> 原文官方链接：https://firebase.google.com/docs/ai-logic/server-prompt-templates/multi-turn-interactions
+> Documentation index: https://firebase.google.com/docs/ai-logic/llms.txt
 
-This guide applies to any capability that depends on multi-turn interactions, including:
--
+> [!WARNING]
+> **Preview**: Using server prompt templates is a feature that's in Preview, which means that it isn't subject to any SLA or deprecation policy and could change in backwards-incompatible ways.
 
-Multi-turn conversation (chat), including text-output-only chat and iterative image editing
--
+<br />
 
-Function calling
+This guide applies to any capability that depends on multi-turn interactions,
+including:
+
+- [Multi-turn conversation (chat)](https://firebase.google.com/docs/ai-logic/server-prompt-templates/multi-turn-interactions.md.txt#chat), including text-output-only chat and
+  iterative image editing
+
+- [Function calling](https://firebase.google.com/docs/ai-logic/server-prompt-templates/multi-turn-interactions.md.txt#function-calling)
+
+> [!NOTE]
+> **Note:** Before using this guide about multi-turn interactions, review [Get started with server prompt templates](https://firebase.google.com/docs/ai-logic/server-prompt-templates/get-started.md.txt) so that you're familiar with how server prompt templates work in a "Hello World" scenario.
 
 ## High-level overview
 
-For multi-turn interactions, the Firebase AI Logic SDKs manage the state of the conversation. This applies when using server prompt templates, too.
+For multi-turn interactions, the Firebase AI Logic SDKs manage the
+state of the conversation. This applies when using server prompt templates, too.
 
-The basic workflow for multi-turn interactions and server prompt templates is fundamentally the same as for single-turn requests, with some important differences:
--
+The basic workflow for multi-turn interactions and server prompt templates is
+fundamentally the same as for single-turn requests, with some important
+differences:
 
-Create the template using the guided UI in the [Firebase console](https://console.firebase.google.com/project/_/ailogic/templates?useAutoProject=true).
+1. Create the template using the guided UI in the
+   [Firebase console](https://console.firebase.google.com/project/_/ailogic/templates?useAutoProject=true).
 
-For multi-turn interactions, you must add the `{{history}}` tag in the template's content, which tells the template where to inject the conversation turns managed by the client SDK.
--
+   For multi-turn interactions, you must add the
+   `{{history}}` tag in the template's content,
+   which tells the template where to inject the conversation turns managed by
+   the client SDK.
+2. Test the template in a real request using the testing experience in the
+   Firebase console.
 
-Test the template in a real request using the testing experience in the Firebase console.
+   For multi-turn interactions, the console testing experience can only help
+   test the initial turn. You can test how subsequent turns (the history) are
+   handled by using the template with your actual app.
+3. Access the template from your app's code using `templateGenerativeModel`.
 
-For multi-turn interactions, the console testing experience can only help test the initial turn. You can test how subsequent turns (the history) are handled by using the template with your actual app.
--
+   For multi-turn interactions, you must use `startChat` and `sendMessage`
+   (just like you do for multi-turn interactions when *not* using server prompt
+   templates).
 
-Access the template from your app's code using `templateGenerativeModel`.
+Note that for [function calling](https://firebase.google.com/docs/ai-logic/server-prompt-templates/multi-turn-interactions.md.txt#function-calling), there are a few more
+differences, which are described in that section later on this page.
 
-For multi-turn interactions, you must use `startChat` and `sendMessage` (just like you do for multi-turn interactions when not using server prompt templates).
+<br />
 
-Note that for function calling, there are a few more differences, which are described in that section later on this page.
+*** ** * ** ***
 
 ## Multi-turn conversation (chat)
 
-If you haven't already, review the [general guide for building multi-turn conversations (chat)](https://firebase.google.com/docs/ai-logic/chat) when not using server prompt templates.
+If you haven't already, review the
+[general guide for building multi-turn conversations (chat)](https://firebase.google.com/docs/ai-logic/chat.md.txt)
+when *not* using server prompt templates.
+
+> [!NOTE]
+> **Note:** The instructions in this section can be used with any Gemini model that supports chat, including the Gemini Nano Banana models for iterative image editing.
 
 ### Basic format of a server prompt template
 
-For Firebase AI Logic, the [Firebase console](https://console.firebase.google.com/project/_/ailogic/templates?useAutoProject=true) provides a guided UI for you to specify the template's frontmatter and contents.
+For Firebase AI Logic, the
+[Firebase console](https://console.firebase.google.com/project/_/ailogic/templates?useAutoProject=true)
+provides a guided UI for you to specify the template's frontmatter and contents.
 
-Server prompt templates use a Dotprompt-based syntax and format. For more details, see [Template format, syntax, and examples](https://firebase.google.com/docs/ai-logic/server-prompt-templates/syntax-and-examples).
+Server prompt templates use a Dotprompt-based syntax and format.
+For more details, see
+[Template format, syntax, and examples](https://firebase.google.com/docs/ai-logic/server-prompt-templates/syntax-and-examples.md.txt).
 
-The example template below shows the most important components for a template when building a multi-turn conversation (chat). Note the addition of the `{{history}}` tag in the template's content, which tells the template where to inject the conversation turns managed by the client SDK.
+The example template below shows the most important components for a template
+when building a multi-turn conversation (chat). Note the addition of the
+`{{history}}` tag in the template's content,
+which tells the template where to inject the conversation turns managed by the
+client SDK.
 
-```
----
-model: 'gemini-4-hydrogen'
----
+    ---
+    model: 'gemini-4-hydrogen'
+    ---
 
-{{role "system"}}
-You help customers with their invoices, including answering questions or providing their invoices to them.
-If an invoice is requested, it must be a clearly structured invoice document that uses a tabular or clearly delineated list format for line items.
+    {{role "system"}}
+    You help customers with their invoices, including answering questions or providing their invoices to them.
+    If an invoice is requested, it must be a clearly structured invoice document that uses a tabular or clearly delineated list format for line items.
 
-{{history}}
-
-```
+    {{history}}
 
 ### Use your template in code
 
-| Click your Gemini API provider to view provider-specific content and code on this page. |
-| --- |
+|---|
+| *Click your Gemini API provider to view provider-specific content and code on this page.* <button value="dev" default="">Gemini Developer API</button> <button value="vertex">Agent Platform Gemini API</button> |
 
-The example client code below shows how to use the template in your code. Note the use of `templateGenerativeModel` along with `startChat` and `sendMessage` when building multi-turn interactions.
+The example client code below shows how to use the template in your code. Note
+the use of `templateGenerativeModel` along with `startChat` and `sendMessage`
+when building multi-turn interactions.
 
-###  Swift
+### Swift
 
+```swift
+For Swift, using server prompt templates with multi-turn interactions is **not yet** supported. Check back soon!
 ```
-For Swift, using server prompt templates with multi-turn interactions is not yet supported. Check back soon!
 
-```
+### Kotlin
 
-###  Kotlin
-
-```
+```kotlin
 
 // ...
 
@@ -108,9 +140,9 @@ println(text)
 
 ```
 
-###  Java
+### Java
 
-```
+```java
 
 // ...
 
@@ -147,9 +179,9 @@ Futures.addCallback(responseFuture, new FutureCallback() {
 
 ```
 
-###  Web
+### Web
 
-```
+```javascript
 
 // ...
 
@@ -176,9 +208,9 @@ console.log(text);
 
 ```
 
-###  Dart
+### Dart
 
-```
+```dart
 
 // ...
 
@@ -205,9 +237,9 @@ print(text);
 
 ```
 
-###  Unity
+### Unity
 
-```
+```c#
 
 // ...
 
@@ -237,86 +269,128 @@ catch (Exception e) {
 
 ```
 
+> [!IMPORTANT]
+> **Important:** We strongly recommend [using Firebase Remote Config with server prompt templates](https://firebase.google.com/docs/ai-logic/server-prompt-templates/versioning-with-remote-config.md.txt) so that you can more easily change the template ID and other values in your request.
+
+<br />
+
+*** ** * ** ***
+
 ## Function calling
 
-If you haven't already, review the general guide for [function calling](https://firebase.google.com/docs/ai-logic/function-calling) when not using server prompt templates. This guide about using server prompt templates assumes that you understand how function calling works generally.
+If you haven't already, review the general guide for
+[function calling](https://firebase.google.com/docs/ai-logic/function-calling.md.txt)
+when *not* using server prompt templates. This guide about using server prompt
+templates assumes that you understand how function calling works generally.
+**Important** : When using function calling with server prompt templates, you need to decide whether you want to define the function schema in the template or in the client code.
+
+
+For functions with basic schema, defining the schema in the template might be
+preferable. However, for more complex schema, you might find that defining the
+schema in client code is easier and keeps the schema close to the function
+itself.
+
+
+If a function's schema is provided in the client code, it
+***will override*** any schema specified in the template.
+
+
+**The first example in this section shows how to define schema in the
+template** . Later on the page, find an example template and client code
+for
+[defining
+schema in client code](https://firebase.google.com/docs/ai-logic/server-prompt-templates/multi-turn-interactions#function-calling-schema-defined-in-code).
 
 ### Basic format of a server prompt template
 
-For Firebase AI Logic, the [Firebase console](https://console.firebase.google.com/project/_/ailogic/templates?useAutoProject=true) provides a guided UI for you to specify the template's frontmatter and contents.
+For Firebase AI Logic, the
+[Firebase console](https://console.firebase.google.com/project/_/ailogic/templates?useAutoProject=true)
+provides a guided UI for you to specify the template's frontmatter and contents.
 
-Server prompt templates use a Dotprompt-based syntax and format. For more details, see [Template format, syntax, and examples](https://firebase.google.com/docs/ai-logic/server-prompt-templates/syntax-and-examples).
+Server prompt templates use a Dotprompt-based syntax and format.
+For more details, see
+[Template format, syntax, and examples](https://firebase.google.com/docs/ai-logic/server-prompt-templates/syntax-and-examples.md.txt).
 
-The example template below shows the most important components for a template when using function calling. Note the following:
--
+The example template below shows the most important components for a template
+when using function calling. Note the following:
 
-In the template's frontmatter, list the functions that the model has access to by providing function declarations in the `tools` object.
--
+- In the template's frontmatter, list the functions that the model has access
+  to by providing function declarations in the `tools` object.
 
-Define the `name` (required) and the `description` (optional) for each function that the model has access to.
--
+  > [!IMPORTANT]
+  > **Important:** If a function isn't listed in the template, then the model doesn't have access to it.
 
-Define the schema for each function that the model has access to.
+  - Define the `name` *(required)* and the `description` *(optional)* for
+    each function that the model has access to.
 
-This example template below assumes that you're defining function schemas in the template. However, you can instead provide the function's schema in the client code. Schema defined in client code **will override** any schema defined in the template. Later on this page, find an example of a template and client code for defining schema in client code.
--
+  - Define the schema for each function that the model has access to.
 
-In the template's content, add the `{{history}}` tag, which tells the template where to inject the conversation turns managed by the client SDK.
+    This example template below assumes that you're defining function schemas
+    in the template. However, you can instead provide the function's schema in
+    the client code. Schema defined in client code ***will override*** any
+    schema defined in the template. Later on this page, find an example of a
+    template and client code for
+    [defining schema in client code](https://firebase.google.com/docs/ai-logic/server-prompt-templates/multi-turn-interactions.md.txt#function-calling-schema-defined-in-code).
+- In the template's content, add the
+  `{{history}}` tag, which tells the template
+  where to inject the conversation turns managed by the client SDK.
 
 **Example template with function schema defined in template**
 
-```
----
-model: gemini-4-hydrogen
-tools:
-  - name: fetchWeather
-    description: Get the weather conditions for a specific city on a specific date.
-    input:
-      schema:
-        location(object, The name of the city and its state for which to get the weather. Only cities in the USA are supported.):
-          city: string, The city of the location.
-          state: string, The state of the location.
-        date: string, The date for which to get the weather. Date must be in the format YYYY-MM-DD.
+    ---
+    model: gemini-4-hydrogen
+    tools:
+      - name: fetchWeather
+        description: Get the weather conditions for a specific city on a specific date.
+        input:
+          schema:
+            location(object, The name of the city and its state for which to get the weather. Only cities in the USA are supported.):
+              city: string, The city of the location.
+              state: string, The state of the location.
+            date: string, The date for which to get the weather. Date must be in the format YYYY-MM-DD.
 
----
+    ---
 
-What was the weather like in Boston, Massachusetts on 10/17 in year 2024?
+    What was the weather like in Boston, Massachusetts on 10/17 in year 2024?
 
-{{history}}
-
-```
+    {{history}}
 
 ### Use your template in code
 
-| Click your Gemini API provider to view provider-specific content and code on this page. |
-| --- |
+|---|
+| *Click your Gemini API provider to view provider-specific content and code on this page.* <button value="dev" default="">Gemini Developer API</button> <button value="vertex">Agent Platform Gemini API</button> |
 
-The example client code below shows how to use the template in your code. Note the following:
--
+The example client code below shows how to use the template in your code.
+Note the following:
 
-Use `templateGenerativeModel` along with `startChat` and `sendMessage` when using multi-turn interactions.
--
+- Use `templateGenerativeModel` along with `startChat` and `sendMessage` when
+  using multi-turn interactions.
 
-During initialization of the model in your client code, do **not** list the functions that the model has access to. Instead, functions must be listed in the `tools` object of the template's frontmatter (see above).
--
+- During initialization of the model in your client code, do ***not*** list
+  the functions that the model has access to. Instead, functions must be
+  listed in the `tools` object of the template's frontmatter (see above).
 
-This example client code below assumes that you're defining function schemas in the template. If you instead decide to define schema in your client code, it **will override** the template-defined schema. Later on this page, see an example template and client code for defining schema in client code.
--
+- This example client code below assumes that you're defining function schemas
+  in the template. If you instead decide to define schema in your client code,
+  it ***will override*** the template-defined schema. Later on this page, see
+  an example template and client code for
+  [defining schema in client code](https://firebase.google.com/docs/ai-logic/server-prompt-templates/multi-turn-interactions.md.txt#function-calling-schema-defined-in-code).
 
-Check whether the model returns a function call as part of fulfilling a request. If it does, your app needs to execute the local logic and then send the result back to the model.
+- Check whether the model returns a function call as part of fulfilling a
+  request. If it does, your app needs to execute the local logic and then send
+  the result back to the model.
 
 **Example client code with function schema defined in template**
 
-###  Swift
+### Swift
 
+```swift
+For Swift, using server prompt templates with multi-turn interactions is **not yet** supported. Check back soon!
 ```
-For Swift, using server prompt templates with multi-turn interactions is not yet supported. Check back soon!
 
-```
+### Kotlin
 
-###  Kotlin
-
-```
+```kotlin
 
 // ...
 
@@ -356,15 +430,17 @@ val functionResponse = fetchWeatherCall?.let {
 
 ```
 
-###  Java
+### Java
 
-```
+```java
 // ...
+
 
 // Initialize the Gemini Developer API backend service.
 // Create a `TemplateGenerativeModel` instance.
 TemplateGenerativeModel model = FirebaseAI.getInstance(GenerativeBackend.googleAI())
     .templateGenerativeModel();
+
 
 // Start a chat session with a template that has functions listed as tools.
 TemplateChat chatSession = model.startChat(
@@ -401,12 +477,11 @@ Futures.addCallback(responseFuture, new FutureCallback() {
     t.printStackTrace();
   }
 }, executor);
-
 ```
 
-###  Web
+### Web
 
-```
+```javascript
 
 // ...
 
@@ -445,9 +520,9 @@ if (functionCalls.length > 0) {
 
 ```
 
-###  Dart
+### Dart
 
-```
+```dart
 
 // ...
 
@@ -492,9 +567,9 @@ if (functionCalls != null && functionCalls.isNotEmpty) {
 
 ```
 
-###  Unity
+### Unity
 
-```
+```c#
 
 // ...
 
@@ -545,50 +620,61 @@ catch (Exception e) {
 
 ```
 
+> [!IMPORTANT]
+> **Important:** We strongly recommend [using Firebase Remote Config with server prompt templates](https://firebase.google.com/docs/ai-logic/server-prompt-templates/versioning-with-remote-config.md.txt) so that you can more easily change the template ID and other values in your request.
+
+<br />
+
 ### Function calling - define schema in client code
 
-Make sure to review the sections above about how function calling works with server prompt templates (in particular, the use of the `{{history}}` tag in the content of the template). This section here provides an example template and client code if you want to define your function schema in client code (instead of in the template).
+Make sure to review the sections above about how function calling works with
+server prompt templates (in particular, the use of the
+`{{history}}` tag in the content of the
+template). This section here provides an example template and client code if you
+want to define your function schema in client code (instead of in the template).
 
 Note the following about defining function schema in client code:
--
 
-If you define a function's schema in your client code (as shown in the example below), the client-side schema **will override** any template-defined schema for that function.
--
+- If you define a function's schema in your client code (as shown in the
+  example below), the client-side schema ***will override*** any
+  template-defined schema for that function.
 
-To define the function schema in client code, write the function declaration and then **provide the declaration in `startChat`**, not during model initialization (which is what you do when not using server prompt templates).
--
+- To define the function schema in client code, write the function declaration
+  and then **provide the declaration in `startChat`** ,
+  *not during model initialization* (which is what you do when *not* using
+  server prompt templates).
 
-Even though the function declaration specifies a `name`, the template must still list the functions that you want the model to have access to. The `name` in the template must match the `name` in the client code.
+- Even though the function declaration specifies a `name`, the template must
+  still list the functions that you want the model to have access to. The
+  `name` in the template must match the `name` in the client code.
 
 **Example template with function schema defined in client code**
 
-```
----
-model: gemini-4-hydrogen
-tools:
-  - name: fetchWeather
-    description: Get the weather conditions for a specific city on a specific date.
----
+    ---
+    model: gemini-4-hydrogen
+    tools:
+      - name: fetchWeather
+        description: Get the weather conditions for a specific city on a specific date.
+    ---
 
-What was the weather like in Boston, Massachusetts on 10/17 in year 2024, formatted in CELSIUS?
+    What was the weather like in Boston, Massachusetts on 10/17 in year 2024, formatted in CELSIUS?
 
-{{history}}
+    {{history}}
 
-```
+**Example client code with function schema defined in client code**   
 
-**Example client code with function schema defined in client code**
- (for details omitted from this example, see the example client code above)
+*(for details omitted from this example, see the
+[example client code above](https://firebase.google.com/docs/ai-logic/server-prompt-templates/multi-turn-interactions.md.txt#function-calling-use-template-in-code))*
 
-###  Swift
+### Swift
 
-```
-For Swift, using server prompt templates with multi-turn interactions is not yet supported. Check back soon!
-
+```swift
+For Swift, using server prompt templates with multi-turn interactions is **not yet** supported. Check back soon!
 ```
 
-###  Kotlin
+### Kotlin
 
-```
+```kotlin
 // ...
 
 // Initialize your desired Gemini API backend service.
@@ -651,12 +737,11 @@ var chatSessionWithSchemaOverride = model.startChat(
 
 // Forward the structured input data from the model to the hypothetical external API.
 ...
-
 ```
 
-###  Java
+### Java
 
-```
+```java
 TemplateFunctionDeclaration tool = new TemplateFunctionDeclaration(
     "fetchWeather", // Name
     JsonSchema.obj( // Parameters
@@ -719,12 +804,11 @@ TemplateChatFutures futures = TemplateChatFutures.from(chat);
 
 // Forward the structured input data from the model to the hypothetical external API.
 ...
-
 ```
 
-###  Web
+### Web
 
-```
+```javascript
 // ...
 
 // Initialize your desired Gemini API backend service.
@@ -793,12 +877,11 @@ const chatSessionWithSchemaOverride = model.startChat({
 // When the model responds with one or more function calls, invoke the function(s).
 // Note that this is the same as when *not* using server prompt templates.
 ...
-
 ```
 
-###  Dart
+### Dart
 
-```
+```dart
 // ...
 
 // Initialize your desired Gemini API backend service.
@@ -859,12 +942,11 @@ final chatSessionWithSchemaOverride = model?.startChat(
 // Check if the model wants to call a function.
 // Note that this is the same as when *not* using server prompt templates.
 ...
-
 ```
 
-###  Unity
+### Unity
 
-```
+```c#
 // ...
 
 // Initialize your chosen Gemini API backend service.
@@ -916,17 +998,20 @@ try
 }
 
 // ...
-
 ```
+
+<br />
+
+*** ** * ** ***
 
 ## What's next?
 
--
+- Learn about
+  [best practices and considerations](https://firebase.google.com/docs/ai-logic/server-prompt-templates/best-practices-and-considerations.md.txt)
+  for using server prompt templates.
 
-Learn about [best practices and considerations](https://firebase.google.com/docs/ai-logic/server-prompt-templates/best-practices-and-considerations) for using server prompt templates.
--
+- Learn details about the
+  [template format and syntax, along with examples](https://firebase.google.com/docs/ai-logic/server-prompt-templates/syntax-and-examples.md.txt).
 
-Learn details about the [template format and syntax, along with examples](https://firebase.google.com/docs/ai-logic/server-prompt-templates/syntax-and-examples).
--
-
-[Manage templates](https://firebase.google.com/docs/ai-logic/server-prompt-templates/manage-templates), including editing, locking, and version control.
+- [Manage templates](https://firebase.google.com/docs/ai-logic/server-prompt-templates/manage-templates.md.txt),
+  including editing, locking, and version control.

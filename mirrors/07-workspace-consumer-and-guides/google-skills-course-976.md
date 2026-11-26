@@ -8,11 +8,13 @@ source_type: "html_extracted_snapshot"
 
 > 原文官方链接：https://www.skills.google/course_templates/976
 
-Course
+![Course Path Icon](https://cdn.qwiklabs.com/assets/courses/shapes-activities-chip-7672170a090f2a4d334f3d0d47468e520e8534c7.svg) Course
 
 # Prompt Design in Agent Platform
 
   1 hour   Introductory   Updated 3 months ago
+
+ ![Course Path Shape](https://cdn.qwiklabs.com/assets/courses/shapes-activities-5b6ad5d706a5803056d637d8cbe25cdd6f33fa88.svg)
 
 Complete the introductory **Prompt Design in Agent Platform** skill badge to demonstrate skills in the following: prompt engineering, image analysis, and multimodal generative techniques, within Agent Platform. Discover how to craft effective prompts, guide generative AI output, and apply Gemini models to real-world marketing scenarios. Explore other content in the [Gemini Enterprise Agent Ready (GEAR) program](https://developers.google.com/program/GEAR).
 
