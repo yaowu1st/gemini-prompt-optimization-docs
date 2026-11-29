@@ -89,7 +89,7 @@ jobs:
           echo "SYNC_HTTP_CACHE_PATH=${CACHE_DIR}/http-validators.json" >> "${GITHUB_ENV}"
 
       - name: Restore HTTP conditional-request validator cache
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: ~/.cache/gemini-prompt-docs-sync
           key: http-validators-${{ runner.os }}-v1-${{ github.run_id }}
@@ -97,6 +97,8 @@ jobs:
             http-validators-${{ runner.os }}-v1-
 
       - name: Run Offline Unit Test Gate (Zero-Warning Strict Mode)
+        env:
+          GITHUB_ACTIONS_ANNOTATIONS: '0'
         run: |
           python -W error -m unittest discover -s tests -v
 

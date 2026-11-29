@@ -71,7 +71,11 @@ def log_event(level: str, phase: str, message: str, *, to_stderr: bool | None = 
     use_err = (lvl in ("WARN", "WARNING", "ERROR")) if to_stderr is None else to_stderr
     stream = sys.stderr if use_err else sys.stdout
     print(f"{ts} [{lvl}] [{phase}] {safe_msg}", file=stream, flush=True)
-    if os.environ.get("GITHUB_ACTIONS", "").lower() == "true" and lvl in ("WARN", "WARNING", "ERROR"):
+    if (
+        os.environ.get("GITHUB_ACTIONS", "").lower() == "true"
+        and os.environ.get("GITHUB_ACTIONS_ANNOTATIONS", "1") != "0"
+        and lvl in ("WARN", "WARNING", "ERROR")
+    ):
         gha_cmd = "error" if lvl == "ERROR" else "warning"
         escaped = safe_msg.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
         print(f"::{gha_cmd} title={phase}::{escaped}", file=sys.stderr, flush=True)
