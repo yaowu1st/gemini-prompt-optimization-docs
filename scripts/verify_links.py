@@ -9,9 +9,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
+import threading
+import time
 import urllib.parse
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
@@ -24,7 +27,7 @@ from mirror_lib.discovery import normalize_url_key
 from mirror_lib.http_client import HttpClient, HttpFetchError
 from mirror_lib.markdown_parser import detect_html_corruption, detect_url_corruption
 from mirror_lib.model_lifecycle import ModelLifecycleRegistry
-from render_readme import render_all
+from render_readme import log_event, redact_secrets, render_all, resolve_repo_root
 from sync_mirrors import (
     _decode_html_bytes,
     _extract_local_lifecycle_signals,
@@ -35,9 +38,18 @@ from sync_mirrors import (
 
 ROOT = SCRIPT_DIR.parent
 BINARY_DOC_EXTENSIONS = (".pdf", ".zip", ".tar.gz", ".mp4", ".png", ".jpg", ".jpeg", ".webp")
+DEFAULT_PROBE_TIMEOUT = 15.0
+DEFAULT_PROBE_RETRIES = 2
 
 
-def _probe_url(client: HttpClient, url: str, *, channel: str = "web") -> dict[str, Any]:
+def _probe_url(
+    client: HttpClient,
+    url: str,
+    *,
+    channel: str = "web",
+    timeout: float = DEFAULT_PROBE_TIMEOUT,
+    retries: int = DEFAULT_PROBE_RETRIES,
+) -> dict[str, Any]:
     """
     Probe reachability and content validity of `url`.
     Eliminates the `HEAD 200` Soft-404 / auth-wall blind spot by:
@@ -53,7 +65,7 @@ def _probe_url(client: HttpClient, url: str, *, channel: str = "web") -> dict[st
 
     for method in methods:
         try:
-            resp = client.fetch(clean_url, method=method, timeout=15.0, retries=2)
+            resp = client.fetch(clean_url, method=method, timeout=timeout, retries=retries)
 
             ok_u, url_reason = detect_url_corruption(resp.final_url)
             if not ok_u:
@@ -64,7 +76,7 @@ def _probe_url(client: HttpClient, url: str, *, channel: str = "web") -> dict[st
                     "ok": False,
                     "is_transient": False,
                     "permanent_redirect": False,
-                    "error": url_reason,
+                    "error": redact_secrets(url_reason),
                 }
 
             ctype = resp.content_type.lower()
@@ -98,7 +110,7 @@ def _probe_url(client: HttpClient, url: str, *, channel: str = "web") -> dict[st
                             "ok": False,
                             "is_transient": False,
                             "permanent_redirect": False,
-                            "error": reason,
+                            "error": redact_secrets(reason),
                         }
 
             perm_drift = resp.had_permanent_redirect and (
@@ -123,9 +135,9 @@ def _probe_url(client: HttpClient, url: str, *, channel: str = "web") -> dict[st
                 "ok": False,
                 "is_transient": exc.is_transient,
                 "permanent_redirect": False,
-                "error": str(exc),
+                "error": redact_secrets(exc),
             }
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             if method == "HEAD":
                 continue
             return {
@@ -135,17 +147,66 @@ def _probe_url(client: HttpClient, url: str, *, channel: str = "web") -> dict[st
                 "ok": False,
                 "is_transient": True,
                 "permanent_redirect": False,
-                "error": str(exc),
+                "error": redact_secrets(exc),
             }
 
     return {"url": url, "final_url": clean_url, "code": 0, "ok": False, "is_transient": False, "permanent_redirect": False}
 
 
-def verify_entry(client: HttpClient, item: dict[str, Any], *, check_raw: bool = True) -> dict[str, Any]:
-    web_res = _probe_url(client, item["web_url"], channel="web")
-    raw_res: dict[str, Any] | None = None
-    if check_raw and item.get("raw_url"):
-        raw_res = _probe_url(client, item["raw_url"], channel="raw")
+def _probe_url_deduped(
+    client: HttpClient,
+    url: str,
+    *,
+    channel: str,
+    timeout: float,
+    retries: int,
+    cache: dict[tuple[str, str], dict[str, Any]],
+    cache_lock: threading.Lock,
+) -> dict[str, Any]:
+    """Deduplicate identical `(channel, clean_url)` probes within one run while preserving exact `url`."""
+    clean_url = url.split("#")[0]
+    cache_key = (channel, clean_url)
+    with cache_lock:
+        cached = cache.get(cache_key)
+    if cached is not None:
+        cloned = dict(cached)
+        cloned["url"] = url
+        return cloned
+
+    probed = _probe_url(client, url, channel=channel, timeout=timeout, retries=retries)
+    with cache_lock:
+        cache.setdefault(cache_key, dict(probed))
+    return probed
+
+
+def verify_entry(
+    client: HttpClient,
+    item: dict[str, Any],
+    *,
+    check_raw: bool = True,
+    timeout: float = DEFAULT_PROBE_TIMEOUT,
+    retries: int = DEFAULT_PROBE_RETRIES,
+    probe_cache: dict[tuple[str, str], dict[str, Any]] | None = None,
+    cache_lock: threading.Lock | None = None,
+) -> dict[str, Any]:
+    if probe_cache is not None and cache_lock is not None:
+        web_res = _probe_url_deduped(
+            client, item["web_url"], channel="web", timeout=timeout, retries=retries, cache=probe_cache, cache_lock=cache_lock
+        )
+        raw_res: dict[str, Any] | None = (
+            _probe_url_deduped(
+                client, item["raw_url"], channel="raw", timeout=timeout, retries=retries, cache=probe_cache, cache_lock=cache_lock
+            )
+            if (check_raw and item.get("raw_url"))
+            else None
+        )
+    else:
+        web_res = _probe_url(client, item["web_url"], channel="web", timeout=timeout, retries=retries)
+        raw_res = (
+            _probe_url(client, item["raw_url"], channel="raw", timeout=timeout, retries=retries)
+            if (check_raw and item.get("raw_url"))
+            else None
+        )
 
     overall_ok = web_res["ok"] and (raw_res["ok"] if raw_res is not None else True)
     return {
@@ -236,33 +297,91 @@ def run_link_verification(
     root: Path = ROOT,
     check_raw: bool = True,
     fix_redirects: bool = False,
+    strict_orphans: bool = False,
     report_path: Path | None = None,
+    timeout: float = DEFAULT_PROBE_TIMEOUT,
+    retries: int = DEFAULT_PROBE_RETRIES,
     workers: int = 12,
     client: HttpClient | None = None,
     lifecycle_registry: ModelLifecycleRegistry | None = None,
     fetch_live_lifecycle: bool = True,
 ) -> tuple[int, dict[str, Any]]:
     """Run concurrent dual-channel link verification, lifecycle audit, and guarded redirect self-healing."""
+    t_start = time.monotonic()
     catalog_path = root / "data" / "catalog.json"
     sources_path = root / "data" / "sources.json"
-    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+
+    if not catalog_path.exists():
+        log_event("ERROR", "verify:preflight", f"Missing required catalog file: {catalog_path}")
+        return 2, {"error": f"Missing {catalog_path}"}
+
+    try:
+        catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+        if not isinstance(catalog, dict):
+            raise TypeError("catalog.json root must be a JSON object")
+    except (OSError, UnicodeDecodeError, TypeError, ValueError, json.JSONDecodeError) as exc:
+        log_event("ERROR", "verify:preflight", f"Invalid catalog.json ({catalog_path}): {exc}")
+        return 2, {"error": f"Invalid catalog.json: {redact_secrets(exc)}"}
+
     items = catalog.get("resources", []) + catalog.get("portal_only_links", [])
-    item_by_id = {it["id"]: it for it in items}
-    norm_by_id = {it["id"]: normalize_url_key(it["web_url"]) for it in items if it.get("web_url")}
+    item_by_id = {it["id"]: it for it in items if isinstance(it, dict) and "id" in it}
+    norm_by_id = {it["id"]: normalize_url_key(it["web_url"]) for it in items if isinstance(it, dict) and it.get("web_url")}
     print(f"Verifying {len(items)} official entries (dual_channel_raw={check_raw}, workers={workers})...")
 
     owns_client = client is None
-    http_client = client if client is not None else HttpClient(max_per_host=4)
+    http_client = (
+        client
+        if client is not None
+        else HttpClient(max_per_host=4, default_timeout=timeout, max_retries=retries)
+    )
+    probe_cache: dict[tuple[str, str], dict[str, Any]] = {}
+    cache_lock = threading.Lock()
+    results_by_idx: dict[int, dict[str, Any]] = {}
+
     try:
         registry = lifecycle_registry or ModelLifecycleRegistry.from_official_feeds(
             http_client, fetch_live=fetch_live_lifecycle
         )
         with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
-            results = list(pool.map(lambda it: verify_entry(http_client, it, check_raw=check_raw), items))
+            fut_map = {
+                pool.submit(
+                    verify_entry,
+                    http_client,
+                    it,
+                    check_raw=check_raw,
+                    timeout=timeout,
+                    retries=retries,
+                    probe_cache=probe_cache,
+                    cache_lock=cache_lock,
+                ): (idx, it)
+                for idx, it in enumerate(items)
+            }
+            for fut in as_completed(fut_map):
+                idx, it = fut_map[fut]
+                try:
+                    results_by_idx[idx] = fut.result()
+                except Exception as exc:  # noqa: BLE001
+                    log_event("WARN", "verify-worker", f"Unhandled error verifying {it.get('id')}: {exc}")
+                    results_by_idx[idx] = {
+                        "id": it.get("id", f"entry_{idx}"),
+                        "web": {
+                            "url": it.get("web_url", ""),
+                            "final_url": it.get("web_url", ""),
+                            "code": 0,
+                            "ok": False,
+                            "is_transient": True,
+                            "permanent_redirect": False,
+                            "error": redact_secrets(exc),
+                        },
+                        "raw": None,
+                        "ok": False,
+                    }
         telemetry = http_client.get_telemetry_summary()
     finally:
         if owns_client:
             http_client.close()
+
+    results = [results_by_idx[i] for i in range(len(items))]
 
     # Evaluate lifecycle state BEFORE redirect healing so retired redirects are never overwritten as valid URLs!
     retired_entries: list[dict[str, Any]] = []
@@ -333,10 +452,14 @@ def run_link_verification(
 
     orphans: list[str] = []
     if sources_path.exists():
-        sources_data = json.loads(sources_path.read_text(encoding="utf-8"))
-        all_res = sources_data.get("curated_resources", []) + sources_data.get("discovered_resources", [])
-        orphans = find_orphan_mirrors(root, all_res)
+        try:
+            sources_data = json.loads(sources_path.read_text(encoding="utf-8"))
+            all_res = sources_data.get("curated_resources", []) + sources_data.get("discovered_resources", [])
+            orphans = find_orphan_mirrors(root, all_res)
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+            log_event("WARN", "verify:sources", f"Could not inspect sources.json for orphans: {exc}")
 
+    elapsed = round(time.monotonic() - t_start, 2)
     summary_payload = {
         "total": len(results),
         "ok": ok_count,
@@ -351,12 +474,13 @@ def run_link_verification(
         "healed_redirects": healed_redirects,
         "orphan_files": orphans,
         "domain_telemetry": telemetry,
+        "elapsed_seconds": elapsed,
     }
     if report_path:
         atomic_write_json(report_path, summary_payload)
 
     print(
-        f"\nLink Verification Summary: {ok_count}/{len(results)} OK | "
+        f"\nLink Verification Summary ({elapsed}s): {ok_count}/{len(results)} OK | "
         f"permanent_errors={len(permanent_broken)} | transient_errors={len(transient_broken)} | "
         f"retired_models={len(retired_entries)} | upcoming_deprecations={len(deprecated_upcoming_entries)} | "
         f"301_drifts={len(redirect_drifts)} | healed={len(healed_redirects)} | orphans={len(orphans)}"
@@ -369,25 +493,60 @@ def run_link_verification(
         print("  [⏳ Upcoming Model Deprecation Warnings]:")
         for up_it in deprecated_upcoming_entries:
             print(f"      - {up_it['id']}: {up_it['subject_models']} -> shutdown={up_it['shutdown_date']}")
-    return (0 if not permanent_broken else 1), summary_payload
+
+    total_outage = len(results) > 0 and ok_count == 0
+    failed = bool(permanent_broken) or total_outage or (strict_orphans and bool(orphans))
+    return (1 if failed else 0), summary_payload
+
+
+def _positive_int(val: str) -> int:
+    parsed = int(val)
+    if parsed < 1:
+        raise argparse.ArgumentTypeError(f"Expected integer >= 1, got {val!r}")
+    return parsed
+
+
+def _positive_float(val: str) -> float:
+    parsed = float(val)
+    if parsed <= 0.0:
+        raise argparse.ArgumentTypeError(f"Expected number > 0, got {val!r}")
+    return parsed
 
 
 def main(argv: list[str] | None = None) -> int:
+    env_timeout = float(os.environ.get("SYNC_HTTP_TIMEOUT") or DEFAULT_PROBE_TIMEOUT)
+    env_retries = int(os.environ.get("SYNC_HTTP_RETRIES") or DEFAULT_PROBE_RETRIES)
+
     ap = argparse.ArgumentParser(description="Verify official Gemini prompt optimization URLs & model lifecycle status.")
+    ap.add_argument("--root", type=Path, default=None, help="Repository root path (or set GEMINI_DOCS_ROOT)")
     ap.add_argument("--report", type=Path, default=None, help="Optional path to write JSON health report")
     ap.add_argument("--web-only", action="store_true", help="Skip checking raw_url endpoints")
     ap.add_argument("--fix-redirects", action="store_true", help="Atomically update non-retired 301/308 drifted URLs in sources.json and catalog.json")
-    ap.add_argument("--workers", type=int, default=12, help="Concurrent worker threads (default: 12)")
+    ap.add_argument("--strict-orphans", action="store_true", help="Exit non-zero if untracked orphan files exist under mirrors/")
+    ap.add_argument("--timeout", type=_positive_float, default=env_timeout, help=f"Per-request probe timeout in seconds (default: {DEFAULT_PROBE_TIMEOUT})")
+    ap.add_argument("--retries", type=_positive_int, default=max(1, env_retries), help=f"Max HTTP probe attempts with exponential backoff (default: {DEFAULT_PROBE_RETRIES})")
+    ap.add_argument("--workers", type=_positive_int, default=12, help="Concurrent worker threads (default: 12)")
     args = ap.parse_args(argv)
 
-    code, _ = run_link_verification(
-        root=ROOT,
-        check_raw=not args.web_only,
-        fix_redirects=args.fix_redirects,
-        report_path=args.report,
-        workers=max(1, args.workers),
-    )
-    return code
+    try:
+        repo_root = resolve_repo_root(args.root)
+        code, _ = run_link_verification(
+            root=repo_root,
+            check_raw=not args.web_only,
+            fix_redirects=args.fix_redirects,
+            strict_orphans=args.strict_orphans,
+            report_path=args.report,
+            timeout=args.timeout,
+            retries=args.retries,
+            workers=args.workers,
+        )
+        return code
+    except KeyboardInterrupt:
+        log_event("WARN", "verify", "Interrupted by user (SIGINT).")
+        return 130
+    except Exception as exc:  # noqa: BLE001
+        log_event("ERROR", "verify", f"Unhandled fatal error: {exc}")
+        return 1
 
 
 if __name__ == "__main__":

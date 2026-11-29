@@ -17,8 +17,13 @@ from mirror_lib.atomic_io import (
     sha256_hex,
 )
 from mirror_lib.http_client import HttpClient
-from render_readme import format_step_summary
-from sync_mirrors import run_sync_pipeline, validate_sources_schema
+from render_readme import format_commit_message, format_step_summary, redact_secrets
+from render_readme import main as render_main
+from sync_mirrors import (
+    _delete_mirror_file_cleanly,
+    run_sync_pipeline,
+    validate_sources_schema,
+)
 from verify_links import _probe_url, run_link_verification
 
 
@@ -376,6 +381,130 @@ class TestSyncIdempotencyGuardsAndRender(unittest.TestCase):
             # And `sync_mirrors.py --check` MUST pass 100% after `--fix-redirects`!
             chk_code, chk_rep = run_sync_pipeline(root=root, check_only=True)
             self.assertEqual(chk_code, 0, f"Post-heal check failed: {chk_rep}")
+
+    def test_commit_msg_cli_and_corrupt_report_fallback(self) -> None:
+        rep = {"stats": {"newly_discovered": 3, "updated": 3, "pruned_retired": 2}}
+        self.assertEqual(
+            format_commit_message(rep, commit_date="2026-11-29", fallback_files=8),
+            "chore(sync): auto-sync Gemini prompt docs (2026-11-29: +3 new, ~3 updated, -2 retired)",
+        )
+        self.assertEqual(
+            format_commit_message(None, commit_date="2026-11-29", fallback_files=5),
+            "chore(sync): auto-sync Gemini prompt docs (2026-11-29: 5 files)",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            bad_json = Path(tmp) / "corrupt.json"
+            bad_json.write_text("{truncated", encoding="utf-8")
+            self.assertEqual(
+                render_main(["--commit-msg-from", str(bad_json), "--commit-date", "2026-11-29", "--fallback-count", "4"]),
+                0,
+            )
+
+    def test_http_validator_cache_upgrades_weak_etag_to_304_with_zero_catalog_diff(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "data").mkdir(parents=True)
+            cache_file = root / "ext-cache" / "http-validators.json"
+            nb_bytes = json.dumps(
+                {
+                    "nbformat": 4,
+                    "nbformat_minor": 5,
+                    "metadata": {},
+                    "cells": [{"cell_type": "markdown", "metadata": {}, "source": ["# Valid\n" * 15]}],
+                }
+            ).encode("utf-8")
+            sources = {
+                "curated_resources": [
+                    {
+                        "id": "nb-fastly",
+                        "cat": "08-notebooks/vertex-prompt-optimizer",
+                        "title_zh": "测试 Notebook",
+                        "title_en": "Test Notebook",
+                        "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/prompts/t.ipynb",
+                        "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/prompts/t.ipynb",
+                        "ext": "ipynb",
+                    }
+                ],
+                "portal_only_links": [],
+                "discovered_resources": [],
+            }
+            (root / "data" / "sources.json").write_text(json.dumps(sources), encoding="utf-8")
+
+            mode = {"gzip_era": False}
+
+            def hook(method: str, url: str, headers: dict[str, str], timeout: float):
+                if not mode["gzip_era"]:
+                    return 200, {"ETag": '"legacy-strong-etag"', "Content-Type": "application/json"}, nb_bytes
+                if headers.get("If-None-Match") == 'W/"fastly-gzip-etag"':
+                    return 304, {"ETag": 'W/"fastly-gzip-etag"'}, b""
+                return 200, {"ETag": 'W/"fastly-gzip-etag"', "Content-Type": "application/json"}, nb_bytes
+
+            with HttpClient(allow_gh_cli=False, transport_hook=hook) as client:
+                c0, _ = run_sync_pipeline(root=root, client=client, workers=1, fetch_live_lifecycle=False, today_override="2026-11-26")
+            self.assertEqual(c0, 0)
+            cat_snap = (root / "data" / "catalog.json").read_bytes()
+
+            mode["gzip_era"] = True
+            with HttpClient(allow_gh_cli=False, transport_hook=hook) as client:
+                c1, r1 = run_sync_pipeline(root=root, client=client, http_cache_path=cache_file, workers=1, fetch_live_lifecycle=False, today_override="2026-11-27")
+            self.assertEqual(c1, 0)
+            self.assertEqual(r1["stats"]["unchanged_hash"], 1)
+            self.assertEqual((root / "data" / "catalog.json").read_bytes(), cat_snap)
+
+            with HttpClient(allow_gh_cli=False, transport_hook=hook) as client:
+                c2, r2 = run_sync_pipeline(root=root, client=client, http_cache_path=cache_file, workers=1, fetch_live_lifecycle=False, today_override="2026-11-28")
+            self.assertEqual(c2, 0)
+            self.assertEqual(r2["stats"]["not_modified_304"], 1)
+            self.assertEqual((root / "data" / "catalog.json").read_bytes(), cat_snap)
+
+    def test_preflight_schema_fast_fail_secret_redaction_and_total_outage(self) -> None:
+        redacted = redact_secrets("Authorization: Bearer gho_1234567890abcdefghij")
+        self.assertNotIn("gho_1234567890abcdefghij", redacted)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "data").mkdir(parents=True)
+            (root / "data" / "sources.json").write_text(
+                '{"curated_resources": [{"id": "../bad", "cat": "bad", "title_zh": "a", "title_en": "b", "web_url": "https://e.com", "ext": "md"}]}',
+                encoding="utf-8",
+            )
+            http_called = {"n": 0}
+
+            def boom_hook(m: str, u: str, h: dict[str, str], t: float):
+                http_called["n"] += 1
+                return 200, {}, b""
+
+            with HttpClient(allow_gh_cli=False, transport_hook=boom_hook) as client:
+                code, _ = run_sync_pipeline(root=root, client=client, fetch_live_lifecycle=False)
+            self.assertEqual(code, 1)
+            self.assertEqual(http_called["n"], 0)
+
+            outside = root / "outside.md"
+            outside.write_text("keep me", encoding="utf-8")
+            _delete_mirror_file_cleanly(root, {"id": "outside", "cat": "..", "ext": "md"})
+            self.assertTrue(outside.exists())
+
+            (root / "data" / "catalog.json").write_text(
+                json.dumps(
+                    {
+                        "resources": [
+                            {
+                                "id": "a",
+                                "cat": "01-cloud-prompt-optimizer",
+                                "title_zh": "a",
+                                "title_en": "a",
+                                "web_url": "https://e.com/a",
+                                "ext": "md",
+                            }
+                        ],
+                        "portal_only_links": [],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            with HttpClient(allow_gh_cli=False, max_retries=1, transport_hook=lambda m, u, h, t: (503, {}, b"down")) as client:
+                v_code, _ = run_link_verification(root=root, client=client, fetch_live_lifecycle=False, workers=1)
+            self.assertEqual(v_code, 1)
 
 
 if __name__ == "__main__":

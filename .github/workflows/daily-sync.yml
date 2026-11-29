@@ -43,17 +43,58 @@ jobs:
     name: Test, Discover New Links, Prune Retired Models & Sync Mirrors
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash --noprofile --norc -euo pipefail {0}
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      INPUT_FORCE_REFRESH: ${{ inputs.force_refresh || 'false' }}
+      INPUT_FIX_REDIRECTS: ${{ inputs.fix_redirects || 'false' }}
+      INPUT_FORCE_PRUNE: ${{ inputs.force_prune || 'false' }}
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
-          fetch-depth: 0
+          fetch-depth: 10
+          persist-credentials: true
 
       - name: Set up Python 3.12
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
+
+      - name: Validate runtime environment & workflow inputs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "${RUNNER_TEMP:-}" ] || [ -z "${GITHUB_STEP_SUMMARY:-}" ] || [ -z "${GITHUB_ENV:-}" ]; then
+            echo "::error title=config::Missing required GitHub Actions runner environment variables." >&2
+            exit 1
+          fi
+          if [ -z "${GITHUB_TOKEN:-}" ]; then
+            echo "::error title=auth::Missing required GITHUB_TOKEN secret for GitHub API discovery and push." >&2
+            exit 1
+          fi
+          for var_name in INPUT_FORCE_REFRESH INPUT_FIX_REDIRECTS INPUT_FORCE_PRUNE; do
+            val="${!var_name:-false}"
+            if [ "${val}" != "true" ] && [ "${val}" != "false" ]; then
+              echo "::error title=input::Invalid boolean workflow input ${var_name}='${val}' (expected 'true' or 'false')." >&2
+              exit 1
+            fi
+          done
+          CACHE_DIR="${HOME}/.cache/gemini-prompt-docs-sync"
+          mkdir -p "${CACHE_DIR}"
+          echo "SYNC_HTTP_CACHE_PATH=${CACHE_DIR}/http-validators.json" >> "${GITHUB_ENV}"
+
+      - name: Restore HTTP conditional-request validator cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.cache/gemini-prompt-docs-sync
+          key: http-validators-${{ runner.os }}-v1-${{ github.run_id }}
+          restore-keys: |
+            http-validators-${{ runner.os }}-v1-
 
       - name: Run Offline Unit Test Gate (Zero-Warning Strict Mode)
         run: |
@@ -63,25 +104,27 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          SYNC_FLAGS=("--discover" "--prune-retired" "--report-json" "${RUNNER_TEMP}/sync-report.json")
-          if [ "${{ inputs.force_refresh }}" = "true" ]; then
-            SYNC_FLAGS+=("--force")
-          fi
-          if [ "${{ inputs.fix_redirects }}" = "true" ]; then
-            SYNC_FLAGS+=("--fix-redirects")
-          fi
-          if [ "${{ inputs.force_prune }}" = "true" ]; then
-            SYNC_FLAGS+=("--force-prune")
-          fi
+          SYNC_REPORT="${RUNNER_TEMP}/sync-report.json"
+          SYNC_FLAGS=(
+            "--discover"
+            "--prune-retired"
+            "--http-cache" "${SYNC_HTTP_CACHE_PATH}"
+            "--report-json" "${SYNC_REPORT}"
+          )
+          [ "${INPUT_FORCE_REFRESH}" = "true" ] && SYNC_FLAGS+=("--force")
+          [ "${INPUT_FIX_REDIRECTS}" = "true" ] && SYNC_FLAGS+=("--fix-redirects")
+          [ "${INPUT_FORCE_PRUNE}" = "true" ] && SYNC_FLAGS+=("--force-prune")
+
           python scripts/sync_mirrors.py "${SYNC_FLAGS[@]}"
 
       - name: Publish Sync & Lifecycle Telemetry to GitHub Step Summary
         if: always()
         run: |
-          if [ -f "${RUNNER_TEMP}/sync-report.json" ]; then
-            python scripts/render_readme.py --step-summary-from "${RUNNER_TEMP}/sync-report.json" >> "${GITHUB_STEP_SUMMARY}"
+          SYNC_REPORT="${RUNNER_TEMP}/sync-report.json"
+          if [ -f "${SYNC_REPORT}" ]; then
+            python scripts/render_readme.py --step-summary-from "${SYNC_REPORT}" > "${GITHUB_STEP_SUMMARY}"
           else
-            echo "## ⚠️ Sync did not produce a report (check unit test or runner logs)" >> "${GITHUB_STEP_SUMMARY}"
+            echo "## ⚠️ Sync did not produce a report (check unit test or runner logs)" > "${GITHUB_STEP_SUMMARY}"
           fi
 
       - name: Verify Local Mirror Integrity Gate
@@ -92,74 +135,97 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          SYNC_REPORT="${RUNNER_TEMP}/sync-report.json"
+          GIT_NET_OPTS=("-c" "http.lowSpeedLimit=1000" "-c" "http.lowSpeedTime=20")
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- data/sources.json data/catalog.json data/catalog.csv mirrors/ README.md
+
+          stage_tracked_outputs() {
+            git add -A -- data/sources.json data/catalog.json data/catalog.csv mirrors/ README.md
+          }
+
+          build_commit_msg() {
+            local fcount
+            fcount=$(git diff --cached --name-only | wc -l | tr -d '[:space:]')
+            python scripts/render_readme.py \
+              --commit-msg-from "${SYNC_REPORT}" \
+              --commit-date "${TODAY_UTC8}" \
+              --fallback-count "${fcount}"
+          }
+
+          fetch_origin_main_with_backoff() {
+            local try_idx wait_sec
+            for try_idx in 1 2 3; do
+              if timeout 60s git "${GIT_NET_OPTS[@]}" fetch --deepen=10 origin main 2>/dev/null \
+                 || timeout 60s git "${GIT_NET_OPTS[@]}" fetch origin main; then
+                return 0
+              fi
+              wait_sec=$(( (1 << try_idx) + (RANDOM % 3) ))
+              echo "::warning title=git-fetch::git fetch failed on try ${try_idx}/3; retrying in ${wait_sec}s..." >&2
+              sleep "${wait_sec}"
+            done
+            return 1
+          }
+
+          stage_tracked_outputs
           if git diff --cached --quiet; then
             echo "No upstream changes, new links, or retired prunes detected today. Zero-diff idempotency preserved."
             exit 0
           fi
 
           TODAY_UTC8=$(TZ=Asia/Shanghai date +'%Y-%m-%d')
-          build_commit_msg() {
-            local fcount
-            fcount=$(git diff --cached --name-only | wc -l | tr -d ' ')
-            if [ -f "${RUNNER_TEMP}/sync-report.json" ]; then
-              python -c '
-          import json, sys
-          with open(sys.argv[1], encoding="utf-8") as fh:
-              s = json.load(fh).get("stats", {})
-          parts = []
-          for key, fmt in (("newly_discovered", "+{} new"), ("updated", "~{} updated"), ("pruned_retired", "-{} retired")):
-              val = s.get(key)
-              if val:
-                  parts.append(fmt.format(val))
-          detail = ", ".join(parts) if parts else f"{sys.argv[3]} files"
-          print(f"chore(sync): auto-sync Gemini prompt docs ({sys.argv[2]}: {detail})")
-          ' "${RUNNER_TEMP}/sync-report.json" "${TODAY_UTC8}" "${fcount}"
-            else
-              echo "chore(sync): auto-sync official Gemini prompt docs (${TODAY_UTC8}, ${fcount} files)"
-            fi
-          }
-
           COMMIT_MSG=$(build_commit_msg)
           git commit -m "${COMMIT_MSG}"
 
           for attempt in 1 2 3; do
-            if git fetch origin main && git rebase origin/main; then
-              if git push origin HEAD:main; then
+            if ! fetch_origin_main_with_backoff; then
+              echo "::error title=git-fetch::Unable to fetch origin/main after 3 network retries." >&2
+              exit 1
+            fi
+
+            if git rebase origin/main; then
+              if timeout 90s git "${GIT_NET_OPTS[@]}" push origin HEAD:main; then
                 echo "Pushed updated mirrors on attempt ${attempt}."
                 exit 0
               fi
+              echo "::warning title=git-push::Push rejected or timed out on attempt ${attempt}; backing off..." >&2
             else
-              echo "::warning::Rebase conflict on attempt ${attempt}; aborting rebase and re-syncing cleanly atop origin/main..."
+              echo "::warning title=git-rebase::Rebase conflict on attempt ${attempt}; resetting cleanly to origin/main and re-syncing..." >&2
               git rebase --abort || true
               git reset --hard origin/main
-              SYNC_FLAGS=("--discover" "--prune-retired" "--report-json" "${RUNNER_TEMP}/sync-report.json")
-              if [ "${{ inputs.force_refresh }}" = "true" ]; then
-                SYNC_FLAGS+=("--force")
-              fi
-              if [ "${{ inputs.fix_redirects }}" = "true" ]; then
-                SYNC_FLAGS+=("--fix-redirects")
-              fi
-              if [ "${{ inputs.force_prune }}" = "true" ]; then
-                SYNC_FLAGS+=("--force-prune")
-              fi
+              git clean -fd -- mirrors/
+
+              SYNC_FLAGS=(
+                "--discover"
+                "--prune-retired"
+                "--http-cache" "${SYNC_HTTP_CACHE_PATH}"
+                "--report-json" "${SYNC_REPORT}"
+              )
+              [ "${INPUT_FORCE_REFRESH}" = "true" ] && SYNC_FLAGS+=("--force")
+              [ "${INPUT_FIX_REDIRECTS}" = "true" ] && SYNC_FLAGS+=("--fix-redirects")
+              [ "${INPUT_FORCE_PRUNE}" = "true" ] && SYNC_FLAGS+=("--force-prune")
+
               python scripts/sync_mirrors.py "${SYNC_FLAGS[@]}"
               python scripts/sync_mirrors.py --check
-              git add -A -- data/sources.json data/catalog.json data/catalog.csv mirrors/ README.md
+              python scripts/render_readme.py --step-summary-from "${SYNC_REPORT}" > "${GITHUB_STEP_SUMMARY}"
+
+              stage_tracked_outputs
               if git diff --cached --quiet; then
                 echo "No remaining changes after rebasing onto latest origin/main."
                 exit 0
               fi
               COMMIT_MSG=$(build_commit_msg)
               git commit -m "${COMMIT_MSG}"
-              if git push origin HEAD:main; then
+              if timeout 90s git "${GIT_NET_OPTS[@]}" push origin HEAD:main; then
                 echo "Pushed updated mirrors after conflict recovery on attempt ${attempt}."
                 exit 0
               fi
             fi
-            sleep $((attempt * 3))
+
+            backoff_sec=$(( (1 << attempt) + (RANDOM % 3) ))
+            sleep "${backoff_sec}"
           done
-          echo "Failed to push after 3 rebase/recovery attempts." >&2
+
+          echo "::error title=git-push::Failed to push after 3 rebase/recovery attempts." >&2
           exit 1

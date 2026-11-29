@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """
 Production incremental crawler, native-Markdown resolver, strict offline integrity gate,
-retired-model lifecycle pruner (with blast-radius circuit breaker), redirect/raw-URL
-self-healer, and zero-duplicate-download auto-discovery orchestrator.
+retired-model lifecycle pruner (with blast-radius circuit breaker), cross-run HTTP validator
+cache, redirect/raw-URL self-healer, and zero-duplicate-download auto-discovery orchestrator.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import time
@@ -43,16 +44,45 @@ from mirror_lib.markdown_parser import (
     validate_raw_markdown_bytes,
 )
 from mirror_lib.model_lifecycle import (
+    LifecycleEvaluation,
     ModelLifecycleRegistry,
     extract_H1_from_markdown_or_notebook,
 )
-from render_readme import VALID_CATEGORY_KEYS, build_expected_outputs, render_all
+from render_readme import (
+    VALID_CATEGORY_KEYS,
+    build_expected_outputs,
+    log_event,
+    redact_secrets,
+    render_all,
+    resolve_repo_root,
+)
 
 ROOT = SCRIPT_DIR.parent
 VALID_EXTENSIONS = frozenset({"md", "ipynb", "txt"})
 DEFAULT_MAX_PRUNE_COUNT = 5
 DEFAULT_MAX_PRUNE_RATIO = 0.05
 DEFAULT_PERMANENT_FAILURE_THRESHOLD = 2
+DEFAULT_HTTP_TIMEOUT = 25.0
+DEFAULT_HTTP_RETRIES = 3
+
+CATALOG_PERSISTED_FIELDS = (
+    "id",
+    "cat",
+    "title_zh",
+    "title_en",
+    "web_url",
+    "raw_url",
+    "ext",
+    "local_path",
+    "source_mode",
+    "status",
+    "bytes",
+    "sha256",
+    "body_sha256",
+    "etag",
+    "last_modified",
+    "archived_at",
+)
 
 
 def _decode_html_bytes(data: bytes, content_type: str = "") -> str:
@@ -95,6 +125,28 @@ def _nontrivial_url_identity(url: str) -> str:
     return f"{parsed.scheme.lower() or 'https'}://{host}{path}" + (f"?{q_str}" if q_str else "")
 
 
+def _is_atomic_temp_artifact(path: Path) -> bool:
+    """Match transient `atomic_write_bytes` temp files (`.<filename>.<rand>.tmp`)."""
+    return path.name.startswith(".") and path.name.endswith(".tmp")
+
+
+def _cleanup_stale_temp_files(root: Path) -> int:
+    """Idempotently sweep leftover `.*.tmp` files from previously interrupted runs."""
+    removed = 0
+    for sub in ("data", "mirrors"):
+        target_dir = root / sub
+        if not target_dir.exists():
+            continue
+        for p in target_dir.rglob(".*.tmp"):
+            if p.is_file() and _is_atomic_temp_artifact(p):
+                try:
+                    p.unlink(missing_ok=True)
+                    removed += 1
+                except OSError:
+                    pass
+    return removed
+
+
 def find_orphan_mirrors(root: Path, all_resources: list[dict[str, Any]]) -> list[str]:
     """Identify files under `mirrors/` that are not referenced by any entry in `sources.json`."""
     mirrors_dir = root / "mirrors"
@@ -105,7 +157,11 @@ def find_orphan_mirrors(root: Path, all_resources: list[dict[str, Any]]) -> list
         for r in all_resources
         if isinstance(r, dict) and r.get("cat") and r.get("id") and r.get("ext")
     }
-    actual = {p.relative_to(root).as_posix() for p in mirrors_dir.rglob("*") if p.is_file()}
+    actual = {
+        p.relative_to(root).as_posix()
+        for p in mirrors_dir.rglob("*")
+        if p.is_file() and not _is_atomic_temp_artifact(p)
+    }
     return sorted(actual - expected)
 
 
@@ -134,9 +190,7 @@ def validate_sources_schema(sources_data: Any) -> list[dict[str, Any]]:
 
         for idx, item in enumerate(items):
             if not isinstance(item, dict):
-                errors.append(
-                    {"id": f"{sec_name}[{idx}]", "issue": "entry_not_object", "path": "data/sources.json"}
-                )
+                errors.append({"id": f"{sec_name}[{idx}]", "issue": "entry_not_object", "path": "data/sources.json"})
                 continue
 
             req_keys = ("id", "cat", "title_zh", "title_en", "web_url") + (("ext",) if requires_ext else ())
@@ -165,16 +219,12 @@ def validate_sources_schema(sources_data: Any) -> list[dict[str, Any]]:
 
             cat = item["cat"].strip()
             if cat not in VALID_CATEGORY_KEYS:
-                errors.append(
-                    {"id": item_id, "issue": f"invalid_category ({cat})", "path": "data/sources.json"}
-                )
+                errors.append({"id": item_id, "issue": f"invalid_category ({cat})", "path": "data/sources.json"})
 
             web_url = item["web_url"].strip()
             parsed_w = urllib.parse.urlsplit(web_url)
             if parsed_w.scheme.lower() not in ("http", "https") or not parsed_w.hostname:
-                errors.append(
-                    {"id": item_id, "issue": f"invalid_web_url ({web_url})", "path": "data/sources.json"}
-                )
+                errors.append({"id": item_id, "issue": f"invalid_web_url ({web_url})", "path": "data/sources.json"})
             else:
                 norm_u = normalize_url_key(web_url)
                 dedup_key = f"{norm_u}#{parsed_w.fragment.lower()}" if parsed_w.fragment else norm_u
@@ -192,15 +242,11 @@ def validate_sources_schema(sources_data: Any) -> list[dict[str, Any]]:
             if requires_ext:
                 ext = item["ext"].strip()
                 if ext not in VALID_EXTENSIONS:
-                    errors.append(
-                        {"id": item_id, "issue": f"invalid_ext ({ext})", "path": "data/sources.json"}
-                    )
+                    errors.append({"id": item_id, "issue": f"invalid_ext ({ext})", "path": "data/sources.json"})
                 rel_p = f"mirrors/{cat}/{item_id}.{ext}"
                 safe_ok, safe_reason = is_safe_relative_mirror_path(rel_p)
                 if not safe_ok:
-                    errors.append(
-                        {"id": item_id, "issue": f"unsafe_mirror_path ({safe_reason})", "path": rel_p}
-                    )
+                    errors.append({"id": item_id, "issue": f"unsafe_mirror_path ({safe_reason})", "path": rel_p})
 
     return errors
 
@@ -222,6 +268,9 @@ def verify_local_integrity(
     """
     errors: list[dict[str, Any]] = validate_sources_schema(sources_data)
 
+    if not isinstance(catalog_data, dict) or not isinstance(catalog_data.get("resources"), list):
+        errors.append({"id": "__catalog__", "issue": "missing_or_invalid_catalog_json", "path": "data/catalog.json"})
+
     curated = sources_data.get("curated_resources", []) if isinstance(sources_data, dict) else []
     discovered = sources_data.get("discovered_resources", []) if isinstance(sources_data, dict) else []
     all_resources = [
@@ -231,7 +280,7 @@ def verify_local_integrity(
     ]
     cat_map = {
         r["id"]: r
-        for r in (catalog_data.get("resources", []) if isinstance(catalog_data, dict) else [])
+        for r in (catalog_data.get("resources", []) if isinstance(catalog_data, dict) and isinstance(catalog_data.get("resources"), list) else [])
         if isinstance(r, dict) and "id" in r
     }
 
@@ -295,7 +344,7 @@ def verify_local_integrity(
             if not text.startswith("---\n") or "\n---\n" not in text[4:]:
                 errors.append({"id": item_id, "issue": "missing_yaml_frontmatter", "path": rel_path})
 
-    if check_rendered_files and isinstance(catalog_data, dict) and catalog_data.get("resources") is not None:
+    if check_rendered_files and isinstance(catalog_data, dict) and isinstance(catalog_data.get("resources"), list):
         expected_csv, expected_readme = build_expected_outputs(catalog_data)
         csv_path = root / "data" / "catalog.csv"
         readme_path = root / "README.md"
@@ -339,10 +388,37 @@ def _preserve_cached_etag(
     """
     prev_etag = (prev_meta or {}).get("etag")
     prev_lm = (prev_meta or {}).get("last_modified")
-    if not content_changed and prev_meta is not None:
-        if prev_etag is not None or prev_lm is not None:
-            return prev_etag, prev_lm
+    if not content_changed and prev_meta is not None and (prev_etag is not None or prev_lm is not None):
+        return prev_etag, prev_lm
     return new_etag, new_last_modified
+
+
+def _load_http_validator_cache(cache_path: Path | None) -> dict[str, dict[str, Any]]:
+    """Load optional cross-run HTTP validator cache (`url -> {etag, last_modified, body_sha256, resolved_raw_url}`)."""
+    if cache_path is None or not cache_path.exists():
+        return {}
+    try:
+        data = json.loads(cache_path.read_text(encoding="utf-8"))
+        if isinstance(data, dict) and isinstance(data.get("entries"), dict):
+            return {
+                str(k): dict(v)
+                for k, v in data["entries"].items()
+                if isinstance(k, str) and isinstance(v, dict)
+            }
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        log_event("WARN", "http-cache", f"Ignoring unreadable validator cache {cache_path}: {exc}")
+    return {}
+
+
+def _save_http_validator_cache(cache_path: Path | None, entries: dict[str, dict[str, Any]]) -> None:
+    """Persist cross-run HTTP validators atomically outside tracked git files."""
+    if cache_path is None:
+        return
+    try:
+        ordered = {k: entries[k] for k in sorted(entries.keys())}
+        atomic_write_json(cache_path, {"version": 1, "entries": ordered})
+    except OSError as exc:
+        log_event("WARN", "http-cache", f"Failed to persist validator cache {cache_path}: {exc}")
 
 
 def _extract_local_lifecycle_signals(root: Path, item: dict[str, Any]) -> tuple[str, str]:
@@ -380,6 +456,30 @@ def _is_github_blob_confirmed_missing(item: dict[str, Any], repo_blob_paths: dic
     return False
 
 
+def _select_conditional_validators(
+    url: str,
+    *,
+    use_cond: bool,
+    local_body_sha: str,
+    prev_meta: dict[str, Any] | None,
+    validator_cache: dict[str, dict[str, Any]] | None,
+) -> tuple[str | None, str | None]:
+    """
+    Choose live conditional `ETag` / `Last-Modified` validators, preferring cross-run cached
+    validators (e.g., compressed Fastly/GitHub `W/"..."` ETags) when `body_sha256` matches local disk.
+    """
+    if not use_cond:
+        return None, None
+    if validator_cache is not None:
+        cached = validator_cache.get(url)
+        if isinstance(cached, dict) and cached.get("body_sha256") == local_body_sha:
+            c_etag = cached.get("etag")
+            c_lm = cached.get("last_modified")
+            if c_etag or c_lm:
+                return c_etag, c_lm
+    return (prev_meta or {}).get("etag"), (prev_meta or {}).get("last_modified")
+
+
 def sync_one(
     client: HttpClient,
     item: dict[str, Any],
@@ -389,56 +489,20 @@ def sync_one(
     force: bool = False,
     today: str,
     prefetched: dict[str, Any] | None = None,
+    http_timeout: float = DEFAULT_HTTP_TIMEOUT,
+    http_retries: int = DEFAULT_HTTP_RETRIES,
+    validator_cache: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """
     Sync a single documentation or notebook resource with:
     1. Prefetched response reuse (zero duplicate HTTP downloads during `--discover`)
     2. Native Markdown auto-probing (`.md.txt` / `.md` / raw GitHub) before HTML fallback
-    3. Conditional HTTP `304 Not Modified` + deterministic `body_sha256` zero-diff comparison
+    3. Conditional HTTP `304 Not Modified` (backed by cross-run validator cache) + `body_sha256` zero-diff
     4. Anti-corruption guards & lifecycle signal capture (H1, lead text, redirects, consecutive 404s)
     5. Atomic disk writes (`os.replace`) and transient vs permanent failure classification
     """
     rel_path = f"mirrors/{item['cat']}/{item['id']}.{item['ext']}"
     prev_perm_fails = int((prev_meta or {}).get("consecutive_permanent_failures") or 0)
-    safe_ok, safe_reason = is_safe_relative_mirror_path(rel_path)
-    if not safe_ok:
-        return {
-            "id": item["id"],
-            "cat": item["cat"],
-            "title_zh": item["title_zh"],
-            "title_en": item["title_en"],
-            "web_url": item["web_url"],
-            "raw_url": item.get("raw_url"),
-            "ext": item["ext"],
-            "local_path": rel_path,
-            "source_mode": None,
-            "status": "failed",
-            "bytes": 0,
-            "sha256": "",
-            "body_sha256": "",
-            "etag": None,
-            "last_modified": None,
-            "archived_at": today,
-            "consecutive_permanent_failures": prev_perm_fails,
-            "sync_action": "failed",
-            "error_kind": "permanent_error",
-            "diagnostic": f"unsafe_mirror_path ({safe_reason})",
-            "redirect_drift": None,
-            "resolved_raw_url": None,
-            "had_permanent_redirect": False,
-            "final_web_url": None,
-            "h1_title": "",
-            "md_head_text": "",
-        }
-
-    out_path = root / rel_path
-    has_local = out_path.exists() and out_path.stat().st_size > 80
-    local_bytes = out_path.read_bytes() if has_local else b""
-    local_body_bytes = (extract_markdown_body_bytes(local_bytes) if item["ext"] == "md" else local_bytes) if has_local else b""
-    prev_body_bytes_len = len(local_body_bytes)
-    cached_h1 = extract_H1_from_markdown_or_notebook(local_body_bytes, item["ext"]) if has_local else ""
-    cached_md_head = local_body_bytes[:6144].decode("utf-8", errors="replace") if (has_local and item["ext"] == "md") else ""
-
     prev_sha = (prev_meta or {}).get("body_sha256") or (prev_meta or {}).get("sha256") or ""
     prev_archived_at = (prev_meta or {}).get("archived_at") or today
     prev_mode = (prev_meta or {}).get("source_mode")
@@ -454,8 +518,8 @@ def sync_one(
         "local_path": rel_path,
         "source_mode": prev_mode,
         "status": "failed",
-        "bytes": len(local_bytes) if has_local else 0,
-        "sha256": sha256_hex(local_bytes) if has_local else (prev_meta or {}).get("sha256", ""),
+        "bytes": 0,
+        "sha256": (prev_meta or {}).get("sha256", ""),
         "body_sha256": prev_sha,
         "etag": (prev_meta or {}).get("etag"),
         "last_modified": (prev_meta or {}).get("last_modified"),
@@ -469,13 +533,52 @@ def sync_one(
         "resolved_raw_url": None,
         "had_permanent_redirect": False,
         "final_web_url": None,
-        "h1_title": cached_h1,
-        "md_head_text": cached_md_head,
+        "h1_title": "",
+        "md_head_text": "",
+        "_validator_update": None,
     }
+
+    safe_ok, safe_reason = is_safe_relative_mirror_path(rel_path)
+    if not safe_ok:
+        record.update(
+            {
+                "source_mode": None,
+                "sha256": "",
+                "body_sha256": "",
+                "etag": None,
+                "last_modified": None,
+                "archived_at": today,
+                "consecutive_permanent_failures": prev_perm_fails,
+                "error_kind": "permanent_error",
+                "diagnostic": f"unsafe_mirror_path ({safe_reason})",
+            }
+        )
+        return record
+
+    out_path = root / rel_path
+    has_local = out_path.exists() and out_path.stat().st_size > 80
+    local_bytes = out_path.read_bytes() if has_local else b""
+    local_body_bytes = (extract_markdown_body_bytes(local_bytes) if item["ext"] == "md" else local_bytes) if has_local else b""
+    local_body_sha = sha256_hex(local_body_bytes) if has_local else ""
+    prev_body_bytes_len = len(local_body_bytes)
+    cached_h1 = extract_H1_from_markdown_or_notebook(local_body_bytes, item["ext"]) if has_local else ""
+    cached_md_head = local_body_bytes[:6144].decode("utf-8", errors="replace") if (has_local and item["ext"] == "md") else ""
+
+    if has_local:
+        record["bytes"] = len(local_bytes)
+        record["sha256"] = sha256_hex(local_bytes)
+        record["h1_title"] = cached_h1
+        record["md_head_text"] = cached_md_head
 
     raw_candidates: list[str] = []
     if item.get("raw_url"):
         raw_candidates.append(item["raw_url"])
+    elif validator_cache is not None:
+        hinted_entry = validator_cache.get(f"item:{item['id']}")
+        hinted_raw = hinted_entry.get("resolved_raw_url") if isinstance(hinted_entry, dict) else None
+        if isinstance(hinted_raw, str) and hinted_raw:
+            raw_candidates.append(hinted_raw)
+
     if item["ext"] == "md":
         for cand in candidate_native_markdown_urls(item["web_url"]):
             if cand not in raw_candidates:
@@ -483,6 +586,9 @@ def sync_one(
 
     last_failure_transient = False
     last_failure_msg = ""
+    primary_timeout = max(5.0, min(http_timeout, 22.0))
+    probe_timeout = max(5.0, min(http_timeout, 12.0))
+    probe_retries = max(1, http_retries - 1)
 
     # ========================================================================
     # PATH 1: Native Raw Markdown / Jupyter Notebook / Plain Text
@@ -490,6 +596,13 @@ def sync_one(
     for idx, cand_raw_url in enumerate(raw_candidates):
         is_primary_raw = (item.get("raw_url") == cand_raw_url) or (idx == 0 and prev_mode == "raw_markdown_or_ipynb")
         use_cond = has_local and not force and prev_mode == "raw_markdown_or_ipynb" and is_primary_raw
+        req_etag, req_lm = _select_conditional_validators(
+            cand_raw_url,
+            use_cond=use_cond,
+            local_body_sha=local_body_sha,
+            prev_meta=prev_meta,
+            validator_cache=validator_cache,
+        )
         try:
             pre_raw: HttpResponse | None = (
                 prefetched.get("raw_resp")
@@ -501,10 +614,10 @@ def sync_one(
             else:
                 resp = client.fetch(
                     cand_raw_url,
-                    etag=(prev_meta or {}).get("etag") if use_cond else None,
-                    last_modified=(prev_meta or {}).get("last_modified") if use_cond else None,
-                    retries=3 if is_primary_raw else 1,
-                    timeout=22.0 if is_primary_raw else 10.0,
+                    etag=req_etag,
+                    last_modified=req_lm,
+                    retries=http_retries if is_primary_raw else probe_retries,
+                    timeout=primary_timeout if is_primary_raw else probe_timeout,
                 )
 
             if resp.had_permanent_redirect and _nontrivial_url_identity(resp.final_url) != _nontrivial_url_identity(cand_raw_url):
@@ -514,10 +627,17 @@ def sync_one(
             if resp.status_code == 304 and has_local:
                 record["status"] = "ok"
                 record["sync_action"] = "not_modified_304"
-                record["etag"] = (prev_meta or {}).get("etag") or resp.etag
-                record["last_modified"] = (prev_meta or {}).get("last_modified") or resp.last_modified
+                record["etag"] = (prev_meta or {}).get("etag") if prev_meta is not None else resp.etag
+                record["last_modified"] = (prev_meta or {}).get("last_modified") if prev_meta is not None else resp.last_modified
                 if not item.get("raw_url"):
                     record["resolved_raw_url"] = cand_raw_url
+                record["_validator_update"] = {
+                    "url": cand_raw_url,
+                    "etag": resp.etag or req_etag,
+                    "last_modified": resp.last_modified or req_lm,
+                    "body_sha256": local_body_sha,
+                    "resolved_raw_url": cand_raw_url if not item.get("raw_url") else None,
+                }
                 return record
 
             data = resp.body
@@ -539,8 +659,6 @@ def sync_one(
 
             same_mode = prev_mode == "raw_markdown_or_ipynb"
             if has_local and not force and is_suspicious_shrinkage(prev_body_bytes_len, len(data), same_source_mode=same_mode):
-                # Allow legitimate retirement evaluation if upstream became a short retirement tombstone,
-                # otherwise protect healthy mirror via shrinkage guard!
                 record["status"] = "ok"
                 record["sync_action"] = "shrunk_guarded"
                 record["error_kind"] = "shrinkage_guard"
@@ -586,6 +704,13 @@ def sync_one(
                     "last_modified": kept_lm,
                     "archived_at": archived_date,
                     "consecutive_permanent_failures": 0,
+                    "_validator_update": {
+                        "url": cand_raw_url,
+                        "etag": resp.etag,
+                        "last_modified": resp.last_modified,
+                        "body_sha256": new_body_sha,
+                        "resolved_raw_url": cand_raw_url if not item.get("raw_url") else None,
+                    },
                 }
             )
             return record
@@ -593,12 +718,12 @@ def sync_one(
         except HttpFetchError as exc:
             if item.get("raw_url") == cand_raw_url:
                 last_failure_transient = exc.is_transient
-                last_failure_msg = f"raw_http_error ({exc})"
+                last_failure_msg = f"raw_http_error ({redact_secrets(exc)})"
             continue
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             if item.get("raw_url") == cand_raw_url:
                 last_failure_transient = True
-                last_failure_msg = f"raw_unexpected_error ({exc})"
+                last_failure_msg = f"raw_unexpected_error ({redact_secrets(exc)})"
             continue
 
     # ========================================================================
@@ -606,6 +731,13 @@ def sync_one(
     # ========================================================================
     clean_web = item["web_url"].split("#")[0]
     use_web_cond = has_local and not force and prev_mode in ("html_extracted", "direct_download")
+    req_web_etag, req_web_lm = _select_conditional_validators(
+        clean_web,
+        use_cond=use_web_cond,
+        local_body_sha=local_body_sha,
+        prev_meta=prev_meta,
+        validator_cache=validator_cache,
+    )
     try:
         pre_web: HttpResponse | None = (
             prefetched.get("web_resp")
@@ -617,8 +749,10 @@ def sync_one(
         else:
             resp = client.fetch(
                 clean_web,
-                etag=(prev_meta or {}).get("etag") if use_web_cond else None,
-                last_modified=(prev_meta or {}).get("last_modified") if use_web_cond else None,
+                etag=req_web_etag,
+                last_modified=req_web_lm,
+                timeout=http_timeout,
+                retries=http_retries,
             )
 
         ok_final_u, _ = detect_url_corruption(resp.final_url)
@@ -636,8 +770,15 @@ def sync_one(
         if resp.status_code == 304 and has_local:
             record["status"] = "ok"
             record["sync_action"] = "not_modified_304"
-            record["etag"] = (prev_meta or {}).get("etag") or resp.etag
-            record["last_modified"] = (prev_meta or {}).get("last_modified") or resp.last_modified
+            record["etag"] = (prev_meta or {}).get("etag") if prev_meta is not None else resp.etag
+            record["last_modified"] = (prev_meta or {}).get("last_modified") if prev_meta is not None else resp.last_modified
+            record["_validator_update"] = {
+                "url": clean_web,
+                "etag": resp.etag or req_web_etag,
+                "last_modified": resp.last_modified or req_web_lm,
+                "body_sha256": local_body_sha,
+                "resolved_raw_url": None,
+            }
             return record
 
         data = resp.body
@@ -681,6 +822,13 @@ def sync_one(
                     "etag": kept_etag,
                     "last_modified": kept_lm,
                     "consecutive_permanent_failures": 0,
+                    "_validator_update": {
+                        "url": clean_web,
+                        "etag": resp.etag,
+                        "last_modified": resp.last_modified,
+                        "body_sha256": new_sha,
+                        "resolved_raw_url": None,
+                    },
                 }
             )
             return record
@@ -742,6 +890,13 @@ def sync_one(
                 "last_modified": kept_lm,
                 "archived_at": archived_date,
                 "consecutive_permanent_failures": 0,
+                "_validator_update": {
+                    "url": clean_web,
+                    "etag": resp.etag,
+                    "last_modified": resp.last_modified,
+                    "body_sha256": new_body_sha,
+                    "resolved_raw_url": None,
+                },
             }
         )
         return record
@@ -749,46 +904,21 @@ def sync_one(
     except HttpFetchError as exc:
         is_trans = exc.is_transient or last_failure_transient
         err_kind = "transient_error" if is_trans else "permanent_error"
-        diag = f"{exc} (final_url={exc.final_url})"
+        diag = redact_secrets(f"{exc} (final_url={exc.final_url})")
         if last_failure_msg:
             diag = f"{last_failure_msg}; {diag}"
-    except Exception as exc:
-        is_trans = True
+    except Exception as exc:  # noqa: BLE001
         err_kind = "transient_error"
-        diag = str(exc)
+        diag = redact_secrets(exc)
 
-    # Track consecutive permanent failures (404 / 410 / Soft-404) for Evidence D while preserving transient blips
     record["error_kind"] = err_kind
     record["diagnostic"] = diag
-    if err_kind == "permanent_error":
-        record["consecutive_permanent_failures"] = prev_perm_fails + 1
-    else:
-        record["consecutive_permanent_failures"] = prev_perm_fails
+    record["consecutive_permanent_failures"] = (prev_perm_fails + 1) if err_kind == "permanent_error" else prev_perm_fails
 
     if has_local:
         record["status"] = "ok"
         record["sync_action"] = "kept_cached_on_error"
     return record
-
-
-CATALOG_PERSISTED_FIELDS = (
-    "id",
-    "cat",
-    "title_zh",
-    "title_en",
-    "web_url",
-    "raw_url",
-    "ext",
-    "local_path",
-    "source_mode",
-    "status",
-    "bytes",
-    "sha256",
-    "body_sha256",
-    "etag",
-    "last_modified",
-    "archived_at",
-)
 
 
 def clean_catalog_record(raw_rec: dict[str, Any]) -> dict[str, Any]:
@@ -834,18 +964,33 @@ def _rewrite_mirror_frontmatter_for_healed_item(
 
 
 def _delete_mirror_file_cleanly(root: Path, item: dict[str, Any]) -> None:
-    """Delete local mirror file for a retired resource and prune empty nested sub-folders safely."""
+    """Delete local mirror file for a retired resource after strict path-containment validation."""
     ext = item.get("ext")
     cat = item.get("cat")
     iid = item.get("id")
     if not (ext and cat and iid):
         return
-    target = root / f"mirrors/{cat}/{iid}.{ext}"
-    target.unlink(missing_ok=True)
-    # Only remove empty nested subdirectories (e.g., under 08-notebooks/x if empty), preserving mirrors/ root
-    mirrors_root = root / "mirrors"
+    rel_path = f"mirrors/{cat}/{iid}.{ext}"
+    safe_ok, _ = is_safe_relative_mirror_path(rel_path)
+    if not safe_ok:
+        log_event("WARN", "prune", f"Blocked unsafe mirror deletion path: {rel_path}")
+        return
+
+    mirrors_root = (root / "mirrors").resolve()
+    target = root / rel_path
+    try:
+        resolved_parent = target.parent.resolve()
+        if resolved_parent != mirrors_root and not resolved_parent.is_relative_to(mirrors_root):
+            log_event("WARN", "prune", f"Blocked out-of-bounds mirror deletion target: {target}")
+            return
+        if target.is_symlink() or target.exists():
+            target.unlink(missing_ok=True)
+    except OSError as exc:
+        log_event("WARN", "prune", f"Failed to unlink retired mirror {rel_path}: {exc}")
+        return
+
     parent = target.parent
-    while parent != mirrors_root and mirrors_root in parent.parents:
+    while parent != root / "mirrors" and (root / "mirrors") in parent.parents:
         try:
             if any(parent.iterdir()):
                 break
@@ -857,11 +1002,74 @@ def _delete_mirror_file_cleanly(root: Path, item: dict[str, Any]) -> None:
 
 def _compute_prune_blast_limit(total_entries: int, *, max_count: int, max_ratio: float) -> int:
     """Compute blast-radius circuit-breaker cap (min of `max_count` and `max_ratio * total_entries`, floor 2 for tiny test repos)."""
-    if total_entries >= 40:
-        ratio_cap = max(1, int(total_entries * max_ratio))
-    else:
-        ratio_cap = max(2, int(total_entries * max_ratio))
+    ratio_cap = max(1 if total_entries >= 40 else 2, int(total_entries * max_ratio))
     return min(max_count, ratio_cap)
+
+
+def _record_lifecycle_evaluation(
+    ev: LifecycleEvaluation,
+    item: dict[str, Any],
+    *,
+    prune_retired: bool,
+    prune_candidates: list[dict[str, Any]],
+    deprecated_upcoming_items: list[dict[str, Any]],
+) -> None:
+    if ev.decision == "prune_retired" and prune_retired:
+        prune_candidates.append(
+            {
+                "id": item["id"],
+                "web_url": item["web_url"],
+                "cat": item["cat"],
+                "ext": item.get("ext"),
+                "subject_models": ev.subject_models,
+                "evidence": ev.evidence_code,
+                "reason": ev.reason,
+            }
+        )
+    elif ev.decision == "deprecated_upcoming":
+        deprecated_upcoming_items.append(
+            {
+                "id": item["id"],
+                "web_url": item["web_url"],
+                "subject_models": ev.subject_models,
+                "shutdown_date": ev.shutdown_date,
+                "replacement": ev.replacement,
+            }
+        )
+
+
+def _build_worker_crash_fallback(item: dict[str, Any], prev_meta: dict[str, Any] | None, today: str, exc: BaseException) -> dict[str, Any]:
+    """Construct a safe fallback record if a worker thread encounters an unexpected exception."""
+    rel_path = f"mirrors/{item.get('cat', '')}/{item.get('id', 'unknown')}.{item.get('ext', 'md')}"
+    return {
+        "id": item.get("id", "unknown"),
+        "cat": item.get("cat", ""),
+        "title_zh": item.get("title_zh", ""),
+        "title_en": item.get("title_en", ""),
+        "web_url": item.get("web_url", ""),
+        "raw_url": item.get("raw_url"),
+        "ext": item.get("ext", "md"),
+        "local_path": rel_path,
+        "source_mode": (prev_meta or {}).get("source_mode"),
+        "status": "failed",
+        "bytes": int((prev_meta or {}).get("bytes") or 0),
+        "sha256": (prev_meta or {}).get("sha256", ""),
+        "body_sha256": (prev_meta or {}).get("body_sha256", ""),
+        "etag": (prev_meta or {}).get("etag"),
+        "last_modified": (prev_meta or {}).get("last_modified"),
+        "archived_at": (prev_meta or {}).get("archived_at") or today,
+        "consecutive_permanent_failures": int((prev_meta or {}).get("consecutive_permanent_failures") or 0),
+        "sync_action": "failed",
+        "error_kind": "transient_error",
+        "diagnostic": f"worker_exception ({redact_secrets(exc)})",
+        "redirect_drift": None,
+        "resolved_raw_url": None,
+        "had_permanent_redirect": False,
+        "final_web_url": None,
+        "h1_title": "",
+        "md_head_text": "",
+        "_validator_update": None,
+    }
 
 
 def run_sync_pipeline(
@@ -882,6 +1090,9 @@ def run_sync_pipeline(
     category_filter: str | None = None,
     check_only: bool = False,
     report_json: Path | None = None,
+    http_cache_path: Path | None = None,
+    http_timeout: float = DEFAULT_HTTP_TIMEOUT,
+    http_retries: int = DEFAULT_HTTP_RETRIES,
     workers: int = 10,
     client: HttpClient | None = None,
     lifecycle_registry: ModelLifecycleRegistry | None = None,
@@ -893,12 +1104,41 @@ def run_sync_pipeline(
     sources_path = root / "data" / "sources.json"
     catalog_path = root / "data" / "catalog.json"
 
+    if not dry_run and not check_only:
+        _cleanup_stale_temp_files(root)
+
     if not sources_path.exists():
-        print(f"ERROR: Missing {sources_path}", file=sys.stderr)
+        log_event("ERROR", "preflight", f"Missing required configuration file: {sources_path}")
         return 1, {"error": f"Missing {sources_path}"}
 
-    sources_data = json.loads(sources_path.read_text(encoding="utf-8"))
-    prev_catalog = json.loads(catalog_path.read_text(encoding="utf-8")) if catalog_path.exists() else {}
+    try:
+        sources_data = json.loads(sources_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        log_event("ERROR", "preflight", f"Invalid or unreadable {sources_path}: {exc}")
+        return 1, {"error": f"Invalid sources.json: {redact_secrets(exc)}"}
+
+    prev_catalog: dict[str, Any] = {}
+    if catalog_path.exists():
+        try:
+            loaded_cat = json.loads(catalog_path.read_text(encoding="utf-8"))
+            if isinstance(loaded_cat, dict):
+                prev_catalog = loaded_cat
+            elif check_only:
+                prev_catalog = None  # type: ignore[assignment]
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+            if check_only:
+                bad_rep = {
+                    "checked_count": 0,
+                    "error_count": 1,
+                    "errors": [{"id": "__catalog__", "issue": f"invalid_catalog_json ({redact_secrets(exc)})", "path": "data/catalog.json"}],
+                    "orphan_files": [],
+                    "ok": False,
+                }
+                if report_json:
+                    atomic_write_json(report_json, bad_rep)
+                log_event("ERROR", "check", f"Corrupted catalog.json: {exc}")
+                return 1, bad_rep
+            log_event("WARN", "preflight", f"Corrupted catalog.json ({exc}); rebuilding cleanly from sources.json.")
 
     if check_only:
         check_report = verify_local_integrity(root, sources_data, prev_catalog)
@@ -914,15 +1154,32 @@ def run_sync_pipeline(
             print(f"  [ORPHAN] {orph}")
         return (0 if check_report["ok"] else 1), check_report
 
+    schema_errors = validate_sources_schema(sources_data)
+    if schema_errors:
+        log_event("ERROR", "preflight", f"sources.json failed schema validation ({len(schema_errors)} error(s)).")
+        for err in schema_errors:
+            log_event("ERROR", "schema", f"{err['id']}: {err['issue']} ({err['path']})")
+        err_payload = {"error": "sources_schema_invalid", "errors": schema_errors}
+        if report_json:
+            atomic_write_json(report_json, err_payload)
+        return 1, err_payload
+
     curated: list[dict[str, Any]] = list(sources_data.get("curated_resources", []))
     discovered: list[dict[str, Any]] = list(sources_data.get("discovered_resources", []))
     portal_only: list[dict[str, Any]] = list(sources_data.get("portal_only_links", []))
-    prev_map: dict[str, dict[str, Any]] = {r["id"]: r for r in prev_catalog.get("resources", [])}
+    prev_map: dict[str, dict[str, Any]] = {
+        r["id"]: r for r in prev_catalog.get("resources", []) if isinstance(r, dict) and "id" in r
+    }
     existing_hashes = {r["body_sha256"] for r in prev_map.values() if r.get("body_sha256")}
+    validator_cache = _load_http_validator_cache(http_cache_path)
 
     today = today_override or date.today().isoformat()
     owns_client = client is None
-    http_client = client if client is not None else HttpClient(max_per_host=4)
+    http_client = (
+        client
+        if client is not None
+        else HttpClient(max_per_host=4, default_timeout=http_timeout, max_retries=http_retries)
+    )
 
     newly_found: list[dict[str, Any]] = []
     discovery_warnings: list[str] = []
@@ -930,9 +1187,10 @@ def run_sync_pipeline(
     repo_blob_paths: dict[str, set[str]] = {}
     prefetched_cache: dict[str, dict[str, Any]] = {}
     telemetry_summary: list[dict[str, Any]] = []
+    phase_timings: dict[str, float] = {}
 
     try:
-        # 1. Initialize Authoritative Model Lifecycle Registry (live official feeds + verified baseline)
+        t_lc = time.monotonic()
         if lifecycle_registry is not None:
             registry = lifecycle_registry
         elif prune_retired or discover:
@@ -941,11 +1199,12 @@ def run_sync_pipeline(
                 today=today,
                 fetch_live=fetch_live_lifecycle,
             )
-            discovery_warnings.extend(registry.warnings)
+            discovery_warnings.extend(redact_secrets(w) for w in registry.warnings)
         else:
             registry = ModelLifecycleRegistry(today=today)
+        phase_timings["lifecycle_s"] = round(time.monotonic() - t_lc, 2)
 
-        # 2. Optional Auto-Discovery with Retired-Model Entry Interception
+        t_disc = time.monotonic()
         if discover:
             print("Scanning official Google indexes, sitemaps, sidebars & GitHub trees...")
             newly_found, disc_warns = discover_new_resources(
@@ -961,11 +1220,13 @@ def run_sync_pipeline(
                 skipped_retired_out=skipped_retired_candidates,
                 repo_blob_paths_out=repo_blob_paths,
             )
-            discovery_warnings.extend(disc_warns)
+            discovery_warnings.extend(redact_secrets(w) for w in disc_warns)
             for w in discovery_warnings:
                 print(f"  [Discovery/Lifecycle warn] {w}")
             if skipped_retired_candidates:
-                print(f"  [LIFECYCLE GATE] Intercepted {len(skipped_retired_candidates)} retired-model candidate(s) at discovery gate.")
+                print(
+                    f"  [LIFECYCLE GATE] Intercepted {len(skipped_retired_candidates)} retired-model candidate(s) at discovery gate."
+                )
             if newly_found:
                 print(f"\n[DISCOVERY] Found {len(newly_found)} brand-new active official resource(s):")
                 for nf in newly_found:
@@ -976,9 +1237,9 @@ def run_sync_pipeline(
                     atomic_write_json(sources_path, sources_data)
             else:
                 print("[DISCOVERY] 0 new unindexed active pages found — catalog is 100% up to date.")
+        phase_timings["discovery_s"] = round(time.monotonic() - t_disc, 2)
 
         all_resources = curated + discovered
-
         selected_resources = all_resources
         selected_portals = portal_only
         if only_filter:
@@ -994,7 +1255,6 @@ def run_sync_pipeline(
             selected_resources = [r for r in selected_resources if r["cat"].lower().startswith(cat_needle)]
             selected_portals = [p for p in selected_portals if p["cat"].lower().startswith(cat_needle)]
 
-        # 3. `--dry-run` Preview (evaluates existing resources against live lifecycle registry with ZERO disk writes!)
         if dry_run:
             dry_prune_preview: list[dict[str, Any]] = []
             dry_upcoming_preview: list[dict[str, Any]] = []
@@ -1010,26 +1270,13 @@ def run_sync_pipeline(
                         permanent_failure_threshold=permanent_failure_threshold,
                         confirmed_github_tree_missing=_is_github_blob_confirmed_missing(it, repo_blob_paths),
                     )
-                    if ev.decision == "prune_retired":
-                        dry_prune_preview.append(
-                            {
-                                "id": it["id"],
-                                "web_url": it["web_url"],
-                                "subject_models": ev.subject_models,
-                                "evidence": ev.evidence_code,
-                                "reason": ev.reason,
-                            }
-                        )
-                    elif ev.decision == "deprecated_upcoming":
-                        dry_upcoming_preview.append(
-                            {
-                                "id": it["id"],
-                                "web_url": it["web_url"],
-                                "subject_models": ev.subject_models,
-                                "shutdown_date": ev.shutdown_date,
-                                "replacement": ev.replacement,
-                            }
-                        )
+                    _record_lifecycle_evaluation(
+                        ev,
+                        it,
+                        prune_retired=True,
+                        prune_candidates=dry_prune_preview,
+                        deprecated_upcoming_items=dry_upcoming_preview,
+                    )
 
             telemetry_summary = http_client.get_telemetry_summary()
             elapsed = round(time.monotonic() - t_start, 2)
@@ -1043,6 +1290,7 @@ def run_sync_pipeline(
                 "discovery_warnings": discovery_warnings,
                 "live_lifecycle_sources": registry.live_sources_loaded,
                 "domain_telemetry": telemetry_summary,
+                "phase_timings_seconds": phase_timings,
                 "elapsed_seconds": elapsed,
             }
             if report_json:
@@ -1059,7 +1307,7 @@ def run_sync_pipeline(
             return 0, dry_report
 
         if not selected_resources and not selected_portals:
-            print("No resources matched the given `--only` / `--category` filter.", file=sys.stderr)
+            log_event("ERROR", "filter", "No resources matched the given `--only` / `--category` filter.")
             return 1, {"error": "no_matching_resources"}
 
         print(
@@ -1067,8 +1315,9 @@ def run_sync_pipeline(
             f"(force={force}, prune_retired={prune_retired}, workers={workers})..."
         )
 
+        t_sync = time.monotonic()
         synced_by_id: dict[str, dict[str, Any]] = {}
-        with ThreadPoolExecutor(max_workers=workers) as pool:
+        with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
             fut_map = {
                 pool.submit(
                     sync_one,
@@ -1079,14 +1328,23 @@ def run_sync_pipeline(
                     force=force,
                     today=today,
                     prefetched=prefetched_cache.get(item["id"]),
+                    http_timeout=http_timeout,
+                    http_retries=http_retries,
+                    validator_cache=validator_cache if http_cache_path is not None else None,
                 ): item
                 for item in selected_resources
             }
             for fut in as_completed(fut_map):
-                res = fut.result()
+                item = fut_map[fut]
+                try:
+                    res = fut.result()
+                except Exception as exc:  # noqa: BLE001
+                    log_event("WARN", "sync-worker", f"Unhandled exception syncing {item.get('id')}: {exc}")
+                    res = _build_worker_crash_fallback(item, prev_map.get(item["id"]), today, exc)
                 synced_by_id[res["id"]] = res
                 print(f"[{res['status'].upper():4s} | {res['sync_action']:20s}] {res['id']} ({res['bytes']} bytes)")
 
+        phase_timings["sync_s"] = round(time.monotonic() - t_sync, 2)
         telemetry_summary = http_client.get_telemetry_summary()
     finally:
         if owns_client:
@@ -1126,56 +1384,26 @@ def run_sync_pipeline(
             permanent_failure_threshold=permanent_failure_threshold,
             confirmed_github_tree_missing=_is_github_blob_confirmed_missing(item, repo_blob_paths),
         )
-        if ev.decision == "prune_retired" and prune_retired:
-            prune_candidates.append(
-                {
-                    "id": iid,
-                    "web_url": item["web_url"],
-                    "cat": item["cat"],
-                    "ext": item.get("ext"),
-                    "subject_models": ev.subject_models,
-                    "evidence": ev.evidence_code,
-                    "reason": ev.reason,
-                }
-            )
-        elif ev.decision == "deprecated_upcoming":
-            deprecated_upcoming_items.append(
-                {
-                    "id": iid,
-                    "web_url": item["web_url"],
-                    "subject_models": ev.subject_models,
-                    "shutdown_date": ev.shutdown_date,
-                    "replacement": ev.replacement,
-                }
-            )
+        _record_lifecycle_evaluation(
+            ev,
+            item,
+            prune_retired=prune_retired,
+            prune_candidates=prune_candidates,
+            deprecated_upcoming_items=deprecated_upcoming_items,
+        )
 
     for p_item in selected_portals:
-        pid = p_item["id"]
         ev_p = registry.evaluate_resource(p_item)
-        if ev_p.decision == "prune_retired" and prune_retired:
-            prune_candidates.append(
-                {
-                    "id": pid,
-                    "web_url": p_item["web_url"],
-                    "cat": p_item["cat"],
-                    "ext": None,
-                    "subject_models": ev_p.subject_models,
-                    "evidence": ev_p.evidence_code,
-                    "reason": ev_p.reason,
-                }
-            )
-        elif ev_p.decision == "deprecated_upcoming":
-            deprecated_upcoming_items.append(
-                {
-                    "id": pid,
-                    "web_url": p_item["web_url"],
-                    "subject_models": ev_p.subject_models,
-                    "shutdown_date": ev_p.shutdown_date,
-                    "replacement": ev_p.replacement,
-                }
-            )
+        _record_lifecycle_evaluation(
+            ev_p,
+            p_item,
+            prune_retired=prune_retired,
+            prune_candidates=prune_candidates,
+            deprecated_upcoming_items=deprecated_upcoming_items,
+        )
 
     blocked_prune_ids: set[str] = set()
+    pruned_ids: set[str] = set()
     if prune_candidates:
         total_pool_count = len(curated) + len(discovered) + len(portal_only)
         blast_limit = _compute_prune_blast_limit(
@@ -1199,6 +1427,7 @@ def run_sync_pipeline(
             for pc in pruned_retired_items:
                 _delete_mirror_file_cleanly(root, pc)
                 synced_by_id.pop(pc["id"], None)
+                validator_cache.pop(f"item:{pc['id']}", None)
                 print(f"  [PRUNED RETIRED] {pc['id']} ({pc['evidence']}): {pc['reason']}")
 
             curated = [r for r in curated if r["id"] not in pruned_ids]
@@ -1230,7 +1459,6 @@ def run_sync_pipeline(
             if rec is None or rec["status"] != "ok":
                 continue
 
-            # Even if `--no-prune-retired` was passed, NEVER heal a redirect onto `/deprecations` or a duplicate guide!
             if fix_redirects and rec.get("redirect_drift"):
                 ev_guard = registry.evaluate_resource(
                     item,
@@ -1272,6 +1500,22 @@ def run_sync_pipeline(
         sources_data["portal_only_links"] = portal_only
         atomic_write_json(sources_path, sources_data)
 
+    # Persist cross-run HTTP validators (outside tracked repo files) when enabled
+    if http_cache_path is not None:
+        for iid, rec in synced_by_id.items():
+            v_up = rec.get("_validator_update")
+            if isinstance(v_up, dict) and v_up.get("url"):
+                u_key = str(v_up["url"])
+                if v_up.get("etag") or v_up.get("last_modified"):
+                    validator_cache[u_key] = {
+                        "etag": v_up.get("etag"),
+                        "last_modified": v_up.get("last_modified"),
+                        "body_sha256": v_up.get("body_sha256"),
+                    }
+                if v_up.get("resolved_raw_url"):
+                    validator_cache[f"item:{iid}"] = {"resolved_raw_url": v_up["resolved_raw_url"]}
+        _save_http_validator_cache(http_cache_path, validator_cache)
+
     merged_raw_results: list[dict[str, Any]] = []
     for item in all_resources:
         iid = item["id"]
@@ -1282,7 +1526,12 @@ def run_sync_pipeline(
             preserved["sync_action"] = "skipped_by_filter"
             merged_raw_results.append(preserved)
 
-    active_results = list(synced_by_id.values())
+    # Deterministic order matching `selected_resources` (eliminating `as_completed` thread nondeterminism)
+    active_results = [
+        synced_by_id[item["id"]]
+        for item in selected_resources
+        if item["id"] in synced_by_id and item["id"] not in pruned_ids
+    ]
     stats = {
         "total_registered": len(all_resources),
         "total_synced": len(active_results),
@@ -1349,17 +1598,19 @@ def run_sync_pipeline(
         "portal_only_links": portal_only,
     }
 
-    # Only touch catalog.json / README.md / catalog.csv if serialized bytes actually differ!
+    t_render = time.monotonic()
     serialized_catalog = json.dumps(new_catalog, ensure_ascii=False, indent=2) + "\n"
     if not catalog_path.exists() or catalog_path.read_text(encoding="utf-8") != serialized_catalog:
         atomic_write_json(catalog_path, new_catalog)
 
     render_all(root)
+    phase_timings["render_s"] = round(time.monotonic() - t_render, 2)
 
     elapsed = round(time.monotonic() - t_start, 2)
     report = {
         "stats": stats,
         "elapsed_seconds": elapsed,
+        "phase_timings_seconds": phase_timings,
         "newly_discovered_items": newly_found,
         "pruned_retired_items": pruned_retired_items,
         "skipped_retired_candidates": skipped_retired_candidates,
@@ -1413,8 +1664,27 @@ def run_sync_pipeline(
     return exit_code, report
 
 
+def _positive_int(val: str) -> int:
+    parsed = int(val)
+    if parsed < 1:
+        raise argparse.ArgumentTypeError(f"Expected integer >= 1, got {val!r}")
+    return parsed
+
+
+def _positive_float(val: str) -> float:
+    parsed = float(val)
+    if parsed <= 0.0:
+        raise argparse.ArgumentTypeError(f"Expected number > 0, got {val!r}")
+    return parsed
+
+
 def main(argv: list[str] | None = None) -> int:
+    env_cache = (os.environ.get("SYNC_HTTP_CACHE_PATH") or "").strip()
+    env_timeout = float(os.environ.get("SYNC_HTTP_TIMEOUT") or DEFAULT_HTTP_TIMEOUT)
+    env_retries = int(os.environ.get("SYNC_HTTP_RETRIES") or DEFAULT_HTTP_RETRIES)
+
     ap = argparse.ArgumentParser(description="Sync, auto-discover & lifecycle-prune official Gemini prompt optimization docs.")
+    ap.add_argument("--root", type=Path, default=None, help="Repository root path (or set GEMINI_DOCS_ROOT)")
     ap.add_argument("--discover", action="store_true", help="Scan official sitemaps/llms.txt/GitHub trees for newly published active docs")
     ap.add_argument("--auto-categorize", action="store_true", help="Route newly discovered pages into 01..08 when path prefix is unambiguous")
     ap.add_argument("--force", action="store_true", help="Bypass HTTP ETag/Last-Modified cache headers and shrinkage guards")
@@ -1429,26 +1699,40 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--category", type=str, default=None, help="Sync only resources whose category starts with prefix (e.g. 01, 08-notebooks)")
     ap.add_argument("--check", action="store_true", help="Offline verification of local mirrors, SHA-256/body_sha256, sources schema, README/CSV sync, and orphans")
     ap.add_argument("--report-json", type=Path, default=None, help="Write structured JSON execution report to path")
-    ap.add_argument("--workers", type=int, default=10, help="Concurrent worker threads (default: 10)")
+    ap.add_argument("--http-cache", type=Path, default=(Path(env_cache) if env_cache else None), help="Optional path to cross-run HTTP ETag/Last-Modified validator cache")
+    ap.add_argument("--timeout", type=_positive_float, default=env_timeout, help=f"Per-request HTTP timeout in seconds (default: {DEFAULT_HTTP_TIMEOUT})")
+    ap.add_argument("--retries", type=_positive_int, default=max(1, env_retries), help=f"Max HTTP attempts with exponential backoff (default: {DEFAULT_HTTP_RETRIES})")
+    ap.add_argument("--workers", type=_positive_int, default=10, help="Concurrent worker threads (default: 10)")
     args = ap.parse_args(argv)
 
-    code, _ = run_sync_pipeline(
-        root=ROOT,
-        discover=args.discover,
-        auto_categorize=args.auto_categorize,
-        force=args.force,
-        dry_run=args.dry_run,
-        prune_retired=args.prune_retired,
-        force_prune=args.force_prune,
-        fix_redirects=args.fix_redirects,
-        backfill_raw_urls=args.backfill_raw_urls,
-        only_filter=args.only,
-        category_filter=args.category,
-        check_only=args.check,
-        report_json=args.report_json,
-        workers=max(1, args.workers),
-    )
-    return code
+    try:
+        repo_root = resolve_repo_root(args.root)
+        code, _ = run_sync_pipeline(
+            root=repo_root,
+            discover=args.discover,
+            auto_categorize=args.auto_categorize,
+            force=args.force,
+            dry_run=args.dry_run,
+            prune_retired=args.prune_retired,
+            force_prune=args.force_prune,
+            fix_redirects=args.fix_redirects,
+            backfill_raw_urls=args.backfill_raw_urls,
+            only_filter=args.only,
+            category_filter=args.category,
+            check_only=args.check,
+            report_json=args.report_json,
+            http_cache_path=args.http_cache,
+            http_timeout=args.timeout,
+            http_retries=args.retries,
+            workers=args.workers,
+        )
+        return code
+    except KeyboardInterrupt:
+        log_event("WARN", "sync", "Interrupted by user (SIGINT).")
+        return 130
+    except Exception as exc:  # noqa: BLE001
+        log_event("ERROR", "sync", f"Unhandled fatal error: {exc}")
+        return 1
 
 
 if __name__ == "__main__":

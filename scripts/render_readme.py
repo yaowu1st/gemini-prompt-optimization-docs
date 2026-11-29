@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """
-Deterministic, generation-agnostic generator for `README.md`, `data/catalog.csv`, and
-GitHub Actions `$GITHUB_STEP_SUMMARY` reports (including retired-model pruning,
-upcoming deprecation alerts, circuit-breaker banners, and per-domain HTTP telemetry).
+Deterministic, generation-agnostic generator for `README.md`, `data/catalog.csv`,
+GitHub Actions `$GITHUB_STEP_SUMMARY` telemetry reports, and structured commit messages.
 """
 
 from __future__ import annotations
@@ -11,8 +10,10 @@ import argparse
 import csv
 import io
 import json
+import os
 import re
 import sys
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -44,6 +45,65 @@ VALID_CATEGORY_KEYS: frozenset[str] = frozenset(
     }
 )
 
+_SECRET_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"(?i)(authorization\s*[:=]\s*(?:bearer|token|basic)\s+)[^\s,;\"')]+"),
+    re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9_]{16,}|github_pat_[A-Za-z0-9_]{20,}|AIza[0-9A-Za-z_-]{30,}|sk-[A-Za-z0-9_-]{20,})\b"),
+)
+
+
+def redact_secrets(text: Any) -> str:
+    """Redact credentials, Bearer headers, and API tokens from logs and persisted diagnostics."""
+    out = str(text or "")
+    for env_key in ("GITHUB_TOKEN", "GH_TOKEN"):
+        secret_val = (os.environ.get(env_key) or "").strip()
+        if len(secret_val) >= 8 and secret_val in out:
+            out = out.replace(secret_val, "***")
+    out = _SECRET_PATTERNS[0].sub(r"\1***", out)
+    out = _SECRET_PATTERNS[1].sub("***", out)
+    return out
+
+
+def log_event(level: str, phase: str, message: str, *, to_stderr: bool | None = None) -> None:
+    """Emit structured ISO-8601 UTC log lines and GitHub Actions workflow annotations."""
+    lvl = level.upper()
+    ts = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    safe_msg = redact_secrets(message)
+    use_err = (lvl in ("WARN", "WARNING", "ERROR")) if to_stderr is None else to_stderr
+    stream = sys.stderr if use_err else sys.stdout
+    print(f"{ts} [{lvl}] [{phase}] {safe_msg}", file=stream, flush=True)
+    if os.environ.get("GITHUB_ACTIONS", "").lower() == "true" and lvl in ("WARN", "WARNING", "ERROR"):
+        gha_cmd = "error" if lvl == "ERROR" else "warning"
+        escaped = safe_msg.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+        print(f"::{gha_cmd} title={phase}::{escaped}", file=sys.stderr, flush=True)
+
+
+def resolve_repo_root(cli_root: Path | None = None) -> Path:
+    """Resolve repository root from CLI `--root`, `GEMINI_DOCS_ROOT` env var, or script parent."""
+    if cli_root is not None:
+        candidate = cli_root.expanduser().resolve()
+    else:
+        env_root = (os.environ.get("GEMINI_DOCS_ROOT") or "").strip()
+        candidate = Path(env_root).expanduser().resolve() if env_root else ROOT
+    if not candidate.exists() or not candidate.is_dir():
+        raise ValueError(f"Repository root directory does not exist: {candidate}")
+    return candidate
+
+
+_GEN_RE = re.compile(r"(?:guides/gemini-|whats-new-gemini-)(\d+)(?:[.-](\d+))?(?=-|$|\s|/|\.(?!\d))")
+
+
+def _extract_generation_tuples(pool: list[dict[str, Any]]) -> set[tuple[int, int, str]]:
+    gens: set[tuple[int, int, str]] = set()
+    for r in pool:
+        for field in (str(r.get("web_url", "")), str(r.get("id", ""))):
+            for m in _GEN_RE.finditer(field.lower()):
+                major = int(m.group(1))
+                minor_str = m.group(2)
+                minor = int(minor_str) if minor_str is not None else 0
+                label = f"{major}.{minor}" if minor_str is not None else f"{major}"
+                gens.add((major, minor, label))
+    return gens
+
 
 def _active_gemini_generations_label(resources: list[dict[str, Any]]) -> str:
     """
@@ -53,40 +113,11 @@ def _active_gemini_generations_label(resources: list[dict[str, Any]]) -> str:
     automatically updates when legacy generations are retired or new ones launch.
     """
     ch3_resources = [r for r in resources if r.get("cat") == "03-cloud-prompt-design-strategies"]
-    scan_pool = ch3_resources if ch3_resources else resources
-
-    gens: set[tuple[int, int, str]] = set()
-    gen_re = re.compile(r"(?:guides/gemini-|whats-new-gemini-)(\d+)(?:[.-](\d+))?(?=-|$|\s|/|\.(?!\d))")
-    for r in scan_pool:
-        for field in (str(r.get("web_url", "")), str(r.get("id", ""))):
-            for m in gen_re.finditer(field.lower()):
-                major = int(m.group(1))
-                minor_str = m.group(2)
-                if minor_str is not None:
-                    minor = int(minor_str)
-                    label = f"{major}.{minor}"
-                else:
-                    minor = 0
-                    label = f"{major}"
-                gens.add((major, minor, label))
-
-    if not gens and scan_pool is ch3_resources:
-        for r in resources:
-            for field in (str(r.get("web_url", "")), str(r.get("id", ""))):
-                for m in gen_re.finditer(field.lower()):
-                    major = int(m.group(1))
-                    minor_str = m.group(2)
-                    if minor_str is not None:
-                        minor = int(minor_str)
-                        label = f"{major}.{minor}"
-                    else:
-                        minor = 0
-                        label = f"{major}"
-                    gens.add((major, minor, label))
-
+    gens = _extract_generation_tuples(ch3_resources if ch3_resources else resources)
+    if not gens and ch3_resources:
+        gens = _extract_generation_tuples(resources)
     if not gens:
         return "现役旗舰模型"
-
     ordered = [lbl for _, _, lbl in sorted(gens, key=lambda x: (x[0], x[1]), reverse=True)]
     return "Gemini " + " / ".join(ordered)
 
@@ -94,11 +125,7 @@ def _active_gemini_generations_label(resources: list[dict[str, Any]]) -> str:
 def _build_cat_meta(resources: list[dict[str, Any]]) -> list[tuple[str, str, str]]:
     gen_label = _active_gemini_generations_label(resources)
     has_learnlm = any("learnlm" in f"{r.get('id', '')} {r.get('web_url', '')}".lower() for r in resources)
-    modalities = (
-        "图像/视频/世界模型/音乐/语音/Live/LearnLM"
-        if has_learnlm
-        else "图像/视频/世界模型/音乐/语音/Live"
-    )
+    modalities = "图像/视频/世界模型/音乐/语音/Live/LearnLM" if has_learnlm else "图像/视频/世界模型/音乐/语音/Live"
     return [
         (
             "01-cloud-prompt-optimizer",
@@ -365,13 +392,24 @@ def build_expected_outputs(catalog: dict[str, Any]) -> tuple[bytes, bytes]:
     return csv_bytes, readme_text.encode("utf-8")
 
 
-def render_all(root: Path = ROOT) -> None:
+def _load_json_dict(path: Path) -> dict[str, Any]:
+    raw_text = path.read_text(encoding="utf-8")
+    parsed = json.loads(raw_text)
+    if not isinstance(parsed, dict):
+        raise TypeError(f"Expected JSON object at root of {path}")
+    return parsed
+
+
+def render_all(root: Path = ROOT) -> tuple[bool, bool]:
     """Deterministically render `data/catalog.csv` and `README.md` from `data/catalog.json`."""
     catalog_path = root / "data" / "catalog.json"
-    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    if not catalog_path.exists():
+        raise FileNotFoundError(f"Catalog file not found: {catalog_path}")
+    catalog = _load_json_dict(catalog_path)
     csv_bytes, readme_bytes = build_expected_outputs(catalog)
-    _write_if_changed_bytes(root / "data" / "catalog.csv", csv_bytes)
-    _write_if_changed_text(root / "README.md", readme_bytes.decode("utf-8"))
+    csv_changed = _write_if_changed_bytes(root / "data" / "catalog.csv", csv_bytes)
+    readme_changed = _write_if_changed_text(root / "README.md", readme_bytes.decode("utf-8"))
+    return csv_changed, readme_changed
 
 
 def _format_bytes_human(num_bytes: int) -> str:
@@ -382,9 +420,40 @@ def _format_bytes_human(num_bytes: int) -> str:
     return f"{num_bytes / (1024.0 * 1024.0):.2f} MB"
 
 
+def format_commit_message(report: dict[str, Any] | None, *, commit_date: str, fallback_files: int = 0) -> str:
+    """
+    Build a deterministic single-line git commit subject from a `sync_mirrors.py` JSON report.
+    Eliminates fragile inline shell/Python quote-escaping in GitHub Actions YAML.
+    """
+    clean_date = re.sub(r"[^0-9-]", "", str(commit_date or "")).strip() or datetime.now(UTC).strftime("%Y-%m-%d")
+    stats = report.get("stats", {}) if isinstance(report, dict) and isinstance(report.get("stats"), dict) else {}
+
+    parts: list[str] = []
+    newly_disc = int(stats.get("newly_discovered") or 0)
+    created = int(stats.get("created") or 0)
+    updated = int(stats.get("updated") or 0)
+    pruned = int(stats.get("pruned_retired") or 0)
+
+    if newly_disc > 0:
+        parts.append(f"+{newly_disc} new")
+    elif created > 0:
+        parts.append(f"+{created} created")
+    if updated > 0:
+        parts.append(f"~{updated} updated")
+    if pruned > 0:
+        parts.append(f"-{pruned} retired")
+
+    healed = len(report.get("healed_redirects", [])) if isinstance(report, dict) and isinstance(report.get("healed_redirects"), list) else 0
+    if healed > 0:
+        parts.append(f"{healed} healed")
+
+    detail = ", ".join(parts) if parts else f"{max(0, int(fallback_files))} files"
+    return f"chore(sync): auto-sync Gemini prompt docs ({clean_date}: {detail})"
+
+
 def format_step_summary(report: dict[str, Any]) -> str:
     """Format a `sync_mirrors.py --report-json` payload into a rich GitHub Actions Step Summary."""
-    stats = report.get("stats", {})
+    stats = report.get("stats", {}) if isinstance(report.get("stats"), dict) else {}
     elapsed = report.get("elapsed_seconds", 0)
 
     md: list[str] = [
@@ -418,7 +487,7 @@ def format_step_summary(report: dict[str, Any]) -> str:
             md.append("### 🛑 熔断拦截待人工复核清单\n")
             for b in blocked:
                 md.append(
-                    f"- **`{b['id']}`** ({b['web_url']}) — `{b.get('evidence', '')}`: {escape_markdown_table_cell(b.get('reason', ''))}"
+                    f"- **`{b['id']}`** ({b['web_url']}) — `{b.get('evidence', '')}`: {escape_markdown_table_cell(redact_secrets(b.get('reason', '')))}"
                 )
             md.append("")
 
@@ -428,7 +497,7 @@ def format_step_summary(report: dict[str, Any]) -> str:
         for p in pruned:
             models_str = ", ".join(p.get("subject_models", [])) or "N/A"
             md.append(
-                f"- **`{p['id']}`** (`{models_str}`) — `{p.get('evidence', '')}`: {escape_markdown_table_cell(p.get('reason', ''))} ([原链接]({p['web_url']}))"
+                f"- **`{p['id']}`** (`{models_str}`) — `{p.get('evidence', '')}`: {escape_markdown_table_cell(redact_secrets(p.get('reason', '')))} ([原链接]({p['web_url']}))"
             )
         md.append("")
 
@@ -438,7 +507,7 @@ def format_step_summary(report: dict[str, Any]) -> str:
         for s in skipped_disc:
             models_str = ", ".join(s.get("subject_models", [])) or "N/A"
             md.append(
-                f"- `{s['web_url']}` (`{models_str}`) — `{s.get('evidence', '')}`: {escape_markdown_table_cell(s.get('reason', ''))}"
+                f"- `{s['web_url']}` (`{models_str}`) — `{s.get('evidence', '')}`: {escape_markdown_table_cell(redact_secrets(s.get('reason', '')))}"
             )
         md.append("")
 
@@ -512,7 +581,8 @@ def format_step_summary(report: dict[str, Any]) -> str:
         if arr:
             md.append(f"{section_title}\n")
             for entry in arr:
-                md.append(f"- **`{entry['id']}`** ({entry['url']}): `{entry['diagnostic']}`")
+                diag = redact_secrets(entry.get("diagnostic", ""))
+                md.append(f"- **`{entry['id']}`** ({entry['url']}): `{diag}`")
             md.append("")
 
     drifts = report.get("redirect_drifts", [])
@@ -526,7 +596,7 @@ def format_step_summary(report: dict[str, Any]) -> str:
     if disc_warns:
         md.append("### 🔎 Discovery & Lifecycle Feed Warnings\n")
         for w in disc_warns:
-            md.append(f"- `{escape_markdown_table_cell(w)}`")
+            md.append(f"- `{escape_markdown_table_cell(redact_secrets(w))}`")
         md.append("")
 
     orphans = report.get("orphan_files", [])
@@ -540,26 +610,68 @@ def format_step_summary(report: dict[str, Any]) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Render README.md, catalog.csv, or GitHub Step Summary.")
+    ap = argparse.ArgumentParser(description="Render README.md, catalog.csv, Step Summary, or CI commit message.")
+    ap.add_argument("--root", type=Path, default=None, help="Repository root path (or set GEMINI_DOCS_ROOT)")
     ap.add_argument(
         "--step-summary-from",
         type=Path,
         default=None,
-        help="Read sync report JSON and print Markdown summary to stdout",
+        help="Read sync report JSON and print GitHub Step Summary Markdown to stdout",
     )
+    ap.add_argument(
+        "--commit-msg-from",
+        type=Path,
+        default=None,
+        help="Read sync report JSON (if present) and print deterministic git commit message to stdout",
+    )
+    ap.add_argument("--commit-date", type=str, default="", help="Commit date label YYYY-MM-DD for --commit-msg-from")
+    ap.add_argument("--fallback-count", type=int, default=0, help="Staged file count fallback for --commit-msg-from")
     args = ap.parse_args(argv)
 
-    if args.step_summary_from:
-        if not args.step_summary_from.exists():
-            print("## ⚠️ Sync report file not found\n")
+    try:
+        if args.commit_msg_from is not None:
+            rep_obj: dict[str, Any] | None = None
+            if args.commit_msg_from.exists():
+                try:
+                    rep_obj = _load_json_dict(args.commit_msg_from)
+                except (OSError, UnicodeDecodeError, TypeError, ValueError, json.JSONDecodeError) as exc:
+                    log_event("WARN", "render:commit-msg", f"Ignoring unreadable sync report ({exc}); using file count fallback.")
+            print(
+                format_commit_message(
+                    rep_obj,
+                    commit_date=args.commit_date,
+                    fallback_files=max(0, args.fallback_count),
+                )
+            )
             return 0
-        rep = json.loads(args.step_summary_from.read_text(encoding="utf-8"))
-        sys.stdout.write(format_step_summary(rep))
-        return 0
 
-    render_all(ROOT)
-    print("Generated README.md and data/catalog.csv successfully!")
-    return 0
+        if args.step_summary_from is not None:
+            if not args.step_summary_from.exists():
+                sys.stdout.write("## ⚠️ Sync report file not found\n")
+                return 0
+            try:
+                rep = _load_json_dict(args.step_summary_from)
+            except (OSError, UnicodeDecodeError, TypeError, ValueError, json.JSONDecodeError) as exc:
+                log_event("WARN", "render:step-summary", f"Failed to parse sync report {args.step_summary_from}: {exc}")
+                sys.stdout.write(f"## ⚠️ Sync report unreadable (`{escape_markdown_table_cell(redact_secrets(exc))}`)\n")
+                return 0
+            sys.stdout.write(format_step_summary(rep))
+            return 0
+
+        repo_root = resolve_repo_root(args.root)
+        csv_changed, readme_changed = render_all(repo_root)
+        log_event(
+            "INFO",
+            "render",
+            f"Rendered outputs (csv_updated={csv_changed}, readme_updated={readme_changed}) at {repo_root}",
+        )
+        return 0
+    except KeyboardInterrupt:
+        log_event("WARN", "render", "Interrupted by user (SIGINT).")
+        return 130
+    except Exception as exc:  # noqa: BLE001
+        log_event("ERROR", "render", f"Fatal render error: {exc}")
+        return 1
 
 
 if __name__ == "__main__":
