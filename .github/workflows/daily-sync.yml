@@ -107,11 +107,13 @@ jobs:
             if [ -f "${RUNNER_TEMP}/sync-report.json" ]; then
               python -c '
           import json, sys
-          s = json.load(open(sys.argv[1], encoding="utf-8")).get("stats", {})
+          with open(sys.argv[1], encoding="utf-8") as fh:
+              s = json.load(fh).get("stats", {})
           parts = []
-          if s.get("newly_discovered"): parts.append(f"+{s[\"newly_discovered\"]} new")
-          if s.get("updated"): parts.append(f"~{s[\"updated\"]} updated")
-          if s.get("pruned_retired"): parts.append(f"-{s[\"pruned_retired\"]} retired")
+          for key, fmt in (("newly_discovered", "+{} new"), ("updated", "~{} updated"), ("pruned_retired", "-{} retired")):
+              val = s.get(key)
+              if val:
+                  parts.append(fmt.format(val))
           detail = ", ".join(parts) if parts else f"{sys.argv[3]} files"
           print(f"chore(sync): auto-sync Gemini prompt docs ({sys.argv[2]}: {detail})")
           ' "${RUNNER_TEMP}/sync-report.json" "${TODAY_UTC8}" "${fcount}"
