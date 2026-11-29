@@ -1681,17 +1681,6 @@
       "discovered_at": "2026-11-26"
     },
     {
-      "id": "auto-nb-gcp-gemini-4-long-decode",
-      "cat": "09-auto-discovered",
-      "suggested_cat": "08-notebooks/vertex-prompt-optimizer",
-      "title_zh": "[自动发现] gemini 4 long decode",
-      "title_en": "gemini 4 long decode",
-      "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/long-context/gemini_4_long_decode.ipynb",
-      "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/long-context/gemini_4_long_decode.ipynb",
-      "ext": "ipynb",
-      "discovered_at": "2026-11-26"
-    },
-    {
       "id": "auto-nb-gcp-intro-long-context",
       "cat": "09-auto-discovered",
       "suggested_cat": "08-notebooks/vertex-prompt-optimizer",
@@ -1846,15 +1835,37 @@
       "discovered_at": "2026-11-27"
     },
     {
-      "id": "auto-nb-gcp-gemini-4-thinking-and-orchestration",
+      "id": "auto-nb-gcp-context-compaction-and-caching",
       "cat": "09-auto-discovered",
       "suggested_cat": "08-notebooks/vertex-prompt-optimizer",
-      "title_zh": "[自动发现] gemini 4 thinking and orchestration",
-      "title_en": "gemini 4 thinking and orchestration",
-      "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/thinking/gemini_4_thinking_and_orchestration.ipynb",
-      "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/thinking/gemini_4_thinking_and_orchestration.ipynb",
+      "title_zh": "[自动发现] context compaction and caching",
+      "title_en": "context compaction and caching",
+      "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/context-caching/context_compaction_and_caching.ipynb",
+      "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/context-caching/context_compaction_and_caching.ipynb",
       "ext": "ipynb",
-      "discovered_at": "2026-11-27"
+      "discovered_at": "2026-11-29"
+    },
+    {
+      "id": "auto-nb-gcp-long-decode",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "08-notebooks/vertex-prompt-optimizer",
+      "title_zh": "[自动发现] long decode",
+      "title_en": "long decode",
+      "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/long-context/long_decode.ipynb",
+      "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/long-context/long_decode.ipynb",
+      "ext": "ipynb",
+      "discovered_at": "2026-11-29"
+    },
+    {
+      "id": "auto-nb-gcp-thinking-and-orchestration",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "08-notebooks/vertex-prompt-optimizer",
+      "title_zh": "[自动发现] thinking and orchestration",
+      "title_en": "thinking and orchestration",
+      "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/thinking/thinking_and_orchestration.ipynb",
+      "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/thinking/thinking_and_orchestration.ipynb",
+      "ext": "ipynb",
+      "discovered_at": "2026-11-29"
     }
   ]
 }

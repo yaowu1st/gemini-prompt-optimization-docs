@@ -1,8 +1,8 @@
 {
-  "last_content_updated_at": "2026-11-27",
-  "total_mirrored_files": 195,
+  "last_content_updated_at": "2026-11-29",
+  "total_mirrored_files": 196,
   "total_portal_links": 3,
-  "total_entries": 198,
+  "total_entries": 199,
   "resources": [
     {
       "id": "cloud-prompt-optimizer",
@@ -69,12 +69,12 @@
       "local_path": "mirrors/01-cloud-prompt-optimizer/cloud-data-driven-optimizer.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 58417,
-      "sha256": "8ddc1159026a70cea5f46f4c68d1d690ff3dec0c3f4cd0b76f2f791896eefff9",
-      "body_sha256": "d04b5b8d3b61f6ff1f1af95220dad28160ae4881f2604cd1c43982d220c2deea",
+      "bytes": 58400,
+      "sha256": "46b6001ce710bf3fde08390935de24034e8171d8998361286f01390adc1feb50",
+      "body_sha256": "81b1745e68bfafeed53e807a54ad7f38b7b3ba8d939b489a6852476ad8f6f108",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-11-29"
     },
     {
       "id": "cloud-ai-powered-prompt-writing",
@@ -1797,12 +1797,12 @@
       "local_path": "mirrors/07-workspace-consumer-and-guides/gemini-app-image-prompts.md",
       "source_mode": "html_extracted",
       "status": "ok",
-      "bytes": 8759,
-      "sha256": "4fad9ec2fee21c6239f0d1339311eeb274a13d8e2baf3d6391f33049a3dce358",
-      "body_sha256": "c521c3b3d060d5cc94c53c749edff91d30205a14069e51fcebd7763806318cdb",
+      "bytes": 12423,
+      "sha256": "e4c401b4293c3045a6f96085bcb895d970e571515cc6f70d9cece9f7121a5ddc",
+      "body_sha256": "b79b0c78dff62fc2433d3b49eae2e9bff1a6b9d4b26ede371ee521a9485bb8d4",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-27"
+      "archived_at": "2026-11-29"
     },
     {
       "id": "cloud-discover-prompt-engineering",
@@ -3165,12 +3165,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-nb-gcp-gemini-4-per-model-prompt-caching.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 43239,
-      "sha256": "63f3e4e55943df919eb776d4cd572a8db346ea5db809d6d0118a7289666ec338",
-      "body_sha256": "63f3e4e55943df919eb776d4cd572a8db346ea5db809d6d0118a7289666ec338",
-      "etag": "W/\"fc3c5526002efe4e0039fc7833d16336bf1a67c3edcdcbdfb387bb5f9746f7ae\"",
+      "bytes": 43449,
+      "sha256": "9dc728ffee4bd7b2c2d2c1d2857523ff2cd20e556620eda931108e2160e3a381",
+      "body_sha256": "9dc728ffee4bd7b2c2d2c1d2857523ff2cd20e556620eda931108e2160e3a381",
+      "etag": "W/\"02d3a847ffc5eca2ed365b6250a3ad20c99e9e1d7a49d34ed4c0b1db604d78a7\"",
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-11-29"
     },
     {
       "id": "auto-nb-gcp-intro-context-caching",
@@ -3223,24 +3223,6 @@
       "sha256": "f23236c402099dc98ffe248e5a5e313cc136fc4e99d3b027a9c4f19b718dcec6",
       "body_sha256": "f23236c402099dc98ffe248e5a5e313cc136fc4e99d3b027a9c4f19b718dcec6",
       "etag": "W/\"20475df8632e6616f1271771cd7e19ecba843922b39e03db2390dc9dc8a3c530\"",
-      "last_modified": null,
-      "archived_at": "2026-11-26"
-    },
-    {
-      "id": "auto-nb-gcp-gemini-4-long-decode",
-      "cat": "09-auto-discovered",
-      "title_zh": "[自动发现] gemini 4 long decode",
-      "title_en": "gemini 4 long decode",
-      "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/long-context/gemini_4_long_decode.ipynb",
-      "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/long-context/gemini_4_long_decode.ipynb",
-      "ext": "ipynb",
-      "local_path": "mirrors/09-auto-discovered/auto-nb-gcp-gemini-4-long-decode.ipynb",
-      "source_mode": "raw_markdown_or_ipynb",
-      "status": "ok",
-      "bytes": 36208,
-      "sha256": "bc3f664d0e19e55bd6ccaf162352b772bf293cb0a95f3e02453233d5f469b4a3",
-      "body_sha256": "bc3f664d0e19e55bd6ccaf162352b772bf293cb0a95f3e02453233d5f469b4a3",
-      "etag": "W/\"39b2764693e1be0a51741e6a44f2edd21d574e427ead2b854cf4591e7e4c665d\"",
       "last_modified": null,
       "archived_at": "2026-11-26"
     },
@@ -3497,22 +3479,58 @@
       "archived_at": "2026-11-27"
     },
     {
-      "id": "auto-nb-gcp-gemini-4-thinking-and-orchestration",
+      "id": "auto-nb-gcp-context-compaction-and-caching",
       "cat": "09-auto-discovered",
-      "title_zh": "[自动发现] gemini 4 thinking and orchestration",
-      "title_en": "gemini 4 thinking and orchestration",
-      "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/thinking/gemini_4_thinking_and_orchestration.ipynb",
-      "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/thinking/gemini_4_thinking_and_orchestration.ipynb",
+      "title_zh": "[自动发现] context compaction and caching",
+      "title_en": "context compaction and caching",
+      "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/context-caching/context_compaction_and_caching.ipynb",
+      "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/context-caching/context_compaction_and_caching.ipynb",
       "ext": "ipynb",
-      "local_path": "mirrors/09-auto-discovered/auto-nb-gcp-gemini-4-thinking-and-orchestration.ipynb",
+      "local_path": "mirrors/09-auto-discovered/auto-nb-gcp-context-compaction-and-caching.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 48997,
-      "sha256": "c5500486f7d7d96c86fbd2ce8f5afd1350df9dcd8b826dc39c1588eaba6ae03d",
-      "body_sha256": "c5500486f7d7d96c86fbd2ce8f5afd1350df9dcd8b826dc39c1588eaba6ae03d",
-      "etag": "W/\"ef95211856fec154717acc9dae80e1a8b73a24c960a2f446871df587652dd380\"",
+      "bytes": 53392,
+      "sha256": "87215d803cfaad5fc62ff087fa725438bfbd6e94efd96955a9ee1f32a1be106f",
+      "body_sha256": "87215d803cfaad5fc62ff087fa725438bfbd6e94efd96955a9ee1f32a1be106f",
+      "etag": "W/\"e9aa5f1f6158f0486310b859e72e2ea750b02900fe14ed8033fe2e7364115c0a\"",
       "last_modified": null,
-      "archived_at": "2026-11-27"
+      "archived_at": "2026-11-29"
+    },
+    {
+      "id": "auto-nb-gcp-long-decode",
+      "cat": "09-auto-discovered",
+      "title_zh": "[自动发现] long decode",
+      "title_en": "long decode",
+      "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/long-context/long_decode.ipynb",
+      "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/long-context/long_decode.ipynb",
+      "ext": "ipynb",
+      "local_path": "mirrors/09-auto-discovered/auto-nb-gcp-long-decode.ipynb",
+      "source_mode": "raw_markdown_or_ipynb",
+      "status": "ok",
+      "bytes": 36116,
+      "sha256": "c2e237a0030e3c5097a8cdf021b2372812471f4ffc276359873a4940b09a6d27",
+      "body_sha256": "c2e237a0030e3c5097a8cdf021b2372812471f4ffc276359873a4940b09a6d27",
+      "etag": "W/\"a8fa6f314902681beeeb43553082836fea8ae13619a8790f70b1eb5d80e61d4e\"",
+      "last_modified": null,
+      "archived_at": "2026-11-29"
+    },
+    {
+      "id": "auto-nb-gcp-thinking-and-orchestration",
+      "cat": "09-auto-discovered",
+      "title_zh": "[自动发现] thinking and orchestration",
+      "title_en": "thinking and orchestration",
+      "web_url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/thinking/thinking_and_orchestration.ipynb",
+      "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/thinking/thinking_and_orchestration.ipynb",
+      "ext": "ipynb",
+      "local_path": "mirrors/09-auto-discovered/auto-nb-gcp-thinking-and-orchestration.ipynb",
+      "source_mode": "raw_markdown_or_ipynb",
+      "status": "ok",
+      "bytes": 49038,
+      "sha256": "5080fb0532d89cd1446b032f73a53dc270d38b6442ec3122bb917eb724ce1ca1",
+      "body_sha256": "5080fb0532d89cd1446b032f73a53dc270d38b6442ec3122bb917eb724ce1ca1",
+      "etag": "W/\"2c983111e4c9181d8d3fdf044fba280e3c22046d013d1ef56e77c40591f9910e\"",
+      "last_modified": null,
+      "archived_at": "2026-11-29"
     }
   ],
   "portal_only_links": [
