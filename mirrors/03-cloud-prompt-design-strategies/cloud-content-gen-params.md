@@ -3,7 +3,7 @@ title_zh: "内容生成采样参数完整参考"
 title_en: "Content generation parameters"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/content-generation-parameters"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/content-generation-parameters.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-01"
 source_type: "official_markdown"
 ---
 
@@ -88,8 +88,15 @@ generation process should stop.
 
 Set [`maxOutputTokens`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/inference.md.txt#maxOutputTokens) to limit the number of tokens
 generated in the response. A token is approximately four characters, so 100
-tokens correspond to roughly 60-80 words. Set a low value to limit the length
-of the response.
+tokens correspond to roughly 60-80 words. For non-thinking models, set a low
+value to limit the length of the response.
+
+For thinking models, `maxOutputTokens` covers both internal thinking tokens and
+visible output tokens. If thinking consumes the entire limit, the model stops
+with a `MAX_TOKENS` finish reason and returns truncated or empty output. To
+reduce latency or token usage without truncating responses, lower the thinking
+level or budget instead of setting a low `maxOutputTokens` value. For more
+information, see [Token limits](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking.md.txt#token-limits).
 
 ### Stop sequences
 
@@ -223,7 +230,7 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
 
     client = genai.Client(http_options=HttpOptions(api_version="v1"))
     response = client.models.generate_content(
-        model="gemini-3.5-flash",
+        model="gemini-3.8-flash",
         contents="Why is the sky blue?",
         # See the SDK documentation at
         # https://googleapis.github.io/python-genai/genai.html#genai.types.GenerateContentConfig
@@ -286,7 +293,7 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
     		return fmt.Errorf("failed to create genai client: %w", err)
     	}
 
-    	modelName := "gemini-2.5-flash"
+    	modelName := "gemini-3.8-flash"
     	contents := genai.Text("Why is the sky blue?")
     	// See the documentation: https://pkg.go.dev/google.golang.org/genai#GenerateContentConfig
     	config := &genai.GenerateContentConfig{
@@ -365,7 +372,7 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
       };
 
       const response = await client.models.generateContent({
-        model: 'gemini-2.5-flash',
+        model: 'gemini-3.8-flash',
         contents: 'Why is the sky blue?',
         config: config,
       });

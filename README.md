@@ -4,8 +4,8 @@
 
 ## 📊 收录统计与自动化状态
 
-- **收录在服官方网页/资源总数**：**199 项**（含 **150 份**官方原生 Markdown 源码与 **39 份**官方 `.ipynb` 实战 Notebook 原件）
-- **本地离线归档文件数**：**196 份**（位于 [`mirrors/`](./mirrors/) 目录，支持 HTTP Keep-Alive 连接复用、原生 `.md.txt`/`.md` 自动探测、`ETag`/`Last-Modified` 条件请求、正文 `SHA-256` 零噪声去重、已下线模型全生命周期净除与防灾难熔断保护）
+- **收录在服官方网页/资源总数**：**200 项**（含 **151 份**官方原生 Markdown 源码与 **39 份**官方 `.ipynb` 实战 Notebook 原件）
+- **本地离线归档文件数**：**197 份**（位于 [`mirrors/`](./mirrors/) 目录，支持 HTTP Keep-Alive 连接复用、原生 `.md.txt`/`.md` 自动探测、`ETag`/`Last-Modified` 条件请求、正文 `SHA-256` 零噪声去重、已下线模型全生命周期净除与防灾难熔断保护）
 - **云端定时自动追更与退役净除**：通过 GitHub Actions（[`.github/workflows/daily-sync.yml`](./.github/workflows/daily-sync.yml)）于**北京时间每天凌晨 04:00** 先运行离线单测门禁，再同步拉取官方模型生命周期表、扫描 15 个官方源归档新文档、清理已正式停服模型专属条目并输出 `$GITHUB_STEP_SUMMARY` 巡检报表
 - **配置与机器可读索引**：数据源定义 [`data/sources.json`](./data/sources.json) ｜ 完整元数据 [`data/catalog.json`](./data/catalog.json) ｜ Excel 书签表 [`data/catalog.csv`](./data/catalog.csv)
 
@@ -293,6 +293,7 @@
 | 37 | **[自动发现] context compaction and caching** | context compaction and caching | [官方网页](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/context-caching/context_compaction_and_caching.ipynb) | [`auto-nb-gcp-context-compaction-and-caching.ipynb`](./mirrors/09-auto-discovered/auto-nb-gcp-context-compaction-and-caching.ipynb) |
 | 38 | **[自动发现] long decode** | long decode | [官方网页](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/long-context/long_decode.ipynb) | [`auto-nb-gcp-long-decode.ipynb`](./mirrors/09-auto-discovered/auto-nb-gcp-long-decode.ipynb) |
 | 39 | **[自动发现] thinking and orchestration** | thinking and orchestration | [官方网页](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/thinking/thinking_and_orchestration.ipynb) | [`auto-nb-gcp-thinking-and-orchestration.ipynb`](./mirrors/09-auto-discovered/auto-nb-gcp-thinking-and-orchestration.ipynb) |
+| 40 | **[自动发现] Developer's guide to Gemini 3.6 Flash** | Developer's guide to Gemini 3.6 Flash | [官方网页](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-6-flash) | [`auto-cloud-gemini-3-6-flash.md`](./mirrors/09-auto-discovered/auto-cloud-gemini-3-6-flash.md) |
 
 ---
 
@@ -305,9 +306,9 @@ gemini-prompt-optimization-docs/
 ├── README.md                                   # 全景分类导航手册（由 render_readme.py 动态无硬编码确定性生成）
 ├── data/
 │   ├── sources.json                            # 核心数据源配置（人工精选列表 + 自动发现列表）
-│   ├── catalog.json                            # 199 项官方资源的完整结构化元数据与 SHA-256/ETag 缓存索引
+│   ├── catalog.json                            # 200 项官方资源的完整结构化元数据与 SHA-256/ETag 缓存索引
 │   └── catalog.csv                             # UTF-8-BOM 编码表格索引（可直接用 Excel 打开筛选）
-├── mirrors/                                    # 196 份官方原版文档与实战 Notebook 离线镜像
+├── mirrors/                                    # 197 份官方原版文档与实战 Notebook 离线镜像
 │   ├── 01-cloud-prompt-optimizer/              # Cloud / Vertex AI 自动提示词优化器与 Python SDK 参考
 │   ├── 02-agent-optimization-and-example-store/# ADK GEPA 指令优化、上下文压缩、CX Agent Studio 与 Example Store
 │   ├── 03-cloud-prompt-design-strategies/      # Cloud 企业级提示词设计策略、Model Armor 防注入与 Gemini 4 / 3.8 规范

@@ -152,8 +152,8 @@
 - [Video — Video overview](https://aistudio.google.com/docs/video.md): Generate and edit videos in the Gemini API using Gemini Omni Flash.
 - [Video — Video understanding](https://aistudio.google.com/docs/video-understanding.md): Get started building with Gemini's multimodal capabilities in the Gemini API
 - [Video — Video understanding (generateContent)](https://aistudio.google.com/docs/video-understanding.md?generate-content=true): Get started building with Gemini's multimodal capabilities in the Gemini API
-- [Documents](https://aistudio.google.com/docs/document-processing.md): Learn how to use the Gemini API to process documents like PDFs
-- [Documents (generateContent)](https://aistudio.google.com/docs/document-processing.md?generate-content=true): Learn how to use the Gemini API to process documents like PDFs
+- [Documents](https://aistudio.google.com/docs/document-processing.md): Process PDFs, Office documents, presentations, and spreadsheets with the Gemini API.
+- [Documents (generateContent)](https://aistudio.google.com/docs/document-processing.md?generate-content=true): Process PDFs, Office documents, presentations, and spreadsheets with the Gemini API.
 - [Speech and audio — Audio understanding](https://aistudio.google.com/docs/audio.md): Learn how to analyze audio input and generate text responses using the Gemini API.
 - [Speech and audio — Audio understanding (generateContent)](https://aistudio.google.com/docs/audio.md?generate-content=true): Learn how to analyze audio input and generate text responses using the Gemini API.
 - [Thinking — Thinking](https://aistudio.google.com/docs/thinking.md): Use thinking capabilities with the Gemini API
@@ -244,6 +244,20 @@
 - [Frameworks — Vercel AI SDK](https://aistudio.google.com/docs/vercel-ai-sdk-example.md): Building apps with Gemini and the AI SDK by Vercel
 - [Frameworks — Temporal](https://aistudio.google.com/docs/temporal-example.md): Building durable AI agents with Gemini and Temporal
 
+## Google AI Studio
+- [Overview](https://aistudio.google.com/docs/ai-studio.md): Prototype prompts and agents, build and publish web and Android apps, and manage your Gemini API account in Google AI Studio.
+- [Playground quickstart](https://aistudio.google.com/docs/ai-studio-quickstart.md): Get started with prompt engineering and prototyping in Google AI Studio.
+- [Agents in AI Studio](https://aistudio.google.com/docs/aistudio-agents.md): Learn how to use Agents in AI Studio
+- [Build apps — Overview](https://aistudio.google.com/docs/aistudio-build-mode.md): Learn how to build full-stack applications using the vibe coding experience in Google AI Studio.
+- [Build apps — Full-stack web apps](https://aistudio.google.com/docs/aistudio-fullstack.md): Learn how to develop full-stack applications with server-side logic in Google AI Studio.
+- [Build apps — Android apps](https://aistudio.google.com/docs/aistudio-android.md): Learn how to build native Android apps with Kotlin and Jetpack Compose in Google AI Studio.
+- [Build apps — Publish your app](https://aistudio.google.com/docs/aistudio-deploying.md): Publish full-stack generative AI apps directly from Google AI Studio.
+- [Build apps — Custom domains](https://aistudio.google.com/docs/aistudio-custom-domains.md): Buy, connect, and manage custom domains for web apps published in Google AI Studio.
+- [Plans and access — Google AI plans](https://aistudio.google.com/docs/google-ai-plans.md): Use your Google AI subscription plan in Google AI Studio and claim monthly Gemini API credits directly in AI Studio.
+- [Plans and access — Google Workspace access](https://aistudio.google.com/docs/workspace.md): Access Google AI Studio and manage settings with a Workspace account.
+- [Troubleshoot AI Studio](https://aistudio.google.com/docs/troubleshoot-ai-studio.md): Diagnose and fix access errors, age and account verification blocks, quota issues, Build sharing errors, and Google Cloud IAM permissions in Google AI Studio.
+- [Try out LearnLM](https://aistudio.google.com/docs/learnlm.md): Use pedagogical learning capabilities with standard Gemini models in AI Studio.
+
 ## Resources
 - [Release notes](https://aistudio.google.com/docs/changelog.md): Keep track of updates to the Gemini API
 - [Deprecations](https://aistudio.google.com/docs/deprecations.md): Keep track of deprecation schedules for Gemini models and features
@@ -258,17 +272,6 @@
 - [API errors](https://aistudio.google.com/docs/api-errors.md): Reference for Interactions API error codes and response format
 - [API errors (generateContent)](https://aistudio.google.com/docs/api-errors.md?generate-content=true): Reference for generateContent API error codes and response format
 - [Partner and library integrations](https://aistudio.google.com/docs/partner-integration.md): Provide the Gemini API as an integration into your platform or library.
-- [Google AI Studio — Quickstart](https://aistudio.google.com/docs/ai-studio-quickstart.md): Get started with prompt engineering and prototyping in Google AI Studio.
-- [Google AI Studio — Google AI plans](https://aistudio.google.com/docs/google-ai-plans.md): Use your Google AI subscription plan in Google AI Studio and claim monthly Gemini API credits directly in AI Studio.
-- [Google AI Studio — Vibe code in Build](https://aistudio.google.com/docs/aistudio-build-mode.md): Learn how to build full-stack applications using the vibe coding experience in Google AI Studio.
-- [Google AI Studio — Full-stack apps](https://aistudio.google.com/docs/aistudio-fullstack.md): Learn how to develop full-stack applications with server-side logic in Google AI Studio.
-- [Google AI Studio — Build Android apps](https://aistudio.google.com/docs/aistudio-android.md): Learn how to build native Android apps with Kotlin and Jetpack Compose in Google AI Studio.
-- [Google AI Studio — Publish your app](https://aistudio.google.com/docs/aistudio-deploying.md): Publish full-stack generative AI apps directly from Google AI Studio.
-- [Google AI Studio — Custom domains](https://aistudio.google.com/docs/aistudio-custom-domains.md): Buy, connect, and manage custom domains for web apps published in Google AI Studio.
-- [Google AI Studio — Agents in AI Studio](https://aistudio.google.com/docs/aistudio-agents.md): Learn how to use Agents in AI Studio
-- [Google AI Studio — Try out LearnLM](https://aistudio.google.com/docs/learnlm.md): Use pedagogical learning capabilities with standard Gemini models in AI Studio.
-- [Google AI Studio — Troubleshooting](https://aistudio.google.com/docs/troubleshoot-ai-studio.md): This page provides suggestions for troubleshooting Google AI Studio if you encounter issues.
-- [Google AI Studio — Google Workspace access](https://aistudio.google.com/docs/workspace.md): Access Google AI Studio and manage settings with a Workspace account.
 - [Google Cloud Platform — Gemini Enterprise Agent Platform Gemini API](https://aistudio.google.com/docs/migrate-to-cloud.md): When developing generative AI solutions with Gemini, Google offers two API products: the Gemini Developer API and the Gemini platform API.
 - [Google Cloud Platform — OAuth authentication](https://aistudio.google.com/docs/oauth.md): Authenticate to the Gemini API securely using OAuth client credentials.
 

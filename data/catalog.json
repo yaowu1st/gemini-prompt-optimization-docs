@@ -1,8 +1,8 @@
 {
-  "last_content_updated_at": "2026-11-29",
-  "total_mirrored_files": 196,
+  "last_content_updated_at": "2026-12-01",
+  "total_mirrored_files": 197,
   "total_portal_links": 3,
-  "total_entries": 199,
+  "total_entries": 200,
   "resources": [
     {
       "id": "cloud-prompt-optimizer",
@@ -429,12 +429,12 @@
       "local_path": "mirrors/02-agent-optimization-and-example-store/cloud-eval-overview.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 19200,
-      "sha256": "70eaecdccb72ed6b58ff645f78d66f2588670bf983da3b1d722c095907b51299",
-      "body_sha256": "fc1c19d6c38029471b5703e749ee37eab0067e4a8b33dfae038e34567daae316",
+      "bytes": 19185,
+      "sha256": "319f20e8fcb7e64833a7adfc54e7c9e2acaa14718af807a8462cac10b49471e6",
+      "body_sha256": "cf982d3f20a1338311f00fa16965f07ac379d8bb2e30bfb4a75d90dbc3920888",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-01"
     },
     {
       "id": "cloud-side-by-side-eval",
@@ -717,12 +717,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-content-gen-params.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 17228,
-      "sha256": "93dae2d1fbd5aa1719bd59aa2c761f798f73071b8188a36eab62f3ddbfa9058a",
-      "body_sha256": "1777252f6056513a388ad84b269e52cfd864796bdde93b8206dd85ecc25d383b",
+      "bytes": 17775,
+      "sha256": "737fd4f9b61331c5dede470a1ecc1660a344851040210370ac3ddcc70661c900",
+      "body_sha256": "54757f8124f2a06f996eeb1349e2bc16c32b675af1ce771b177177472ee13987",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-01"
     },
     {
       "id": "cloud-control-generated-output",
@@ -735,12 +735,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-control-generated-output.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 61798,
-      "sha256": "3c8aaf37bd7a2b88a7bab55332b39932cd0e4c1cb1d05951db14cd4bae862f75",
-      "body_sha256": "f6f222ab480d0453093aecc3b99b49643af6b35e0849127b433a0618ee850f0d",
+      "bytes": 62744,
+      "sha256": "4b03892ff1b7c21cf8ee0cd39e07246c5aa17ae1c4ad6956f0b9452513c4f5da",
+      "body_sha256": "94b4adb4154b17e34bd882b7ef847f56f363712f5b1390f6d1992552efd35112",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-01"
     },
     {
       "id": "cloud-chat-prompts",
@@ -915,12 +915,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-guide-gemini-4-neon.md",
       "source_mode": "html_extracted",
       "status": "ok",
-      "bytes": 40537,
-      "sha256": "c57d586a5f7345382b3cff7009ecdc61b25570e67b82a583acf6c5d231b6bae3",
-      "body_sha256": "aa48dfad79ee3cd44abb1e3146bfcb08b55cf214bafdecf5b5c318ca710002c0",
+      "bytes": 41666,
+      "sha256": "c4978d845c113295728ee4f2bfce7b413e7ecba0218abc79a19ee3285eb3829c",
+      "body_sha256": "90554c7355e6948df43509272ac7eb3d49c157089836de96dc713de342709334",
       "etag": null,
-      "last_modified": "Fri, 20 Nov 2026 00:22:04 GMT",
-      "archived_at": "2026-11-27"
+      "last_modified": "Tue, 01 Dec 2026 00:44:30 GMT",
+      "archived_at": "2026-12-01"
     },
     {
       "id": "cloud-guide-gemini-4-hydrogen",
@@ -969,12 +969,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-guide-gemini-3-8-live.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 15133,
-      "sha256": "e38ee1ad8d8d959f4b00af6f163630fa807f4eaa0b6bb57804caf0e5946d9670",
-      "body_sha256": "de95c802055b8712cdeb0edc3bc09ba30d35797c69f8793d064ea78f11f9e9f3",
+      "bytes": 15392,
+      "sha256": "212b18222f267399d47f8a90f678122b9be84efe7109ec8dd266bfacf1b3fdc9",
+      "body_sha256": "3bd7ab1734f892d32debfae0ab2977b62e27b5e995c9f561bd9c85b6d2f9ccd3",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-01"
     },
     {
       "id": "aistudio-prompting-strategies",
@@ -1041,12 +1041,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-long-context.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 12196,
-      "sha256": "8d12b410925be32c2d0638fb7fab90aeab3084faafd38aa8af5f0883ae1b53d4",
-      "body_sha256": "8ce7c9c19ea4250a4fb8db51dc569d2a499288bfa7799c297661985f9ae088a0",
+      "bytes": 17034,
+      "sha256": "2623eed7e2088c9e7d382538b7777a75c541ee7f8f81be86544e26c821286c2a",
+      "body_sha256": "3d78f2381e0a61b31a1501d5ca14b708f918328171cbd1034559d296ff9de889",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-01"
     },
     {
       "id": "aistudio-long-decode",
@@ -1113,12 +1113,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-optimization.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 6542,
-      "sha256": "52c62b4a3a002fbb7250ca37671a2aa334339436a92c493102a7211c67c9d066",
-      "body_sha256": "08624ac7a6ded7616cb6441f79b25b1be009e668c0925089b082f7399fac3ca3",
+      "bytes": 6990,
+      "sha256": "c6dbbad52070e0f29f4210c7fe41be1a66735288062182c366d3d1523c47865c",
+      "body_sha256": "3c63ce34372039935df0e51779a1fa1c43f6d22768af27df8b8cfefc6c7436c0",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-01"
     },
     {
       "id": "aistudio-caching",
@@ -1131,12 +1131,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-caching.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 2663,
-      "sha256": "8e3e1c321c7b198e1efe9025e117ece10f345f1d98f30d79ddf10779405011cf",
-      "body_sha256": "cc7e029be025d6feef3f2383f9f147d209d98d50375648dbe1f63ce3e2e106d9",
+      "bytes": 45762,
+      "sha256": "005c5a7354b8f53a1c4761bbec913f3f2a95b924978f12b577da4511a9677bf9",
+      "body_sha256": "5e528bc9fb94d57625d6186399ff5802ec09cb83b0c917a139e0b683d0547032",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-01"
     },
     {
       "id": "aistudio-files-prompt-guide",
@@ -1185,12 +1185,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-omni-flash.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 106021,
-      "sha256": "e15c7f8c046054d5fe8862bc2e402b578a3da1b5c998ed693a80fb32b22596e2",
-      "body_sha256": "791f93378aab10514751bda6688eb1c05395ad809cba0b62cda1c98d87bb7ec1",
+      "bytes": 106172,
+      "sha256": "219b72a0c17233aa67d1fa43b07536b34306c62d12936c669e5fcba4d59b2e82",
+      "body_sha256": "4648d85ce575f40f7092fc9211e2bd2df778e5b856d404f66c8d7eee458a2ace",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-01"
     },
     {
       "id": "aistudio-genie-prompting",
@@ -1311,12 +1311,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-coding-agents.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 14098,
-      "sha256": "67d5e5cb2005dc073890e2f283f1154ac0303eae06140b3b55b7b65012a676aa",
-      "body_sha256": "f2fed5643e09770133435d3d1fc3aeba94a00e0f67f4c978bbd141bcaefc89ca",
+      "bytes": 14272,
+      "sha256": "839f430802b72db1a088aa7e9533574d81ce0b6d85747ecdb8046929cc3f5f62",
+      "body_sha256": "c71a7c928e7a9bed9c7f9c00a9cf141bb7f312db9e0c8681da83b759b4a40fb4",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-01"
     },
     {
       "id": "aistudio-whats-new-gemini-4-carbon",
@@ -1347,12 +1347,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-llms-index.txt",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 73334,
-      "sha256": "11fb78cb83898a8d595e92cd5b36cc18fa92f9b2c2fed426596e91d569bd74b0",
-      "body_sha256": "11fb78cb83898a8d595e92cd5b36cc18fa92f9b2c2fed426596e91d569bd74b0",
+      "bytes": 73544,
+      "sha256": "dc4a1ef6a2902b732c1f052ee522613afb44916b33ab983b88b5339b8c988675",
+      "body_sha256": "dc4a1ef6a2902b732c1f052ee522613afb44916b33ab983b88b5339b8c988675",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-01"
     },
     {
       "id": "antigravity-prompting",
@@ -1798,11 +1798,11 @@
       "source_mode": "html_extracted",
       "status": "ok",
       "bytes": 12423,
-      "sha256": "e4c401b4293c3045a6f96085bcb895d970e571515cc6f70d9cece9f7121a5ddc",
-      "body_sha256": "b79b0c78dff62fc2433d3b49eae2e9bff1a6b9d4b26ede371ee521a9485bb8d4",
+      "sha256": "41ff05e25ad5a6e04dac60891886a7ad28a948545596ef7ccef43a5b3b0635df",
+      "body_sha256": "711796e10a7ee1411d2a2b88bbb58be65e460376caccfd9e00a551350d4230c7",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-29"
+      "archived_at": "2026-12-01"
     },
     {
       "id": "cloud-discover-prompt-engineering",
@@ -1977,12 +1977,12 @@
       "local_path": "mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-quickstart-prompting.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 503329,
-      "sha256": "23bce228ee3b2ccd3812a564358c5d3f2a12e4f75250b7b7b66f8a53d2a189a2",
-      "body_sha256": "23bce228ee3b2ccd3812a564358c5d3f2a12e4f75250b7b7b66f8a53d2a189a2",
-      "etag": "\"a816cea983fc9b9ae51ac8a065dad895b4fc1b580e752c79378400ce6f45f241\"",
+      "bytes": 503309,
+      "sha256": "7dd03acd185960c53d33404d6e3eaf5973efc31f9d101aa7bb232ad19f4a4df2",
+      "body_sha256": "7dd03acd185960c53d33404d6e3eaf5973efc31f9d101aa7bb232ad19f4a4df2",
+      "etag": "W/\"28640d29faa6a84e0d57c7b963c960dea199b16cab335d6c351078948bcaa348\"",
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-01"
     },
     {
       "id": "nb-cookbook-cot",
@@ -1995,12 +1995,12 @@
       "local_path": "mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-cot.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 8160,
-      "sha256": "f9fa0e9a4823da735f5f2e923b6e8446da2b863c2b7d260826fbdbe2c2fdf47e",
-      "body_sha256": "f9fa0e9a4823da735f5f2e923b6e8446da2b863c2b7d260826fbdbe2c2fdf47e",
-      "etag": "\"d8621cae756f4d1e63d2e9163b8b2cce2effa9e9e30c58915b8c96ec871ee189\"",
+      "bytes": 8140,
+      "sha256": "4cd6251f54f5ec028b7c485f8395f3b48d63c97738b00381c5c0d359255307d4",
+      "body_sha256": "4cd6251f54f5ec028b7c485f8395f3b48d63c97738b00381c5c0d359255307d4",
+      "etag": "W/\"01a178a18e0b8ef7f6065d7608e36d86266267359940ad5d127bd5dd8fdb1dbc\"",
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-01"
     },
     {
       "id": "nb-cookbook-self-ask",
@@ -2013,12 +2013,12 @@
       "local_path": "mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-self-ask.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 7401,
-      "sha256": "f63b20f41be68377099f024ea1ecaa8679f04fefae84441acb577757f9b92b5b",
-      "body_sha256": "f63b20f41be68377099f024ea1ecaa8679f04fefae84441acb577757f9b92b5b",
-      "etag": "\"1adfa17295eb5d33b0c5abb397142c2e6d1f443c1822a2a1e66827d85d0e6952\"",
+      "bytes": 7381,
+      "sha256": "df0a243fa38e73a357705ad84a7fc7723af9d3ac11daec47d92ff28c5cc3675c",
+      "body_sha256": "df0a243fa38e73a357705ad84a7fc7723af9d3ac11daec47d92ff28c5cc3675c",
+      "etag": "W/\"0ecb9a9a9c7335d7effefc0e72464559df4a222e65f18c88cfb4e8b28cbf3f62\"",
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-01"
     },
     {
       "id": "nb-cookbook-add-prefixes",
@@ -2031,12 +2031,12 @@
       "local_path": "mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-add-prefixes.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 7360,
-      "sha256": "c1cd65eb92a437fc8ebeb6fbffc0ee3e98fd3b6216e59cdacbdbb028ddac4585",
-      "body_sha256": "c1cd65eb92a437fc8ebeb6fbffc0ee3e98fd3b6216e59cdacbdbb028ddac4585",
-      "etag": "\"ecdf3c1402518a640c717b37e2ce348da5773a1bcdcee9de140234ac64cf5e94\"",
+      "bytes": 7340,
+      "sha256": "f3afa35efcef4081364f531cd58446d8834738132efb1046c0d6b688d55a6cba",
+      "body_sha256": "f3afa35efcef4081364f531cd58446d8834738132efb1046c0d6b688d55a6cba",
+      "etag": "W/\"4cb40349ccfceb2bb539a7350fa512bbf8cf7836bd99aca31e5806f176783a90\"",
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-01"
     },
     {
       "id": "nb-cookbook-base-cases",
@@ -2049,12 +2049,12 @@
       "local_path": "mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-base-cases.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 13227,
-      "sha256": "3d0ac66dcb0ce7ccaf1781d8bf85ab2f689504c4f92a3315a6daa08b81492dc5",
-      "body_sha256": "3d0ac66dcb0ce7ccaf1781d8bf85ab2f689504c4f92a3315a6daa08b81492dc5",
-      "etag": "\"4b258521b7ae2f5a1b63c0964d233dbf7621922ce8a542779ce8754777219e07\"",
+      "bytes": 13207,
+      "sha256": "853a04791246c0a55aca23457301ef25a6a247f96efc742cc4bf8822581bd86e",
+      "body_sha256": "853a04791246c0a55aca23457301ef25a6a247f96efc742cc4bf8822581bd86e",
+      "etag": "W/\"3862679bb33235e1274771d67ef778ac38f5b81829084d904a6751fd235bb6cf\"",
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-01"
     },
     {
       "id": "nb-cookbook-role-prompting",
@@ -2067,12 +2067,12 @@
       "local_path": "mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-role-prompting.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 14455,
-      "sha256": "3c0d35c9c753b90185475f160e93783a0eb64ea0f64039f9b276aa611e103ac7",
-      "body_sha256": "3c0d35c9c753b90185475f160e93783a0eb64ea0f64039f9b276aa611e103ac7",
-      "etag": "\"9d02a112b7069454aa49410448f47d75f75f29f94665e64d573132821066dd90\"",
+      "bytes": 14435,
+      "sha256": "d8f323e23378f6f9da9280dd16cfe7340cc66ac473180a8cb7e11cc167352fa7",
+      "body_sha256": "d8f323e23378f6f9da9280dd16cfe7340cc66ac473180a8cb7e11cc167352fa7",
+      "etag": "W/\"eba949f8a2de906b63e59017a16c3b0fc25a3e2b6bc3d635995e9145e61e92d9\"",
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-01"
     },
     {
       "id": "nb-cookbook-few-shot",
@@ -2085,12 +2085,12 @@
       "local_path": "mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-few-shot.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 6945,
-      "sha256": "f1ba57ebb2fca12bed6b557af193c3a1c310a5064e66f1e807cd5bad54ca87c7",
-      "body_sha256": "f1ba57ebb2fca12bed6b557af193c3a1c310a5064e66f1e807cd5bad54ca87c7",
-      "etag": "\"c752465f4bbe1529a1eab8dd7377fd5cb3626ba2fd9bc2ed5deed0f23f5249e4\"",
+      "bytes": 6925,
+      "sha256": "743f94c43f6202292ec95e8f66de48761c722beabd81b832f0ac269475666bc5",
+      "body_sha256": "743f94c43f6202292ec95e8f66de48761c722beabd81b832f0ac269475666bc5",
+      "etag": "W/\"20f66e596ad5aa69c96e7b185eec2489174852880c4557732947814427571372\"",
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-01"
     },
     {
       "id": "nb-cookbook-zero-shot",
@@ -2103,12 +2103,12 @@
       "local_path": "mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-zero-shot.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 14599,
-      "sha256": "09b508936f8ae7244a54e50c01ef2a8df2f5fe99e57445a2ee4edd0c4cc7dc96",
-      "body_sha256": "09b508936f8ae7244a54e50c01ef2a8df2f5fe99e57445a2ee4edd0c4cc7dc96",
-      "etag": "\"93f3350df461d49749940b426bfce0056aa8d8b0e51de64b29ec0d1876d1214d\"",
+      "bytes": 14579,
+      "sha256": "de4cf6178691935210c504d7ebd63462be1b06069bc39c642ec0f964632e42fd",
+      "body_sha256": "de4cf6178691935210c504d7ebd63462be1b06069bc39c642ec0f964632e42fd",
+      "etag": "W/\"a36a9861f8204e3a63e3be7c59ff1357b887f86c813dec0659649bebad90976f\"",
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-01"
     },
     {
       "id": "nb-cookbook-adding-context",
@@ -2121,12 +2121,12 @@
       "local_path": "mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-adding-context.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 7956,
-      "sha256": "3fa5bd7ece37a469ef4f9a4153c9b3cc59a4d11a716799a39100f053af02d1f0",
-      "body_sha256": "3fa5bd7ece37a469ef4f9a4153c9b3cc59a4d11a716799a39100f053af02d1f0",
-      "etag": "\"a8568da057c93a79fd14b8de2d62063dd5531ec51c0c1885970ba806a4397b93\"",
+      "bytes": 7936,
+      "sha256": "eb581728a96e91119ee18337a1bb719d1a31e197441e0a7a3ff8afe6d37582c2",
+      "body_sha256": "eb581728a96e91119ee18337a1bb719d1a31e197441e0a7a3ff8afe6d37582c2",
+      "etag": "W/\"d7a4e87056d6bef3348ba7bdc253934ca8f3b8ae77a221f9ba0989380350b9d8\"",
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-01"
     },
     {
       "id": "nb-cookbook-basic-eval",
@@ -2139,12 +2139,12 @@
       "local_path": "mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-basic-eval.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 14700,
-      "sha256": "1f9bc382587b72db2071a26dc54d60ec2dba8a9fb96f7d856e7d6bc16e1b5edc",
-      "body_sha256": "1f9bc382587b72db2071a26dc54d60ec2dba8a9fb96f7d856e7d6bc16e1b5edc",
-      "etag": "\"2d07a1ad1668e82844dd42090183cb25af72e39a19495008f2733e3f5163c9cb\"",
+      "bytes": 14680,
+      "sha256": "673973584b95fe8cd443ede827d1f49e1ad4329668fbec3d0ed13dfa34023f85",
+      "body_sha256": "673973584b95fe8cd443ede827d1f49e1ad4329668fbec3d0ed13dfa34023f85",
+      "etag": "W/\"790983b5006b6e3540ca72be3dd1a4825e7e3dda08e422e2631097e7b6441f64\"",
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-01"
     },
     {
       "id": "nb-cookbook-basic-classification",
@@ -2175,12 +2175,12 @@
       "local_path": "mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-basic-extraction.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 11235,
-      "sha256": "22f4b1d1710d558285193cca761742707bfcedcc0a9f1c0ae1fbef66806efbf6",
-      "body_sha256": "22f4b1d1710d558285193cca761742707bfcedcc0a9f1c0ae1fbef66806efbf6",
-      "etag": "\"f7f59d302240792798ccebb7f035ff17de64ff206890c4f82ea02f740d8f0238\"",
+      "bytes": 11215,
+      "sha256": "5fb37569da2dab9f2af3d553c3099b65545583ecedb0c5d022309248c4db5311",
+      "body_sha256": "5fb37569da2dab9f2af3d553c3099b65545583ecedb0c5d022309248c4db5311",
+      "etag": "W/\"01581ca4d021c3582001937d28658b7a29e3adaa9e3b9ff4ca54410660feb29b\"",
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-01"
     },
     {
       "id": "nb-cookbook-basic-reasoning",
@@ -2193,12 +2193,12 @@
       "local_path": "mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-basic-reasoning.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 14916,
-      "sha256": "ef03aa7b90b5b021b7be46636b0d5756f95e77c5e7732f5a11b3088b10649b12",
-      "body_sha256": "ef03aa7b90b5b021b7be46636b0d5756f95e77c5e7732f5a11b3088b10649b12",
-      "etag": "\"ed7214266cb82d43bbcc66bc30e5a5e577f552bae0b5dd3931dc1a302053fa4f\"",
+      "bytes": 14896,
+      "sha256": "99ff3eff625b3a02b24d900e1d5500c8e87ef05ebc8590bc853369344c422190",
+      "body_sha256": "99ff3eff625b3a02b24d900e1d5500c8e87ef05ebc8590bc853369344c422190",
+      "etag": "W/\"84f587378bb2f44f54d630a94526b52739fd8dad93f93cc2fafe2a79163ad491\"",
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-01"
     },
     {
       "id": "nb-cookbook-basic-codegen",
@@ -2211,12 +2211,12 @@
       "local_path": "mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-basic-codegen.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 15175,
-      "sha256": "27e2d7650a7b7dca313e90571af4f8cce3338204268d5bbe304cc65ac8c6fff3",
-      "body_sha256": "27e2d7650a7b7dca313e90571af4f8cce3338204268d5bbe304cc65ac8c6fff3",
-      "etag": "\"cfff16cda20ac3b57484bd46e400a7c2a3340bb909741fd0c99915886655469a\"",
+      "bytes": 15155,
+      "sha256": "99b0d1ff708df504f031f7291a394f8f987d386839f33f5e43d22fe0c4fd79db",
+      "body_sha256": "99b0d1ff708df504f031f7291a394f8f987d386839f33f5e43d22fe0c4fd79db",
+      "etag": "W/\"670c09d6385cfe0f666f7dc4df16096543cd6d1e20cd64bfb031826c41040c25\"",
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-01"
     },
     {
       "id": "nb-cookbook-basic-codereview",
@@ -2229,12 +2229,12 @@
       "local_path": "mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-basic-codereview.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 15720,
-      "sha256": "d9d6d3df7bf550baeeac3af3e0bca4dd10dbb7466d04a420d3b40fbbdc57242d",
-      "body_sha256": "d9d6d3df7bf550baeeac3af3e0bca4dd10dbb7466d04a420d3b40fbbdc57242d",
-      "etag": "\"1c9c8fa659def40fcb9480cee4a9e5bbc634eb9a9c2354759dafa0c83a26ffc8\"",
+      "bytes": 15700,
+      "sha256": "d656d20d0b27768720c88ddd9f1779a8696c4a0e5b2c641e113b72cf4bff2911",
+      "body_sha256": "d656d20d0b27768720c88ddd9f1779a8696c4a0e5b2c641e113b72cf4bff2911",
+      "etag": "W/\"55894d822482d48822e73f552a16aea4491446265ad47bc4e2231cd88dc6b96a\"",
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-01"
     },
     {
       "id": "adk-llm-agents-instructions",
@@ -2391,12 +2391,12 @@
       "local_path": "mirrors/02-agent-optimization-and-example-store/cx-agent-studio-evaluation.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 32992,
-      "sha256": "4c1a898f14124e18e5ded46663cf2df99584e6800de0a3f9316e79cb7ad21298",
-      "body_sha256": "90e694118ce956e704d21907bdbf65840e0484a152aba5b8f6597f523c7cc37e",
+      "bytes": 38102,
+      "sha256": "fcb98f03b72e13dd5ace5c55a54c3d76f5ea711f868a31b687e4499819c086ef",
+      "body_sha256": "1ae1d1a11de38adff9b5107abf5f83e7d83ae1ab333d443178e384b809c8cd50",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-01"
     },
     {
       "id": "cloud-agent-evaluation",
@@ -2985,12 +2985,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-cloud-thinking.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 43498,
-      "sha256": "3c6fb9991b0a2c7e98dee14df12fcd7db7f4886a3cf8eff26a6fe3ee290dee18",
-      "body_sha256": "2b9395d9a1e347a06be4b2a91b17fd9033d60869536603dbc1e36f4b2155ca54",
+      "bytes": 46898,
+      "sha256": "ae5b86972c7f6c9b6515cef08bfebdb8ece7d7adc8edd3be48430ba053ba34c8",
+      "body_sha256": "fb5e13439cb822e33fbe1c6f1488e5ac8eda94a32bff5663e2caf386fbfe97b1",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-01"
     },
     {
       "id": "auto-cloud-thought-signatures",
@@ -3531,6 +3531,24 @@
       "etag": "W/\"2c983111e4c9181d8d3fdf044fba280e3c22046d013d1ef56e77c40591f9910e\"",
       "last_modified": null,
       "archived_at": "2026-11-29"
+    },
+    {
+      "id": "auto-cloud-gemini-3-6-flash",
+      "cat": "09-auto-discovered",
+      "title_zh": "[自动发现] Developer's guide to Gemini 3.6 Flash",
+      "title_en": "Developer's guide to Gemini 3.6 Flash",
+      "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-6-flash",
+      "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-6-flash.md.txt",
+      "ext": "md",
+      "local_path": "mirrors/09-auto-discovered/auto-cloud-gemini-3-6-flash.md",
+      "source_mode": "raw_markdown_or_ipynb",
+      "status": "ok",
+      "bytes": 12268,
+      "sha256": "42ba831709e8be1d0522bfd45703cfb085a50a9d10e1b00d0df2295106956dd7",
+      "body_sha256": "7ca138b178164bbca357999b7c17d178995cb06b671dd7f4dbf6d2c69184935e",
+      "etag": null,
+      "last_modified": null,
+      "archived_at": "2026-12-01"
     }
   ],
   "portal_only_links": [

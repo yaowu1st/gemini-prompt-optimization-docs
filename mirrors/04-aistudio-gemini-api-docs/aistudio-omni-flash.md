@@ -3,7 +3,7 @@ title_zh: "Gemini Omni Flash 对话式视频编辑提示词指南"
 title_en: "Gemini Omni Flash prompt guide"
 official_url: "https://aistudio.google.com/docs/omni#prompt-guide"
 raw_source_url: "https://aistudio.google.com/docs/omni.md"
-archived_at: "2026-11-26"
+archived_at: "2026-12-01"
 source_type: "official_markdown"
 ---
 
@@ -2926,11 +2926,13 @@ Keep the following rules and constraints in mind when extending videos:
 
 *   **Use URI delivery for large videos:** For videos larger than 4MB (>720p
     when available), use `delivery="uri"` in `response_format` to avoid payload
-    size limits.
-*   **Optimized performance:** Set `background=false`, `store=false`, and
-    `stream=false` for faster, synchronous unary generation. Note that setting
-    `store=false` means the generated video won't be editable in subsequent
-    turns using the `previous_interaction_id`.
+    size limits. Service-hosted URI delivery requires `store=true` (unless
+    writing to a user-owned `gcs_uri`).
+*   **Optimized performance:** Set `background=false`, `store=false` (when not
+    using service-hosted `delivery="uri"`), and `stream=false` for faster,
+    synchronous unary generation. Note that setting `store=false` means the
+    generated video won't be editable in subsequent turns using the
+    `previous_interaction_id`.
 *   **Prompt precision:** See [prompt guidance](/docs/omni#prompt-guide) section for
     details.
 

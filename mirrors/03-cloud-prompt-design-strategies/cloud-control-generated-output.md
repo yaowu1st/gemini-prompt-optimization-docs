@@ -3,7 +3,7 @@ title_zh: "控制结构化生成输出 (Response Schema)"
 title_en: "Structured output / Control generated output"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/control-generated-output"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/control-generated-output.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-01"
 source_type: "official_markdown"
 ---
 
@@ -48,6 +48,8 @@ You can control generated output when using the following models:
 #### Click to expand supported models
 
 - [Gemini Robotics ER 2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/robotics-er-2.md.txt) preview
+- [Gemini 4 Neon for cyber](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-neon.md.txt#cyber)
+- [Gemini 4 Neon](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-neon.md.txt)
 - [Gemini 4 Hydrogen](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-hydrogen.md.txt)
 - [Gemini 4 Carbon for cyber](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-carbon.md.txt#cyber)
 - [Gemini 4 Carbon](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-carbon.md.txt)
@@ -69,6 +71,7 @@ You can control generated output when using the following models:
 - Open models:
 
   - [DeepSeek-V4.1-Flash](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/deepseek/deepseek-v41-flash.md.txt)
+  - [DeepSeek-V4.1-Flash-1017](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/deepseek/deepseek-v41-flash-1017)
   - [Gemma 4 26B A4B IT](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/google/gemma-4-26b-a4b-it.md.txt)
   - [GLM 5.2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/zaiorg/glm-52.md.txt)
   - [Llama 4 Maverick](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/llama/llama4-maverick.md.txt)
@@ -124,6 +127,14 @@ a response schema:
   - Setting `response_mime_type` to `application/json` without specifying a `response_schema` acts only as a strong hint and carries a small risk of generating malformed JSON.
   - To ensure 100% valid JSON objects, requests must include both a `response_schema` and `response_mime_type` set to `application/json`.
   - As a best practice, if your use case prevents you from pre-defining a schema, implement a client-side JSON validator with a retry mechanism.
+- A low `max_output_tokens` value can produce truncated or empty output with a
+  `MAX_TOKENS` finish reason, even when you specify `response_mime_type` and
+  `response_schema`. On thinking models, `max_output_tokens` includes both
+  thinking tokens and visible output. Set a high enough `max_output_tokens`
+  value, omit it, or lower the thinking level or budget so thinking doesn't
+  exhaust the limit before output starts. For more information, see
+  [Token limits](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking.md.txt#token-limits).
+
 - Structured output supports a subset of the [Gemini Enterprise Agent Platform
   schema reference](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Schema). For more information, see [Supported schema
   fields](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/control-generated-output#fields).
@@ -303,7 +314,7 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
 
     client = genai.Client(http_options=HttpOptions(api_version="v1"))
     response = client.models.generate_content(
-        model="gemini-3.5-flash",
+        model="gemini-3.8-flash",
         contents=prompt,
         config={
             "response_mime_type": "application/json",
@@ -395,7 +406,7 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
     		},
     			Role: genai.RoleUser},
     	}
-    	modelName := "gemini-2.5-flash"
+    	modelName := "gemini-3.8-flash"
 
     	resp, err := client.Models.GenerateContent(ctx, modelName, contents, config)
     	if err != nil {
@@ -483,7 +494,7 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
       };
 
       const response = await client.models.generateContent({
-        model: 'gemini-2.5-flash',
+        model: 'gemini-3.8-flash',
         contents: prompt,
         config: {
           responseMimeType: 'application/json',
@@ -994,7 +1005,7 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
 
     client = genai.Client(http_options=HttpOptions(api_version="v1"))
     response = client.models.generate_content(
-        model="gemini-3.5-flash",
+        model="gemini-3.8-flash",
         contents=prompt,
         config=GenerateContentConfig(
             response_mime_type="application/json",
@@ -1052,7 +1063,7 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
     		return fmt.Errorf("failed to create genai client: %w", err)
     	}
 
-    	modelName := "gemini-2.5-flash"
+    	modelName := "gemini-3.8-flash"
     	prompt := `
     The week ahead brings a mix of weather conditions.
     Sunday is expected to be sunny with a temperature of 77°F and a humidity level of 50%. Winds will be light at around 10 km/h.
@@ -1191,7 +1202,7 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
       };
 
       const response = await client.models.generateContent({
-        model: 'gemini-2.5-flash',
+        model: 'gemini-3.8-flash',
         contents: prompt,
         config: {
           responseMimeType: 'application/json',
@@ -1376,7 +1387,7 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
 
     client = genai.Client(http_options=HttpOptions(api_version="v1"))
     response = client.models.generate_content(
-        model="gemini-3.5-flash",
+        model="gemini-3.8-flash",
         contents="What type of instrument is an oboe?",
         config=GenerateContentConfig(
             response_mime_type="text/x.enum",
@@ -1431,7 +1442,7 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
     		return fmt.Errorf("failed to create genai client: %w", err)
     	}
 
-    	modelName := "gemini-2.5-flash"
+    	modelName := "gemini-3.8-flash"
     	contents := []*genai.Content{
     		{Parts: []*genai.Part{
     			{Text: "What type of instrument is an oboe?"},
@@ -1506,7 +1517,7 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
       };
 
       const response = await client.models.generateContent({
-        model: 'gemini-2.5-flash',
+        model: 'gemini-3.8-flash',
         contents: 'What type of instrument is an oboe?',
         config: {
           responseMimeType: 'text/x.enum',

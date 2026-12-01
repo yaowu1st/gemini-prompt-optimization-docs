@@ -1866,6 +1866,17 @@
       "raw_url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/gemini/thinking/thinking_and_orchestration.ipynb",
       "ext": "ipynb",
       "discovered_at": "2026-11-29"
+    },
+    {
+      "id": "auto-cloud-gemini-3-6-flash",
+      "cat": "09-auto-discovered",
+      "suggested_cat": "03-cloud-prompt-design-strategies",
+      "title_zh": "[自动发现] Developer's guide to Gemini 3.6 Flash",
+      "title_en": "Developer's guide to Gemini 3.6 Flash",
+      "web_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-6-flash",
+      "raw_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-6-flash.md.txt",
+      "ext": "md",
+      "discovered_at": "2026-12-01"
     }
   ]
 }

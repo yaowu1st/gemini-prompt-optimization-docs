@@ -3,7 +3,7 @@ title_zh: "API 推理成本与延迟优化总览"
 title_en: "Optimization overview"
 official_url: "https://aistudio.google.com/docs/optimization"
 raw_source_url: "https://aistudio.google.com/docs/optimization.md"
-archived_at: "2026-11-26"
+archived_at: "2026-12-01"
 source_type: "official_markdown"
 ---
 
@@ -22,7 +22,7 @@ costs or boost performance. For help picking the right underlying model first, s
 
 | Feature | Standard | Flex | Priority | Batch | Caching |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Pricing** | Full Price | 50% discount | 75% to 100% more than standard | 50% discount | 90% discount + Prorated token storage |
+| **Pricing** | Full Price | 50% discount | 75% to 100% more than standard | 50% discount | 95% off on Gemini 4, 90% off on Gemini 3 and 2.5 (no storage fee for implicit, prorated storage for explicit) |
 | **Latency** | Seconds to minutes | Minutes (1–15 min target) | Seconds | Up to 24 hours | Faster time-to-first-token |
 | **Reliability** | High / Medium-high | Best-effort (Sheddable) | High (Non-sheddable) | High (for throughput) | N/A |
 | **Interface** | Synchronous | Synchronous | Synchronous | Asynchronous | Saved state |
@@ -86,22 +86,29 @@ throughput queues with a target turnaround time of 24 hours.
 
 ## Context caching (Input savings)  {% id="caching" %}
 
-[Context caching](/docs/caching) is used when a substantial initial
-context is referenced repeatedly by shorter requests.
+[Context caching](/docs/caching) reduces input token costs when requests reuse a
+shared prompt prefix such as tools, system instructions, documents, or
+conversation history.
 
-* **Implicit caching:** Automatically enabled on Gemini 2.5 and newer models.
-  The system passes on cost savings if your request hits existing caches based on
-  common prompt prefixes.
+* **Implicit caching:** Enabled by default on Gemini 2.5 and newer models with
+  no setup calls or storage fees. Matching prefixes of at least 4,096 tokens on
+  Gemini 4 (`gemini-4-carbon`, `gemini-4-argon`, `gemini-4-neon`, and
+  `gemini-4-hydrogen`) receive a 95% input discount. Gemini 3 (4,096-token
+  minimum) and Gemini 2.5 (2,048-token minimum) receive a 90% discount. See
+  [Prompt-prefix engineering for Gemini 4](/docs/caching#prompt-prefix-engineering)
+  for prefix ordering rules.
 
-* **Explicit Caching:** You can manually create a cache object with a specific
-  Time-To-Live (TTL). Once created, you refer to the cached tokens for subsequent
-  requests to avoid passing the same corpus payload repeatedly. Explicit caching
-  is not supported for Gemini 4 models (`gemini-4-carbon`, `gemini-4-argon`, `gemini-4-neon`, and `gemini-4-hydrogen`).
+* **Explicit caching:** Available on Gemini 3 and Gemini 2.5 models on
+  `generateContent` when you need a manual cache object with a custom
+  time to live (TTL). Explicit caching is not supported on Gemini 4 models or
+  the Interactions API.
 
-* **Price:** Billed based on cache token count and storage duration (TTL).
+* **Price:** 95% off cached input tokens on Gemini 4 and 90% off on Gemini 3 and
+  2.5. Implicit caching has no storage fees, and explicit caching on Gemini 3
+  and 2.5 adds prorated storage billing based on TTL.
 
-* **Best For:** Chatbots with extensive system instructions, repetitive analysis
-  of lengthy video files, or queries against large document sets.
+* **Best for:** Multi-turn agent loops, large tool libraries, static system
+  instructions, and recurring queries over long documents or videos.
 
 
 ## Reduce video input costs with agentic processing  {% id="agentic-video-processing" %}

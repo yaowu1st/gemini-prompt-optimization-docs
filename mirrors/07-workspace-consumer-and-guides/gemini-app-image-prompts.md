@@ -2,7 +2,7 @@
 title_zh: "Gemini App 生成与编辑图像提示词帮助"
 title_en: "Generate & edit images with Gemini Apps"
 official_url: "https://support.google.com/gemini/answer/14286560?hl=en"
-archived_at: "2026-11-29"
+archived_at: "2026-12-01"
 source_type: "html_extracted_snapshot"
 ---
 
@@ -32,7 +32,7 @@ You can use Google's Nano Banana models to create and refine images. Nano Banana
 **Tips:**
 
 - Nano Banana is ideal to create personalized images such as when you want to view yourself with different hairstyles, picture yourself in different scenes or create memes.
-- GIFs are created by Gemini Omni, which requries a Google AI plan. [Learn how to upgrade](https://support.google.com/gemini/answer/14517446).
+- GIFs are created by Gemini Omni, which requires a Google AI plan. [Learn how to upgrade](https://support.google.com/gemini/answer/14517446).
 
 - If you’re in the US and meet other requirements, Nano Banana 2 can also use Personal Intelligence to create and edit images tailored entirely to you. [Learn how Gemini personalizes images with Personal Intelligence](#image_pi).
 
