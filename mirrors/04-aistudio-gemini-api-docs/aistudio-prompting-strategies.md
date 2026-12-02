@@ -3,7 +3,7 @@ title_zh: "Gemini API 提示词工程与设计策略总指南"
 title_en: "Prompt design strategies"
 official_url: "https://aistudio.google.com/docs/prompting-strategies"
 raw_source_url: "https://aistudio.google.com/docs/prompting-strategies.md"
-archived_at: "2026-11-26"
+archived_at: "2026-12-02"
 source_type: "official_markdown"
 ---
 
@@ -141,8 +141,6 @@ Order: A burger and a drink.
 }
 ```
 
-*(gemini-2.5-flash)*
-
 While the model did as prompted, writing out the instructions in natural
 language can sometimes be challenging and it leaves a lot to the model's
 interpretation. For example, a restaurants menu might contain many items. To
@@ -175,8 +173,6 @@ Output:
   "fries": 1
 }
 ```
-
-*(gemini-2.5-flash)*
 
 Notice how "cheeseburger" was excluded from the output because it wasn't a part
 of the order.
@@ -212,8 +208,6 @@ computers are still largely experimental and impractical.
 Exploiting quantum mechanical phenomena, quantum computers can perform calculations exponentially faster than traditional computers for potential applications like cybersecurity and meteorology, although they are currently largely experimental and impractical.
 ```
 
-*(gemini-2.5-flash)*
-
 ### Response format  {% id="response-format" %}
 
 You can give instructions that specify the format of the response. For example,
@@ -232,8 +226,6 @@ All questions should be answered comprehensively with details, unless the user r
 ```none
 What is a smart way to make a business that sells DVD's in 2026?
 ```
-
-*(gemini-2.5-flash)*
 
 #### Format responses with the completion strategy  {% id="format-responses-with-the-completion-strategy" %}
 
@@ -259,8 +251,6 @@ C. Thesis Statement: State the main point of the essay, which could be about the
 II. Appearance and Identification
 .....
 ```
-
-*(gemini-2.5-flash)*
 
 The prompt didn't specify the format for the outline and the model chose a
 format for you. To get the model to return an outline in a specific format, you
@@ -288,8 +278,6 @@ I. Introduction
 * Thesis Statement: State the main point of the essay, focusing on the remarkable adaptations, behaviors, and ecological significance that make hummingbirds extraordinary.
 .....
 ```
-
-*(gemini-2.5-flash)*
 
 ## Zero-shot vs few-shot prompts  {% id="few-shot" %}
 
@@ -329,8 +317,6 @@ Explanation1 is the better explanation because it provides more detail on the
 process, including how ice crystals combine and grow into snowflakes as they
 fall through the atmosphere.
 ```
-
-*(gemini-2.5-flash)*
 
 If your use case requires the model to produce concise responses, you can
 include examples in the prompt that give preference to concise responses.
@@ -374,8 +360,6 @@ Answer:
 ```none
 Answer: Explanation2
 ```
-
-*(gemini-2.5-flash)*
 
 ### Optimal number of examples  {% id="number-examples" %}
 
@@ -426,8 +410,6 @@ A yellow blinking light on your Google Wifi router usually indicates a problem
 .....
 ```
 
-*(gemini-2.5-flash)*
-
 The response looks like generic troubleshooting information that's not specific
 to the router or the status of the LED indicator lights.
 
@@ -468,8 +450,6 @@ Critical failure. Factory reset the router. If the light stays red, contact Wifi
 ```none
 Check that the Ethernet cable is connected to both your router and your modem and both devices are turned on. You might need to unplug and plug in each device again.
 ```
-
-*(gemini-2.5-flash)*
 
 ## Break down prompts into components  {% id="prompt-components" %}
 
@@ -609,8 +589,6 @@ The Odyssey belongs to the category of **mythology**.
     .....
 ```
 
-*(gemini-2.5-flash)*
-
 ```
 The response is correct, but the model didn't stay within the bounds of the
 options. You also want to model to just respond with one of the options instead
@@ -635,8 +613,6 @@ Multiple choice problem: Which of the following options describes the book The O
 ```none
 The correct answer is **mythology**.
 ```
-
-*(gemini-2.5-flash)*
 
 1.  **Change the order of prompt content:** The order of the content in the
     prompt can sometimes affect the response. Try changing the content order and
@@ -762,7 +738,7 @@ optimal results with Gemini 3:
 
 ### Enhancing reasoning and planning  {% id="enhancing-reasoning-and-planning" %}
 
-Gemini 2.5 and 3 series models automatically generate internal "thinking" text
+Gemini 3 and 4 series models automatically generate internal "thinking" text
 to improve reasoning performance. As such, it's generally not necessary to have
 the model outline, plan, or detail reasoning steps in the returned response
 itself. For problems that require heavy reasoning, simple requests like "Think

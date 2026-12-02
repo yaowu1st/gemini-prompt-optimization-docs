@@ -3,7 +3,7 @@ title_zh: "Dialogflow CX Playbook 步骤化提示指令规范"
 title_en: "Playbook instructions - Dialogflow CX"
 official_url: "https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/instruction"
 raw_source_url: "https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/instruction.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-02"
 source_type: "official_markdown"
 ---
 
@@ -15,15 +15,15 @@ following:
 
 - A basic instruction that you can write for the LLM to understand.
 - An instruction to route the user to another playbook, referencing them using the form `${PLAYBOOK: playbook_name}`.
-- An instruction to use a specific [playbook tool](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/tool), referencing tools using the form `${TOOL: tool_name}`.
-- An instruction to route the user to a [flow](https://docs.cloud.google.com/dialogflow/cx/docs/concept/flow), referencing flows using the form `${FLOW: flow_name}`.
-- A reference to a [playbook parameter](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/parameter), referencing parameters using the form `$parameter_name`.
-- An instruction to call a [code block](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/code-block), referencing code blocks using the form `` `function_name` ``.
+- An instruction to use a specific [playbook tool](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/tool.md.txt), referencing tools using the form `${TOOL: tool_name}`.
+- An instruction to route the user to a [flow](https://docs.cloud.google.com/dialogflow/cx/docs/concept/flow.md.txt), referencing flows using the form `${FLOW: flow_name}`.
+- A reference to a [playbook parameter](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/parameter.md.txt), referencing parameters using the form `$parameter_name`.
+- An instruction to call a [code block](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/code-block.md.txt), referencing code blocks using the form `` `function_name` ``.
 
-Each step description starts with `-` and an optional [numbered step](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/instruction#steps),
+Each step description starts with `-` and an optional [numbered step](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/instruction.md.txt#steps),
 and you can define sub-instructions using indentation.
 
-Example:
+For example:
 
     - greet the customer and ask them how you can help.
         - If the customer wants to book flights, route them to ${PLAYBOOK: flight_booking}.
@@ -32,7 +32,7 @@ Example:
     - help the customer to pay for their booking by routing them to ${FLOW: make_payment}.
 
 > [!NOTE]
-> **Note:** When editing instructions, you might see a warning indicating that a resource reference has no corresponding [playbook examples](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/example). You can still save and use the playbook with this warning present, but it's unlikely to work reliably until examples that use the resource are added.
+> **Note:** When editing instructions, you might see a warning indicating that a resource reference has no corresponding [playbook examples](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/example.md.txt). You can still save and use the playbook with this warning present, but it's unlikely to work reliably until examples that use the resource are added.
 
 ## Instruction steps
 
@@ -41,7 +41,7 @@ hierarchical numbering system. If you don't provide step numbers and a code
 block references a particular step, the ordering of steps determines step
 position values.
 
-Example:
+For example:
 
     - Step 1. Greet the user and ask how you can assist them today.
     - Step 2. Collect the user's basic flight information in the following order

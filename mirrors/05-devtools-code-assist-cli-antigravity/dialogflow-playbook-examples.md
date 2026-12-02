@@ -3,7 +3,7 @@ title_zh: "Dialogflow CX Playbook 少样本对话轨迹示例设计"
 title_en: "Playbook examples - Dialogflow CX"
 official_url: "https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/example"
 raw_source_url: "https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/example.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-02"
 source_type: "official_markdown"
 ---
 
@@ -11,8 +11,8 @@ source_type: "official_markdown"
 > **Note:** Generative AI App Builder refers to agents as **playbooks** in the console.
 
 Each playbook should have one or more examples. These examples are sample
-conversations between an end-user and the playbook, including the dialogue
-and actions performed by the agent. These are effectively
+conversations between a user and the playbook, including the dialogue and
+actions performed by the agent. These are effectively
 [few-shot prompt examples](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/few-shot-examples)
 for the LLM.
 
@@ -32,13 +32,13 @@ contextual information between playbooks, while parameters are more helpful for
 passing structured, well-defined fields between playbooks. Parameters are the
 only way to exchange data between flows and playbooks.
 
-Add relevant input summaries to examples to help the playbook adjust its
-actions based on those input summaries at runtime. Add output summaries that
-include relevant and accurate details about the example conversation to show the
+Add relevant input summaries to examples to help the playbook adjust its actions
+based on those input summaries at runtime. Add output summaries that include
+relevant and accurate details about the example conversation to show the
 playbook what details are important to summarize.
 
 > [!NOTE]
-> **Note:** Examples for the [default playbook](https://docs.cloud.google.com/dialogflow/vertex/docs/concept/playbooks#default) **may not** define input parameters or an input summary. The default playbook serves as an entry point for user conversations, so it has no way to receive input parameters.
+> **Note:** Examples for the [default playbook](https://docs.cloud.google.com/dialogflow/vertex/docs/concept/playbooks#default) can't define input parameters or an input summary. The default playbook serves as an entry point for user conversations, so it has no way to receive input parameters.
 
 ## Example state
 
@@ -47,12 +47,12 @@ states:
 
 - `OK`: The playbook successfully achieved its goal and control transfers to the parent playbook.
 - `CANCELLED`: The user decides not to proceed with the goal assigned to the playbook and control transfers to the parent playbook. If the parent playbook is a CX flow, Dialogflow CX detects the user input intent before the flow runs.
-- `FAILED`: The playbook can't proceed with the goal due to an error (for example, a tool returns a 500 error). The session ends with status fail. An [EndInteraction](https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/Fulfillment#EndInteraction) message is added to the response.
-- `ESCALATED`: The playbook decides that it can't achieve the goal and needs to escalate the situation to a human. The session ends with status escalated. An [EndInteraction](https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/Fulfillment#EndInteraction) message is added to the response.
+- `FAILED`: The playbook can't proceed with the goal due to an error (for example, a tool returns a 500 error). The session ends with status fail. An [EndInteraction](https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/Fulfillment.md.txt#EndInteraction) message is added to the response.
+- `ESCALATED`: The playbook decides that it can't achieve the goal and needs to escalate the situation to a human. The session ends with status escalated. An [EndInteraction](https://docs.cloud.google.com/dialogflow/cx/docs/reference/rest/v3/Fulfillment.md.txt#EndInteraction) message is added to the response.
 - `PENDING`: The conversation continues within the playbook.
 
-You should denote the top-level example and its playbook invocations with a
-state that corresponds to the playbook they reference.
+Denote the top-level example and its playbook invocations with a state that
+corresponds to the playbook they reference.
 
 ## Selection strategy
 
@@ -173,7 +173,7 @@ If you want your
 URI in the playbook response, add examples that contain the URI you want the
 playbook to respond with. If this URI comes from the
 [data store tool](https://docs.cloud.google.com/dialogflow/vertex/docs/concept/tools#data-store),
-then the
+and then the
 [data store tool](https://docs.cloud.google.com/dialogflow/vertex/docs/concept/tools#data-store) output must
 contain a URI that matches the URI in the playbook response.
 
@@ -194,11 +194,11 @@ fulfill the user query.
 
 Specify the following details for this action:
 
-- **Playbook:** Name of the playbook to be invoked.
+- **Playbook:** Name of the playbook to invoke.
 - **Playbook invocation input summary:** A summary of the relevant portions of the preceding conversation that are useful to the invoked playbook.
 - **Input parameters:** [Input parameters](https://docs.cloud.google.com/dialogflow/vertex/docs/concept/parameters#input) to pass to the playbook.
 - **Playbook invocation output summary:** A summary of what the playbook should generate upon completion of its goal.
-- **Output parameters:** [Output parameters](https://docs.cloud.google.com/dialogflow/vertex/docs/concept/parameters#output) generated by the playbook upon completion of its goal.
+- **Output parameters:** [Output parameters](https://docs.cloud.google.com/dialogflow/vertex/docs/concept/parameters#output) that the playbook generates upon completion of its goal.
 
 ### Playbook transition
 
@@ -211,7 +211,7 @@ playbook output.
 
 ### Flow invocation
 
-This action is used when the task playbook should invoke a flow.
+Use this action when the task playbook should invoke a flow.
 
 This action should specify the following details:
 

@@ -3,7 +3,7 @@ title_zh: "控制结构化生成输出 (Response Schema)"
 title_en: "Structured output / Control generated output"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/control-generated-output"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/control-generated-output.md.txt"
-archived_at: "2026-12-01"
+archived_at: "2026-12-02"
 source_type: "official_markdown"
 ---
 
@@ -71,7 +71,7 @@ You can control generated output when using the following models:
 - Open models:
 
   - [DeepSeek-V4.1-Flash](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/deepseek/deepseek-v41-flash.md.txt)
-  - [DeepSeek-V4.1-Flash-1017](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/deepseek/deepseek-v41-flash-1017)
+  - [DeepSeek-V4.1-Flash-1017](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/deepseek/deepseek-v41-flash-1017.md.txt)
   - [Gemma 4 26B A4B IT](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/google/gemma-4-26b-a4b-it.md.txt)
   - [GLM 5.2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/zaiorg/glm-52.md.txt)
   - [Llama 4 Maverick](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/llama/llama4-maverick.md.txt)

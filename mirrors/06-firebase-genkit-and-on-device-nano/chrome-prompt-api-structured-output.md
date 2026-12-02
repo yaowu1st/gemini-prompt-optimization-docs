@@ -3,9 +3,11 @@ title_zh: "Chrome Prompt API JSON Schema 结构化输出支持"
 title_en: "Structured output support for the Prompt API"
 official_url: "https://developer.chrome.com/docs/ai/structured-output-for-prompt-api"
 raw_source_url: "https://developer.chrome.com/docs/ai/structured-output-for-prompt-api.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-02"
 source_type: "official_markdown"
 ---
+
+> Documentation index: https://developer.chrome.com/docs/ai/llms.txt
 
 ![Thomas Steiner](https://web.dev/images/authors/thomassteiner.jpg) Thomas Steiner [GitHub](https://github.com/tomayac) [LinkedIn](https://www.linkedin.com/in/thomassteinerlinkedin) [Mastodon](https://toot.cafe/@tomayac) [Bluesky](https://bsky.app/profile/tomayac.com) [Homepage](https://blog.tomayac.com/)
 

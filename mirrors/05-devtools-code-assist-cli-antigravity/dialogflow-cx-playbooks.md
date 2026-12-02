@@ -3,33 +3,33 @@ title_zh: "Dialogflow CX Playbooks 自然语言指令设计"
 title_en: "Dialogflow CX Playbooks"
 official_url: "https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook"
 raw_source_url: "https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-02"
 source_type: "official_markdown"
 ---
 
 > [!NOTE]
 > **Note:** The **Playbook** feature is excluded from the [Dialogflow CX SLA](https://cloud.google.com/dialogflow/sla).
 
-A playbook is the basic building block of generative agents. A generative
-agent typically has many playbooks, where each playbook is defined to handle
-specific tasks. The playbook data is provided to the LLM to help ensure that it
-has the information it needs to answer questions and execute tasks. Each
-playbook can provide information, send queries to external services, or defer
-conversation handling to a [flow](https://docs.cloud.google.com/dialogflow/cx/docs/concept/flow) or another
-playbook to handle sub-tasks.
+A playbook is the basic building block of generative agents. A generative agent
+typically has many playbooks, where each playbook is defined to handle specific
+tasks. The playbook data is provided to the LLM to help ensure that it has the
+information it needs to answer questions and execute tasks. Each playbook can
+provide information, send queries to external services, or defer conversation
+handling to a [flow](https://docs.cloud.google.com/dialogflow/cx/docs/concept/flow.md.txt) or another playbook to
+handle subtasks.
 
 ## Limitations
 
 The following limitations apply:
 
-- Agents that use playbooks don't support sending a [call companion](https://docs.cloud.google.com/dialogflow/cx/docs/concept/call-companion) SMS from the Default Welcome Intent route in the Default Start Flow, but you can enable the call companion SMS option in standard flows.
+- Agents that use playbooks don't support sending a [call companion](https://docs.cloud.google.com/dialogflow/cx/docs/concept/call-companion.md.txt) SMS from the Default Welcome Intent route in the Default Start Flow, but you can enable the call companion SMS option in standard flows.
 - Playbooks don't support DTMF input from telephone systems.
 
 ## Language support
 
 See the **Playbooks** column in the
-[language reference](https://docs.cloud.google.com/dialogflow/cx/docs/reference/language#table).
-The languages marked for playbooks have been tested for quality by using
+[language reference](https://docs.cloud.google.com/dialogflow/cx/docs/reference/language.md.txt#table).
+The languages marked for playbooks have been tested for quality using
 `gemini-2.5-flash` models.
 
 When using languages other than English:
@@ -40,14 +40,14 @@ When using languages other than English:
 
 ## Model support
 
-You can select the LLM model used in a playbook in the following places:
+You can select the LLM model used in a playbook in the following locations:
 
 - Select the LLM model at the agent level:
-  - In the [Conversational Agents console](https://docs.cloud.google.com/dialogflow/cx/docs/concept/console-conversational-agents) **Agent setting** \> **Generative AI** \> **Playbook** section, select a model by its display name from the list of available models.
-  - Specify the model name in the `GenerativeSettings.llm_model_settings.model` field when using the API to update agent settings. See [GenerativeSettings](https://docs.cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3beta1#generativesettings).
+  - In the [Conversational Agents console](https://docs.cloud.google.com/dialogflow/cx/docs/concept/console-conversational-agents.md.txt) **Agent setting** \> **Generative AI** \> **Playbook** section, select a model by its display name from the list of available models.
+  - Specify the model name in the `GenerativeSettings.llm_model_settings.model` field when using the API to update agent settings. See [GenerativeSettings](https://docs.cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3beta1.md.txt#generativesettings).
 - Override the model selection at the request level:
   - In the Conversational Agents console simulator, select a model by its display name from the list when testing a playbook.
-  - Specify the model name in the `DetectIntentRequest.query_params.llm_model_settings.model` field when using the API to test the agent. See [DetectIntentRequest](https://docs.cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3beta1#detectintentrequest).
+  - Specify the model name in the `DetectIntentRequest.query_params.llm_model_settings.model` field when using the API to test the agent. See [DetectIntentRequest](https://docs.cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3beta1.md.txt#detectintentrequest).
 
 | Model Name | Model Spec | Launch Stage |
 |---|---|---|
@@ -84,16 +84,16 @@ Playbooks are supported in the following
 A playbook is composed of the following data:
 
 - **Playbook name:** A concise name in natural language that helps developers and the LLM understand what tasks the playbook handles.
-- **[Goals](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/goal):** A high-level description of what the playbook should accomplish.
-- **[Instructions](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/instruction):** The process steps that the agent must take to accomplish the goal.
-- **[Examples](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/example):** Sample conversations that are effectively few-shot prompt examples for the LLM.
-- **[Parameters](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/parameter):** Variables that store information about a conversation, such as user input, user system information, and action results.
+- **[Goals](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/goal.md.txt):** A high-level description of what the playbook should accomplish.
+- **[Instructions](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/instruction.md.txt):** The process steps that the agent must take to accomplish the goal.
+- **[Examples](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/example.md.txt):** Sample conversations that are effectively few-shot prompt examples for the LLM.
+- **[Parameters](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/parameter.md.txt):** Variables that store information about a conversation, such as user input, user system information, and action results.
 
 ## LLM prompt
 
 For each conversational turn, Dialogflow CX uses your design-time playbook data
 and runtime conversation data to create an LLM prompt within the
-[token limits](https://docs.cloud.google.com/dialogflow/cx/docs/concept/agent-settings#generative-input-token-limit).
+[token limits](https://docs.cloud.google.com/dialogflow/cx/docs/concept/agent-settings.md.txt#generative-input-token-limit).
 
 The following list summarizes the contents of this prompt, where headers are
 meant to be illustrative and not necessarily part of the prompt:
@@ -132,7 +132,7 @@ meant to be illustrative and not necessarily part of the prompt:
     ## Example N (up to the input token limit)
 
     # CURRENT_CONVERSATION
-    <the conversation up to this point w/ some caveats...>
+    <the conversation up to this point with some caveats...>
 
     * Caveat 1: If there was a transition from Playbook A -> Playbook B, the
       Conversation that happened in Playbook A is summarized and provided as context
@@ -167,10 +167,10 @@ can't call another routine playbook.
 
 ### Routine playbooks
 
-*Routine playbooks* are a recent type of playbook. They are used for modeling
-*sequential* conversation stages, where each stage is complete and independent.
-They can call task playbooks to decompose larger tasks into smaller subtasks,
-and they can transition to other routine playbooks or flows.
+*Routine playbooks* are an alternative type of playbook. They're used for
+modeling *sequential* conversation stages, where each stage is complete and
+independent. They can call task playbooks to decompose larger tasks into
+smaller subtasks, and they can transition to other routine playbooks or flows.
 
 The following list shows routine playbook A transitioning to routine playbook
 B, which then transitions to flow C:
@@ -198,7 +198,7 @@ Routine playbooks have the following parameter management behavior:
 | Latency | Each time a task playbook calls another task playbook, there is an LLM call. For a long chain of task playbooks in one conversational turn, this can increase latency. | Each routine playbook in a series of transitions occurs within a single conversational turn, so there is only a single LLM call and improved latency. |
 | Parameter regeneration | When a task playbook calls another task playbook, parameter values need to be regenerated. If there is a long chain of task playbooks, this regeneration can lead to context loss. | Routine playbooks use session storage for parameters, which creates a more reliable context. |
 | Session parameter integration | Task playbooks do not interface well with session parameters and instead require input and return parameters to be defined. | Routine playbooks interface well with session parameters. |
-| Reusability | Because every task playbook has a fixed parent/child relationship, tasks are tightly coupled. | Routine playbooks can be defined independently from each other. |
+| Reusability | Since every task playbook has a fixed parent/child relationship, tasks are tightly coupled. | Routine playbooks can be defined independently from each other. |
 
 ## Default playbook
 
@@ -215,10 +215,10 @@ important distinctions from other playbooks:
 
 To create a playbook:
 
-1. Click the playbook icon in the navigation menu of the console.
+1. Go to the playbook icon in the navigation menu of the console.
 2. Click **Create**.
 3. Select either a **Routine** or **Task** playbook type.
-4. Provide [playbook data](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook#data).
+4. Provide [playbook data](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook.md.txt#data).
 
 ### Use AI generation to create a playbook
 
@@ -227,8 +227,8 @@ playbook data.
 
 ## Import and export playbooks
 
-After you create playbooks by using the Conversational Agents console,
-you can export these playbooks for use in another agent.
+After you create playbooks using the Conversational Agents console, you
+can export these playbooks for use in another agent.
 
 To export a playbook:
 
@@ -236,7 +236,7 @@ To export a playbook:
 2. Select the playbook that you want to export and select **Export**.
 3. Select export options and click **Export**.
 
-To import a playbook you have previously exported:
+To import a previously exported playbook:
 
 1. Go to the playbooks list.
 2. Select the playbook that you want to import and select **Import**.

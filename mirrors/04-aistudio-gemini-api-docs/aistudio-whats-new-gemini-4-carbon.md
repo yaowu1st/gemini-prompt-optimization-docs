@@ -3,7 +3,7 @@ title_zh: "Gemini 4 Carbon 新特性与思考层级指南"
 title_en: "Gemini 4 Carbon - what's new"
 official_url: "https://aistudio.google.com/docs/whats-new-gemini-4-carbon"
 raw_source_url: "https://aistudio.google.com/docs/whats-new-gemini-4-carbon.md"
-archived_at: "2026-11-26"
+archived_at: "2026-12-02"
 source_type: "official_markdown"
 ---
 
@@ -432,22 +432,19 @@ If you already run `gemini-4-argon`, upgrading to `gemini-4-carbon` requires no 
 
   * Input price
   * Not available
-  * $2.00 through November 30, 2026.   
-  $4.00 starting December 1, 2026.
+  * $4.00
 
   ---
 
   * Output price (including thinking tokens)
   * Not available
-  * $10.00 through November 30, 2026.   
-  $20.00 starting December 1, 2026.
+  * $20.00
 
   ---
 
   * Context caching price
   * Not available
-  * $0.10 through November 30, 2026.   
-  $0.20 starting December 1, 2026.   
+  * $0.20   
   Implicit caching only (explicit caching is not supported).
 
   ---
@@ -488,22 +485,19 @@ If you already run `gemini-4-argon`, upgrading to `gemini-4-carbon` requires no 
 
   * Input price
   * Not available
-  * $1.00 through November 30, 2026.   
-  $2.00 starting December 1, 2026.
+  * $2.00
 
   ---
 
   * Output price (including thinking tokens)
   * Not available
-  * $5.00 through November 30, 2026.   
-  $10.00 starting December 1, 2026.
+  * $10.00
 
   ---
 
   * Context caching price
   * Not available
-  * $0.05 through November 30, 2026.   
-  $0.10 starting December 1, 2026.   
+  * $0.10   
   Implicit caching only (explicit caching is not supported).
 
   ---
@@ -525,22 +519,19 @@ If you already run `gemini-4-argon`, upgrading to `gemini-4-carbon` requires no 
 
   * Input price
   * Not available
-  * $1.00 through November 30, 2026.   
-  $2.00 starting December 1, 2026.
+  * $2.00
 
   ---
 
   * Output price (including thinking tokens)
   * Not available
-  * $5.00 through November 30, 2026.   
-  $10.00 starting December 1, 2026.
+  * $10.00
 
   ---
 
   * Context caching price
   * Not available
-  * $0.05 through November 30, 2026.   
-  $0.10 starting December 1, 2026.   
+  * $0.10   
   Implicit caching only (explicit caching is not supported).
 
   ---
@@ -562,22 +553,19 @@ If you already run `gemini-4-argon`, upgrading to `gemini-4-carbon` requires no 
 
   * Input price
   * Not available
-  * $3.60 through November 30, 2026.   
-  $7.20 starting December 1, 2026.
+  * $7.20
 
   ---
 
   * Output price (including thinking tokens)
   * Not available
-  * $18.00 through November 30, 2026.   
-  $36.00 starting December 1, 2026.
+  * $36.00
 
   ---
 
   * Context caching price
   * Not available
-  * $0.18 through November 30, 2026.   
-  $0.36 starting December 1, 2026.   
+  * $0.36   
   Implicit caching only (explicit caching is not supported).
 
   ---

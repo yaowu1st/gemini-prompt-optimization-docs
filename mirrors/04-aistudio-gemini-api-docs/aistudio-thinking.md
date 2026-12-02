@@ -3,7 +3,7 @@ title_zh: "思考与推理能力调优指南"
 title_en: "Thinking capabilities"
 official_url: "https://aistudio.google.com/docs/thinking"
 raw_source_url: "https://aistudio.google.com/docs/thinking.md"
-archived_at: "2026-11-26"
+archived_at: "2026-12-02"
 source_type: "official_markdown"
 ---
 
@@ -696,8 +696,6 @@ control this behavior using the `thinking_level` parameter. To compare models ac
 | gemini-3.1-flash-lite-image | On (minimal) | minimal, high |
 | gemini-3-flash-preview | On (high) | minimal, low, medium, high |
 | gemini-3-pro-preview | On (high) | low, high |
-| gemini-2.5-pro | On | low, medium, high |
-| gemini-2.5-flash | On | low, medium, high |
 | gemini-2.5-flash-lite | Off | low, medium, high |
 | gemini-robotics-er-2-preview | On (high) | minimal, low, medium, high |
 

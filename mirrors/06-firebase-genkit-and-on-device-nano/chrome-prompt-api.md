@@ -3,9 +3,11 @@ title_zh: "Chrome 内置 AI (Gemini Nano) Prompt API 指南"
 title_en: "Chrome Built-in AI - The Prompt API"
 official_url: "https://developer.chrome.com/docs/ai/prompt-api"
 raw_source_url: "https://developer.chrome.com/docs/ai/prompt-api.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-02"
 source_type: "official_markdown"
 ---
+
+> Documentation index: https://developer.chrome.com/docs/ai/llms.txt
 
 ![Thomas Steiner](https://web.dev/images/authors/thomassteiner.jpg) Thomas Steiner [GitHub](https://github.com/tomayac) [LinkedIn](https://www.linkedin.com/in/thomassteinerlinkedin) [Mastodon](https://toot.cafe/@tomayac) [Bluesky](https://bsky.app/profile/tomayac.com) [Homepage](https://blog.tomayac.com/) ![Alexandra Klepper](https://web.dev/images/authors/alexandraklepper.jpg) Alexandra Klepper [GitHub](https://github.com/alexandrascript) [Bluesky](https://bsky.app/profile/alexandrascript.com)
 
@@ -70,10 +72,11 @@ following conditions are met:
   > [!NOTE]
   > **Note**: The network requirement is only for the initial download of the model. Subsequent use of the model does not require a network connection. No data is sent to Google or any third party when using the model.
 
-Gemini Nano's exact size may vary as the browser updates the model. To determine the current size, visit `chrome://on-device-internals`.
+Gemini Nano's exact size may vary as the browser updates the model. To determine the current
+size, visit `chrome://on-device-internals`.
 
-> [!NOTE]
-> **Note**: If the available storage space falls to less than 10 GB after the download, the model is removed from your device. The model redownloads once the requirements are met.
+If the device's available storage space falls to less than 10 GB, the model is removed from
+the device and redownloaded once the requirements are met.
 
 ## Use the Prompt API
 

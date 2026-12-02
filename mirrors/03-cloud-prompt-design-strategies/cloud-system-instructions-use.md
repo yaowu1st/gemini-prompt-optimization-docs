@@ -3,7 +3,7 @@ title_zh: "使用系统指令实战配置"
 title_en: "Use system instructions"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instructions"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instructions.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-02"
 source_type: "official_markdown"
 ---
 
@@ -96,7 +96,7 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
     		return fmt.Errorf("failed to create genai client: %w", err)
     	}
 
-    	modelName := "gemini-2.5-flash"
+    	modelName := "gemini-3.8-flash"
     	contents := genai.Text("Why is the sky blue?")
     	config := &genai.GenerateContentConfig{
     		SystemInstruction: &genai.Content{
@@ -167,7 +167,7 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
       `;
 
       const response = await client.models.generateContent({
-        model: 'gemini-2.5-flash',
+        model: 'gemini-3.8-flash',
         contents: prompt,
         config: {
           systemInstruction: [

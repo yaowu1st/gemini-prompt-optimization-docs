@@ -4,7 +4,7 @@
 
 ## 📊 收录统计与自动化状态
 
-- **收录在服官方网页/资源总数**：**200 项**（含 **151 份**官方原生 Markdown 源码与 **39 份**官方 `.ipynb` 实战 Notebook 原件）
+- **收录在服官方网页/资源总数**：**200 项**（含 **152 份**官方原生 Markdown 源码与 **39 份**官方 `.ipynb` 实战 Notebook 原件）
 - **本地离线归档文件数**：**197 份**（位于 [`mirrors/`](./mirrors/) 目录，支持 HTTP Keep-Alive 连接复用、原生 `.md.txt`/`.md` 自动探测、`ETag`/`Last-Modified` 条件请求、正文 `SHA-256` 零噪声去重、已下线模型全生命周期净除与防灾难熔断保护）
 - **云端定时自动追更与退役净除**：通过 GitHub Actions（[`.github/workflows/daily-sync.yml`](./.github/workflows/daily-sync.yml)）于**北京时间每天凌晨 04:00** 先运行离线单测门禁，再同步拉取官方模型生命周期表、扫描 15 个官方源归档新文档、清理已正式停服模型专属条目并输出 `$GITHUB_STEP_SUMMARY` 巡检报表
 - **配置与机器可读索引**：数据源定义 [`data/sources.json`](./data/sources.json) ｜ 完整元数据 [`data/catalog.json`](./data/catalog.json) ｜ Excel 书签表 [`data/catalog.csv`](./data/catalog.csv)

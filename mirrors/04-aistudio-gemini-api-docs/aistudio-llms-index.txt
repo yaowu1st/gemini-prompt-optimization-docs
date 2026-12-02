@@ -10,7 +10,8 @@
 
 ## Agent setup & developer tooling
 - [Coding agent setup](https://aistudio.google.com/docs/coding-agents.md): Configure Cursor, Claude Code, Antigravity, and other coding assistants.
-- [Gemini skills repository](https://github.com/google-gemini/gemini-skills): Portable agent skills (`gemini-api-dev`, `gemini-live-api-dev`) for coding assistants.
+- [Gemini skills repository](https://github.com/google-gemini/gemini-skills): Portable agent skills (`gemini-api-dev`, `gemini-live-api-dev`, `gemini-omni-flash-api`, `gemini-api-cli`) for coding assistants.
+- [Gemini API CLI (`gemini-api`)](https://aistudio.google.com/docs/cli.md): Stateless CLI to generate text and media, analyze files, and run managed agents from the shell (https://github.com/google-gemini/gemini-api-cli).
 - [Gemini API plugin](https://github.com/google-gemini/gemini-skills): Bundled plugin with skills, subagents, and hooks for Claude Code and Antigravity.
 - [Gemini Docs MCP server](https://gemini-api-docs-mcp.dev): Model Context Protocol server providing live documentation search (`npx add-mcp "https://gemini-api-docs-mcp.dev"`).
 
@@ -216,8 +217,8 @@
 - [Flex inference (generateContent)](https://aistudio.google.com/docs/flex-inference.md?generate-content=true): Learn how to use Gemini Flex inference for latency-tolerant workloads at a reduced cost.
 - [Priority inference](https://aistudio.google.com/docs/priority-inference.md): Learn how to use Gemini Priority inference for business-critical workloads requiring lower latency.
 - [Priority inference (generateContent)](https://aistudio.google.com/docs/priority-inference.md?generate-content=true): Learn how to use Gemini Priority inference for business-critical workloads requiring lower latency.
-- [Context caching](https://aistudio.google.com/docs/caching.md): Learn how to use Context Caching in the Interactions API
-- [Context caching (generateContent)](https://aistudio.google.com/docs/caching.md?generate-content=true): Learn how to use Context Caching in the Gemini API
+- [Context caching](https://aistudio.google.com/docs/caching.md): Reduce input token costs by up to 95% on Gemini 4 with implicit context caching and prompt-prefix engineering on the Interactions API.
+- [Context caching (generateContent)](https://aistudio.google.com/docs/caching.md?generate-content=true): Reduce input token costs by up to 95% on Gemini 4 with implicit caching or create explicit caches on Gemini 3 and Gemini 2.5 with generateContent.
 
 ## Guides
 - [Interactions API](https://aistudio.google.com/docs/interactions-overview.md): The Interactions API is the simplest and recommended way to build with Gemini models and agents.

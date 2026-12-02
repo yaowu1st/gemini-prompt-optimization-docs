@@ -3,7 +3,7 @@ title_zh: "CX Agent Studio 智能体指令编写规范"
 title_en: "CX Agent Studio Instructions"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/instruction"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/instruction.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-02"
 source_type: "official_markdown"
 ---
 
@@ -82,6 +82,9 @@ Sample:
     If it's a weather request, handle it yourself using {@TOOL: get_weather}
 
     Please follow these business rules: {{business_rules}}.
+
+To specify arguments when calling a tool from instructions, see
+[Pass parameters to tools](https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/instruction.md.txt#pass-tool-parameters).
 
 ### Channel conditions
 
@@ -202,6 +205,96 @@ two shortcuts:
 
 > [!NOTE]
 > **Note:** For the **Tool** option, only tools that have been added to the current agent appear in the context menu.
+
+## Pass parameters to tools
+
+When you attach a tool to an agent, the model receives the tool's parameter
+schema and descriptions. These come from an OpenAPI schema, a client function
+input schema, or a Python function signature and docstring. Unlike rule-based
+NLU flows that require explicit entity tagging, generative agents extract
+parameter values from end-user input and map them to tool parameters
+automatically.
+
+In agent instructions, `{@TOOL: tool_name}` references only the tool name.
+Don't place parameters inside the braces (for example, don't write
+`{@TOOL: get_weather(city="London")}`). Adding arguments inside
+`{@TOOL: ...}` breaks tool reference validation and console syntax
+highlighting.
+
+### Methods for specifying parameters
+
+For routine calls where the tool schema and descriptions already define the
+expected arguments, referencing `{@TOOL: tool_name}` alone is often enough.
+When you need to guide specific parameter values, fixed literals, or session
+variables, use either of the following methods.
+
+#### Natural language instructions
+
+Reference the tool with `{@TOOL: tool_name}` and describe in plain language
+which values to pass for each parameter. Use the exact parameter names from
+your tool definition so the model maps values accurately. This method works
+well for values extracted from end-user input, conditional logic, and tools
+with multiple parameters.
+
+The following examples show how to pass end-user input, fixed literal values,
+and session variables using natural language:
+
+    # Values extracted from end-user input
+    When the customer asks for the weather, ask for the city if they haven't
+    provided one, then call {@TOOL: get_weather} with `city` set to the
+    requested city and `units` set to `"celsius"` if they ask for metric units.
+
+    # Fixed literal values
+    If the customer asks to speak with a human agent, call {@TOOL: end_session}
+    with `reason` set to `"escalate_to_human"` and `session_escalated` set to
+    `true`.
+
+    # Session variable values
+    If the customer asks for local weather without naming a city, call
+    {@TOOL: get_weather} with `city` set to `{default_city}` and `country_code`
+    set to `{{country_code}}`.
+
+#### Function-call notation outside the tool reference
+
+You can also append `key=value` parameter pairs in parentheses immediately
+after the closing brace of `{@TOOL: tool_name}`. This shorthand is concise
+for fixed parameter values, such as system tool flags. Keep all arguments
+outside the `{@TOOL: ...}` tag.
+
+The following examples show function-call notation for fixed values and
+variable references:
+
+    # Fixed literal values
+    After confirming the customer has no more questions, call
+    {@TOOL: end_session}(reason="success").
+
+    If the customer asks for a live representative, call
+    {@TOOL: end_session}(reason="escalate_to_human", session_escalated=true).
+
+    # Variable and literal values
+    If the customer asks for local weather without naming a city, call
+    {@TOOL: get_weather}(city={default_city}, units="celsius").
+
+> [!NOTE]
+> **Note:** Function-call notation in instructions isn't run directly as code. The model interprets it as prompt guidance alongside the tool's parameter schema.
+
+#### Structured few-shot examples for complex mappings
+
+If natural-language instructions or function-call notation aren't reliable
+enough for complex parameter formatting or edge cases, add concrete
+demonstrations in
+[Inline few-shot examples](https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/instruction.md.txt#inline_few-shot_examples). Unlike general
+instruction text, the runtime parses `tool_code` and `tool_outputs` blocks
+inside few-shot examples into structured function-call turns.
+
+### Best practices for tool parameters
+
+Follow these practices when designing and referencing tool parameters:
+
+- **Define clear tool schemas and descriptions first.** Tool descriptions, OpenAPI parameter descriptions, and Python docstrings are sent to the model as part of its prompt context. Use descriptive `snake_case` parameter names and flat schemas. For more information, see [Clear and distinct tool definitions](https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/best-practices.md.txt#tool-definitions) and [Python code tools](https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/python.md.txt).
+- **Keep tool reference tags free of arguments.** Always write `{@TOOL: tool_name}` with only the tool's display name inside the braces, even when using function-call notation afterward.
+- **Inject deterministic session data outside the model.** Don't instruct the model to copy session IDs, verified account IDs, or stored session variables into tool parameters when the runtime can supply them directly. Instead, read `context.variables` in [Python code tools](https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/python.md.txt), use `x-ces-session-context` in [OpenAPI tools](https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/open-api.md.txt#openapi-injection), configure custom headers in [MCP tools](https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/mcp.md.txt#custom-header), or modify arguments in a [`before_tool_callback` callback](https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/callback.md.txt#before_tool_callback). For more information, see [Pass variables to tools](https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/variable.md.txt#pass-variables-to-tools).
+- **Collect required inputs before calling the tool.** Instruct the agent to ask the end user for any required parameter values that aren't already available in the conversation or session state before calling the tool.
 
 ## Language support
 

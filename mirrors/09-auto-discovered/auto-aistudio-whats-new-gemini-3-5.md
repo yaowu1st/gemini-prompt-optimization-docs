@@ -3,7 +3,7 @@ title_zh: "[自动发现] Latest Gemini models — Gemini 3.5 Flash - what's new
 title_en: "Latest Gemini models — Gemini 3.5 Flash - what's new"
 official_url: "https://aistudio.google.com/docs/whats-new-gemini-3.5"
 raw_source_url: "https://aistudio.google.com/docs/whats-new-gemini-3.5.md"
-archived_at: "2026-11-27"
+archived_at: "2026-12-02"
 source_type: "official_markdown"
 ---
 
@@ -1014,8 +1014,8 @@ Learn more about prompt design strategies in the
 ## Limitations  {% id="limitations" %}
 
 *   Image segmentation is not supported in Gemini 3.x. For segmentation
-    workloads, continue using Gemini 2.5 Flash with thinking off, or
-    [Gemini Robotics-ER 1.6](/docs/robotics-overview).
+    workloads, use [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen) or
+    [Gemini Robotics ER 2](/docs/robotics-overview).
 
 ## FAQ  {% id="faq" %}
 

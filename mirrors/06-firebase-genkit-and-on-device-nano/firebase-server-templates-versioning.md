@@ -3,7 +3,7 @@ title_zh: "结合 Remote Config 进行提示词版本控制与实验"
 title_en: "Prompt versioning with Remote Config"
 official_url: "https://firebase.google.com/docs/ai-logic/server-prompt-templates/versioning-with-remote-config"
 raw_source_url: "https://firebase.google.com/docs/ai-logic/server-prompt-templates/versioning-with-remote-config.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-02"
 source_type: "official_markdown"
 ---
 
@@ -762,7 +762,7 @@ publish the changes, and verify the result.
 - For mobile apps and games:
 
   - Test your template changes with
-    [Remote Config and A/B Testing](https://firebase.google.com/docs/ab-testing/abtest-config.md.txt).
+    [Remote Config and A/⁠B Testing](https://firebase.google.com/docs/ab-testing/abtest-config.md.txt).
 
   - Gradually release changes using
     [Remote Config rollouts](https://firebase.google.com/docs/remote-config/rollouts.md.txt) (iOS+ and Android only).

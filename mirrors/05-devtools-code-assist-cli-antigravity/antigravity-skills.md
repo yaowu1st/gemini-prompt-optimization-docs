@@ -3,7 +3,7 @@ title_zh: "Antigravity Agent Skills 模块化指令封装规范"
 title_en: "Agent skills - Google Antigravity"
 official_url: "https://antigravity.google/docs/skills/"
 raw_source_url: "https://antigravity.google/docs/skills.md"
-archived_at: "2026-11-26"
+archived_at: "2026-12-02"
 source_type: "official_markdown"
 ---
 
@@ -34,6 +34,7 @@ Skills are organized as directory bundles containing a required `SKILL.md` file:
 ```text
 my-skill/
 ├── SKILL.md       # Required skill instructions and metadata
+├── references/    # Optional detailed docs loaded on demand
 ├── scripts/       # Optional executable scripts
 ├── examples/      # Optional reference implementations
 └── resources/     # Optional templates, schemas, or data files
@@ -84,6 +85,27 @@ Skills follow a **progressive disclosure** pattern:
 
 You don’t need to explicitly tell the agent to use a skill—it decides based on context. However, you can mention a skill by name if you want to ensure it’s used.
 
+## Size limits and token budgets
+
+To keep the context window responsive and ensure skills load reliably in a single pass, Antigravity enforces runtime size and budget limits alongside the [Agent Skills specification](https://agentskills.io/specification) guidelines:
+
+| Limit | Threshold | Behavior |
+| --- | --- | --- |
+| **Per-read file ceiling** | 800 lines or 45 KiB (`46,080` bytes) | When the agent activates a skill on demand (autonomously or via `/<skill-name>`), each file read returns at most 800 lines or 46,080 bytes. Content past that threshold requires extra read calls and risks being missed. |
+| **Preloaded body limit** | 24 KB (`24,000` bytes) | When Antigravity parses and inlines a skill body directly (for example, for preloaded skills), it truncates the Markdown body after YAML frontmatter at 24,000 bytes from the bottom, keeping the top of the file. Plugin validation also warns when a `SKILL.md` body exceeds 24,000 bytes. |
+| **Aggregate customization budget** | 20,000 tokens | All active skills share a 20,000-token customization budget with custom subagents, workflows, and MCP tools (separate from the 20,000-token [rules budget](/docs/rules#size-limits-and-token-budgets)). Each skill counts its name, path, and `description` toward this budget. When exceeded, Antigravity evicts the largest items first, reducing evicted skills to name-only entries without descriptions. |
+| **Recommended standard bounds** | `name`: 64 chars, `description`: 1,024 chars, body: under 500 lines | Recommended by the Agent Skills open standard for cross-tool portability and reliable single-read loading. |
+
+### How to fit skills within limits
+
+If your `SKILL.md` file is approaching or exceeding these limits, refactor it using progressive disclosure:
+
+*   **Offload deep content to `references/`**: Move API tables, data schemas, long examples, and secondary sub-workflows into focused Markdown files inside `references/`. Keep reference files one level deep and link to them directly from `SKILL.md` with a short note on when to read each file, so the agent only loads them when needed.
+*   **Extract repeatable logic into `scripts/`**: Replace long inline shell recipes or multi-step code blocks with executable scripts in `scripts/` (and store templates or static data in `resources/` or `examples/`). Instruct the agent to run the script instead of reading its full source.
+*   **Split broad skills into focused ones**: If one `SKILL.md` covers several unrelated workflows, break it into separate single-purpose skills. Each skill stays shorter and triggers more accurately.
+*   **Trim boilerplate and generic advice**: Remove general coding best practices or background explanations the agent already knows. Keep `SKILL.md` focused on exact commands, decision points, and project-specific edge cases.
+*   **Keep `description` concise**: Because every skill’s `description` counts toward the shared 20,000-token customization budget on every turn, verbose descriptions make your skill the first candidate for eviction when many skills or MCP tools are enabled.
+
 ## Best practices
 
 ### Keep skills focused
@@ -93,6 +115,27 @@ Each skill should do one thing well. Instead of a “do everything” skill, cre
 ### Write clear descriptions
 
 The description is how the agent decides whether to use your skill. Make it specific about what the skill does and when it’s useful.
+
+### Add negative triggers
+
+As your library of skills grows, overlapping keywords can cause the agent to activate the wrong skill (over-triggering). Add explicit **negative triggers** to your YAML `description` using phrases like `"Don't use for..."` or `"Don't trigger when..."` to define clear boundaries and steer the agent toward the right alternative.
+
+```yaml
+---
+name: database-migrations
+description: >-
+  Creates, validates, and applies PostgreSQL schema migrations using Prisma.
+  Use when adding tables, altering columns, or writing migration scripts.
+  Don't use for ad-hoc read queries, seed data, or ORM query debugging
+  (use the database-query skill instead).
+---
+```
+
+Follow these guidelines when writing negative triggers:
+
+*   **Call out common look-alike tasks**: List adjacent workflows that share vocabulary with your skill but require a different procedure (for example, distinguishing schema migrations from read-only SQL queries).
+*   **Name the right alternative**: When another skill handles the excluded task, name it directly in parentheses so the agent routes to it immediately.
+*   **Keep exclusions brief**: A single sentence at the end of `description` is usually enough to prevent false triggers without inflating your customization token budget.
 
 ### Use scripts as black boxes
 

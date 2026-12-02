@@ -3,7 +3,7 @@ title_zh: "Gemini 4 Carbon 开发者行为规范与迁移指南"
 title_en: "Developer's guide to Gemini 4 Carbon"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-4-carbon"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-4-carbon.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-02"
 source_type: "official_markdown"
 ---
 
@@ -15,7 +15,7 @@ Gemini 4 Carbon is a Google Frontier Model subject to Section 34 of the
 details, see [Abuse
 monitoring](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/abuse-monitoring#google-frontier-models)).
 
-This document covers the key capabilities of 4 Carbon, the API
+This document covers the key capabilities of Carbon, the API
 conventions it enforces, how to migrate to it, and a quickstart. For an
 overview of the Gemini 4 family, see
 [Get started with Gemini 4](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/get-started-with-gemini-4.md.txt).
@@ -24,11 +24,11 @@ overview of the Gemini 4 family, see
 
 Gemini 4 Carbon includes the following capabilities:
 
-- **Unified input and output token limit**: 4 Carbon has a unified 1,048,576-token limit that includes both input and output tokens (where output includes thinking, function calls, and the final response).
-- **Long decodes up to 1,048,576 tokens** : 4 Carbon extends generation beyond a single foreground segment (65,536 tokens when streaming, or 32,768 tokens when non-streaming) up to 1,048,576 tokens (minus your input tokens) on both the [Interactions API](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/interactions.md.txt) and `GenerateContent` (`v1beta1`). The Google Gen AI SDK handles `continuation_token` automatically across segments, or you can run asynchronous server-managed background decodes (`background=true`) or manage `continuation_token` in a custom continuation loop.
-- **Thinking levels** : 4 Carbon supports `LOW`, `MEDIUM` (default on `gemini-4-carbon`), and `HIGH` (default on `gemini-4-carbon-cyber-permissive`).
+- **Unified input and output token limit**: Carbon has a unified 1,048,576-token limit that includes both input and output tokens (where output includes thinking, function calls, and the final response).
+- **Long decodes up to 1,048,576 tokens** : Carbon extends generation beyond a single foreground segment (65,536 tokens when streaming, or 32,768 tokens when non-streaming) up to 1,048,576 tokens (minus your input tokens) on both the [Interactions API](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/interactions.md.txt) and `GenerateContent` (`v1beta1`). The Google Gen AI SDK handles `continuation_token` automatically across segments, or you can run asynchronous server-managed background decodes (`background=true`) or manage `continuation_token` in a custom continuation loop.
+- **Thinking levels** : Carbon supports `LOW`, `MEDIUM` (default on `gemini-4-carbon`), and `HIGH` (default on `gemini-4-carbon-cyber-permissive`).
 - **Implicit caching with durable caching**: Implicit caching applies automatically to shared prompt prefixes of 4,096 tokens or more, with durable caching enabled by default. Explicit context caching isn't supported.
-- **Office and OpenDocument file inputs** : In addition to PDF and plain text, 4 Carbon accepts Microsoft Office (`.docx`, `.dotx`, `.doc`, `.pptx`, `.ppt`, `.xlsx`, `.xls`) and OpenDocument (`.odt`, `.odp`, `.ods`) files inline or from Cloud Storage on both `GenerateContent` and the [Interactions API](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/interactions.md.txt).
+- **Office and OpenDocument file inputs** : In addition to PDF and plain text, Carbon accepts Microsoft Office (`.docx`, `.dotx`, `.doc`, `.pptx`, `.ppt`, `.xlsx`, `.xls`) and OpenDocument (`.odt`, `.odp`, `.ods`) files inline or from Cloud Storage on both `GenerateContent` and the [Interactions API](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/interactions.md.txt).
 - **Agentic video understanding**: Agentic video understanding is generally available and off by default.
 
 > [!NOTE]
@@ -653,13 +653,13 @@ curl -s -X POST \
 > [!IMPORTANT]
 > **Important:** Setting `thinking_budget` or `thinking_level="MINIMAL"` returns an HTTP `400` error. Valid values for `thinking_level` are `LOW`, `MEDIUM` (default on `gemini-4-carbon`), and `HIGH` (default on `gemini-4-carbon-cyber-permissive`).
 
-4 Carbon enforces the conventions in the following sections
+Carbon enforces the conventions in the following sections
 for thinking levels, token limits, caching, generation parameters, and
 multi-turn tool execution.
 
 ### Thinking levels
 
-4 Carbon supports three `thinking_level` values
+Carbon supports three `thinking_level` values
 (`thinking_budget` and `MINIMAL` return an HTTP `400` validation error). Pass
 uppercase values (`"LOW"`, `"MEDIUM"`, `"HIGH"`) on `GenerateContent` and
 lowercase values (`"low"`, `"medium"`, `"high"`) on the
@@ -674,7 +674,7 @@ recommended workloads:
 
 ### Token limits, caching, and billing
 
-4 Carbon applies the following token, caching, media, and
+Carbon applies the following token, caching, media, and
 billing rules:
 
 - **Unified input and output token limit and default output budgets** : Token budgets and foreground segment limits work as follows:
@@ -688,7 +688,7 @@ billing rules:
 
 ### Parameters, function calling, and chat validation
 
-4 Carbon enforces the following rules for generation
+Carbon enforces the following rules for generation
 parameters, tool calls, and chat history:
 
 - **Ignored sampling parameters (`temperature`, `top_k`, `top_p`)** : The backend ignores custom values. Control reasoning depth with `thinking_level`, and output format with `response_schema`.
@@ -835,11 +835,11 @@ Token accounting and caching across continuation segments work as follows:
 - Because each foreground continuation segment re-prefills the conversation and previously generated tokens as input, `usage.total_input_tokens` (on the Interactions API) and `prompt_token_count` (on `GenerateContent`) increase across segments. Don't use cumulative input counts to trigger context compaction in agent harnesses; instead, check `usage.initial_input_tokens` (or `initial_prompt_token_count` on `GenerateContent`) and compact only after the turn finishes (`status="completed"` or no `continuation_token`).
 - Each continuation segment re-prefills the prompt plus previously decoded tokens and automatically qualifies for [implicit context caching](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview.md.txt) (4,096-token minimum, with durable caching enabled by default) when segments run back-to-back. Completed segments are billed at the end of each segment even if a later segment fails or is cancelled.
 
-## Migrate to 4 Carbon from 3.1 Pro
+## Migrate to Carbon from 3.1 Pro
 
 The following behavior is different from `gemini-3.1-pro-preview`:
 
-- 4 Carbon has a unified 1,048,576-token limit across input and output (where output includes thinking, function calls, and the final response), instead of separate input and output limits. A single foreground segment is capped at 65,536 tokens when streaming (or 32,768 tokens when non-streaming), and output can be extended up to 1,048,576 tokens using [long decodes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-4-carbon.md.txt#long-decodes) on the [Interactions API](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/interactions.md.txt) or `GenerateContent` (handled automatically in the Google Gen AI SDK, with `background=true` on the Interactions API, or using `continuation_token` in custom loops).
+- Carbon has a unified 1,048,576-token limit across input and output (where output includes thinking, function calls, and the final response), instead of separate input and output limits. A single foreground segment is capped at 65,536 tokens when streaming (or 32,768 tokens when non-streaming), and output can be extended up to 1,048,576 tokens using [long decodes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-4-carbon.md.txt#long-decodes) on the [Interactions API](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/interactions.md.txt) or `GenerateContent` (handled automatically in the Google Gen AI SDK, with `background=true` on the Interactions API, or using `continuation_token` in custom loops).
 - `thinking_budget` returns an HTTP `400` error instead of being mapped to a thinking level. `MINIMAL` also returns an error.
 - Explicit context caching isn't supported.
 - Every token the model processes is billed, including internal tool system instructions and function declarations when using grounding.
@@ -884,13 +884,13 @@ To migrate from `gemini-3.1-pro-preview`, do the following:
 
 ## Summary checklist for developers
 
-Use the following checklist to verify your 4 Carbon
+Use the following checklist to verify your Carbon
 integration:
 Target model ID: `gemini-4-carbon` (or `gemini-4-carbon-cyber-permissive` for projects approved through the [Fairwind Program](https://deepmind.google/fairwind-program/)), and upgrade to the latest Google Gen AI SDK (Python `google-genai >= 2.34.0`, JS/TS `@google/genai >= 2.32.0`, Go `>= 1.77.0`, Java `>= 1.80.0` for Interactions API automatic continuation; .NET `>= 1.26.0` and Kotlin `>= 1.6.0` for `GenerateContent`) Location: `global`, `us`, or `eu` for `gemini-4-carbon` (`global` or `us` for `gemini-4-carbon-cyber-permissive`) Budget for a unified 1,048,576-token input and output limit (65,536-token default output budget; up to 65,536 tokens per streaming foreground segment or 32,768 tokens per non-streaming foreground segment), or set `max_output_tokens` up to 1,048,576 on the Interactions API or `GenerateContent` for long decodes. Use `thinking_level` (`MEDIUM` by default on `gemini-4-carbon`, `HIGH` by default on `gemini-4-carbon-cyber-permissive`; valid values: `LOW`, `MEDIUM`, `HIGH` on `GenerateContent`, or `low`, `medium`, `high` on the Interactions API). Remove `thinking_budget` and `MINIMAL`. Remove `frequency_penalty`, `presence_penalty`, `candidate_count` (values greater than `1`), `temperature`, `top_p`, and `top_k`. Remove any prefilled model turns from multi-turn chat request histories. Remove explicit caching calls, and put static prompt content (4,096 tokens or more) first for implicit caching.
 
 ## Known issues
 
-The following known issues apply to 4 Carbon long decodes:
+The following known issues apply to Carbon long decodes:
 
 - **Long decodes require `v1beta1`** : Long decoding (`continuation_token`) on both the Interactions API and the `GenerateContent` API (`generateContent` and `streamGenerateContent`) is supported only in the `v1beta1` API (not `v1`) on Agent Platform. The Google Gen AI SDK uses `v1beta1` by default unless `api_version='v1'` is set in `http_options` (or `api_version="v1"` on `interactions.create`); for direct REST calls, use the `/v1beta1/` endpoint path.
 - **Parameter changes across Interactions API continuation
@@ -898,7 +898,7 @@ The following known issues apply to 4 Carbon long decodes:
 
 ## Additional resources
 
-For more information about 4 Carbon, see the following
+For more information about Carbon, see the following
 resources:
 
 - [Gemini 4 Carbon model page](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-carbon.md.txt)
