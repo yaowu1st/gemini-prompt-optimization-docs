@@ -3,7 +3,7 @@ title_zh: "[自动发现] Latest Gemini models — Gemini 3.8 Flash - what's new
 title_en: "Latest Gemini models — Gemini 3.8 Flash - what's new"
 official_url: "https://aistudio.google.com/docs/whats-new-gemini-3.8"
 raw_source_url: "https://aistudio.google.com/docs/whats-new-gemini-3.8.md"
-archived_at: "2026-11-27"
+archived_at: "2026-12-03"
 source_type: "official_markdown"
 ---
 
@@ -15,6 +15,15 @@ source_type: "official_markdown"
 # What's new in Gemini 3.8 Flash
 
 Gemini 3.8 Flash (`gemini-3.8-flash`) is our most intelligent Flash model, engineered for long-horizon software engineering, autonomous agents, and complex enterprise workflows.
+
+{% callout type="info" %}
+  Use your coding agent to migrate to Gemini 3.8 Flash:
+
+  ```prompt
+  Migrate this project to gemini-3.8-flash using https://aistudio.google.com/docs/models/gemini-3.8-flash.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
+  ```
+
+{% /callout %}
 
 This guide explains what's new in Gemini 3.8 Flash, API changes, code examples, and migration guidance.
 

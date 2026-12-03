@@ -3,7 +3,7 @@ title_zh: "[自动发现] Latest Gemini models — Gemini 4 Argon - what's new"
 title_en: "Latest Gemini models — Gemini 4 Argon - what's new"
 official_url: "https://aistudio.google.com/docs/whats-new-gemini-4-argon"
 raw_source_url: "https://aistudio.google.com/docs/whats-new-gemini-4-argon.md"
-archived_at: "2026-12-02"
+archived_at: "2026-12-03"
 source_type: "official_markdown"
 ---
 
@@ -14,26 +14,32 @@ source_type: "official_markdown"
 
 # What's new in Gemini 4 Argon
 
-Gemini 4 Argon (`gemini-4-argon`) is our efficient Gemini 4 frontier reasoning model. It delivers Gemini 4 intelligence with faster responses and lower token spend per turn compared to [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon) across complex coding, agentic, math, and science tasks. Gemini 4 Argon is available through the Gemini API and in Google AI Studio.
+{% callout type="caution" %}
+  Gemini 4 Argon (`gemini-4-argon`) is
+  [deprecated](/docs/deprecations#gemini-4-models). Effective December 15, 2026,
+  it will no longer be available to select in Google AI Studio. API requests to
+  `gemini-4-argon` will automatically route to
+  [Gemini 4 Carbon (`gemini-4-carbon`)](/docs/whats-new-gemini-4-carbon) at
+  [Gemini 4 Carbon rates](/docs/pricing#gemini-4-carbon). Update your model string
+  to `gemini-4-carbon`, or use
+  [Gemini 4 Neon (`gemini-4-neon`)](/docs/whats-new-gemini-4-neon) for faster
+  responses. Review the
+  [Gemini 4 Carbon migration guide](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon)
+  or the
+  [Gemini 4 Neon migration guide](/docs/whats-new-gemini-4-neon#migrate-from-gemini-4)
+  before December 15, 2026.
 
-Gemini 4 Argon supports a unified 1M-token context window, long decode up to 1M tokens, and tunable thinking levels (`low`, `medium`, `high`).
+{% /callout %}
 
-{% card-grid %}
-  {% card description="Build apps from scratch with Gemini 4 Argon and AI Studio." href="https://aistudio.google.com/apps?model=gemini-4-argon" icon="experiment" title="Try it in AI Studio" /%}
+Gemini 4 Argon (`gemini-4-argon`) is a deprecated Gemini 4 frontier reasoning model. Starting December 15, 2026, API requests automatically route to [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon). It supports a unified 1M-token context window, long decode up to 1M tokens, and tunable thinking levels (`low`, `medium`, `high`).
 
-  {% card description="Play and remix apps, built with Gemini 4 Argon." href="https://aistudio.google.com/learn/gemini-4-argon-showcase" icon="smart_toy" title="App Gallery" /%}
-
-  {% card description="Get started with Gemini 4 Argon with starter prompts." href="https://aistudio.google.com/learn/gemini-4-argon" icon="rocket_launch" title="Get started" /%}
-
-{% /card-grid %}
-
-This guide explains what's new in Gemini 4 Argon, how to choose between Argon and Carbon, API changes, code examples, and migration guidance.
+This guide is preserved for reference and explains the features, API changes, code examples, and migration details for Gemini 4 Argon.
 
 ## New model  {% id="new-model" %}
 
 | Model | Model ID | Default thinking level | Pricing | Description |
 | :--- | :--- | :---: | :--- | :--- |
-| Gemini 4 Argon | `gemini-4-argon` | `medium` | See [Pricing](/docs/whats-new-gemini-4-argon#pricing) below. | Our efficient Gemini 4 frontier reasoning model, delivering faster responses and lower token spend per turn compared to [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon) across complex coding, agentic, math, and science tasks. |
+| Gemini 4 Argon (Deprecated) | `gemini-4-argon` | `medium` | See [Pricing](/docs/whats-new-gemini-4-argon#pricing) below. | Deprecated Gemini 4 frontier reasoning model. Effective December 15, 2026, API requests automatically route to [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon). |
 
 For complete details, see the [Gemini 4 Argon model page](/docs/models/gemini-4-argon) and [Latest Gemini models](/docs/latest-model). For full pricing details, see the [pricing section](/docs/whats-new-gemini-4-argon#pricing) on this page or the [pricing page](/docs/pricing#gemini-4-argon).
 
@@ -390,25 +396,20 @@ For more options, see [model selection](/docs/antigravity-agent#model-selection)
 ## Migration checklist  {% id="migration-checklist" %}
 
 {% callout type="note" %}
-  Automate this migration with a coding agent. If you use a coding agent that supports skills (like Antigravity), install the [gemini-api-dev skill](/docs/coding-agents#gemini-api-dev) and run:
+  Gemini 4 Argon is deprecated and routes to `gemini-4-carbon` starting December 15, 2026. For upgrade steps, see [Migrate from Gemini 4 Argon](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon). You can also automate the update with a coding agent by installing the [gemini-api-dev skill](/docs/coding-agents#gemini-api-dev) and running:
 
   ```none
-  /gemini-api-dev migrate my app to Gemini 4 Argon
+  /gemini-api-dev migrate my app from gemini-4-argon to gemini-4-carbon
   ```
 
 {% /callout %}
 
 ### Migrate to gemini-4-argon  {% id="migrate-to-gemini-4-argon" %}
 
-* **Update model ID:** Change your target model string to `gemini-4-argon`.
-* **Review `max_output_tokens`:** If you set it explicitly today, consider raising it. We recommend at least 32,768, since Gemini 4 Argon can spend more of the limit on thinking.
-* **Configure thinking level:** Choose `low`, `medium` (default), or `high`, and test your workload at all three.
-* **Move off explicit context caching:** Explicit caching (`cachedContents` / `caches.create`) is not supported on Gemini 4 Argon. Remove calls that create or reference `cached_content` from your requests. [Implicit caching](/docs/caching) is enabled by default for prompts of at least 4,096 tokens and discounts cached input tokens by 95% on cache hits.
-* **Remove sampling parameters:** Remove `temperature`, `top_p`, and `top_k` from your requests. If provided, they are ignored.
-* **Use background execution for long outputs:** For tasks that need more than 64K tokens, set `background` to true and `max_output_tokens` greater than 65,536.
-* **Increase client timeouts:** Hard prompts can take several minutes. Use background execution, or set HTTP client timeouts to at least 15 minutes.
-* **Keep conversation state on the server:** Use `previous_interaction_id` for multi-turn and function calling conversations.
-* **Review your cost estimates:** Every token the model processes is billed, including internal tool system instructions and function declarations when using grounding (see [Pricing](/docs/whats-new-gemini-4-argon#pricing)).
+Gemini 4 Argon is deprecated, so this page no longer lists steps for moving to it. Follow one of these guides instead:
+
+* [Migrate from Gemini 4 Argon to Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon)
+* [Migrate to Gemini 4 Neon](/docs/whats-new-gemini-4-neon#migrate-from-gemini-4)
 
 ## Pricing  {% id="pricing" %}
 
@@ -655,5 +656,5 @@ For more options, see [model selection](/docs/antigravity-agent#model-selection)
 * Read the [long decode guide](/docs/long-decode) for streaming, reconnection, and token counting.
 * Learn how thinking levels and thought summaries work in the [thinking guide](/docs/thinking).
 * Learn about long-running jobs in the [background execution guide](/docs/background-execution).
-* Test and refine prompts in [Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-argon).
+* Test and refine prompts with Gemini 4 Carbon in [Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon).
 

@@ -3,7 +3,7 @@ title_zh: "[自动发现] Gemini 3.8 Live Extended Thinking"
 title_en: "Gemini 3.8 Live Extended Thinking"
 official_url: "https://aistudio.google.com/docs/models/gemini-3.8-live-extended-thinking"
 raw_source_url: "https://aistudio.google.com/docs/models/gemini-3.8-live-extended-thinking.md"
-archived_at: "2026-11-26"
+archived_at: "2026-12-03"
 source_type: "official_markdown"
 ---
 
@@ -13,6 +13,14 @@ source_type: "official_markdown"
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
 
 # Gemini 3.8 Live Extended Thinking
+
+{% callout type="note" %}
+  [Gemini 4 Live](/docs/models/gemini-4-live) (`gemini-4-live`) is now available,
+  unifying fast default mode and configurable thinking levels (`LOW`,
+  `MEDIUM`, `HIGH`) on a single endpoint. See the
+  [migration guide](/docs/models/gemini-4-live#migrating).
+
+{% /callout %}
 
 Gemini 3.8 Live Extended Thinking (`gemini-3.8-live-extended-thinking`) is our
 high-reasoning audio-to-audio Live API model for complex, multi-step problem
@@ -317,6 +325,11 @@ to handle asynchronous reasoning signals:
     returns an error.
 *   **Affective dialogue**: Removed from the API. Remove any
     `enable_affective_dialog` configurations from your setup.
+*   **Voice language and regional accents**: Set `speech_config.language_code`
+    (for example, `en-GB` or `en-AU`) to preserve non-US English accents.
+    Without it, voice conditioning defaults to US English. Omitting a voice uses
+    the default voice (Zephyr) with your chosen locale. See
+    [Change voice and language](/docs/live-api/capabilities#change-voice-and-language).
 
 For a feature comparison across all Live API models, see the
 [Model comparison](/docs/live-api/capabilities#model-comparison) table in the

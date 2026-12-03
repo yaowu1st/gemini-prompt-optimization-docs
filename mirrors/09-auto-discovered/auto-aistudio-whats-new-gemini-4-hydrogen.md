@@ -3,7 +3,7 @@ title_zh: "[自动发现] Latest Gemini models — Gemini 4 Hydrogen - what's ne
 title_en: "Latest Gemini models — Gemini 4 Hydrogen - what's new"
 official_url: "https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen"
 raw_source_url: "https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen.md"
-archived_at: "2026-11-26"
+archived_at: "2026-12-03"
 source_type: "official_markdown"
 ---
 
@@ -15,6 +15,15 @@ source_type: "official_markdown"
 # What's new in Gemini 4 Hydrogen
 
 Gemini 4 Hydrogen (`gemini-4-hydrogen`) brings cutting-edge intelligence to everyone, with speed and efficiency for everyday coding and agentic workflows.
+
+{% callout type="info" %}
+  Use your coding agent to migrate to Gemini 4 Hydrogen:
+
+  ```prompt
+  Migrate this project to gemini-4-hydrogen using https://aistudio.google.com/docs/models/gemini-4-hydrogen.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
+  ```
+
+{% /callout %}
 
 Gemini 4 Hydrogen is available on both the free and paid tiers in Google AI Studio and the Gemini API (across both GenerateContent and the Interactions API). Like the other Gemini 4 models ([Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon) and [Gemini 4 Neon](/docs/whats-new-gemini-4-neon)), it features a unified 1M-token context window and long decode up to 1M tokens. It also adds a fourth thinking level, [`xhigh`](/docs/thinking#understanding-thinking-levels), alongside `low`, `medium`, and the default `high`.
 

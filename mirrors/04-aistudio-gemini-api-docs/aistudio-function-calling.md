@@ -3,7 +3,7 @@ title_zh: "函数调用提示词与工具声明最佳实践"
 title_en: "Function calling best practices"
 official_url: "https://aistudio.google.com/docs/function-calling#best-practices"
 raw_source_url: "https://aistudio.google.com/docs/function-calling.md"
-archived_at: "2026-11-26"
+archived_at: "2026-12-03"
 source_type: "official_markdown"
 ---
 
@@ -1832,6 +1832,15 @@ A function declaration is passed as a tool and includes:
   *   `properties` (object): Individual parameters with type and description.
   *   `required` (array): Mandatory parameter names.
 
+
+{% callout type="note" %}
+  To add or remove functions partway through a conversation, send the same
+  `tools` list every turn and use `added_tools` and `removed_tools` on a
+  `system_input` step. Changing the `tools` list between turns invalidates the
+  prompt cache. See
+  [Add or remove tools mid-conversation](/docs/mid-conversation-instructions#tools).
+
+{% /callout %}
 
 ## Function calling with thinking models  {% id="thinking" %}
 

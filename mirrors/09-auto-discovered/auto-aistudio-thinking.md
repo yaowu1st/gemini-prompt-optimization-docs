@@ -3,7 +3,7 @@ title_zh: "[自动发现] Thinking"
 title_en: "Thinking"
 official_url: "https://aistudio.google.com/docs/live-api/thinking"
 raw_source_url: "https://aistudio.google.com/docs/live-api/thinking.md"
-archived_at: "2026-11-26"
+archived_at: "2026-12-03"
 source_type: "official_markdown"
 ---
 
@@ -23,12 +23,19 @@ requires planning, complex analysis, or external tools, direct responses hit a
 limit. The model must either answer without reasoning or pause silently while
 waiting for tools to finish.
 
-Thinking in the Live API (`gemini-3.8-live-extended-thinking`) adds background
-reasoning to real-time voice sessions. The model plans and calls asynchronous
-tools in the background while speaking natural conversational fillers to keep
-the interaction active.
+Thinking in the Live API adds background reasoning to real-time voice sessions
+on [`gemini-4-live`](/docs/models/gemini-4-live) (and legacy
+`gemini-3.8-live-extended-thinking`). On `gemini-4-live`, the `thinking_level`
+parameter selects the mode on a single unified endpoint:
 
-This architecture changes the conversational lifecycle in two key ways:
+-   **Fast default mode** (omit `thinking_level` or set `MINIMAL`): Lowest
+    latency for immediate back-and-forth dialogue.
+-   **Background reasoning mode** (`thinking_level` set to `LOW`, `MEDIUM`, or
+    `HIGH`): The model plans and calls asynchronous tools in the background
+    while speaking natural conversational updates to keep the interaction
+    active.
+
+Background reasoning changes the conversational lifecycle in two key ways:
 
 -   **Conversational fillers**: The model speaks intermediate updates (such as
     "Checking flight options now") while executing tools in the background.
@@ -42,16 +49,16 @@ voice sessions and Thinking with background reasoning:
 
 ![](https://www.gstatic.com/cloud-cms/d358052eb48e0aed4b9d7b95d66c61c0.svg)
 
-## Choosing the right model  {% id="choosing-a-model" %}
+## Choosing the right thinking level  {% id="choosing-a-model" %}
 
-When deciding between `gemini-3.8-live` and `gemini-3.8-live-extended-thinking`,
-weigh three main considerations: response latency, task complexity, and client
-state handling.
+When configuring [`gemini-4-live`](/docs/models/gemini-4-live), weigh three main
+considerations: response latency, task complexity, and client state handling.
 
-### When to use Gemini 3.8 Live  {% id="when-to-use-live" %}
+### When to use fast default mode (`MINIMAL` or omitted)  {% id="when-to-use-live" %}
 
-Use `gemini-3.8-live` for low-latency conversational voice agents where
-immediate turn-taking is essential and tasks are direct.
+Omit `thinking_level` or set `thinking_level="MINIMAL"` on `gemini-4-live` for
+low-latency conversational voice agents where immediate turn-taking is essential
+and tasks are direct.
 
 -   **Conversational voice assistants**: Customer service triage, language
     practice, voice search, and interactive storytelling.
@@ -61,10 +68,11 @@ immediate turn-taking is essential and tasks are direct.
     model response, and `turnComplete: true` reliably signals when the session
     is idle.
 
-### When to use Gemini 3.8 Live Extended Thinking  {% id="when-to-use-thinking" %}
+### When to use deeper thinking (`LOW`, `MEDIUM`, or `HIGH`)  {% id="when-to-use-thinking" %}
 
-Use `gemini-3.8-live-extended-thinking` when your agent must evaluate complex
-data, plan multiple steps, or handle tools that take several seconds to run.
+Set `thinking_level` to `LOW`, `MEDIUM`, or `HIGH` on `gemini-4-live` when your
+agent must evaluate complex data, plan multiple steps, or handle tools that
+take several seconds to run.
 
 -   **Multi-step diagnostics and support**: Technical support agents diagnosing
     system issues across multiple logs, error codes, and configuration checks.
@@ -77,12 +85,13 @@ data, plan multiple steps, or handle tools that take several seconds to run.
 
 ### Key differences summary  {% id="key-differences" %}
 
-The following table summarizes the technical differences between both models:
+The following table summarizes the technical differences between the two
+`gemini-4-live` modes:
 
 {% table %}
   * Feature
-  * Gemini 3.8 Live
-  * Gemini 3.8 Live Extended Thinking
+  * Fast default mode (`MINIMAL` or omitted)
+  * Deeper thinking mode (`LOW`, `MEDIUM`, `HIGH`)
 
   ---
 
@@ -93,50 +102,49 @@ The following table summarizes the technical differences between both models:
   ---
 
   * **Model endpoint**
-  * `gemini-3.8-live`
-  * `gemini-3.8-live-extended-thinking`
+  * `gemini-4-live`
+  * `gemini-4-live`
 
   ---
 
-  * **Reasoning architecture**
-  * Interleaved reasoning with fixed latency profile (`thinking_level` not supported)
-  * Configurable background reasoning (`thinking_level`: `low`, `medium`, `high`; `MINIMAL` not supported)
+  * **Reasoning configuration**
+  * Omit `thinking_level` or set `MINIMAL`
+  * Set `thinking_level` to `LOW`, `MEDIUM`, or `HIGH` (supports `include_thoughts`; `thinking_budget` and `XHIGH` are not supported)
 
   ---
 
   * **Turn boundaries**
   * `turnComplete: true` closes the turn and returns to idle
-  * `turnComplete: true` finishes an utterance; `interaction_status` controls session lifecycle
+  * `turnComplete: true` finishes an utterance; `server_content.interaction_status` controls session lifecycle
 
   ---
 
   * **Conversational fillers**
-  * Model waits for tool execution before speaking
-  * Model streams intermediate conversational fillers while processing
+  * Model responds directly without background thinking delays
+  * Model streams intermediate conversational updates while processing
 
   ---
 
   * **Tool execution**
-  * Supports synchronous (`BLOCKING`) and asynchronous (`NON_BLOCKING`) tools
-  * Requires asynchronous (`NON_BLOCKING`) tool declarations
+  * Supports synchronous (`BLOCKING`) and asynchronous (`NON_BLOCKING`) tools, plus function response scheduling
+  * Requires asynchronous (`NON_BLOCKING`) tool declarations; `BLOCKING` calls and function response scheduling are not supported
 {% /table %}
 
 ## Migration and integration paths  {% id="migration-paths" %}
 
-Follow these steps to upgrade existing voice applications or integrate Thinking
-into your Live API sessions.
+Follow these steps to upgrade existing voice applications or enable Thinking in
+your `gemini-4-live` sessions.
 
-### Upgrading from Gemini 3.1 Flash Live  {% id="upgrading-from-31" %}
+### Upgrading from Gemini 3.8 Live or 3.1 Flash Live  {% id="upgrading-from-31" %}
 
-For existing voice applications using `gemini-3.1-flash-live-preview`, upgrading
-to `gemini-3.8-live` requires updating the model string and omitting
-`thinking_level` (or `thinking_config`) from your setup configuration, as
-`thinking_level` is not supported for `gemini-3.8-live`:
+For existing voice applications using `gemini-3.8-live` or
+`gemini-3.1-flash-live-preview`, update the model string to `gemini-4-live` and
+omit `thinking_level` (or set `MINIMAL`) to keep the same fast turn lifecycle:
 
 ```json
 {
   "setup": {
-    "model": "models/gemini-3.8-live"
+    "model": "models/gemini-4-live"
   }
 }
 ```
@@ -145,34 +153,37 @@ The turn lifecycle and `turnComplete` signals remain identical.
 
 ### Adopting Thinking  {% id="adopting-thinking" %}
 
-To adopt `gemini-3.8-live-extended-thinking`, update three integration points:
+To enable background reasoning on `gemini-4-live` (or migrate from
+`gemini-3.8-live-extended-thinking`), update three integration points:
 
-1.  **Track `interaction_status` instead of `turnComplete`**: In Thinking
-    sessions, the model can emit intermediate conversational fillers while
-    reasoning. Inspect the `interaction_status` field on incoming server
-    messages to manage UI state. Only return to idle when `interaction_status`
-    is `IDLE`.
+1.  **Track `server_content.interaction_status` instead of `turnComplete`**: In
+    Thinking sessions, the model emits intermediate spoken updates while
+    reasoning. Inspect `interaction_status` on `server_content` (sent alongside
+    `turn_complete`) to manage UI state. Only return to idle when
+    `interaction_status` is `IDLE`.
 
 {% tabs %}
   {% tab label="Python" %}
   ```python
-  status = getattr(message, "interaction_status", None)
-  if status == "IDLE":
-      # Ready for user input
-      set_ui_state("listening")
-  elif status == "IN_PROGRESS":
-      # Reasoning or executing tools
-      set_ui_state("thinking")
+  if message.server_content:
+      status = message.server_content.interaction_status
+      if status == types.InteractionStatus.IDLE:
+          # Ready for user input
+          set_ui_state("listening")
+      elif status == types.InteractionStatus.IN_PROGRESS:
+          # Reasoning or executing tools
+          set_ui_state("thinking")
   ```
 
   {% /tab %}
 
   {% tab label="JavaScript" %}
   ```javascript
-  if (message.interactionStatus === 'IDLE') {
+  const status = message.serverContent?.interactionStatus;
+  if (status === 'IDLE') {
     // Ready for user input
     setUiState('listening');
-  } else if (message.interactionStatus === 'IN_PROGRESS') {
+  } else if (status === 'IN_PROGRESS') {
     // Reasoning or executing tools
     setUiState('thinking');
   }
@@ -183,9 +194,9 @@ To adopt `gemini-3.8-live-extended-thinking`, update three integration points:
 {% /tabs %}
 
 1. **Declare non-blocking functions**: Set `"behavior": "NON_BLOCKING"` on all
-   function declarations. Thinking models run tools asynchronously in the
-   background while streaming verbal updates. Synchronous blocking tools return
-   an error.
+   function declarations. Deeper thinking levels run tools asynchronously while
+   streaming spoken updates. Synchronous `BLOCKING` tools and function response
+   scheduling (`SILENT`, `WHEN_IDLE`, `INTERRUPT`) return an error.
 
 {% tabs %}
   {% tab label="Python" %}
@@ -227,8 +238,8 @@ To adopt `gemini-3.8-live-extended-thinking`, update three integration points:
 {% /tabs %}
 
 1. **Configure reasoning depth**: Set `thinking_config` in your session
-   configuration to adjust reasoning levels (`low`, `medium`, or `high`;
-   `MINIMAL` is not supported).
+   configuration to adjust reasoning levels (`LOW`, `MEDIUM`, or `HIGH`). Omit
+   `thinking_level` or set `MINIMAL` to stay in fast default mode.
 
 {% tabs %}
   {% tab label="Python" %}
@@ -269,23 +280,22 @@ Live API session.
 Both models connect to the same WebSocket endpoint:
 
 ```text
-wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContent?key=$API_KEY
+wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=$API_KEY
 ```
 
--   **Identical**: WebSocket URL and API key authentication.
--   **Model string**: `gemini-3.8-live` versus
-    `gemini-3.8-live-extended-thinking`.
--   **Thinking configuration**: Thinking adds `thinkingConfig` to adjust
-    reasoning depth.
--   **Tool behavior**: Thinking requires `"behavior": "NON_BLOCKING"` on
-    function declarations.
+-   **Identical**: WebSocket URL, API key authentication, and model string
+    (`models/gemini-4-live`).
+-   **Thinking configuration**: Adding `thinkingConfig` with `thinkingLevel` set
+    to `LOW`, `MEDIUM`, or `HIGH` enables background reasoning.
+-   **Tool behavior**: Deeper thinking levels require `"behavior":
+    "NON_BLOCKING"` on function declarations.
 
 {% tabs %}
-  {% tab label="Gemini 3.8 Live" %}
+  {% tab label="Fast default mode" %}
   ```json
   {
     "setup": {
-      "model": "models/gemini-3.8-live",
+      "model": "models/gemini-4-live",
       "generationConfig": {
         "responseModalities": ["AUDIO"],
         "speechConfig": {
@@ -302,11 +312,11 @@ wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.
 
   {% /tab %}
 
-  {% tab label="Gemini 3.8 Live Extended Thinking" %}
+  {% tab label="Deeper thinking mode" %}
   ```json
   {
     "setup": {
-      "model": "models/gemini-3.8-live-extended-thinking",
+      "model": "models/gemini-4-live",
       "generationConfig": {
         "responseModalities": ["AUDIO"],
         "speechConfig": {
@@ -371,7 +381,7 @@ chunks are streamed using `realtimeInput`:
 Both models stream 24kHz PCM audio chunks in `serverContent.modelTurn`. However,
 lifecycle management differs:
 
-#### Gemini 3.8 Live response flow
+#### Fast default mode response flow
 
 1.  The server streams audio chunks for the turn.
 2.  The server sends `turnComplete: true`, indicating the model is finished
@@ -402,7 +412,7 @@ lifecycle management differs:
 }
 ```
 
-#### Gemini 3.8 Live Extended Thinking response flow
+#### Deeper thinking mode response flow
 
 1.  **Spoken filler**: The model emits intermediate speech (such as *"Checking
     flights to Seattle..."*) with `turnComplete: true` and `interactionStatus:
@@ -433,7 +443,7 @@ lifecycle management differs:
   }
 }
 
-// 2. Asynchronous tool call emitted with IN_PROGRESS status
+// 2. Asynchronous tool call emitted while the interaction remains in progress
 {
   "toolCall": {
     "functionCalls": [
@@ -445,8 +455,7 @@ lifecycle management differs:
         }
       }
     ]
-  },
-  "interactionStatus": "IN_PROGRESS"
+  }
 }
 
 // 3. Client executes function and returns result
@@ -498,7 +507,7 @@ The following examples show how to configure Thinking and handle
   from google.genai import types
   
   client = genai.Client(http_options={"api_version": "v1beta"})
-  model = "gemini-3.8-live-extended-thinking"
+  model = "gemini-4-live"
   
   # Define non-blocking function declaration
   search_flights = types.FunctionDeclaration(
@@ -527,8 +536,12 @@ The following examples show how to configure Thinking and handle
           print("Session connected with Thinking")
   
           async for message in session.receive():
-              # Inspect interaction status for server lifecycle tracking
-              status = getattr(message, "interaction_status", None)
+              # Inspect server_content.interaction_status for lifecycle tracking
+              status = (
+                  message.server_content.interaction_status
+                  if message.server_content
+                  else None
+              )
               if status:
                   print(f"Interaction status: {status}")
   
@@ -554,7 +567,7 @@ The following examples show how to configure Thinking and handle
                       )
   
               # Status is IDLE when reasoning and all turns are complete
-              if status == "IDLE":
+              if status == types.InteractionStatus.IDLE:
                   print("Session is idle and ready for user input.")
   
   if __name__ == "__main__":
@@ -568,7 +581,7 @@ The following examples show how to configure Thinking and handle
   import { GoogleGenAI, Modality } from '@google/genai';
   
   const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  const model = 'gemini-3.8-live-extended-thinking';
+  const model = 'gemini-4-live';
   
   const searchFlights = {
     name: 'search_flights',
@@ -597,11 +610,10 @@ The following examples show how to configure Thinking and handle
       config: config,
       callbacks: {
         onopen: () => console.log('Session connected'),
-        onmessage: async (event) => {
-          const message = JSON.parse(event.data);
-  
-          if (message.interactionStatus) {
-            console.log(`Interaction status: ${message.interactionStatus}`);
+        onmessage: (message) => {
+          const status = message.serverContent?.interactionStatus;
+          if (status) {
+            console.log(`Interaction status: ${status}`);
           }
   
           if (message.toolCall) {
@@ -617,7 +629,7 @@ The following examples show how to configure Thinking and handle
             }
           }
   
-          if (message.interactionStatus === 'IDLE') {
+          if (status === 'IDLE') {
             console.log('Session is idle and waiting for input.');
           }
         }
@@ -634,8 +646,7 @@ The following examples show how to configure Thinking and handle
 
 ## What's next  {% id="whats-next" %}
 
--   Read the [Gemini 3.8 Live](/docs/models/gemini-3.8-live) and
-    [Gemini 3.8 Live Extended Thinking](/docs/models/gemini-3.8-live-extended-thinking) model pages.
+-   Read the [Gemini 4 Live](/docs/models/gemini-4-live) model page.
 -   Check the [Model comparison](/docs/live-api/capabilities#model-comparison) table for detailed feature
     comparisons across all Live API models.
 -   Learn more about function calling in the [Live API Tool use](/docs/live-api/tools)
