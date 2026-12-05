@@ -3,13 +3,13 @@ title_zh: "Antigravity Rules 持久化规则指令配置"
 title_en: "Rules - Google Antigravity"
 official_url: "https://antigravity.google/docs/rules/"
 raw_source_url: "https://antigravity.google/docs/rules.md"
-archived_at: "2026-11-26"
+archived_at: "2026-12-05"
 source_type: "official_markdown"
 ---
 
 # Rules
 
-Available on: Antigravity App, Antigravity CLI, IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE
+Available on: Antigravity App, Antigravity CLI, Web, IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE
 
 Rules are persistent instructions, coding standards, and architectural constraints that shape how Antigravity behaves in your codebase. Unlike chat prompts that apply to a single conversation, Antigravity automatically discovers rules from your filesystem and injects them into the agent’s context.
 
@@ -20,6 +20,12 @@ Tip
 ## Where rules are stored
 
 Antigravity discovers rules in two scopes: your workspace, including parent folders up to the repository root, and your global configuration. Rules are **cumulative** rather than replacement-based: Antigravity combines all the rules it finds into the prompt.
+
+Remote Agents
+
+`AGENTS.md` and `GEMINI.md` files in attached GitHub repositories and in your persistent remote `~/.gemini` directory load automatically in remote conversations.
+
+[Learn more](/docs/remote-agents#rules-and-skills).
 
 ### Directory-scoped rules
 

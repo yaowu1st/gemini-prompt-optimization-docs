@@ -1,5 +1,5 @@
 {
-  "last_content_updated_at": "2026-12-03",
+  "last_content_updated_at": "2026-12-05",
   "total_mirrored_files": 197,
   "total_portal_links": 3,
   "total_entries": 200,
@@ -1095,12 +1095,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-function-calling.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 136703,
-      "sha256": "cf648c0e5200bd197fa64d83fa3df20a8337da24c3fc9e620101b130ca82b457",
-      "body_sha256": "101603881ecfd5f5335511328802b94655880971114ad34150d694eea4a6cdde",
+      "bytes": 142682,
+      "sha256": "e098c72bd5dfc73617dc06204e51b5af83b4e3e2606fefa625933b862e3e4331",
+      "body_sha256": "a0a87174d9db8938670148e843055f7f065acd47871922f5c08d5589c379660f",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-03"
+      "archived_at": "2026-12-05"
     },
     {
       "id": "aistudio-optimization",
@@ -1131,12 +1131,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-caching.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 45533,
-      "sha256": "4dfdb56616a1b7b7c586cae1e9123d88fdf2cfbef95f16aed70c22df1e5179a4",
-      "body_sha256": "b63018ae1755bbce0e8912d15151971860530dcb45f3e7d1813323eae4c3210e",
+      "bytes": 46326,
+      "sha256": "60fbc0ac5c7ba7b2c8501096182d0547891ae4fac5a81f7a0e3e43d937f0debc",
+      "body_sha256": "c8909a978d914b41e9c1ebce6fafd601a3c6e19e667a990ca466cd13f84c9fea",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-02"
+      "archived_at": "2026-12-05"
     },
     {
       "id": "aistudio-files-prompt-guide",
@@ -2553,12 +2553,12 @@
       "local_path": "mirrors/05-devtools-code-assist-cli-antigravity/antigravity-rules.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 11167,
-      "sha256": "35df738593e00da97e52b47897d16694c8f07b51fb636ee567a345f4d3e65966",
-      "body_sha256": "1cd9c50300b2c32d1050a29518dc0d213ae1a3fe383b64471f306500746449ef",
-      "etag": "W/\"6b0779d0-2a88\"",
-      "last_modified": "Thu, 26 Nov 2026 00:14:08 GMT",
-      "archived_at": "2026-11-26"
+      "bytes": 11403,
+      "sha256": "f6f9107ed1407629e3f859a42a2e4d68caf75869dd8ceaab877d5b4da07783eb",
+      "body_sha256": "d6407481594cb7b578c0034139704122ddca6ac5a8483695701a7bf7c4e553a7",
+      "etag": "W/\"6b13601b-2b74\"",
+      "last_modified": "Sat, 05 Dec 2026 00:51:39 GMT",
+      "archived_at": "2026-12-05"
     },
     {
       "id": "antigravity-skills",
@@ -2571,12 +2571,12 @@
       "local_path": "mirrors/05-devtools-code-assist-cli-antigravity/antigravity-skills.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 12282,
-      "sha256": "c0c798c2fe70ab483d81c1d9d4151421a3b4dc28763bc91690732cf365223626",
-      "body_sha256": "15ac3e9a035e285d4638a6c686c94afb9332877d6a475c90eb65a2b326480d4e",
-      "etag": "W/\"6b0f9eee-2ed3\"",
-      "last_modified": "Wed, 02 Dec 2026 04:30:38 GMT",
-      "archived_at": "2026-12-02"
+      "bytes": 12673,
+      "sha256": "e5ee1e4d9c3e34ce02c11a88283a6e32b577efd4c8a5d1032adfd45a7058d4d4",
+      "body_sha256": "852c77401de4c480de9ae901e539f2edaa6fcafd4628baaae1c87c074557ee35",
+      "etag": "W/\"6b13601b-305a\"",
+      "last_modified": "Sat, 05 Dec 2026 00:51:39 GMT",
+      "archived_at": "2026-12-05"
     },
     {
       "id": "antigravity-sdk-personas",

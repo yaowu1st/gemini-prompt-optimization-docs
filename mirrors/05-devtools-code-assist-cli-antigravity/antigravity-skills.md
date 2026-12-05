@@ -3,15 +3,21 @@ title_zh: "Antigravity Agent Skills 模块化指令封装规范"
 title_en: "Agent skills - Google Antigravity"
 official_url: "https://antigravity.google/docs/skills/"
 raw_source_url: "https://antigravity.google/docs/skills.md"
-archived_at: "2026-12-02"
+archived_at: "2026-12-05"
 source_type: "official_markdown"
 ---
 
 # Agent skills
 
-Available on: Antigravity App, Antigravity CLI, IDE extensions (VS Code, Visual Studio, Eclipse, JetBrains, Android Studio, Zed, Xcode), Antigravity IDE
+Available on: Antigravity App, Antigravity CLI, Web, IDE extensions (VS Code, Visual Studio, Eclipse, JetBrains, Android Studio, Zed, Xcode), Antigravity IDE
 
 Skills are an [open standard](https://agentskills.io/home) for extending agent capabilities. A skill is a folder containing a `SKILL.md` file with instructions that the agent can follow when working on specific tasks.
+
+Remote Agents
+
+Repository skills committed under `.agents/skills` in attached GitHub repositories and personal skills uploaded in **Customizations** > **Skills** load automatically in remote conversations, alongside the built-in `/env-setup` skill. Skills installed only on your local machine aren’t available in remote sessions.
+
+[Learn more](/docs/remote-agents#rules-and-skills).
 
 ## What are skills?
 
