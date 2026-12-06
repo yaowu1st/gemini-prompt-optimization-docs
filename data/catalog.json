@@ -1,5 +1,5 @@
 {
-  "last_content_updated_at": "2026-12-05",
+  "last_content_updated_at": "2026-12-06",
   "total_mirrored_files": 197,
   "total_portal_links": 3,
   "total_entries": 200,
@@ -1095,12 +1095,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-function-calling.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 142682,
-      "sha256": "e098c72bd5dfc73617dc06204e51b5af83b4e3e2606fefa625933b862e3e4331",
-      "body_sha256": "a0a87174d9db8938670148e843055f7f065acd47871922f5c08d5589c379660f",
+      "bytes": 136703,
+      "sha256": "87b3a756efd528af7137343bf122d6f5a9f4e425ff63c7dbe93e484502dfe8b2",
+      "body_sha256": "101603881ecfd5f5335511328802b94655880971114ad34150d694eea4a6cdde",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-05"
+      "archived_at": "2026-12-06"
     },
     {
       "id": "aistudio-optimization",
@@ -1437,12 +1437,12 @@
       "local_path": "mirrors/05-devtools-code-assist-cli-antigravity/codeassist-agent-mode.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 20215,
-      "sha256": "41a02a39546dd4938e2f1ee35b290059bb94fd0612a7761d6cb42f5b92d40cfa",
-      "body_sha256": "d693d983ec3af7eb98d6d0f328565bf60885ff946165fa24073825d3a8abaed5",
+      "bytes": 20216,
+      "sha256": "0ecd202100d96c60bf2b8927176c4b0244920e5188c28afb4782dba7e3661636",
+      "body_sha256": "a2dd2a8bdca97e503ff61530fc2d496632d8d12c093dc487c5d948eda5e0a7c5",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-06"
     },
     {
       "id": "codeassist-write-code",
@@ -2589,12 +2589,12 @@
       "local_path": "mirrors/05-devtools-code-assist-cli-antigravity/antigravity-sdk-personas.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 2321,
-      "sha256": "c09ecdade4c6fb21646754a8a8f0f88e7ae3d0cdb63a09f3c9760de28552c36d",
-      "body_sha256": "97bb797d915aa05a50172ad1c19a6c9635f72a1f393fe41a04a1ab4a0367fcfa",
-      "etag": "W/\"6b0779d0-7e5\"",
-      "last_modified": "Thu, 26 Nov 2026 00:14:08 GMT",
-      "archived_at": "2026-11-26"
+      "bytes": 16796,
+      "sha256": "4c6d9c34e82756461ceff00645bf07727d3753a69e641ffa867fc9e185741799",
+      "body_sha256": "5f5f1e2615fc43b946fefd5579b2cb90871bd693d9e34d850e5175f2372c540a",
+      "etag": "W/\"6b14a045-4070\"",
+      "last_modified": "Sat, 05 Dec 2026 23:37:41 GMT",
+      "archived_at": "2026-12-06"
     },
     {
       "id": "gemini-cli-system-prompt-override",
@@ -2967,12 +2967,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-antigravity-structured-output.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 3304,
-      "sha256": "decc7cbe9a89bfcf93d62f31e876dc3689255187c11114eb6d3f432f4c2cf1a8",
-      "body_sha256": "818101315a70da8ee62c6e690b006c8a3115ed9ef889b62c90dea0cc2c94c19e",
-      "etag": "W/\"6b0779d0-bad\"",
-      "last_modified": "Thu, 26 Nov 2026 00:14:08 GMT",
-      "archived_at": "2026-11-26"
+      "bytes": 12237,
+      "sha256": "c8e7bc6f10245f264dc8f74a51bb315302401e5cb3a2e15db622847dad34cb8e",
+      "body_sha256": "90e9a849b6b5dfce022f5d4c4cf9d9f647a6d45df4935640dc4cb4096407d6ef",
+      "etag": "W/\"6b14a045-2e92\"",
+      "last_modified": "Sat, 05 Dec 2026 23:37:41 GMT",
+      "archived_at": "2026-12-06"
     },
     {
       "id": "auto-cloud-thinking",

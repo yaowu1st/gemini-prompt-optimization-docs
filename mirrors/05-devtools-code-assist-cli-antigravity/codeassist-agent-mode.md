@@ -3,7 +3,7 @@ title_zh: "Gemini Code Assist Agent 模式结对编程提示指南"
 title_en: "Use the Gemini Code Assist agent mode"
 official_url: "https://docs.cloud.google.com/gemini/docs/codeassist/use-agentic-chat-pair-programmer"
 raw_source_url: "https://docs.cloud.google.com/gemini/docs/codeassist/use-agentic-chat-pair-programmer.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-06"
 source_type: "official_markdown"
 ---
 
@@ -26,7 +26,7 @@ source_type: "official_markdown"
 <br />
 
 > [!IMPORTANT]
-> **Important:** Agent mode in VS Code uses the Gemini CLI, which is not optimized for the latest Gemini models. For the best coding experience with Gemini models, use [Antigravity CLI](https://antigravity.google/product/antigravity-cli).
+> **Important:** Agent mode in VS Code uses the Gemini CLI, which is not optimized for the latest Gemini models. For the best coding experience with Gemini models, use [Antigravity CLI](https://antigravity.google/product/antigravity-cli/).
 
 This document describes how to configure and use Gemini Code Assist
 agent mode as a pair programmer in your integrated development environment
