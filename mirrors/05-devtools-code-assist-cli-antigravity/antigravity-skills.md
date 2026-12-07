@@ -3,7 +3,7 @@ title_zh: "Antigravity Agent Skills 模块化指令封装规范"
 title_en: "Agent skills - Google Antigravity"
 official_url: "https://antigravity.google/docs/skills/"
 raw_source_url: "https://antigravity.google/docs/skills.md"
-archived_at: "2026-12-05"
+archived_at: "2026-12-07"
 source_type: "official_markdown"
 ---
 
@@ -15,9 +15,7 @@ Skills are an [open standard](https://agentskills.io/home) for extending agent c
 
 Remote Agents
 
-Repository skills committed under `.agents/skills` in attached GitHub repositories and personal skills uploaded in **Customizations** > **Skills** load automatically in remote conversations, alongside the built-in `/env-setup` skill. Skills installed only on your local machine aren’t available in remote sessions.
-
-[Learn more](/docs/remote-agents#rules-and-skills).
+Repository skills committed under `.agents/skills` in attached GitHub repositories and personal skills uploaded in **Customizations** > **Skills** load automatically in remote conversations, alongside the built-in `/env-setup` skill. Skills installed only on your local machine aren’t available in remote sessions. [Learn more](/docs/remote-agents#rules-and-skills).
 
 ## What are skills?
 

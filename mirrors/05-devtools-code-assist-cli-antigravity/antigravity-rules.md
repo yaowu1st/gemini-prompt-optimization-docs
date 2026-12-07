@@ -3,7 +3,7 @@ title_zh: "Antigravity Rules 持久化规则指令配置"
 title_en: "Rules - Google Antigravity"
 official_url: "https://antigravity.google/docs/rules/"
 raw_source_url: "https://antigravity.google/docs/rules.md"
-archived_at: "2026-12-05"
+archived_at: "2026-12-07"
 source_type: "official_markdown"
 ---
 
@@ -23,9 +23,7 @@ Antigravity discovers rules in two scopes: your workspace, including parent fold
 
 Remote Agents
 
-`AGENTS.md` and `GEMINI.md` files in attached GitHub repositories and in your persistent remote `~/.gemini` directory load automatically in remote conversations.
-
-[Learn more](/docs/remote-agents#rules-and-skills).
+`AGENTS.md` and `GEMINI.md` files in attached GitHub repositories and in your persistent remote `~/.gemini` directory load automatically in remote conversations. [Learn more](/docs/remote-agents#rules-and-skills).
 
 ### Directory-scoped rules
 

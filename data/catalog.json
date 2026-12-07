@@ -1,5 +1,5 @@
 {
-  "last_content_updated_at": "2026-12-06",
+  "last_content_updated_at": "2026-12-07",
   "total_mirrored_files": 197,
   "total_portal_links": 3,
   "total_entries": 200,
@@ -69,12 +69,12 @@
       "local_path": "mirrors/01-cloud-prompt-optimizer/cloud-data-driven-optimizer.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 58400,
-      "sha256": "46b6001ce710bf3fde08390935de24034e8171d8998361286f01390adc1feb50",
-      "body_sha256": "81b1745e68bfafeed53e807a54ad7f38b7b3ba8d939b489a6852476ad8f6f108",
+      "bytes": 57954,
+      "sha256": "d4d640863dd881d78071c6eef223534ecd09afda40c1371bb8a76a6ca1be6322",
+      "body_sha256": "46d1ba373bc11918337130877c19f4c1e1600de10ab32479e292eaf635c5136b",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-29"
+      "archived_at": "2026-12-07"
     },
     {
       "id": "cloud-ai-powered-prompt-writing",
@@ -393,12 +393,12 @@
       "local_path": "mirrors/02-agent-optimization-and-example-store/agent-studio-design-agents.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 27937,
-      "sha256": "82103dc6be6fbfb5199bc9502e2ba2589022f1a8b0efc98ab21e3e639a65369d",
-      "body_sha256": "555a5536064ef86a8630ec2caf66e3ed3716e2fe75815cdd3d441e9da0eaf0bc",
+      "bytes": 28211,
+      "sha256": "988d55bea2e59251d7af13ad0675e7b53303d718a05b88e1db4c27ef794a8e74",
+      "body_sha256": "39d116feaec7d4164d7decd0efc5c0f8ead8143746aa0a2bd14912e4d416b9bf",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-07"
     },
     {
       "id": "agent-studio-deploy-prompt",
@@ -735,12 +735,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-control-generated-output.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 62751,
-      "sha256": "b51dca7be2ea9cee7db7179afe5d915a80da30f3d7418511357eea4ab9dc4c3a",
-      "body_sha256": "af377fa5c35cbadb6e9c2b4a0df261b073e973d4d831b9d9d7f17598bc8c2c7c",
+      "bytes": 62871,
+      "sha256": "7b244c1ab4d5a322ea63e169bfcbfe59a91ccb7922e88652c1aadd53f188a996",
+      "body_sha256": "f9a3e8aa06abd9adfe998b4cab7587b5353a30847f313fd7590171dd4dd524cf",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-02"
+      "archived_at": "2026-12-07"
     },
     {
       "id": "cloud-chat-prompts",
@@ -2553,12 +2553,12 @@
       "local_path": "mirrors/05-devtools-code-assist-cli-antigravity/antigravity-rules.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 11403,
-      "sha256": "f6f9107ed1407629e3f859a42a2e4d68caf75869dd8ceaab877d5b4da07783eb",
-      "body_sha256": "d6407481594cb7b578c0034139704122ddca6ac5a8483695701a7bf7c4e553a7",
-      "etag": "W/\"6b13601b-2b74\"",
-      "last_modified": "Sat, 05 Dec 2026 00:51:39 GMT",
-      "archived_at": "2026-12-05"
+      "bytes": 11402,
+      "sha256": "8f3f14d0eeb237943a2a6007d4a1f6aa153493d44ee1bcc2a664dbc58b4d3092",
+      "body_sha256": "f535ad4a1305e7fbe2d022c7f5a71fe83bd78b52d7cb3330e1cbb35dc3c07a02",
+      "etag": "W/\"6b15eff2-2b73\"",
+      "last_modified": "Sun, 06 Dec 2026 23:29:54 GMT",
+      "archived_at": "2026-12-07"
     },
     {
       "id": "antigravity-skills",
@@ -2571,12 +2571,12 @@
       "local_path": "mirrors/05-devtools-code-assist-cli-antigravity/antigravity-skills.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 12673,
-      "sha256": "e5ee1e4d9c3e34ce02c11a88283a6e32b577efd4c8a5d1032adfd45a7058d4d4",
-      "body_sha256": "852c77401de4c480de9ae901e539f2edaa6fcafd4628baaae1c87c074557ee35",
-      "etag": "W/\"6b13601b-305a\"",
-      "last_modified": "Sat, 05 Dec 2026 00:51:39 GMT",
-      "archived_at": "2026-12-05"
+      "bytes": 12672,
+      "sha256": "cbe66bb8e1c2490f17c863326fd15a1900e01a1c6638178cba63437cf0e090f4",
+      "body_sha256": "684556a74f8a51aaffb7df9809f5d5ca8372408e1ec0ac6e4ac6f32b9394e34c",
+      "etag": "W/\"6b15eff3-3059\"",
+      "last_modified": "Sun, 06 Dec 2026 23:29:55 GMT",
+      "archived_at": "2026-12-07"
     },
     {
       "id": "antigravity-sdk-personas",

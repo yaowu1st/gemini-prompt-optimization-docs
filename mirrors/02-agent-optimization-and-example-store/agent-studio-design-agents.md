@@ -3,7 +3,7 @@ title_zh: "在 Agent Studio 中设计智能体指令"
 title_en: "Design agents in Agent Studio"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/design-agents"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/design-agents.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-07"
 source_type: "official_markdown"
 ---
 
@@ -64,6 +64,9 @@ roles](https://docs.cloud.google.com/iam/docs/roles-overview#predefined).
 > **Note:** All configuration files for created agents are stored in the `us-west1` region. If your organization has policies that prevent you from using this region, you might be unable to create an agent. For more information, see [Restrict resource locations](https://docs.cloud.google.com/organization-policy/restrict-locations.md.txt).
 
 You can create an agent in Agent Studio using prompts or the flow builder.
+
+> [!NOTE]
+> **Note:** While testing your agent's capabilities, you are billed for the token usage at your selected model's rate. For more information, see the [Models pricing](https://cloud.google.com/model-garden/pricing) page. The cost estimate uses the same list prices.
 
 ### Create an agent using prompts
 
@@ -424,7 +427,7 @@ error message.
 
 - **Missing roles:** If required roles are missing, a dialog appears listing the detailed roles. Click **Grant All** in the dialog to automatically grant all necessary roles to the agent's identity in a single action. To preview or deploy the agent without granting the roles, click **Proceed anyway**.
 - **All roles granted:** If all required roles are already granted, the permissions dialog does not appear.
-- **Unsaved agents:** Unsaved agents do not have an identity yet. The permissions dialog does not appear, and the **Preview** tab and **Deploy** options are disabled until you save the agent.
+- **Unsaved agents:** Unsaved agents don't have an identity yet. The permissions dialog does not appear, and the **Preview** tab and **Deploy** options are disabled until you save the agent.
 
 #### Required roles
 
