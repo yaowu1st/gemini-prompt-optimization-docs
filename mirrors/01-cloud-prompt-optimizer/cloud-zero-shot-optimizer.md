@@ -3,7 +3,7 @@ title_zh: "零样本实时提示词优化器"
 title_en: "Zero-shot optimizer"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/zero-shot-optimizer"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/zero-shot-optimizer.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
@@ -35,7 +35,7 @@ There are two ways to use the optimizer:
   optimizer can help improve the prompt for a better output.
 
 The optimizer supports prompt optimization in all languages supported by
-Gemini and is available through the [Agent Platform
+Gemini and is available through the [Gemini platform
 SDK](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/reference/libraries)
 
 ## Before you begin
@@ -73,7 +73,7 @@ from google.colab import auth
 PROJECT_NAME = "PROJECT"
 auth.authenticate_user(project_id=PROJECT_NAME)
 
-# Initialize the Agent Platform client
+# Initialize the Gemini platform client
 client = vertexai.Client(project=PROJECT_NAME, location='us-central1')
 
 # Input original prompt to optimize

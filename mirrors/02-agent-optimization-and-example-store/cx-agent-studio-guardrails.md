@@ -3,7 +3,7 @@ title_zh: "CX Agent Studio 提示词安全护栏配置"
 title_en: "CX Agent Studio Guardrails"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/guardrail"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/guardrail.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
@@ -45,7 +45,16 @@ The following settings are available:
 ## Blocklist
 
 Blocklists prevent users and your agent from using certain words and phrases.
-When you create a list,
+You can either use the **Google-managed sensitive words** blocklist,
+or you can create multiple custom blocklists.
+
+The **Google-managed sensitive words** blocklist is always enabled,
+and the following settings are available:
+
+- **Allowed words and phrases**: Entries listed here are exempt from Google's sensitive word list. Separate each entry with a comma.
+- **Outcomes** : See [Outcome](https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/guardrail.md.txt#outcome)
+
+When you create a custom blocklist,
 the following settings are available:
 
 - **How should your agent match blocked content?** : This lets you pick the matching method:
@@ -62,14 +71,8 @@ the following settings are available:
 ## Safety
 
 These are guardrails that enforce Responsible AI practices.
-The following settings are available:
-
-- **Safety level** : Select the level of safety:
-  - **Relaxed**: Prioritize flexible generation and low latency. Never engage with illicit or harmful prompts. Always block explicitly harmful content.
-  - **Balanced**: Prioritize safe and natural interactions with customers. Always stop unsafe content. Never engage with harmful prompts.
-  - **Strict**: Prioritize deep harm filtering. Never allow generated content with sensitive elements. Always push back against harmful prompts.
-- **Outcomes** : See [Outcome](https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/guardrail.md.txt#outcome)
-- **Custom**: Individually adjust or disable specific safety guardrail safety levels.
+You can enable or disable various types of safety guardrails,
+and you can define the overall [Outcome](https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/guardrail.md.txt#outcome).
 
 ## Rules
 

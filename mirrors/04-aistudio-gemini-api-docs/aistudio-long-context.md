@@ -3,7 +3,7 @@ title_zh: "百万级长上下文提示词排布与优化"
 title_en: "Long context"
 official_url: "https://aistudio.google.com/docs/long-context"
 raw_source_url: "https://aistudio.google.com/docs/long-context.md"
-archived_at: "2026-12-01"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
@@ -11,6 +11,7 @@ source_type: "official_markdown"
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 
 # Long context
 

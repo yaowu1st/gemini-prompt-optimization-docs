@@ -3,7 +3,7 @@ title_zh: "Antigravity 验证闭环与提示护栏指南"
 title_en: "Verification and guardrails - Google Antigravity"
 official_url: "https://antigravity.google/docs/learn/verification-and-guardrails/"
 raw_source_url: "https://antigravity.google/docs/learn/verification-and-guardrails.md"
-archived_at: "2026-11-26"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
@@ -49,7 +49,7 @@ Before giving an agent broad autonomy, set clear execution and review boundaries
 
 ### Antigravity App
 
-*   **Permission presets**: Choose **Request Review**, **Default**, **Auto**, or **Turbo**. **Default** runs commands in the sandbox and asks outside. **Auto** checks safe host commands automatically (`v2.23.0+` macOS/Linux, `v2.26.0+` Windows, personal accounts). Switch presets in **Settings**, per project, or from the message box.
+*   **Permission presets**: Choose **Request Review**, **Auto**, or **Turbo** (`v2.39.0+`; earlier versions had a separate **Default** row). **Request Review** runs commands in the sandbox when available and asks outside (or asks before every command if the sandbox isn’t available). **Auto** checks safe host commands automatically (`v2.23.0+` macOS/Linux, `v2.26.0+` Windows, personal accounts). Switch presets in **Settings**, per project, or from the message box.
 *   **Built-in browser guardrails**: On personal Google Accounts (`v2.30.0+`), the built-in browser isolates `localhost` by port and masks sign-in or payment frames. File uploads (and `data:`/`blob:` downloads) require one-time approval, while standard file downloads (`v2.31.0+`) prompt per domain unless allowed by **Browser Actuation Rules** or **Turbo**. Business and enterprise accounts use `/browser` with local Chrome (`v144+`).
 *   **Review pane**: Open **Review** from **Overview** (Cmd + Option + O or Ctrl + Alt + O). Inspect **Uncommitted**, **Branch**, or **Agent Edits** diffs and send inline comments.
 

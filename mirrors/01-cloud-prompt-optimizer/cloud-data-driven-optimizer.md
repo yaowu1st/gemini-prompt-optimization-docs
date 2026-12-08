@@ -3,7 +3,7 @@ title_zh: "数据驱动提示词优化器 (APO)"
 title_en: "Data-driven prompt optimizer"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/data-driven-optimizer"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/data-driven-optimizer.md.txt"
-archived_at: "2026-12-07"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
@@ -59,7 +59,7 @@ The data-driven optimizer takes the following parameters:
   - `demonstration`: Selects sample prompts to add to the system instruction as few-shot examples.
   - `instruction_and_demo`: Performs both of the above actions.
 - *Evaluation metrics*: the metrics that the data-driven optimizer uses to optimize the system instructions and/or select sample prompts.
-- *Target model* : the [Google model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models.md.txt#gemini-models) for which the data-driven optimizer optimizes the system instructions and selects sample prompts.
+- *Target model* : the [Google model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models#gemini-models) for which the data-driven optimizer optimizes the system instructions and selects sample prompts.
 
 When you run the data-driven optimizer, it optimizes the system
 instructions based on your selections by running a custom training job
@@ -130,7 +130,7 @@ one of the following:
 
 - Add a variable that represents the ground truth response for your prompts to your [prompt template](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/data-driven-optimizer.md.txt#template-si).
 - If you don't have ground truth responses for your prompts, but you previously
-  used the prompts with a [Google model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models.md.txt) and
+  used the prompts with a [Google model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models) and
   achieved your targeted results, you can add the `source_model` parameter to
   your [configuration](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/data-driven-optimizer.md.txt#configuration) instead of adding ground truth responses.
   When the `source_model` parameter is set, the data-driven optimizer runs your
@@ -176,16 +176,16 @@ different project, grant the service agent Storage Object Admin
 
 You can optimize prompts in the following ways:
 
-- using the Gemini Enterprise Agent Platform prompt optimizer in the Gemini Enterprise Agent Platform Console
+- using the Gemini platform prompt optimizer in the Gemini platform Console
 - using the Agent Platform API
-- running the [Agent Platform prompt optimizer notebook](https://console.cloud.google.com/agent-platform/colab/import/https:%2F%2Fraw.githubusercontent.com%2FGoogleCloudPlatform%2Fgenerative-ai%2Fmain%2Fgemini%2Fprompts%2Fprompt_optimizer%2Fvertex_ai_prompt_optimizer_ui.ipynb).
+- running the [Gemini platform prompt optimizer notebook](https://console.cloud.google.com/agent-platform/colab/import/https:%2F%2Fraw.githubusercontent.com%2FGoogleCloudPlatform%2Fgenerative-ai%2Fmain%2Fgemini%2Fprompts%2Fprompt_optimizer%2Fvertex_ai_prompt_optimizer_ui.ipynb).
 
 To optimize prompts, choose which method
 you want to use, then complete
 the steps as described in detail in the following sections:
 
 > [!TIP]
-> **Tip:** We recommend running the Gemini Enterprise Agent Platform prompt optimizer in the Gemini Enterprise Agent Platform Console for first time users. The console provides a more interactive experience than the Agent Platform API.
+> **Tip:** We recommend running the Gemini platform prompt optimizer in the Gemini platform Console for first time users. The console provides a more interactive experience than the Agent Platform API.
 
 1. [Create a prompt template and system instructions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/data-driven-optimizer.md.txt#template-si)
 2. [Prepare sample prompts](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/data-driven-optimizer.md.txt#prepare-sample-prompts)
@@ -212,11 +212,11 @@ Prompt template variables must meet the following requirements:
   ```
 
   Replace `MIME_TYPE` with an
-  [image](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/image-understanding.md.txt#image-requirements),
-  [video](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/video-understanding.md.txt#video-requirements),
-  [audio](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/audio-understanding.md.txt#audio-requirements),
+  [image](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/image-understanding#image-requirements),
+  [video](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/video-understanding#video-requirements),
+  [audio](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/audio-understanding#audio-requirements),
   or
-  [document](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/document-understanding.md.txt#document-requirements)
+  [document](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/document-understanding#document-requirements)
   MIME type that is supported by the target model.
 
 Create a prompt template and system instructions using one of the following
@@ -228,10 +228,10 @@ If you want to run the data-driven optimizer through the
 notebook, create system instructions and a prompt template by doing the
 following:
 
-1. In Colab Enterprise, open the Gemini Enterprise Agent Platform prompt
+1. In Colab Enterprise, open the Gemini platform prompt
    optimizer notebook.
 
-   [Go to Gemini Enterprise Agent Platform prompt optimizer notebook](https://console.cloud.google.com/agent-platform/colab/import/https:%2F%2Fraw.githubusercontent.com%2FGoogleCloudPlatform%2Fgenerative-ai%2Fmain%2Fgemini%2Fprompts%2Fprompt_optimizer%2Fvertex_ai_prompt_optimizer_ui.ipynb)
+   [Go to Gemini platform prompt optimizer notebook](https://console.cloud.google.com/agent-platform/colab/import/https:%2F%2Fraw.githubusercontent.com%2FGoogleCloudPlatform%2Fgenerative-ai%2Fmain%2Fgemini%2Fprompts%2Fprompt_optimizer%2Fvertex_ai_prompt_optimizer_ui.ipynb)
 2. In the **Create a prompt template and system instructions** section, do
    the following:
 
@@ -260,7 +260,7 @@ following:
      ```
    - If you don't have ground truth responses for your prompts, but you
      previously used the prompts with a
-     [Google model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models.md.txt) and achieved your
+     [Google model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models) and achieved your
      targeted results, you can add the `source_model` parameter to your
      [configuration](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/data-driven-optimizer.md.txt#configuration) instead of adding ground truth
      responses. When the `source_model` parameter is set, the
@@ -301,7 +301,7 @@ system instructions by doing the following:
      ```
    - If you don't have ground truth responses for your prompts, but you
      previously used the prompts with a
-     [Google model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models.md.txt) and achieved your
+     [Google model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models) and achieved your
      targeted results, you can add the `source_model` parameter to your
      [configuration](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/data-driven-optimizer.md.txt#configuration) instead of adding ground truth
      responses. When the `source_model` parameter is set, the
@@ -436,11 +436,11 @@ The data-driven optimizer configuration specifies the
 [parameters](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/data-driven-optimizer.md.txt#optimization-parameters)
 you want to set for your prompt optimization job.
 
-Note that Gemma models don't have managed APIs on Gemini Enterprise Agent Platform. To
+Note that Gemma models don't have managed APIs on Gemini platform. To
 use a Gemma model, you must first deploy an instruction-tuned (`-it`)
 Gemma model in Model Garden or on your local machine. For more
 information about deploying in Model Garden, see
-[Use Gemma open models](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/use-gemma.md.txt).
+[Use Gemma open models](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/use-gemma).
 For more information about deploying to your local machine, see
 [Run Gemma with Ollama](https://gemma.ai/deployment/ollama/).
 
@@ -454,7 +454,7 @@ notebook, create a configuration by doing the following:
 1. In Colab Enterprise, open the data-driven
    optimizer notebook.
 
-   [Go to Gemini Enterprise Agent Platform prompt optimizer notebook](https://console.cloud.google.com/agent-platform/colab/notebooks)
+   [Go to Gemini platform prompt optimizer notebook](https://console.cloud.google.com/agent-platform/colab/notebooks)
 2. In the **Configure project settings** section, do the following:
 
    1. In the **PROJECT_ID** field, enter your project ID.
@@ -463,14 +463,14 @@ notebook, create a configuration by doing the following:
    4. In the **INPUT_PATH** field, enter the URI for the sample prompts in your Cloud Storage bucket. For example, `gs://bucket-name/sample-prompts.jsonl`.
 3. In the **Configure optimization settings** section, do the following:
 
-   1. In the **TARGET_MODEL** field, enter the [model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models.md.txt) for which you want to optimize prompts.
-   2. In the **THINKING_BUDGET** field, enter the thinking budget for the target model you want to optimize prompts. Default to -1, which means no thinking for non-thinking models and auto thinking for thinking models like Gemini 2.5. See [Thinking](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking.md.txt) to learn about manual budget settings.
+   1. In the **TARGET_MODEL** field, enter the [model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models) for which you want to optimize prompts.
+   2. In the **THINKING_BUDGET** field, enter the thinking budget for the target model you want to optimize prompts. Default to -1, which means no thinking for non-thinking models and auto thinking for thinking models like Gemini 2.5. See [Thinking](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking) to learn about manual budget settings.
    3. In the **OPTIMIZATION_MODE** , enter the optimization mode you want to use. Must be one of the following:
       - `instruction`: Optimizes the system instruction.
       - `demonstration`: Selects sample prompts to add to the system instructions as few-shot examples.
       - `instruction_and_demo`: Performs both of the above actions.
    4. In the **EVAL_METRIC** field, enter an evaluation metric that you want to optimize your prompts for.
-   5. Optional: In the **SOURCE_MODEL** field, enter the [Google model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models.md.txt) that the system instructions and prompts were previously used with. When the `source_model` parameter is set, the data-driven optimizer runs your sample prompts on the source model to generate the ground truth responses for you, for evaluation metrics that require ground truth responses. If you didn't previously run your prompts with a Google model or you didn't achieve your target results, add ground truth responses to your prompt instead. For more information, see the [Create a prompt and system instructions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/data-driven-optimizer.md.txt#template-si) section of this document.
+   5. Optional: In the **SOURCE_MODEL** field, enter the [Google model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models) that the system instructions and prompts were previously used with. When the `source_model` parameter is set, the data-driven optimizer runs your sample prompts on the source model to generate the ground truth responses for you, for evaluation metrics that require ground truth responses. If you didn't previously run your prompts with a Google model or you didn't achieve your target results, add ground truth responses to your prompt instead. For more information, see the [Create a prompt and system instructions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/data-driven-optimizer.md.txt#template-si) section of this document.
 4. Optional: In the **Configure advanced optimization settings** section,
    you can additionally add any of the optional parameters to your
    configuration.
@@ -546,9 +546,9 @@ optimize prompts by doing the following:
    - `PROJECT_ID`: your project ID.
    - `SYSTEM_INSTRUCTION`: the system instructions you want to optimize.
    - `PROMPT_TEMPLATE`: the prompt template.
-   - `TARGET_MODEL`: the [model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models.md.txt) for which you want to optimize prompts. For `OPTIMIZATION_TARGET_GEMINI_NANO`, use an instruction-tuned (`-it`) model.
+   - `TARGET_MODEL`: the [model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models) for which you want to optimize prompts. For `OPTIMIZATION_TARGET_GEMINI_NANO`, use an instruction-tuned (`-it`) model.
    - `BASE_URL`: The base URL of the model deployed in Model Garden or on your local machine. For example, `https://<var>DEDICATED_ENDPOINT_DNS</var>/v1beta1/projects/<var>PROJECT_NUMBER</var>/locations/<var>LOCATION</var>/endpoints/<var>ENDPOINT_ID</var>` or `http://localhost:8000/v1`. Required for `OPTIMIZATION_TARGET_GEMINI_NANO` configuration.
-   - `THINKING_BUDGET`: the thinking budget for the target model that you want to optimize prompts. Defaults to -1, which means no thinking for non-thinking models and auto thinking for thinking models like Gemini 2.5. To learn about manual budget settings, see [Thinking](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking.md.txt). Note that some models, like Gemma models, don't support `thinking_budget`.
+   - `THINKING_BUDGET`: the thinking budget for the target model that you want to optimize prompts. Defaults to -1, which means no thinking for non-thinking models and auto thinking for thinking models like Gemini 2.5. To learn about manual budget settings, see [Thinking](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking). Note that some models, like Gemma models, don't support `thinking_budget`.
    - `EVALUATION_METRIC_PARAMETERS`: the parameters
      you specify depend on how many evaluation metrics you're using, and
      whether your metrics are standard or custom:
@@ -674,9 +674,9 @@ optimize prompts by doing the following:
        - `NUM_DEMO_PER_PROMPT`: the number of demonstrations generated per prompt. Must be an integer between `3` and `6`. If left unset, the default is `3`.
      - Model selection and location parameters:
 
-       - `TARGET_MODEL_LOCATION`: the [location](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations.md.txt) that you want to run the target model in. If left unset, the default is `us-central1`.
-       - `SOURCE_MODEL`: the [Google model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models.md.txt) that the system instructions and prompts were previously used with. When the `source_model` parameter is set, the data-driven optimizer runs your sample prompts on the source model to generate the ground truth responses for you, for evaluation metrics that require ground truth responses. If you didn't previously run your prompts with a Google model or you didn't achieve your target results, add ground truth responses to your prompt instead. For more information, see the [Create a prompt and system instructions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/data-driven-optimizer.md.txt#template-si) section of this document.
-       - `SOURCE_MODEL_LOCATION`: the [location](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations.md.txt) that you want to run the source model in. If left unset, the default is `us-central1`.
+       - `TARGET_MODEL_LOCATION`: the [location](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations) that you want to run the target model in. If left unset, the default is `us-central1`.
+       - `SOURCE_MODEL`: the [Google model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models) that the system instructions and prompts were previously used with. When the `source_model` parameter is set, the data-driven optimizer runs your sample prompts on the source model to generate the ground truth responses for you, for evaluation metrics that require ground truth responses. If you didn't previously run your prompts with a Google model or you didn't achieve your target results, add ground truth responses to your prompt instead. For more information, see the [Create a prompt and system instructions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/data-driven-optimizer.md.txt#template-si) section of this document.
+       - `SOURCE_MODEL_LOCATION`: the [location](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations) that you want to run the source model in. If left unset, the default is `us-central1`.
      - Latency (QPS) parameters:
 
        > [!NOTE]
@@ -689,7 +689,7 @@ optimize prompts by doing the following:
        - `SOURCE_MODEL_QPS`: the queries per second (QPS) that the data-driven optimizer sends to the source model. Must be a float that is `3.0` or greater, but less than the QPS quota you have on the source model. If left unset, the default is `3.0`.
      - Other parameters:
 
-       - `RESPONSE_MIME_TYPE`: the [MIME response type](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/control-generated-output.md.txt) that the target model uses. Must be one of `text/plain` or `application/json`. If left unset, the default is `text/plain`.
+       - `RESPONSE_MIME_TYPE`: the [MIME response type](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/control-generated-output) that the target model uses. Must be one of `text/plain` or `application/json`. If left unset, the default is `text/plain`.
        - `TARGET_LANGUAGE`: the language of the system instructions. If left unset, the default is English.
        - `PLACEHOLDER_TO_CONTENT`: the information that replaces any variables in the system instructions. Information included within this flag is not optimized by the data-driven prompt optimizer.
        - `DATA_LIMIT`: the amount of data used for validation. The runtime increases linearly with this value. Must be an integer between `5` and `100`. If left unset, the default is `100`.
@@ -703,7 +703,7 @@ Run the data-driven optimizer using one of the following options:
 
 Run the data-driven optimizer through the notebook, by doing the following:
 
-1. In Colab Enterprise, open the Gemini Enterprise Agent Platform prompt
+1. In Colab Enterprise, open the Gemini platform prompt
    optimizer notebook.
 
    [Go to data-driven optimizer notebook](https://console.cloud.google.com/agent-platform/colab/notebooks)
@@ -718,9 +718,9 @@ Run the data-driven optimizer through the notebook, by doing the following:
 Before using any of the request data,
 make the following replacements:
 
-- <var translate="no">LOCATION</var>: the location where you want to run the Gemini Enterprise Agent Platform prompt optimizer.
+- <var translate="no">LOCATION</var>: the location where you want to run the Gemini platform prompt optimizer.
 - <var translate="no">PROJECT_ID</var>: your [project ID](https://docs.cloud.google.com/resource-manager/docs/creating-managing-projects.md.txt#identifiers).
-- <var translate="no">JOB_NAME</var>: a name for the Gemini Enterprise Agent Platform prompt optimizer job.
+- <var translate="no">JOB_NAME</var>: a name for the Gemini platform prompt optimizer job.
 - <var translate="no">PATH_TO_CONFIG</var>: the URI of the configuration file in your Cloud Storage bucket. For example, `gs://bucket-name/configuration.json`.
 
 
@@ -853,7 +853,7 @@ SERVICE_ACCOUNT = f"{PROJECT_NUMBER}-compute@developer.gserviceaccount.com"
 import vertexai
 vertexai.init(project=PROJECT_ID, location=LOCATION)
 
-#Create the Agent Platform Client
+#Create the Gemini platform Client
 client = vertexai.Client(project=PROJECT_ID, location=LOCATION)
 
 # Setup the job dictionary
@@ -863,7 +863,7 @@ vapo_config = {
   'wait_for_completion': True,
 }
 
-#Start the Agent Platform Prompt Optimizer
+#Start the Gemini platform Prompt Optimizer
 client = client.prompt_optimizer.optimize(method=vertexai.types.PromptOptimizerMethod.VAPO, config=vapo_config)
 ```
 
@@ -903,7 +903,7 @@ using one of the following options:
 If you want to view the results of the data-driven optimizer
 through the notebook, do the following:
 
-1. Open the [Gemini Enterprise Agent Platform prompt optimizer notebook](https://colab.sandbox.google.com/github/GoogleCloudPlatform/generative-ai/blob/main/gemini/prompts/prompt_optimizer/vertex_ai_prompt_optimizer_ui.ipynb).
+1. Open the [Gemini platform prompt optimizer notebook](https://colab.sandbox.google.com/github/GoogleCloudPlatform/generative-ai/blob/main/gemini/prompts/prompt_optimizer/vertex_ai_prompt_optimizer_ui.ipynb).
 
 2. In the **Inspect the results** section, do the following:
 
@@ -916,7 +916,7 @@ through the notebook, do the following:
 
 ### Console
 
-1. In the Google Cloud console, in the Agent Platform section, go
+1. In the Google Cloud console, in the Gemini platform section, go
    to the **Training pipelines** page.
 
    [Go to Training pipelines](https://console.cloud.google.com/agent-platform/training/training-pipelines)
@@ -940,7 +940,7 @@ When the job is finished, review the optimizations by doing the following:
    instructions.
 
    The folder contains the following files:
-   - `config.json`: the complete configuration that the Gemini Enterprise Agent Platform prompt optimizer used.
+   - `config.json`: the complete configuration that the Gemini platform prompt optimizer used.
    - `templates.json`: each set of system instructions and/or few shot examples that the data-driven optimizer generated and their evaluation score.
    - `eval_results.json`: the target model's response for each sample prompt for each set of generated system instructions and/or few shot examples and their evaluation score.
    - `optimized_results.json`: the best performing system instructions and/or few shot examples and their evaluation score.
@@ -955,6 +955,6 @@ When the job is finished, review the optimizations by doing the following:
 
 ## What's next
 
-- Try the [Gemini Enterprise Agent Platform prompt optimizer SDK notebook](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/prompts/prompt_optimizer/get_started_with_vertex_ai_prompt_optimizer.ipynb).
-- Learn about [responsible AI best practices and Agent Platform's safety filters](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai.md.txt).
+- Try the [Gemini platform prompt optimizer SDK notebook](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/prompts/prompt_optimizer/get_started_with_vertex_ai_prompt_optimizer.ipynb).
+- Learn about [responsible AI best practices and Gemini platform's safety filters](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai.md.txt).
 - Learn more about [prompting strategies](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies.md.txt).

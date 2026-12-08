@@ -3,7 +3,7 @@ title_zh: "视频生成提示词指南"
 title_en: "Video generation prompt guide"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/video-gen-prompt-guide"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/video-gen-prompt-guide.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
@@ -12,12 +12,12 @@ through textual prompts. This guide explains how to modify your prompts
 to produce different results and effects.
 
 For more information about best practices, see [Best practices for
-Veo on Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/best-practice).
+Veo on Gemini platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/best-practice).
 
 ## Safety filters
 
 Gemini Omni Flash and Veo apply safety filters across
-Agent Platform to help ensure that generated videos and uploaded photos
+Gemini platform to help ensure that generated videos and uploaded photos
 don't contain offensive content. For example, prompts that violate [responsible
 AI guidelines](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai) are blocked.
 
@@ -626,4 +626,4 @@ We recommend the following:
 - [Edit videos](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/edit-videos.md.txt)
 
 - [Understand responsible AI and usage guidelines for
-  Veo on Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/responsible-ai-and-usage-guidelines)
+  Veo on Gemini platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/responsible-ai-and-usage-guidelines)

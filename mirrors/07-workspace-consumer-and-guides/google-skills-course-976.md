@@ -2,7 +2,7 @@
 title_zh: "Google Skills 官方实验课：Prompt Design in Agent Platform"
 title_en: "Prompt Design in Agent Platform (Course 976)"
 official_url: "https://www.skills.google/course_templates/976"
-archived_at: "2026-11-26"
+archived_at: "2026-12-08"
 source_type: "html_extracted_snapshot"
 ---
 
@@ -12,7 +12,7 @@ source_type: "html_extracted_snapshot"
 
 # Prompt Design in Agent Platform
 
-  1 hour   Introductory   Updated 3 months ago
+  1 hour   Introductory   Updated 4 months ago
 
  ![Course Path Shape](https://cdn.qwiklabs.com/assets/courses/shapes-activities-5b6ad5d706a5803056d637d8cbe25cdd6f33fa88.svg)
 

@@ -3,7 +3,7 @@ title_zh: "创建 Example Store 实例"
 title_en: "Create an Example Store"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/create-examplestore"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/create-examplestore.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
@@ -95,11 +95,11 @@ and location. Note that creating an Example Store instance takes a few minutes.
 
 
 Before trying this sample, follow the Python setup instructions in the
-[Agent Platform quickstart using
+[Gemini platform quickstart using
 client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/client-libraries).
 
 
-To authenticate to Agent Platform, set up Application Default Credentials.
+To authenticate to Gemini platform, set up Application Default Credentials.
 For more information, see
 
 [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment.md.txt).
@@ -235,11 +235,11 @@ project and location.
 
 
 Before trying this sample, follow the Python setup instructions in the
-[Agent Platform quickstart using
+[Gemini platform quickstart using
 client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/client-libraries).
 
 
-To authenticate to Agent Platform, set up Application Default Credentials.
+To authenticate to Gemini platform, set up Application Default Credentials.
 For more information, see
 
 [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment.md.txt).

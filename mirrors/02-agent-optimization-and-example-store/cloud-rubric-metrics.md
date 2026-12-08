@@ -3,7 +3,7 @@ title_zh: "自适应评分量表指标详情 (Rubric metrics)"
 title_en: "Rubric metric details"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/rubric-metric-details"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/rubric-metric-details.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
@@ -50,7 +50,7 @@ Gemini 2.5 Pro. Each metric's previous version and its LLM calls are
 listed in [Metric details](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/rubric-metric-details.md.txt#managed-metrics-details).
 
 The latest versions are only available in locations where
-[Gemini 3.5 Flash](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-5-flash.md.txt)
+[Gemini 3.5 Flash](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-5-flash)
 is available. If you run evaluations in a location where
 Gemini 3.5 Flash isn't available, pin the metric to its previous
 version, as shown in the preceding example.

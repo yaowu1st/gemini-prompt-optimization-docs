@@ -3,7 +3,7 @@ title_zh: "Genie 4 交互世界提示词与控制指南"
 title_en: "Genie 4 prompt and controls guide"
 official_url: "https://aistudio.google.com/docs/genie-prompting"
 raw_source_url: "https://aistudio.google.com/docs/genie-prompting.md"
-archived_at: "2026-11-26"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
@@ -11,6 +11,7 @@ source_type: "official_markdown"
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 
 # Genie 4 prompt and controls guide
 

@@ -3,7 +3,7 @@ title_zh: "Nano Banana 图像生成提示词指南"
 title_en: "Image generation prompt guide"
 official_url: "https://aistudio.google.com/docs/image-generation#prompt-guide"
 raw_source_url: "https://aistudio.google.com/docs/image-generation.md"
-archived_at: "2026-12-03"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
@@ -11,6 +11,7 @@ source_type: "official_markdown"
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 
 # Nano Banana image generation  {% id="nano-banana-image-generation" %}
 

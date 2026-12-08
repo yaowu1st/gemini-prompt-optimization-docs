@@ -3,7 +3,7 @@ title_zh: "CX Agent Studio 智能体效果评估"
 title_en: "CX Agent Studio Evaluation"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/evaluation"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/evaluation.md.txt"
-archived_at: "2026-12-01"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
@@ -378,7 +378,7 @@ To add redaction expectations to a golden test case turn:
 ### Review redaction evaluation results
 
 - **Run summary and Run history tables** : The **Redaction** column displays a status pill for each golden test case (`PASS`, `LEAK`, `OVER_REDACT`, `MISCONFIG`, or `ERROR`), including the failing category or failing turn count when applicable.
-- **Run results summary** : Under **Averaged turn metrics** , **Redaction** shows how many turns passed and the overall recall percentage across sensitive values, and **Redaction LLM judge** displays the overall LLM judge verdict. Hover over the **Redaction** metric to see coverage (how many listed sensitive and preserved values appeared in the evaluated turns) and per-category metrics.
+- **Run results summary** : Under **Averaged turn metrics** , **Redaction** shows how many turns passed and the overall recall percentage across sensitive values. Hover over the **Redaction** metric to see coverage (how many listed sensitive and preserved values appeared in the evaluated turns) and per-category metrics.
 - **Per-turn details** : Each evaluated turn includes a **Redaction** metric and expandable **Redaction** panel showing:
   - The redacted messages for the turn, with info type tags, over-redacted tags, and likely digit leaks highlighted (expected raw sensitive values are never shown in results).
   - The turn status, ordered from most to least severe:
@@ -386,7 +386,7 @@ To add redaction expectations to a golden test case turn:
   - **Leak** (`LEAK`): One or more **Must hide** values remained in the redacted output (detected by **tokens** or **digits**).
   - **Over-redaction** (`OVER_REDACT`): One or more **Must keep** values were removed from the redacted output.
   - **Pass** (`PASS`): No fail-open error, no leaks, and no over-redactions.
-  - Details for any leaks, over-redactions, **LLM judge** diagnostics (for example, `1 leak in TEXT (CREDIT_CARD_NUMBER)`), **Expected info type** checks, fail-closed notices (where content was replaced with `[REDACTED]`), and values **Not said in this run (not scored)** when an expected value did not appear in the replayed turn.
+  - Details for any leaks, over-redactions, **Expected info type** checks, fail-closed notices (where content was replaced with `[REDACTED]`), and values **Not said in this run (not scored)** when an expected value did not appear in the replayed turn.
 
 ## Evaluation settings
 

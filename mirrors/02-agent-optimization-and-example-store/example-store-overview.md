@@ -3,7 +3,7 @@ title_zh: "动态 Few-Shot 示例库总览"
 title_en: "Example Store overview"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/overview"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/overview.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
@@ -58,7 +58,7 @@ requests that result in the expected responses.
 
 Like all prompt engineering strategies, using few-shot examples is additive to
 other LLM optimization techniques, such as
-[fine-tuning](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning.md.txt)
+[fine-tuning](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning)
 or [RAG](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview.md.txt).
 
 ## How to use Example Store
@@ -148,7 +148,7 @@ as expected or shows unexpected output, you can use few-shot examples to
 correct this behavior for subsequent queries.
 
 For more information about function calling, see
-[Function calling](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tools/function-calling.md.txt).
+[Function calling](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tools/function-calling).
 
 To learn more, see [Example Store quickstart](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/quickstart.md.txt).
 

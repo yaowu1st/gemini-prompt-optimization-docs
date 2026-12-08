@@ -3,13 +3,13 @@ title_zh: "Gen AI 评估服务总览 (提示词调优基准)"
 title_en: "Gen AI evaluation service overview"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview.md.txt"
-archived_at: "2026-12-01"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
 > [!NOTE]
-> **Note:** Gemini Enterprise Agent Platform provides evaluation for agents, predictive AI models, and generative AI models. This document provides an overview of the evaluation service for generative AI models. To learn about agent evaluation, see [Agent evaluation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation.md.txt). To learn about evaluating predictive AI models, see [Model
-> evaluation in Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/evaluation/introduction).
+> **Note:** Gemini platform provides evaluation for agents, predictive AI models, and generative AI models. This document provides an overview of the evaluation service for generative AI models. To learn about agent evaluation, see [Agent evaluation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation.md.txt). To learn about evaluating predictive AI models, see [Model
+> evaluation in Gemini platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/evaluation/introduction).
 
 The Gen AI evaluation service provides enterprise-grade tools for objective, data-driven assessment of generative AI models. It supports and informs a number of development tasks like model migrations, prompt editing, and fine-tuning.
 
@@ -235,7 +235,7 @@ client = Client(project=PROJECT_ID, location=LOCATION)
 prompts_df = pd.DataFrame({
     "prompt": [
         "Write a simple story about a dinosaur",
-        "Generate a poem about Agent Platform",
+        "Generate a poem about Gemini platform",
     ],
 })
 

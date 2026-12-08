@@ -3,7 +3,7 @@ title_zh: "Cloud 平台级智能体轨迹与响应评估"
 title_en: "Agent evaluation"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
@@ -118,10 +118,10 @@ To install, run the following command:
 npx skills add https://github.com/google/agents-cli --skill google-agents-cli-eval
 ```
 
-### Agent Platform Gen AI evaluation service flywheel skill
+### Gemini platform Gen AI evaluation service flywheel skill
 
 An SDK-driven playbook to evaluate and improve models and agents through the
-Gemini Enterprise Agent Platform Gen AI evaluation service, using the Agent Platform GenAI Evaluation SDK
+Gemini platform Gen AI evaluation service, using the Gemini platform GenAI Evaluation SDK
 (`client.evals.evaluate()`). This skill covers:
 
 - Building eval datasets from session traces, DataFrames, or synthetic generation

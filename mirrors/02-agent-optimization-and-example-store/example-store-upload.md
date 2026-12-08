@@ -3,7 +3,7 @@ title_zh: "上传动态 Few-Shot 示例"
 title_en: "Upload examples to Example Store"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/upload-examples"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/upload-examples.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
@@ -76,7 +76,7 @@ performance by demonstrating the following:
 - How the model responds based on the response returned by the
   function, or multiple functions in case of multi-step reasoning.
 
-To learn more about function calling, see the [Function calling documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tools/function-calling.md.txt#examples_of_function_calling).
+To learn more about function calling, see the [Function calling documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tools/function-calling#examples_of_function_calling).
 
 ## Prerequisites
 
@@ -120,7 +120,7 @@ Follow the Python setup instructions in the
 [Install the client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/client-libraries.md.txt) and set
 up authentication by using Application Default Credentials.
 
-For more information, see the [Agent Platform Python API reference documentation](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest.md.txt).
+For more information, see the [Gemini platform Python API reference documentation](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest.md.txt).
 
 
 ### Upload an example based on an expected response

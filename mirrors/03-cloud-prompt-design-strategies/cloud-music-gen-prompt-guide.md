@@ -3,7 +3,7 @@ title_zh: "音乐生成提示词指南"
 title_en: "Music generation prompt guide"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/music/music-gen-prompt-guide"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/music/music-gen-prompt-guide.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
@@ -22,7 +22,7 @@ Lyria supports the following:
 
 ## Safety filters
 
-Lyria applies safety filters across Agent Platform to help ensure that generated audio doesn't contain offensive content or violate usage guidelines. For example, prompts that violate [responsible AI guidelines](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai.md.txt) are blocked. Lyria also includes recitation checking and artist intent checks.
+Lyria applies safety filters across Gemini platform to help ensure that generated audio doesn't contain offensive content or violate usage guidelines. For example, prompts that violate [responsible AI guidelines](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai.md.txt) are blocked. Lyria also includes recitation checking and artist intent checks.
 
 If you suspect abuse of Lyria or any generated output that contains inappropriate material or inaccurate information, use the [Report suspected abuse on Google Cloud form](https://support.google.com/code/contact/cloud_platform_report).
 

@@ -3,7 +3,7 @@ title_zh: "双盲并排对比评估 (Side-by-side eval)"
 title_en: "Side-by-side evaluation"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/side-by-side-eval"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/side-by-side-eval.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
@@ -20,7 +20,7 @@ Agent Platform SDK for Python, or the Google Cloud console.
 Automatic side-by-side (AutoSxS) is a pairwise model-based evaluation tool that
 runs through the evaluation pipeline service. AutoSxS can be used to
 evaluate the performance of either generative AI models in [Model Registry on Gemini Enterprise Agent Platform](https://console.cloud.google.com/agent-platform/) or pre-generated
-predictions, which allows it to support Agent Platform foundation models,
+predictions, which allows it to support Gemini platform foundation models,
 tuned generative AI models, and third-party language models. AutoSxS uses an
 autorater to decide which model gives the better response to a prompt. It's
 available on demand and evaluates language models with comparable performance to
@@ -50,7 +50,7 @@ table](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/sid
 AutoSxS supports evaluation of any model when pre-generated predictions are
 provided. AutoSxS also supports automatically generating responses for any model
 in [Model Registry](https://console.cloud.google.com/agent-platform/) that supports batch
-prediction on Agent Platform.
+prediction on Gemini platform.
 
 If your text model isn't supported by [Model Registry](https://console.cloud.google.com/agent-platform/), AutoSxS also accepts pre-generated
 predictions stored as JSONL in Cloud Storage or a BigQuery table. For
@@ -74,7 +74,7 @@ The list of evaluation criteria for `summarization` is as follows:
 | Criteria |   |
 |---|---|
 | 1. Follows instructions | To what extent does the model's response demonstrate an understanding of the instruction from the prompt? |
-| 2. [Grounded](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/overview.md.txt) | Does the response include only information from the inference context and inference instruction? |
+| 2. [Grounded](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/overview) | Does the response include only information from the inference context and inference instruction? |
 | 3. Comprehensive | To what extent does the model capture key details in the summarization? |
 | 4. Brief | Is the summarization verbose? Does it include flowery language? Is it overly terse? |
 
@@ -88,7 +88,7 @@ The list of evaluation criteria for `question_answering` is as follows:
 | Criteria |   |
 |---|---|
 | 1. Fully answers the question | The answer responds to the question, completely. |
-| 2. [Grounded](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/overview.md.txt) | Does the response include only information from the instruction context and inference instruction? |
+| 2. [Grounded](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/overview) | Does the response include only information from the instruction context and inference instruction? |
 | 3. Relevance | Does the content of the answer relate to the question? |
 | 4. Comprehensive | To what extent does the model capture key details in the question? |
 
@@ -135,7 +135,7 @@ varying expected inputs through templated prompt parameters.
 #### Inference
 
 If any of the models don't have pre-generated predictions, AutoSxS uses
-Gemini Enterprise Agent Platform batch prediction to generate responses. Each model's prompt
+Gemini platform batch prediction to generate responses. Each model's prompt
 parameters must be specified.
 
 In AutoSxS, you can provide a single column in the evaluation dataset as a prompt parameter.
@@ -486,9 +486,9 @@ perform the following steps:
 1. Start with a Google foundation model, or use a model that already exists
    in your Gemini Enterprise Agent Platform Model Registry:
 
-   - To evaluate a [Google foundation model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models.md.txt):
+   - To evaluate a [Google foundation model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models):
 
-     1. Go to the Gemini Enterprise Agent Platform Model Garden and select a model that supports
+     1. Go to the Gemini platform Model Garden and select a model that supports
         pairwise evaluation, such as [`text-bison`](https://console.cloud.google.com/agent-platform/publishers/google/model-garden/text-bison).
 
         [Go to Model Garden](https://console.cloud.google.com/agent-platform/model-garden)
@@ -529,8 +529,8 @@ perform the following steps:
 
    2. For the **Model settings** step, specify whether you want to use the
       model responses already in your dataset, or if you want to use
-      Gemini Enterprise Agent Platform Batch Prediction to generate the responses. Specify
-      the response columns for both models. For the Gemini Enterprise Agent Platform Batch
+      Gemini platform Batch Prediction to generate the responses. Specify
+      the response columns for both models. For the Gemini platform Batch
       Prediction option, you can specify your [inference model prompt
       parameters](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/side-by-side-eval#prompt-params-inference).
 
@@ -722,4 +722,4 @@ parameters = {
 
 - Learn about [generative AI evaluation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview.md.txt).
 - Learn about online evaluation with [Gen AI evaluation service](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview.md.txt).
-- Learn how to [tune language foundation models](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning.md.txt).
+- Learn how to [tune language foundation models](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning).

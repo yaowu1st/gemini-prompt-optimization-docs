@@ -3,7 +3,7 @@ title_zh: "为编程 Agent 配置官方 Gemini 上下文与 Skills"
 title_en: "Coding agent setup"
 official_url: "https://aistudio.google.com/docs/coding-agents"
 raw_source_url: "https://aistudio.google.com/docs/coding-agents.md"
-archived_at: "2026-12-01"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
@@ -11,6 +11,7 @@ source_type: "official_markdown"
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 
 # Coding agent setup & developer resources
 
@@ -214,7 +215,8 @@ npx add-mcp "https://gemini-api-docs-mcp.dev"
 If you use **Antigravity**, the **Gemini API plugin** is the fastest way to set up your workspace. It bundles the Gemini Docs MCP server and the official Gemini skills (`gemini-api-dev`, `gemini-api-cli`, `gemini-live-api-dev`, `gemini-omni-flash-api`, `genie-4-live-world`) in one download.
 
 - **Install in Antigravity (UI):** Go to **Settings > Customizations > Build with Google Plugins** and download **Gemini API**.
-- **Install with the CLI:**```bash
+- **Install with the CLI:**
+  ```bash
   agy plugin install https://github.com/google-gemini/gemini-skills
   ```
 
@@ -279,7 +281,8 @@ A configured agent will use `gemini_search_docs` on the `geminiDocs` MCP server 
 ### Troubleshooting  {% id="troubleshooting" %}
 
 - **Skill or MCP server not detected:** Restart your editor (Cursor or VS Code) or terminal session (Claude Code or Codex). Most agents load MCP servers and skills only when they start.
-- **Global skill conflict:** If your agent ignores a globally installed skill, install the skill in your project root without `--global`:```bash
+- **Global skill conflict:** If your agent ignores a globally installed skill, install the skill in your project root without `--global`:
+  ```bash
   npx skills add google-gemini/gemini-skills --skill gemini-api-dev
   ```
 

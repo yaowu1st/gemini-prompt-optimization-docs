@@ -3,7 +3,7 @@ title_zh: "提示词管理与共享"
 title_en: "Prompt sharing"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompt-sharing"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompt-sharing.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
@@ -13,16 +13,16 @@ build a library of effective prompts for various tasks.
 
 Sharing works as follows:
 
-- By default, all Gemini Enterprise Agent Platform users (`roles/aiplatform.user`) have full access to all saved
+- By default, all Gemini platform users (`roles/aiplatform.user`) have full access to all saved
   prompts in the project. There is no need to share saved prompts with other
   users in the project unless organizational or project restrictions have been
   placed on them or specific resources like datasets.
 
-- Agent Platform administrators (`roles/aiplatform.admin`) can share
-  any prompt and Agent Platform users can share the prompts that
+- Gemini platform administrators (`roles/aiplatform.admin`) can share
+  any prompt and Gemini platform users can share the prompts that
   they created.
 
-- Only Agent Platform users can share prompts. If an outside user is
+- Only Gemini platform users can share prompts. If an outside user is
   invited to collaborate on a prompt, they cannot share the prompt with
   another user.
 
@@ -81,21 +81,21 @@ To revoke access to a prompt:
 
 Overview
 
-### [Agent Studio capabilities](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/agent-studio-capabilities.md.txt)
+### [Agent Studio capabilities](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/agent-studio-capabilities)
 
 
 Key features implemented within Agent Studio that facilitate transforming innovative ideas into generative AI solutions.
 
 Guide
 
-### [Migrate from Google AI Studio to Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate/migrate-google-ai.md.txt)
+### [Migrate from Google AI Studio to Gemini platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate/migrate-google-ai)
 
 
 Information on how to migrate your Google AI Studio projects to Agent Studio.
 
 Tutorial
 
-### [Deploy your Agent Studio prompt as a web application](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/deploy-vais-prompt.md.txt)
+### [Deploy your Agent Studio prompt as a web application](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/deploy-vais-prompt)
 
 
 Learn how to use Agent Studio to create a prompt with prompt variables; deploy your prompt as a web application; and deploy, monitor, and test your application.

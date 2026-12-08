@@ -3,7 +3,7 @@ title_zh: "Prompt Management 类参考总览"
 title_en: "Prompt management classes reference"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/prompt-classes"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/prompt-classes.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
@@ -37,7 +37,7 @@ the following:
        import vertexai
        from vertexai import types
 
-       # Instantiate GenAI client from Agent Platform
+       # Instantiate GenAI client from Gemini platform
        # Replace with your project ID and location
        client = vertexai.Client(project='my-project', location='my-location')
    ```

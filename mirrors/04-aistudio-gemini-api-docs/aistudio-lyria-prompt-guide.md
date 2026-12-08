@@ -3,7 +3,7 @@ title_zh: "Lyria 3.5 音乐生成提示词指南"
 title_en: "Lyria prompt guide"
 official_url: "https://aistudio.google.com/docs/lyria-prompt-guide"
 raw_source_url: "https://aistudio.google.com/docs/lyria-prompt-guide.md"
-archived_at: "2026-11-26"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
@@ -11,6 +11,7 @@ source_type: "official_markdown"
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 
 # Lyria prompt guide
 
@@ -211,15 +212,18 @@ prompts = [
 
 ### Lyria 3.5 examples
 
-* **Lo-Fi Study Beat**:```none
+* **Lo-Fi Study Beat**:
+  ```none
   A 30-second lofi hip hop beat with dusty vinyl crackle, mellow Rhodes piano chords, a relaxed boom-bap drum groove at 82 BPM, and a warm upright bassline. Instrumental only.
   ```
 
-* **Pop Anthem**:```none
+* **Pop Anthem**:
+  ```none
   An upbeat, feel-good indie-pop song in G major at 122 BPM. Bright acoustic guitar strumming, driving kick drum, handclaps, and warm female vocal harmonies. The lyrics describe an unforgettable summer road trip with friends.
   ```
 
-* **Cinematic Cyberpunk**:```none
+* **Cinematic Cyberpunk**:
+  ```none
   Dark, cinematic cyberpunk synthwave at 110 BPM in D minor. Heavy distorted bass, ominous arpeggiated analog synthesizers, distant metallic percussion, and an ethereal female vocalise swelling during the climax.
   ```
 

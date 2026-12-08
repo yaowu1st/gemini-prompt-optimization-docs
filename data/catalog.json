@@ -1,5 +1,5 @@
 {
-  "last_content_updated_at": "2026-12-07",
+  "last_content_updated_at": "2026-12-08",
   "total_mirrored_files": 197,
   "total_portal_links": 3,
   "total_entries": 200,
@@ -15,12 +15,12 @@
       "local_path": "mirrors/01-cloud-prompt-optimizer/cloud-prompt-optimizer.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 8133,
-      "sha256": "9b888090a914b4855e834cf08f1db41a3cd54a39554099197e37b576cc005476",
-      "body_sha256": "7a57a8daa34f46bdfc162de1769fac13983d5c5e67ace458e4357883e17d4261",
+      "bytes": 8086,
+      "sha256": "cddba2786607f128257f98483f1f787411dfafa2dadfe51b4a393a16822a8166",
+      "body_sha256": "b37935bc4eb2321d6ac216ec37889bc9c709f16fb22d6b0b1ecfcf50f0821976",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "cloud-zero-shot-optimizer",
@@ -33,12 +33,12 @@
       "local_path": "mirrors/01-cloud-prompt-optimizer/cloud-zero-shot-optimizer.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 6878,
-      "sha256": "bf68c64d97278e4d3b2a40eadf57039a5c26f540e7f1d30c4e966918fd512fbb",
-      "body_sha256": "2c830c472d73f26d2fc25647557f6fc59cb8ce7f430b78e80997b568f2b0f6da",
+      "bytes": 6880,
+      "sha256": "e54df196b97a128349a0ba2841dcfd7c287d1e2b90664249e2f266c071e8be44",
+      "body_sha256": "dcc6ffd11166f11b145db1c4fd1b74963d8ed19f2dd6a4b2fe13e074d712035c",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "cloud-few-shot-optimizer",
@@ -51,12 +51,12 @@
       "local_path": "mirrors/01-cloud-prompt-optimizer/cloud-few-shot-optimizer.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 4475,
-      "sha256": "74bb61873ba4e0a0f67e62d7a2b0f828356b7dda390ec9a1b56443b4ecdd85ee",
-      "body_sha256": "7bbc9d89354799cc84f5f65f1fbf7c37c44101c26e464aa6383d6a7480776ec6",
+      "bytes": 4476,
+      "sha256": "8421decbd32cb8759829e81338045141b0cbc9261116270871dd4cb583bf42a7",
+      "body_sha256": "254b50f0db542f94f0144fd1bbefcbc8e8838401df2446bdfdbe781accefdb00",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "cloud-data-driven-optimizer",
@@ -69,12 +69,12 @@
       "local_path": "mirrors/01-cloud-prompt-optimizer/cloud-data-driven-optimizer.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 57954,
-      "sha256": "d4d640863dd881d78071c6eef223534ecd09afda40c1371bb8a76a6ca1be6322",
-      "body_sha256": "46d1ba373bc11918337130877c19f4c1e1600de10ab32479e292eaf635c5136b",
+      "bytes": 57595,
+      "sha256": "b857e3febde45a86bf7e79261447db58e20a445c6327996fe7da5e3aa950b57f",
+      "body_sha256": "f18eb57221cb88f7692cd82987f5a82c9e145e3088ef63b1ca04908d098022d3",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-07"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "cloud-ai-powered-prompt-writing",
@@ -87,12 +87,12 @@
       "local_path": "mirrors/01-cloud-prompt-optimizer/cloud-ai-powered-prompt-writing.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 2348,
-      "sha256": "84a14a89cafcc3e3bc1013ba2912b0bf34ea4ae7cfc342c0ec851fe2f4213435",
-      "body_sha256": "97ad1a80039ac5d4d8a4b3b2d45b0544b75206264f7c8638ecc41fff84d027bd",
+      "bytes": 2349,
+      "sha256": "f6600bf499e508cc7b6bc8ebafb4b72a3df38277a2438117ceeb9437ecc539bf",
+      "body_sha256": "08ec8567691704efd3f1a35f73e4b85d281920f8044dba9daaad9185f1a44b78",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "cloud-prompt-iteration",
@@ -105,12 +105,12 @@
       "local_path": "mirrors/01-cloud-prompt-optimizer/cloud-prompt-iteration.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 8560,
-      "sha256": "f98a1755ae1aebebc0ce7eb2706f42346519ab92fbc12ae0d707e2b41ea955ba",
-      "body_sha256": "9b7c43e1886547f6653b49525b883697fd0cb919615fb9701c764458a8243fec",
+      "bytes": 8536,
+      "sha256": "63d956c1b0f65f3dbaec9f51695ebb11d2ac5d28eedecd76accf926ea77ea8c3",
+      "body_sha256": "5c89759db7de1060ce6555821fa30deca3dc2199f5213273dfd22762126ecc48",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "cloud-compare-prompts",
@@ -141,12 +141,12 @@
       "local_path": "mirrors/01-cloud-prompt-optimizer/cloud-prompt-templates.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 1981,
-      "sha256": "6963b29b95f2c47137ae12da5d9dcc50be4775a90eb7445329d7c959774154ba",
-      "body_sha256": "e10d1e061f178511526584695ccbd2b6b65d91e696bde6845005f4adec93ef6a",
+      "bytes": 1982,
+      "sha256": "009cbf1e13c4b1f1cd3dde611ac66f04369c23b7c4df95412f60989ae6b96053",
+      "body_sha256": "220b9581e628a988002ac5706292ed3cecd54afa88ac5bd1abefe1deb8be0586",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "cloud-prompt-sharing",
@@ -159,12 +159,12 @@
       "local_path": "mirrors/01-cloud-prompt-optimizer/cloud-prompt-sharing.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 3891,
-      "sha256": "48b448f7f69f9aca14b4c1a34498a1c7df157a29576fa413a51370ce905a5963",
-      "body_sha256": "859a8958833048b82422955661a69149dd3c777e44a37db1d5175fa17d1c19d8",
+      "bytes": 3857,
+      "sha256": "256bd172a6f1148735e930e46b04bf4ef5b6e2657d9c8bc2f013c6a5ac840dae",
+      "body_sha256": "38ae6a39f77c6a1b1e65881773726c8b5eb6f3d1cc730771be5fa0584a3fd022",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "cloud-prompt-classes-ref",
@@ -177,12 +177,12 @@
       "local_path": "mirrors/01-cloud-prompt-optimizer/cloud-prompt-classes-ref.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 12726,
-      "sha256": "7c0d5f27ffde59bae02f069ef98702d9a0d9c96ed834f418b710c79518665e3b",
-      "body_sha256": "76eff93266f075348ca659ed5d8407cd14399f387c0d2ba06aef5d66f6150e40",
+      "bytes": 12727,
+      "sha256": "cd9eece69d4ea493a555a943a22cc84fc09a3b0d6d2ae82f7160d1baedfee4ba",
+      "body_sha256": "8b99696165df83c71fe8a18dddeb9ee784af5499ff3ce3a3daf0315a406b0c3f",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "sdk-python-prompt-optimizer",
@@ -303,12 +303,12 @@
       "local_path": "mirrors/02-agent-optimization-and-example-store/example-store-overview.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 7902,
-      "sha256": "11d476c45c96dc79e149e4db72d3c83b09fae229c57342fc20ecde37fa1f33b5",
-      "body_sha256": "3e4e9a4cd18c9fe9e3065df8ec2b7dab3506c33ad54d0e2511651cf2dc80555e",
+      "bytes": 7888,
+      "sha256": "5392ea871d6d8211cc78d64dc1130947c73b135bb59626109c78857142441562",
+      "body_sha256": "1f298eb71d57f9e829e7b92ef5daff98c21518efd886100da62dd3f29ef8652c",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "example-store-quickstart",
@@ -321,12 +321,12 @@
       "local_path": "mirrors/02-agent-optimization-and-example-store/example-store-quickstart.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 15456,
-      "sha256": "db8c07ee07a6d98b023f7c668efe72022c077851929aee63f1d4b4ee372d9293",
-      "body_sha256": "688ed4b3b01494bda982045421385e365d762961d29fb0fbe17bfa16bb11c370",
+      "bytes": 15450,
+      "sha256": "c0166373427314bf61f01a56e0a023ee8e172642e11b3c56a5fe1661e8697e9e",
+      "body_sha256": "48aab4e5c1a9a2170eae11a75c4cadb0e77d552fd8b9d4f668062da92869594f",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "example-store-create",
@@ -339,12 +339,12 @@
       "local_path": "mirrors/02-agent-optimization-and-example-store/example-store-create.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 10253,
-      "sha256": "e847d5651b4ceaeb988c6a2e890f69a2d5dc6351936b052800b7a4982f84be0c",
-      "body_sha256": "c036e73bb8555ef3ca1cc300ae956e3610d758d0dc73eee522563516b1134500",
+      "bytes": 10257,
+      "sha256": "4b6cd2ab9e1c3f70a8063ec3e0fb767bdafad1df2f3298a879bd013bcfbf97b7",
+      "body_sha256": "7b8be28ba09780183a00398d8f26440f11fb3bab47912fa19acac1242d2d72b3",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "example-store-upload",
@@ -357,12 +357,12 @@
       "local_path": "mirrors/02-agent-optimization-and-example-store/example-store-upload.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 14780,
-      "sha256": "65256f06af11da877fe6d7b8900cff7f123d6ca4be0958c609859e91cde93711",
-      "body_sha256": "17fe5e6041e7e89665dbf9492b4c692b861dfffcd59d4df46713463c3dd928a0",
+      "bytes": 14774,
+      "sha256": "51cf6c9cca5ba971a639b73393f2aaaf27cd744d56385c86de0d8f6fa1af9a1c",
+      "body_sha256": "765e434c5fd7f9fce40803ac632137afe8d3a9086ffda16273ac30e80a36f21a",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "example-store-retrieve",
@@ -429,12 +429,12 @@
       "local_path": "mirrors/02-agent-optimization-and-example-store/cloud-eval-overview.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 19185,
-      "sha256": "319f20e8fcb7e64833a7adfc54e7c9e2acaa14718af807a8462cac10b49471e6",
-      "body_sha256": "cf982d3f20a1338311f00fa16965f07ac379d8bb2e30bfb4a75d90dbc3920888",
+      "bytes": 19152,
+      "sha256": "c0680252a106db4c96d58bcdde5de55631fa01fd98b8ed732046932f84923fc8",
+      "body_sha256": "76e169b2fd851be38b0691e1446e762b68f1edfdc3e67ae49b36330c1be086e5",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-01"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "cloud-side-by-side-eval",
@@ -447,12 +447,12 @@
       "local_path": "mirrors/02-agent-optimization-and-example-store/cloud-side-by-side-eval.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 46657,
-      "sha256": "cb1cb8479e729f65fc236845513f7002687453884f8537adf6cb08b03c9e753f",
-      "body_sha256": "cde34b5cda69138e497421ba02075db9922e572defe50a492becdf83e68881a7",
+      "bytes": 46563,
+      "sha256": "689611020fb39dc58435b9ceab06dfc94bcbe63bf57617e89c309084d8b6e040",
+      "body_sha256": "c7cddeb23266e5bdfcdb8e3e04c80e1ed672d4afb79c4bf753da92c7f84fb638",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "cloud-rubric-metrics",
@@ -465,12 +465,12 @@
       "local_path": "mirrors/02-agent-optimization-and-example-store/cloud-rubric-metrics.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 25295,
-      "sha256": "943ed16d8184bb608cbec25cb1e3d02f54eaae1ace4cd45010e4d9a87d1fafd3",
-      "body_sha256": "af77606c247159f858fd1226d4a241eaa6cb03604db0bada2ec955cfae45c56b",
+      "bytes": 25288,
+      "sha256": "087dd9dfaa349b806510f8d23e24ab6b3708635f3bdc2b328f69557cc4beb3ca",
+      "body_sha256": "99ba2c4381f4a858c8692235e4e48077345cec6d9ec118b5975dedcf069c7bc4",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "cloud-intro-prompt-design",
@@ -483,12 +483,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-intro-prompt-design.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 9327,
-      "sha256": "3662032a792a54e0d30b4a5b8fbf5e55f281d73a7cbc0cdc3bd8826f6dea7954",
-      "body_sha256": "c8ae6a2f913ce91864e36061d266a2cbb86763b12eeb08bf28e6399b6663aad7",
+      "bytes": 9296,
+      "sha256": "8ea07f0d0d8c5c7e45aefa4a0e484b754b1ebd71db9c57af1ddb9e3f82f72c7b",
+      "body_sha256": "fb57633f7f20216c0d9279a6179feb191a3eb55a80640d54f03c5cdc095da032",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "cloud-prompt-design-strategies",
@@ -501,12 +501,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-prompt-design-strategies.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 15920,
-      "sha256": "65c2ae793206d552978eec2cf99ab282008cf965ed8add50dfb7f4404a004685",
-      "body_sha256": "79189ff1616db116fb74ccf72e41402edf24ca60adf4181dcb0207eba4d80faf",
+      "bytes": 15890,
+      "sha256": "f2f4a12904897e7fb1eee905714f35c3b68f346d0ed9c442d82d03f2de9d2dce",
+      "body_sha256": "1255eba072f505959cce72672a5a9e91084a1de9ab6d2b6fa1145a4d03bf5247",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "cloud-clear-instructions",
@@ -663,12 +663,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-system-instructions-use.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 26232,
-      "sha256": "ad64abc523935776b7ba8e5ff08612ecd0b677fd4a7e72ed84c3bdcd4de91000",
-      "body_sha256": "f62d218b2669cc9ec15c70c0aa65f986759931ae3a145c3a6ac383dde35609c1",
+      "bytes": 27102,
+      "sha256": "7f65ebf7a6fbb62a902ff789260811bbb595947398bcae1b3309feb1ed0a8b13",
+      "body_sha256": "d1e3e001a75098fe0f288391b33564c3e6e93b1b622de539fe9e123aa873ae16",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-02"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "cloud-safety-system-instructions",
@@ -699,12 +699,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-adjust-parameter-values.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 3985,
-      "sha256": "491d3c1538dfe581b4eebc5b11c9c2c294279feb23950f5194eb77f67a087695",
-      "body_sha256": "73becd16484b0b01b2457720764e2897932ee5f0b76551980d54fe5e44299b8c",
+      "bytes": 3961,
+      "sha256": "e4abd26b22b60ac46c802408611aa14a20f99c913962a3b2f43972d15cfb359c",
+      "body_sha256": "0f92d9847792c887bf71edcca11ae974266157e2f7fdbb9f97f28cfe7119f1b5",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "cloud-content-gen-params",
@@ -753,12 +753,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-chat-prompts.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 6746,
-      "sha256": "70477f320a436debff7bd49a8ea58f54994a8bc47eb86d8461f0019f78fcf8de",
-      "body_sha256": "eb92870d5cf58a42d9bd7cf710c68a2b5d3f8fe32689243fc891c20e396a1024",
+      "bytes": 6718,
+      "sha256": "2c9440f88ed037a821a4d220d63d866cdbf5da003abd4852dc55e4da683359d3",
+      "body_sha256": "837f4a0be33244af4ee7c316652c0ea6bec4dbcdda1cee75d5c4b4af20a30c23",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "cloud-design-multimodal-prompts",
@@ -807,12 +807,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-video-gen-prompt-guide.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 28681,
-      "sha256": "4525c6b72d609c679309c9dfc709c8b17b01b44914bc9c56f15cb259ea044e30",
-      "body_sha256": "9ffc1e48cee5fe6693da9616dff3ed9e57ff82c90d2f36a39fd1d030f68f58d5",
+      "bytes": 28648,
+      "sha256": "d59489de49511ff953fb6b3733e7afa68b6360c12c93a019d5d7a6a025697d69",
+      "body_sha256": "7d0d59789c0c5dc47fe90688364805141d1506e72e8589f8306454fc2a9c5814",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "cloud-video-best-practice",
@@ -843,12 +843,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-music-gen-prompt-guide.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 13445,
-      "sha256": "137c5bdcfe5b73866eb571847bf911d46cc49db761f43e8520b6aec0dd2fc837",
-      "body_sha256": "3e075172b421392d9a9ff0f6e38c32528430adcd8b45fb0789482ffa6301a9c0",
+      "bytes": 13446,
+      "sha256": "c6fc091ec555f19a65b1017f8d42db6c32661b5b44bdf830dadc6939a47f387a",
+      "body_sha256": "4ba2734bb14ada2899ddbae8ca4548c6d5d50f4489efdb7f6004c813989276a0",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "cloud-tts-prompting-guide",
@@ -861,12 +861,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-tts-prompting-guide.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 9563,
-      "sha256": "1d222e542ff82ce26cc2f082b5d353c2e959f829a76e9d618bf7e1224fcca093",
-      "body_sha256": "42ea1cd78672a10e024a68a8c16474ddf96dfffd1a5ee07edc5383b89c647720",
+      "bytes": 9549,
+      "sha256": "69f8913255f285bea5578d58ad1ddcc80d10d4dcb6ecc06ffef48c439dfae293",
+      "body_sha256": "e4e06fdaed52d86c5bfee3580c86b80de19cca8c073f2d16ec8cff240af4f418",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "cloud-guide-gemini-4-carbon",
@@ -987,12 +987,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-prompting-strategies.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 36680,
-      "sha256": "a1c1daa1c1198246e1fd1c2109a07095fae7b09a47bd2d00e8cd72a879fceeb1",
-      "body_sha256": "4697804db5a9baeff5417decdfa63be1924e089539c923ce221c57ea51aafe2b",
+      "bytes": 36778,
+      "sha256": "4b61e0b287a41f2f769099084562339a1f7182a957056306b7adad30e437f27e",
+      "body_sha256": "c954cedb1648f9a57cf003fa5f19f246013fb4adfc7be605896cf41b646ba4e3",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-02"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "aistudio-thinking",
@@ -1005,12 +1005,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-thinking.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 39492,
-      "sha256": "bdc69a085a3d2a0d060127470cb6415c5ac29d6e5dbd683011cf3defe1b76ec7",
-      "body_sha256": "77f9e6c3b256e08eca2ea09429889db756e272af538792604f0ff6c31be4f127",
+      "bytes": 39590,
+      "sha256": "24bb95ee88b5ef06a9233ff2094024c021a51a9198e984deaced64fff298a666",
+      "body_sha256": "1df12066135c10538f8aab770a0a9f8e7e2b806ce5ec7cf915995e49cdb985ae",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-02"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "aistudio-thought-signatures",
@@ -1023,12 +1023,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-thought-signatures.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 1511,
-      "sha256": "2f53e097853fbfbaf11b229ecc32296558edd96631e4824ecdf456be572ea7b8",
-      "body_sha256": "b792bb67773e7cb290ab60e9ee91ebece5d604fd2844f326e3dc66abddea0886",
+      "bytes": 1609,
+      "sha256": "160f399bb2250dbb5ee84436a3fa89e5664670889c8976719123b303d21bd0df",
+      "body_sha256": "5e64a49359ea035da2416a2e3d5749d7e4c1a515fe98964b588e020ffd2f04ad",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "aistudio-long-context",
@@ -1041,12 +1041,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-long-context.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 17034,
-      "sha256": "2623eed7e2088c9e7d382538b7777a75c541ee7f8f81be86544e26c821286c2a",
-      "body_sha256": "3d78f2381e0a61b31a1501d5ca14b708f918328171cbd1034559d296ff9de889",
+      "bytes": 17132,
+      "sha256": "34e7c330517fbd274819e4490e3507e87375c0435e998e1ed52b2c00bce0d46a",
+      "body_sha256": "1ce558f4952ab696aab7e21a9163599b3808ddfd900030c4ae6eba0675d2de8a",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-01"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "aistudio-long-decode",
@@ -1059,12 +1059,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-long-decode.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 24764,
-      "sha256": "29720612b85a0f26d12f791caef9d900e7d08154f2fb17f00deaabce4d19edef",
-      "body_sha256": "a23174377b3034954a84f4af7be3fe930bb2a75b5da54e7c779b23462d8fbf8a",
+      "bytes": 24862,
+      "sha256": "45ea4ec4bc247520e36da24a1720628ba4c1a1cb5fe3c961b6365e910875b5d5",
+      "body_sha256": "4044512e20fee36b9518e9eb7455e1b3d142aedd9a17eb8f5dd17eddc0331e46",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "aistudio-structured-output",
@@ -1077,12 +1077,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-structured-output.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 61732,
-      "sha256": "7349e0726d07cad08a74436fe6ba56cddffb36091209aa0ce4667a3f12045440",
-      "body_sha256": "f8f0301a40ce6f5c11aef9e83a850c0eeb3bdf6883fd935ae49d820296ecbd71",
+      "bytes": 61830,
+      "sha256": "77f1591456bbf221de37d8892738e9c67d73cdda2640ab9f47744bdd614d56b4",
+      "body_sha256": "bd61e54eb7000fa3e61f36f2d08da5a00f880bdc497683e63fee9826728b3cfb",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "aistudio-function-calling",
@@ -1095,12 +1095,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-function-calling.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 136703,
-      "sha256": "87b3a756efd528af7137343bf122d6f5a9f4e425ff63c7dbe93e484502dfe8b2",
-      "body_sha256": "101603881ecfd5f5335511328802b94655880971114ad34150d694eea4a6cdde",
+      "bytes": 136801,
+      "sha256": "7cab5a19f0f0a893507ed57a627e1a07be8523dfa83769c0ef5fdb7bd6ed6ea7",
+      "body_sha256": "3813b18277993f3893b11a1c726fea91b19de6ecacb7e4feac719cf14764ca27",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-06"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "aistudio-optimization",
@@ -1113,12 +1113,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-optimization.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 6990,
-      "sha256": "c6dbbad52070e0f29f4210c7fe41be1a66735288062182c366d3d1523c47865c",
-      "body_sha256": "3c63ce34372039935df0e51779a1fa1c43f6d22768af27df8b8cfefc6c7436c0",
+      "bytes": 7088,
+      "sha256": "c62b0d1726fd37d132835b8e3edc192196d2ecbeaec7f271f085a53958f4983d",
+      "body_sha256": "c9f7e3aaffdb2455a60563284a799aacf45e29e51e5af459601e180a781e8430",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-01"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "aistudio-caching",
@@ -1131,12 +1131,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-caching.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 46326,
-      "sha256": "60fbc0ac5c7ba7b2c8501096182d0547891ae4fac5a81f7a0e3e43d937f0debc",
-      "body_sha256": "c8909a978d914b41e9c1ebce6fafd601a3c6e19e667a990ca466cd13f84c9fea",
+      "bytes": 46424,
+      "sha256": "1b2d4f2e91bb462745312e509c446d3a5b81847a35b669372f7ea60449c10139",
+      "body_sha256": "791361d801f230e7cad85bb1716752b8951c8299a63cdb493664039742ef21ef",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-05"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "aistudio-files-prompt-guide",
@@ -1149,12 +1149,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-files-prompt-guide.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 36045,
-      "sha256": "fed737aad2ef5e34988aff5bf1a74cadab4310e683b1d4bdce64bbf7be065e95",
-      "body_sha256": "5b33a7806dcee420bb94941d003971c12b1433283c28cb261df591e08e49bbb3",
+      "bytes": 36143,
+      "sha256": "b0ebc4e8c743de9b7a82ce4383b46cd5796402d0ced929ff96db4c2951eb6691",
+      "body_sha256": "9e279282ef651b402809a907b785af528c56c613e7f9094d35a84239584b18f5",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "aistudio-image-generation",
@@ -1167,12 +1167,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-image-generation.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 241682,
-      "sha256": "d3b5e52d972cfff4f4f5879e5f8c0f95e81d7e0bc4ce6799752f3d755ed51db3",
-      "body_sha256": "27bd1e84016c3aa53d203e23e628cd58ab08387914e7c7e3b49010b0667982a9",
+      "bytes": 241780,
+      "sha256": "1bbd144366b646c0ff67f11d421fcbf583eeed9aa1b05fffcf19b474b305c097",
+      "body_sha256": "3ef5d85233712220e7c512c645930be9c7028d65840d8ab280b942f238c2e7cb",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-03"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "aistudio-omni-flash",
@@ -1185,12 +1185,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-omni-flash.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 106172,
-      "sha256": "219b72a0c17233aa67d1fa43b07536b34306c62d12936c669e5fcba4d59b2e82",
-      "body_sha256": "4648d85ce575f40f7092fc9211e2bd2df778e5b856d404f66c8d7eee458a2ace",
+      "bytes": 106270,
+      "sha256": "cf2e5fbb098e8cd787f90e184236fd99fabd4f96b3e03fc6c32beb8874d91559",
+      "body_sha256": "88625083fb1210f452254d8fb3a29b82c69d32ac460e9a3a63fe5cd5c0b88d92",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-01"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "aistudio-genie-prompting",
@@ -1203,12 +1203,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-genie-prompting.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 15845,
-      "sha256": "892caaf2004b85d41e05825b49df52da6bb47caab9af138e470855c5a8be8b67",
-      "body_sha256": "54ef20eac8bddef42264ba021fe262326ca79544c4014f35791f7bc5a7d51b03",
+      "bytes": 15943,
+      "sha256": "72708829fb1ab23442b8a74b4a0849e7578260994aa08108849248322e56dc8d",
+      "body_sha256": "2f819ea97363e124f18d00861fb36ea707fdac709957de4df62a217f24d6b0d6",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "aistudio-lyria-prompt-guide",
@@ -1221,12 +1221,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-lyria-prompt-guide.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 11849,
-      "sha256": "9ae23539f7fa57792b27c77eb2015da810fa7f1f62d3c1c23973002a879900d2",
-      "body_sha256": "79bfcf7eff88f3c775ae35b6c77cd671e462a763620a6a6a9983ec7e4770e1cf",
+      "bytes": 11956,
+      "sha256": "e2dc578171ac467604fdb4fecdbc558a443259ef9800ad6974f6c8e5b58589c3",
+      "body_sha256": "bbacd7d27822ea87dbef6f64e15f863dfe656a72a62a91513b8b4257203a99c9",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "aistudio-voice-design",
@@ -1239,12 +1239,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-voice-design.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 12694,
-      "sha256": "af21fa226d2c024d0ca4463d24d8c3070bb00d929d808d2dcd81664388142873",
-      "body_sha256": "5d481c4690267b471aeab8f2808619c843f3ba44f42eb402b9a9e79bb97ea5b9",
+      "bytes": 12792,
+      "sha256": "2af04746ebe4616819bb0c4859ab1b5209166f476ad2e0bc47bd62425705f84d",
+      "body_sha256": "f3ca3636b6ff69b66b1f3a94dfe9423e29fe3e81d43c62b4c2ab5ea516877dc2",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "aistudio-voice-remixing",
@@ -1257,12 +1257,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-voice-remixing.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 18783,
-      "sha256": "171e7d464e6a6da522607f7163c048b014a1cedfd1dc002656b565a2d31d70a7",
-      "body_sha256": "33693e3fbd43837b3d9c64ba0a8aa16ad18c865db60c9594b564fc68d88a24b7",
+      "bytes": 18881,
+      "sha256": "66cbd70511b8ae8bf4f344aab4ae5d812c3bfe7138b1236639536c1837e808d3",
+      "body_sha256": "3c6ad2ee4bc7bbe470f7e62174748fab4db67da16b0b88816554a1916ebecef0",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "aistudio-live-best-practices",
@@ -1275,12 +1275,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-live-best-practices.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 16149,
-      "sha256": "770d1bea4e82ba17b99ba6b5c732617aa221527ae2bad207b50fa9fa1231121f",
-      "body_sha256": "1ce858c4cf0357165f246474d6f96611230dd2af2a1b0133df603afebe7e2493",
+      "bytes": 16247,
+      "sha256": "d3d761d0e0766ef2c0547e65651a720c7cc64f16805a04002687f7347c293848",
+      "body_sha256": "50bf86c702e8dd0604519ef0a295f6d2b0f8b3663ed6318de3d36ced0aa2738b",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-03"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "aistudio-safety-guidance",
@@ -1293,12 +1293,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-safety-guidance.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 16584,
-      "sha256": "4b20b3497a929d6cda63223a1715e60135fe854e5a1ecc561c6bf9d9bf73a03f",
-      "body_sha256": "69fb06b99193cb5f2fd06b4824c46d86eba88ea138c52cbc2565fd74e4a50791",
+      "bytes": 16682,
+      "sha256": "9a5b2e1d9a696f4a19f04b1302c640da20905e4032e033d861de51e857bfddce",
+      "body_sha256": "65e383344e45254757fa1b068167eac13ece896cd7f01b856fb43d6a3a0e5eae",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "aistudio-coding-agents",
@@ -1311,12 +1311,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-coding-agents.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 14272,
-      "sha256": "839f430802b72db1a088aa7e9533574d81ce0b6d85747ecdb8046929cc3f5f62",
-      "body_sha256": "c71a7c928e7a9bed9c7f9c00a9cf141bb7f312db9e0c8681da83b759b4a40fb4",
+      "bytes": 14376,
+      "sha256": "720e1c4ce4d77b4389200508d269e8da227c102bc7dcb80bfba373354400a596",
+      "body_sha256": "bb25f8a0892f6914c0cc26968cdf0aa76a2b2160bccf7f646135851414517608",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-01"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "aistudio-whats-new-gemini-4-carbon",
@@ -1329,12 +1329,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-whats-new-gemini-4-carbon.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 24938,
-      "sha256": "dd2c4a3f26465116627b371160efae64ae106d058e4e779ab288dc118a43107c",
-      "body_sha256": "7b506e25f516fae458dfc37602e03f8a3bd4f87f0cf770f2f3014f1683213749",
+      "bytes": 25036,
+      "sha256": "6799ce64f347af583062f1df798d06f5eb4e1cca20dd06b07b0f01b2c625b629",
+      "body_sha256": "3212b35558905b18a54fd8cc647e79d16e802e5e8297c06e602a1df12c17f938",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-03"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "aistudio-llms-index",
@@ -1347,12 +1347,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-llms-index.txt",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 74516,
-      "sha256": "6c449353f19e899339a4d526f1051e78985d76257eede731431a38b7685a469e",
-      "body_sha256": "6c449353f19e899339a4d526f1051e78985d76257eede731431a38b7685a469e",
+      "bytes": 74455,
+      "sha256": "40bc13b4c80dd6bb40a476b95deb8ac5a9fee5fdad6307a00f163a8467defc17",
+      "body_sha256": "40bc13b4c80dd6bb40a476b95deb8ac5a9fee5fdad6307a00f163a8467defc17",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-03"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "antigravity-prompting",
@@ -1437,12 +1437,12 @@
       "local_path": "mirrors/05-devtools-code-assist-cli-antigravity/codeassist-agent-mode.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 20216,
-      "sha256": "0ecd202100d96c60bf2b8927176c4b0244920e5188c28afb4782dba7e3661636",
-      "body_sha256": "a2dd2a8bdca97e503ff61530fc2d496632d8d12c093dc487c5d948eda5e0a7c5",
+      "bytes": 20209,
+      "sha256": "75af8d58b6340d971dbd1c0c301fe6336ebcc8d6254b869e775595fed1a023c9",
+      "body_sha256": "c25fb0d08b6ee82bd6f254b8c036283f466d3cc241bcb50de7015ddd64e7361f",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-06"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "codeassist-write-code",
@@ -1834,11 +1834,11 @@
       "source_mode": "html_extracted",
       "status": "ok",
       "bytes": 1679,
-      "sha256": "141a0e14b007792ff5fcc63455b121f75c5b214e8a07f591ca91887b6ba8c18a",
-      "body_sha256": "16098a9d02a21376cfa9a9f6d646a5d7337cbfc619e4ea7f4f2ee610a7b57e12",
-      "etag": "W/\"8464cebf7805592150f3b5faf741ba3d\"",
+      "sha256": "289c2fdb3942a61d3a3a6af599bacc8e85b360e95e96a03862a49a3771df6fe8",
+      "body_sha256": "4e0795913c065b3e255e3d0cf6d3862a443f33463428e26fe9879d98adb70d3e",
+      "etag": "W/\"a6b00d0384a906a344afdd5f3da8543f\"",
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "nb-optimizer-getting-started",
@@ -2373,12 +2373,12 @@
       "local_path": "mirrors/02-agent-optimization-and-example-store/cx-agent-studio-guardrails.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 5735,
-      "sha256": "503cc717b90dd69b901180808d4754dc7f9a07c5442541b4851b8fecda5271fb",
-      "body_sha256": "b6c25186d4414c32fa4f5b765994420c76ec84f4c2dbadc3f7be3d14e9f3c041",
+      "bytes": 5696,
+      "sha256": "3777621aac019dd5cff4c0fa91f5ff93bf0a78767f1a3c8ad0148594bcd040d2",
+      "body_sha256": "44647b6058467ed8274e651f6fae69ec8707e232d162bdd7402b88602d4d2dc2",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "cx-agent-studio-evaluation",
@@ -2391,12 +2391,12 @@
       "local_path": "mirrors/02-agent-optimization-and-example-store/cx-agent-studio-evaluation.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 38102,
-      "sha256": "fcb98f03b72e13dd5ace5c55a54c3d76f5ea711f868a31b687e4499819c086ef",
-      "body_sha256": "1ae1d1a11de38adff9b5107abf5f83e7d83ae1ab333d443178e384b809c8cd50",
+      "bytes": 37954,
+      "sha256": "3becdf97ab7381c4f2e8e7a6dfdb22b867e286999752af5d13706ef6d006f91c",
+      "body_sha256": "27d340e5825560b9a68c2bb86164551d85f1aeccfb320ccd40ca23e82fb8a22d",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-01"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "cloud-agent-evaluation",
@@ -2409,12 +2409,12 @@
       "local_path": "mirrors/02-agent-optimization-and-example-store/cloud-agent-evaluation.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 8278,
-      "sha256": "23966b3820bb51fc1281ba84d784e3d5a1b57d76230470ac6d2730069d39f32b",
-      "body_sha256": "c39d47e5f95dee7131d7e680e58f1100f29ac22d8d30469a8a5de116dc69e828",
+      "bytes": 8263,
+      "sha256": "17618dc904c15ed9b9b934bd72ce1f5516ff3fcf22a05be274a4a669e6c2a104",
+      "body_sha256": "f37aec3559846e731dc6ff6fb74dc93e440c31e2cdb75f24031efa3e961b4ee3",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "cloud-metrics-prompt-templates",
@@ -2535,12 +2535,12 @@
       "local_path": "mirrors/05-devtools-code-assist-cli-antigravity/antigravity-verification-guardrails.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 7861,
-      "sha256": "8077ab59cdce630534de9fb2ef0ac2e75ba169f37f1ea933774d4f182853ab53",
-      "body_sha256": "6e23800fd4379ed043a83e2c47b69de17f9ca54028923007c9c86445863364d3",
-      "etag": "W/\"6b0779cf-1d50\"",
-      "last_modified": "Thu, 26 Nov 2026 00:14:07 GMT",
-      "archived_at": "2026-11-26"
+      "bytes": 7996,
+      "sha256": "18e81952c765d7f5a91d44270e8b51e6b7a5ed944c503f87ba90ad877db7653a",
+      "body_sha256": "a54a49e8e6e045d84bcdf9c875ba56ac715c9f49b0320586ea56be519ebbaeaa",
+      "etag": "W/\"6b179732-1dd7\"",
+      "last_modified": "Tue, 08 Dec 2026 05:35:46 GMT",
+      "archived_at": "2026-12-08"
     },
     {
       "id": "antigravity-rules",
@@ -2877,12 +2877,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-aistudio-thinking.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 19480,
-      "sha256": "bcff9d9b93ad84e57446eddb323fec5cafe6cb8d561bc134a638807ed370ed69",
-      "body_sha256": "7bc3241c432f09fccbd0585cbf17786cbf0460459837164b4a08118494338350",
+      "bytes": 19578,
+      "sha256": "0168914e4fc07fb30625a35bd71dc3aab8cc8c29b660ec976b1d6697a2b892a6",
+      "body_sha256": "b34fb2bcbebb585a78458b2c901a064d570d8ff8c0eaffb53bd7074d7b9da918",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-03"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "auto-aistudio-gemini-3-8-live-extended-thinking",
@@ -2895,12 +2895,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-aistudio-gemini-3-8-live-extended-thinking.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 9468,
-      "sha256": "b0b23801564c907de13cb704d4c66dd9712863f05e853668d10906d97fc47ea4",
-      "body_sha256": "3f6a6b1edc9cab7583ec64c62d0d5b38c31152dc38f55edaeeb806547d788ae9",
+      "bytes": 9566,
+      "sha256": "f0daf6ae2b8731026ae42dbae9ff75d1f6585ced2ff62bf991a037e6a42e60b4",
+      "body_sha256": "d2737ff212a45a7fe4d27ba5ac08e35b0dedaea4066f0b386e00de577abc05f5",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-03"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "auto-aistudio-whats-new-gemini-4-argon",
@@ -2913,12 +2913,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-aistudio-whats-new-gemini-4-argon.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 22980,
-      "sha256": "f88029a0de0af747644a042984b5e98f7d855bef768ef155e65c2223ac65db29",
-      "body_sha256": "fc8a9d95b29984303564121948a1aaf52490169d3b6762bffb8bba90615184ca",
+      "bytes": 23078,
+      "sha256": "d3ad60b8cce9764daeed97eaf895d96eb3f71407a0e4c3c0ac4b45a2a373e457",
+      "body_sha256": "3373538114c696b1b52df840db6a8ef4e80a734a59e08fc03a46c33404752e04",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-03"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "auto-aistudio-whats-new-gemini-4-hydrogen",
@@ -2931,12 +2931,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-aistudio-whats-new-gemini-4-hydrogen.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 26891,
-      "sha256": "43ca1033ee0b05740ce58ff261eebdbf4692c4acf46dd4b15748fc3825cc8326",
-      "body_sha256": "fae9b044045333c8f8a9e19c5a379f5e3e546f09968cf3b3d9af39e02f777e22",
+      "bytes": 26989,
+      "sha256": "7040d43de29319ccea80bcda20132de84eb1fb1ecfee775a0ab663b86cf17c0f",
+      "body_sha256": "74ee1b0b3daeb9ed5c5c4f2f2a17eba9e759ea2ce578bd48d6e909c493d51584",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-03"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "auto-aistudio-whats-new-gemini-4-neon",
@@ -2949,12 +2949,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-aistudio-whats-new-gemini-4-neon.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 23057,
-      "sha256": "19223d51395e264db55ca594cf35096144f76dc9585185e360fcbebd80fdce77",
-      "body_sha256": "cafa3859e84cdc078a839f55ac5ba0bcf80ced28f003cc20ad8c0e7c29c38388",
+      "bytes": 23155,
+      "sha256": "25c1b9ea6da362aae48b3b01d77a12f62bf609b5197aaaca7385911267c8d1cd",
+      "body_sha256": "bdad882d34d2c31572acba8fce1c837ae12498e6ee9b4a115261c63743e39abb",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-03"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "auto-antigravity-structured-output",
@@ -3381,12 +3381,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-aistudio-whats-new-gemini-3-5.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 39765,
-      "sha256": "6bbd2cca4301486e72fef98d672dfcfb4d7aa74ff6787205bc91d05188e6b13f",
-      "body_sha256": "c1f6a588111b828bd9c54ecbb4a3ffd636608a760c6bc9f2a6f49a3ee89f52d5",
+      "bytes": 39863,
+      "sha256": "f6f2ebc5e8b2a8ed12fb0a138daa697225cc8372eb473c08f2fe72db3dec777b",
+      "body_sha256": "85f4ca0abb54a699bde4edeb7b2a7a0154917bd02132858edf98ff869a82205e",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-02"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "auto-aistudio-whats-new-gemini-3-6",
@@ -3399,12 +3399,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-aistudio-whats-new-gemini-3-6.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 24835,
-      "sha256": "f520fb3b655a6184bd4a502dec2c1ad4e64e247123f47a898831d32671937c20",
-      "body_sha256": "557f2d6bf088370c5013c6e4fa93beb1be3e01a79ac6e966a63a42409ee247d8",
+      "bytes": 24933,
+      "sha256": "1a2547f445ea0fb1fd4c331b0e50f80243418a759e06f2b42be5ead2fd829141",
+      "body_sha256": "11c95578be244709045537a13e67d732407690b45cf9ec2bc8ed7b310781652a",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-27"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "auto-aistudio-whats-new-gemini-3-7",
@@ -3417,12 +3417,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-aistudio-whats-new-gemini-3-7.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 7405,
-      "sha256": "269a952fda1642ec79a1e07af6c4fa25d2c52a6117f9e79bdfe03bb648dcfe93",
-      "body_sha256": "543dbd1229fd1f2c274b0a8bb4c765d4ba9318f54646454e5c24bc9ef15d6b4e",
+      "bytes": 7503,
+      "sha256": "888ff65fb97e16b12aa9dee5ed7cb3f3a6df6cd07d56a4738ca867bb61e3e8b2",
+      "body_sha256": "2905af65e5c02ecf9d48438bc7231b63b5bae904f9600e85568a7b36078208eb",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-27"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "auto-aistudio-whats-new-gemini-3-8",
@@ -3435,12 +3435,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-aistudio-whats-new-gemini-3-8.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 24037,
-      "sha256": "58c8b69c268da309813ce2fbbd966a223dc7e6426959a6de2bfda89fbdc37629",
-      "body_sha256": "5bc486ea3a028b8bdea91b09877fe58ca3be7ee70bda0ac8bd518f6ed16a8a15",
+      "bytes": 24135,
+      "sha256": "035e966923278f0417fd804361a0bfddba985eaee1b3c18074a2f0f42ec52d71",
+      "body_sha256": "6926f0a5ae1708a820210e759eb3f93ddabb7527e7ef96022e4841106fc83dc6",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-03"
+      "archived_at": "2026-12-08"
     },
     {
       "id": "auto-cloud-gemini-3-5-flash",

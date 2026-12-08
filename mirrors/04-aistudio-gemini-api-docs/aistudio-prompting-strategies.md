@@ -3,7 +3,7 @@ title_zh: "Gemini API 提示词工程与设计策略总指南"
 title_en: "Prompt design strategies"
 official_url: "https://aistudio.google.com/docs/prompting-strategies"
 raw_source_url: "https://aistudio.google.com/docs/prompting-strategies.md"
-archived_at: "2026-12-02"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
@@ -11,6 +11,7 @@ source_type: "official_markdown"
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 
 # Prompt design strategies  {% id="general-prompt" %}
 

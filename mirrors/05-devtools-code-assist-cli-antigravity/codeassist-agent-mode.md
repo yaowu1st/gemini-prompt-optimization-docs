@@ -3,7 +3,7 @@ title_zh: "Gemini Code Assist Agent 模式结对编程提示指南"
 title_en: "Use the Gemini Code Assist agent mode"
 official_url: "https://docs.cloud.google.com/gemini/docs/codeassist/use-agentic-chat-pair-programmer"
 raw_source_url: "https://docs.cloud.google.com/gemini/docs/codeassist/use-agentic-chat-pair-programmer.md.txt"
-archived_at: "2026-12-06"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
@@ -516,7 +516,7 @@ features, depending on the tier you're in.
 If you've exhausted your daily quota for Gemini Code Assist
 agent mode, you can continue to use the service by providing an API key. You can
 use either a [Gemini API key](https://ai.google.dev/gemini-api/docs/api-key) or a
-[Vertex AI API key](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/api-keys.md.txt).
+[Vertex AI API key](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/api-keys).
 
 To add your API key:
 

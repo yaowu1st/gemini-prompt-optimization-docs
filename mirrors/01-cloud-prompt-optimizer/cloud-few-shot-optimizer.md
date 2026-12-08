@@ -3,7 +3,7 @@ title_zh: "少样本提示词优化器"
 title_en: "Few-shot prompt optimizer"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/few-shot-optimizer"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/few-shot-optimizer.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
@@ -14,7 +14,7 @@ responses, and the optimizer improves the system instructions. You can provide
 feedback in one of two ways: rubrics and rubric-based evaluation or target responses.
 
 Few-shot optimization requires you to provide examples in a Pandas DataFrame and
-is available through the [Agent Platform
+is available through the [Gemini platform
 SDK](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/reference/libraries).
 
 ## Optimize using rubrics-based evaluation

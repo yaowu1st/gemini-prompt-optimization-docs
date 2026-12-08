@@ -3,7 +3,7 @@ title_zh: "使用系统指令实战配置"
 title_en: "Use system instructions"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instructions"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instructions.md.txt"
-archived_at: "2026-12-02"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
@@ -29,6 +29,17 @@ When a system instruction is set, it applies to the entire request. It works
 across multiple user and model turns when included in the prompt. Though system
 instructions are separate from the contents of the prompt, they are still part
 of your overall prompts and therefore are subject to standard data use policies.
+
+If you build stateful multi-turn applications with the
+[Interactions API](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/interactions) (see the
+[Interactions API reference](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/interactions-api.md.txt))
+using any Gemini 4 model (including Gemini 4 Neon,
+Gemini 4 Carbon, Gemini 4 Hydrogen, and
+Gemini 4 Argon), you can also update system instructions and
+dynamically add or remove function tools (`added_tools` and `removed_tools`)
+mid-conversation in Preview by passing a `system_input` step without
+invalidating the cached prompt prefix. For details, see
+[Update system instructions and tools mid-conversation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/interactions/developer-guide#mid-conversation-instructions).
 
 > [!NOTE]
 > **Note:** System instructions can help guide the model to follow instructions, but they don't fully prevent jailbreaks or leaks. We recommend exercising caution around putting any sensitive information in system instructions.

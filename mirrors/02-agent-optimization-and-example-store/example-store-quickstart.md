@@ -3,7 +3,7 @@ title_zh: "Example Store 快速入门"
 title_en: "Example Store quickstart"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/quickstart"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/quickstart.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
@@ -48,7 +48,7 @@ your project and environment.
 
 <br />
 
-### Authenticate to Agent Platform
+### Authenticate to Gemini platform
 
 
 To use the Python samples on this page in a local development environment, install and
@@ -137,7 +137,7 @@ instance. You can upload a maximum of five examples per request.
    performance and model responses, see
    [Use examples to improve function calling performance](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/upload-examples.md.txt#improve-function-calling).
    For more information about how to create a function calling application, see
-   [Introduction to function calling](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tools/function-calling.md.txt).
+   [Introduction to function calling](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tools/function-calling).
 
    ```python
    from google.genai import types as genai_types

@@ -3,16 +3,16 @@ title_zh: "提示词优化器总览"
 title_en: "Optimize prompts"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-optimizer"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-optimizer.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
-This document describes how to use the Gemini Enterprise Agent Platform prompt optimizer to
+This document describes how to use the Gemini platform prompt optimizer to
 automatically optimize prompt performance by improving the [system
 instructions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instructions) for a set of
 prompts.
 
-The Agent Platform prompt optimizer can help you improve your prompts
+The Gemini platform prompt optimizer can help you improve your prompts
 quickly at scale, without manually rewriting system instructions or individual
 prompts. This is useful when changing between models and you want to reuse
 system instructions and prompts.
@@ -20,11 +20,11 @@ system instructions and prompts.
 The following approaches are available for optimizing prompts:
 
 - The [**zero-shot
-  optimizer**](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/zero-shot-optimizer) is a real-time low-latency optimizer that improves a single prompt or system instruction template. It is fast and requires no additional setup besides providing your original prompt or system instruction. The zero-shot optimizer is model-independent and can improve prompts for most Google models. Also, it provides a `gemini_nano` mode to specifically [optimize prompts for smaller models](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/zero-shot-optimizer.md.txt#optimizing_for_smaller_models), such as [Gemini Nano](https://developer.android.com/ai/gemini-nano) and [Gemma 3n E4B](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/use-gemma.md.txt).
+  optimizer**](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/zero-shot-optimizer) is a real-time low-latency optimizer that improves a single prompt or system instruction template. It is fast and requires no additional setup besides providing your original prompt or system instruction. The zero-shot optimizer is model-independent and can improve prompts for most Google models. Also, it provides a `gemini_nano` mode to specifically [optimize prompts for smaller models](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/zero-shot-optimizer.md.txt#optimizing_for_smaller_models), such as [Gemini Nano](https://developer.android.com/ai/gemini-nano) and [Gemma 3n E4B](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/use-gemma).
 - The [**few-shot
   optimizer**](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/few-shot-optimizer) is a real-time low-latency optimizer that refines system instructions by analyzing examples where a model's response did not meet expectations. By providing specific examples of prompts, model responses, and feedback on those responses, you can systematically improve prompt performance.
 - The [**data-driven
-  optimizer**](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/data-driven-optimizer) is a batch task-level iterative optimizer that improves prompts by evaluating the model's response to sample labeled prompts against specified evaluation metrics for your selected target model. It's for more advanced optimization that lets you configure the optimization parameters and provide a few labeled samples. Also, the data-driven optimizer supports optimization for generally-available Gemini models, such as [Gemini Nano](https://developer.android.com/ai/gemini-nano) and [Gemma 3n E4B](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/use-gemma.md.txt), and custom models deployed locally or from the Gemini Enterprise Agent Platform Model Garden.
+  optimizer**](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/data-driven-optimizer) is a batch task-level iterative optimizer that improves prompts by evaluating the model's response to sample labeled prompts against specified evaluation metrics for your selected target model. It's for more advanced optimization that lets you configure the optimization parameters and provide a few labeled samples. Also, the data-driven optimizer supports optimization for generally-available Gemini models, such as [Gemini Nano](https://developer.android.com/ai/gemini-nano) and [Gemma 3n E4B](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/use-gemma), and custom models deployed locally or from the Gemini platform Model Garden.
 
 These methods are available to users through the Google Cloud console or the
 Vertex AI SDK.

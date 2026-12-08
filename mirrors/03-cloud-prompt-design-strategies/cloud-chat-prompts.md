@@ -3,7 +3,7 @@ title_zh: "多轮对话提示词设计"
 title_en: "Multi-turn chat prompts"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/chat/chat-prompts"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/chat/chat-prompts.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
@@ -131,11 +131,11 @@ Grounding provides the following benefits:
 - Enhances the trustworthiness and applicability of the generated content.
 
 For more information, see
-[Grounding overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/overview.md.txt).
+[Grounding overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/overview).
 
 ## What's next
 
-- Learn how to send chat requests by using [Gemini API](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/send-chat-prompts-gemini.md.txt).
+- Learn how to send chat requests by using [Gemini API](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/send-chat-prompts-gemini).
 - Learn general prompt design strategies in [Introduction to prompt design](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/introduction-prompt-design.md.txt).
-- Learn task-specific prompt design strategies for multimodal input in [Design multimodal prompts](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/design-multimodal-prompts.md.txt).
-- Learn how to [tune a model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning.md.txt).
+- Learn task-specific prompt design strategies for multimodal input in [Design multimodal prompts](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/design-multimodal-prompts).
+- Learn how to [tune a model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning).

@@ -3,7 +3,7 @@ title_zh: "函数调用提示词与工具声明最佳实践"
 title_en: "Function calling best practices"
 official_url: "https://aistudio.google.com/docs/function-calling#best-practices"
 raw_source_url: "https://aistudio.google.com/docs/function-calling.md"
-archived_at: "2026-12-06"
+archived_at: "2026-12-08"
 source_type: "official_markdown"
 ---
 
@@ -11,6 +11,7 @@ source_type: "official_markdown"
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 
 # Function calling with the Gemini API
 
