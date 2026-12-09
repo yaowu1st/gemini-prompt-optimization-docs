@@ -3,13 +3,11 @@ title_zh: "ML Kit Android 端侧 Gemini Nano 自定义提示词指南"
 title_en: "ML Kit GenAI Prompt API (Gemini Nano)"
 official_url: "https://developers.google.com/ml-kit/genai/prompt/android"
 raw_source_url: "https://developers.google.com/ml-kit/genai/prompt/android.md.txt"
-archived_at: "2026-12-03"
+archived_at: "2026-12-09"
 source_type: "official_markdown"
 ---
 
-# Send custom requests with Gemini Nano direct model access
-
-This API is offered in beta, and is not subject to any SLA or deprecation policy. Changes may be made to this API that break backward compatibility. [Video](https://www.youtube.com/watch?v=PoqJh_60Wrw)
+[Video](https://www.youtube.com/watch?v=PoqJh_60Wrw)
 
 ![](https://developers.google.com/static/ml-kit/images/genai/card-prompt-description.svg)
 
@@ -17,8 +15,11 @@ With ML Kit's direct model access (`com.google.mlkit:genai-prompt`), you can
 send custom natural language requests on-device to the [Gemini Nano](https://deepmind.google/models/gemini/)
 foundation model through the `GenerativeModel` class. Direct model access
 accepts text or multimodal (image and text) inputs, supports client-managed
-multi-turn conversations (`List<Content>` with `USER` and `MODEL` roles and
-`sessionId`), and emits text output or typed structured output.
+multi-turn conversations (`List<Content>` with `USER` and `MODEL` roles), and
+emits text output or typed structured output.
+
+> [!NOTE]
+> **GA and Experimental capabilities:** Core direct model access in `com.google.mlkit:genai-prompt` is Generally Available (GA), including text and multimodal prompts, streaming, [system instructions](https://developers.google.com/ml-kit/genai/prompt/android/system-instructions.md.txt), [thinking mode](https://developers.google.com/ml-kit/genai/prompt/android/thinking-mode.md.txt), token counting, and [model selection](https://developers.google.com/ml-kit/genai/prompt/android/select-model.md.txt). [Prefix and session caching](https://developers.google.com/ml-kit/genai/prompt/android/prefix-caching.md.txt) (including `sessionId`), [structured output](https://developers.google.com/ml-kit/genai/prompt/android/structured-output.md.txt), and [function calling](https://developers.google.com/ml-kit/genai/prompt/android/function-calling.md.txt) remain Experimental and require opting in with `@OptIn(ExperimentalGenAiApi::class)`.
 
 You can use direct model access for a variety of use cases, including the
 following:
@@ -34,7 +35,7 @@ following:
 | Text classification | Classifying customer reviews into a positive, neutral, or negative category. |
 
 > [!NOTE]
-> **Managed sessions and automated tool loops:** The `GenerateContentRequest` class already supports client-managed multi-turn conversations using a `List<Content>` object (`USER` and `MODEL` roles) and a `sessionId` value. If you want ML Kit to automate in-memory multi-turn session history and multi-step tool execution on top of the `GenerativeModel` class, see [Agentic workflows](https://developers.google.com/ml-kit/genai/agent/android.md.txt) (using the `AgentRunner` class).
+> **Managed sessions and automated tool loops:** The `GenerateContentRequest` class supports client-managed multi-turn conversations using a `List<Content>` object (`USER` and `MODEL` roles), with optional experimental `sessionId` caching (`@OptIn(ExperimentalGenAiApi::class)`). If you want ML Kit to automate in-memory multi-turn session history and multi-step tool execution on top of the `GenerativeModel` class, see [Agentic workflows](https://developers.google.com/ml-kit/genai/agent/android.md.txt) (using the `AgentRunner` class).
 
 ## Direct model access versus task-specific APIs
 

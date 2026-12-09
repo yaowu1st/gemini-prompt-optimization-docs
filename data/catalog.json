@@ -1,5 +1,5 @@
 {
-  "last_content_updated_at": "2026-12-08",
+  "last_content_updated_at": "2026-12-09",
   "total_mirrored_files": 197,
   "total_portal_links": 3,
   "total_entries": 200,
@@ -1005,12 +1005,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-thinking.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 39590,
-      "sha256": "24bb95ee88b5ef06a9233ff2094024c021a51a9198e984deaced64fff298a666",
-      "body_sha256": "1df12066135c10538f8aab770a0a9f8e7e2b806ce5ec7cf915995e49cdb985ae",
+      "bytes": 40060,
+      "sha256": "e63a25e9e22975e1ff9d35c29d3674ac9e7c50d400cb2edd01b9eefc3ffb6e0d",
+      "body_sha256": "7d4faa82a89444dd58435db71233bcab2b830a31bd07884f275c14d9a1f1d652",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-09"
     },
     {
       "id": "aistudio-thought-signatures",
@@ -1095,12 +1095,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-function-calling.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 136801,
-      "sha256": "7cab5a19f0f0a893507ed57a627e1a07be8523dfa83769c0ef5fdb7bd6ed6ea7",
-      "body_sha256": "3813b18277993f3893b11a1c726fea91b19de6ecacb7e4feac719cf14764ca27",
+      "bytes": 142857,
+      "sha256": "2b5fbcd20ec99528ceae5a8c2d26126da77c41049a5a43181c5d05b686c3c438",
+      "body_sha256": "32b74282fe45ac38749790fff1100a9bc085ab92787f3a50c926cd780da1c9ea",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-09"
     },
     {
       "id": "aistudio-optimization",
@@ -1167,12 +1167,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-image-generation.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 241780,
-      "sha256": "1bbd144366b646c0ff67f11d421fcbf583eeed9aa1b05fffcf19b474b305c097",
-      "body_sha256": "3ef5d85233712220e7c512c645930be9c7028d65840d8ab280b942f238c2e7cb",
+      "bytes": 328117,
+      "sha256": "83d076f4415d225d7b18d1a5303b0da943cc01586fbedfd830c29fb72929befb",
+      "body_sha256": "768dd8c622599d216732efb27ebae3650bcdd21c49f9199d8022edc7cfde0e4d",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-09"
     },
     {
       "id": "aistudio-omni-flash",
@@ -1221,12 +1221,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-lyria-prompt-guide.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 11956,
-      "sha256": "e2dc578171ac467604fdb4fecdbc558a443259ef9800ad6974f6c8e5b58589c3",
-      "body_sha256": "bbacd7d27822ea87dbef6f64e15f863dfe656a72a62a91513b8b4257203a99c9",
+      "bytes": 12995,
+      "sha256": "edfcbf5d484f2346a7e014d02c9fa1946ab3da98a59bc5f7ee00fd67ca9795f0",
+      "body_sha256": "a211f2e9b34c71dee7ec4c1cfaa1c9f153cb241c46071c6edc314ff3d82365e2",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-09"
     },
     {
       "id": "aistudio-voice-design",
@@ -1725,12 +1725,12 @@
       "local_path": "mirrors/06-firebase-genkit-and-on-device-nano/mlkit-gemini-nano-prompt.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 4868,
-      "sha256": "b58509ad678aed0135b51a845c798b8ed49758a8608543b5f2478a38f1f2faa9",
-      "body_sha256": "df6a235b0a4eb0e0409d55135dfaeefb9765069d870f261aed9dd2d557ce50c6",
+      "bytes": 5644,
+      "sha256": "7e3b4eda6963cc36c4bec36fb6ba55d2c67fda503d36c7cbffe13a6a78ce7470",
+      "body_sha256": "8515f13e672d2c6f43298f88c3310110a0535e76f59429d204c219150ec7c001",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-03"
+      "archived_at": "2026-12-09"
     },
     {
       "id": "gemma-prompt-formatting",
@@ -1797,12 +1797,12 @@
       "local_path": "mirrors/07-workspace-consumer-and-guides/gemini-app-image-prompts.md",
       "source_mode": "html_extracted",
       "status": "ok",
-      "bytes": 12423,
-      "sha256": "41ff05e25ad5a6e04dac60891886a7ad28a948545596ef7ccef43a5b3b0635df",
-      "body_sha256": "711796e10a7ee1411d2a2b88bbb58be65e460376caccfd9e00a551350d4230c7",
+      "bytes": 12324,
+      "sha256": "3b0fb8ce7b9d9dd310d323cd7f83edaf6bc55062721bf9c880fbbc2a2f4dc74d",
+      "body_sha256": "8cbb1572b2a277dee456c5d7995cfcfe1b4918f6410cbce371eb4b3fa025f659",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-01"
+      "archived_at": "2026-12-09"
     },
     {
       "id": "cloud-discover-prompt-engineering",
@@ -3039,12 +3039,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-firebase-generate-structured-output.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 27344,
-      "sha256": "a43cf084611104e7284297c88ad94f91a711c9ba0e26df2e97c972300257be36",
-      "body_sha256": "8a3ae0c38093f566d898ef841c4b8f9ad4ffed4bde8cf125474d5f5d44403d8c",
+      "bytes": 27650,
+      "sha256": "a5af1007ffee3595208c6379e3ac291808c869257c40a4fd34edaf935ff83004",
+      "body_sha256": "a9402736604c0493748865a63828466525dc4c09c7011f8685c4e62e81aafbd5",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-09"
     },
     {
       "id": "auto-firebase-generate-structured-output-b4af1e63",
@@ -3129,12 +3129,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-firebase-thinking.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 47161,
-      "sha256": "751c47061cd04fe6e2bd4831d14d9630224be55be7f91e2aceb304176745f206",
-      "body_sha256": "1a83d4924a6d0b9849b4bd8b656fc576e1c83eee6755ec4ff0ff5689c22cb225",
+      "bytes": 47878,
+      "sha256": "60e67f52011f3b60ade309e559859f5ab9ed93ebd98b7d7e850a9320fc4786c2",
+      "body_sha256": "2d57a3f88a4a92c310b7f03bf2fb25053e06d0eec691635732b177dc3d8fc114",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-09"
     },
     {
       "id": "auto-nb-gcp-guardrail-classifier",

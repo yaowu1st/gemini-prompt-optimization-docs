@@ -3,7 +3,7 @@ title_zh: "思考与推理能力调优指南"
 title_en: "Thinking capabilities"
 official_url: "https://aistudio.google.com/docs/thinking"
 raw_source_url: "https://aistudio.google.com/docs/thinking.md"
-archived_at: "2026-12-08"
+archived_at: "2026-12-09"
 source_type: "official_markdown"
 ---
 
@@ -694,6 +694,7 @@ control this behavior using the `thinking_level` parameter. To compare models ac
 | gemini-3.5-flash-lite | On (minimal) | minimal, low, medium, high |
 | gemini-3.1-pro-preview | On (high) | low, medium, high |
 | gemini-3.1-flash-lite | On (minimal) | minimal, low, medium, high |
+| gemini-nano-banana-3 | On (medium) | minimal, medium, high |
 | gemini-3.1-flash-lite-image | On (minimal) | minimal, high |
 | gemini-3-flash-preview | On (high) | minimal, low, medium, high |
 | gemini-3-pro-preview | On (high) | low, high |
@@ -918,6 +919,15 @@ If the model hits this limit while reasoning, it stops generating with status
 any thinking tokens generated). To reduce cost or latency without truncating
 responses, lower `thinking_level` (`low` or `medium`) instead of setting a
 small `max_output_tokens`.
+
+{% callout type="note" %}
+  [Nano Banana image generation models](/docs/image-generation) don't support
+  `max_output_tokens`, so omit it from image generation requests. This parameter
+  doesn't cap image tokens or billed output, and setting it can cause incomplete
+  or failed requests. On supported models, adjust `thinking_level` and
+  `image_size` to control latency and output tokens.
+
+{% /callout %}
 
 For Gemini 4 models (`gemini-4-carbon`, `gemini-4-argon`, `gemini-4-neon`, and `gemini-4-hydrogen`), keep the following context and output limits in mind:
 

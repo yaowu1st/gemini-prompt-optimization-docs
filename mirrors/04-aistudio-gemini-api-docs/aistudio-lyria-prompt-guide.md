@@ -3,7 +3,7 @@ title_zh: "Lyria 3.5 音乐生成提示词指南"
 title_en: "Lyria prompt guide"
 official_url: "https://aistudio.google.com/docs/lyria-prompt-guide"
 raw_source_url: "https://aistudio.google.com/docs/lyria-prompt-guide.md"
-archived_at: "2026-12-08"
+archived_at: "2026-12-09"
 source_type: "official_markdown"
 ---
 
@@ -18,7 +18,7 @@ source_type: "official_markdown"
 The Gemini API offers two ways to generate music with Lyria:
 
 * **Lyria 3.5 & Lyria 3 Clip**: Non-streaming generation for 30-second clips or full-length songs with lyrics and vocals. See [Generate music with Lyria 3.5](/docs/music-generation).
-* **Lyria RealTime**: Real-time, interactive music streaming and live steering over WebSockets. See [Real-time music generation with Lyria RealTime](/docs/realtime-music-generation).
+* **Lyria RealTime** ([Deprecated](/docs/deprecations#lyria-preview-models)): Real-time, interactive music streaming and live steering over WebSockets. Lyria RealTime will shut down on December 15, 2026, with no automatic rerouting. See [Real-time music generation using Lyria RealTime](/docs/realtime-music-generation).
 
 Both models respond to descriptive text prompts, musical terminology, and structural directions. This guide covers how to write effective prompts for both batch generation and real-time steering.
 
@@ -177,6 +177,21 @@ Refine your prompt with standard musical properties:
 
 ## Prompting Lyria RealTime  {% id="realtime-prompting" %}
 
+{% callout type="caution" %}
+  Lyria RealTime (`lyria-realtime-exp`) and the
+  [Live Music API](/api-reference/live-music) (`BidiGenerateMusic` endpoint) are
+  [deprecated](/docs/deprecations#lyria-preview-models) and will shut down on
+  December 15, 2026. Starting on that date, API requests to `lyria-realtime-exp`
+  will fail and won't reroute automatically.
+
+  Remove or disable Live Music API and Google GenAI SDK `live.music.connect` calls
+  before December 15, 2026. For non-real-time music generation, use the
+  [`lyria-3.5`](/docs/models/lyria-3.5) or
+  [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview) models. See
+  [Generate music with Lyria 3.5](/docs/music-generation).
+
+{% /callout %}
+
 Lyria RealTime uses **weighted prompts** rather than a single monolithic prompt string. This lets you blend multiple musical influences dynamically and steer music continuously over a WebSocket connection.
 
 ### Weighted prompt structure  {% id="weighted-prompts" %}
@@ -228,7 +243,9 @@ prompts = [
   ```
 
 
-### Lyria RealTime steering set
+### Lyria RealTime steering set (deprecated)
+
+This reference example is for the deprecated Lyria RealTime model, which shuts down on December 15, 2026.
 
 ```python
 # Initial high-energy groove
@@ -252,5 +269,5 @@ await session.set_weighted_prompts(
 ## What's next  {% id="whats-next" %}
 
 * [Generate music with Lyria 3.5](/docs/music-generation): Generate full songs and 30-second clips using the Interactions API.
-* [Real-time music generation with Lyria RealTime](/docs/realtime-music-generation): Build real-time, interactive music streaming applications over WebSockets.
+* [Real-time music generation using Lyria RealTime](/docs/realtime-music-generation) ([Deprecated](/docs/deprecations#lyria-preview-models)): Review reference documentation for Lyria RealTime before shutdown on December 15, 2026.
 

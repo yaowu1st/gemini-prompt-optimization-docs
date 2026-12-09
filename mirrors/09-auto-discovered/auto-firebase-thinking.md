@@ -3,7 +3,7 @@ title_zh: "[自动发现] Thinking"
 title_en: "Thinking"
 official_url: "https://firebase.google.com/docs/ai-logic/thinking"
 raw_source_url: "https://firebase.google.com/docs/ai-logic/thinking.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-09"
 source_type: "official_markdown"
 ---
 
@@ -47,7 +47,7 @@ for using thinking models.
 >
 > - The Gemini 2.5 models use *thinking budget* instead of *thinking level* . The general-use Gemini 3.x models and the latest Gemini Nano Banana models support *thinking budget* for backwards-compatibility. However, the Gemini 4.x models do ***not*** support *thinking budget* (and will return a 400 error if it's set).
 > - The Gemini TTS models do ***not*** support the thinking capability.
-> - The Gemini Live API models support the thinking capability. However, Firebase AI Logic does *not yet* support adding a thinking *configuration* for the Live API models, but that feature is coming soon!
+> - The Gemini Live API model (`gemini-3.8-live`) uses built-in interleaved reasoning with a fixed latency profile and does ***not*** support `thinkingConfig` (thinking levels, thinking budgets, or thought summaries).
 
 <br />
 
@@ -80,11 +80,14 @@ In addition to prompting, consider using these recommendations:
   instructions from the prompt or end user. They let you steer the behavior of
   the model based on your specific needs and use cases.
 
-- Set a [thinking level](https://firebase.google.com/docs/ai-logic/thinking.md.txt#thinking-level) to control how much thinking the
+- Set a [thinking level](https://firebase.google.com/docs/ai-logic/thinking.md.txt#thinking-levels) to control how much thinking the
   model can do. If you set it high, then the model can think more, if needed.
   If you set it lower, then the model won't "overthink" its response, and it
   also reserves more of the total token output limit for the actual response
-  and can help reduce latency and cost.
+  and can help reduce latency and cost. If you don't set a thinking level,
+  then the model uses its
+  [default thinking level](https://firebase.google.com/docs/ai-logic/thinking.md.txt#supported-thinking-level-values), which might be
+  higher than your use case needs.
 
 - Enable
   [AI monitoring in the Firebase console](https://firebase.google.com/docs/ai-logic/monitoring.md.txt#ai-monitoring-in-console)
@@ -104,6 +107,9 @@ You can configure [***thinking levels***](https://firebase.google.com/docs/ai-lo
 "thinking" and reasoning that a model can do before it returns a response. This
 configuration is particularly important if reducing latency or cost is a
 priority.
+
+> [!IMPORTANT]
+> **Important:** If you don't set a thinking level, then the model uses its [default thinking level](https://firebase.google.com/docs/ai-logic/thinking.md.txt#supported-thinking-level-values). For some models (for example, `gemini-4-hydrogen`), the default is `HIGH`. At higher thinking levels, the model can generate many thinking tokens before it starts returning a response. Even for simple prompts, this can cause slow responses or request timeouts in your app. Unless your use case needs deep reasoning, **we recommend explicitly setting a lower thinking level** (for example, `LOW`), and then increasing it only if the responses don't meet your needs.
 
 Make sure to review the
 [comparison of task difficulties](https://firebase.google.com/docs/ai-logic/thinking.md.txt#task-complexity) to decide how much a model
@@ -349,9 +355,6 @@ support the `XHIGH` thinking level.*^
 To control how much thinking a Gemini 2.5 model can do to generate its
 response, you can specify a ***thinking budget*** for the amount of thinking
 tokens that it's allowed to use.
-
-> [!NOTE]
-> **Note:** For Gemini Live API models, Firebase AI Logic does *not yet* support adding a thinking configuration, but that feature is coming soon!
 
 <br />
 
@@ -654,7 +657,7 @@ Here are some key notes about thought summaries:
   response and count as output tokens.
 
 > [!NOTE]
-> **Note** : For Gemini Live API models, Firebase AI Logic does *not yet* support enabling thought summaries, but that feature is coming soon!
+> **Note** : The Gemini Live API model (`gemini-3.8-live`) does ***not*** support thought summaries.
 
 ### Enable thought summaries
 

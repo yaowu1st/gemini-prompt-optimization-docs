@@ -2,7 +2,7 @@
 title_zh: "Gemini App 生成与编辑图像提示词帮助"
 title_en: "Generate & edit images with Gemini Apps"
 official_url: "https://support.google.com/gemini/answer/14286560?hl=en"
-archived_at: "2026-12-01"
+archived_at: "2026-12-09"
 source_type: "html_extracted_snapshot"
 ---
 
@@ -10,7 +10,7 @@ source_type: "html_extracted_snapshot"
 
 # Generate & edit images with Gemini Apps
 
-You can use Google's Nano Banana models to create and refine images. Nano Banana uses world knowledge, accurate text rendering, and subject consistency to produce the images you request.
+You can use Google's Nano Banana to create and refine images. Nano Banana uses world knowledge, accurate text rendering, and subject consistency to produce the images you request.
 
 **Important: **When you generate images with Gemini Apps, remember that you agreed to Google's [Terms of Service](https://policies.google.com/terms), including the [Prohibited Use Policy](https://policies.google.com/terms/generative-ai/use-policy). Be sure not to violate others' copyright or privacy rights. Use your discretion before you rely on, publish, or use content that Gemini Apps generate. Users with a work or school account may be subject to different terms depending on the license type. Learn more about how to [use Gemini Apps with your work or school Google Account](https://support.google.com/gemini/answer/14620100).
 
@@ -20,12 +20,14 @@ You can use Google's Nano Banana models to create and refine images. Nano Banana
 - To use this feature, you must be signed in to Gemini Apps. [Learn how to sign in to Gemini Apps](https://support.google.com/gemini/answer/13278668).
 
 - To meet the age requirements to use this feature with a personal account.
-  - To generate and edit images, you must be 18 or over
   - To generate images, you must be 13 (or the [applicable age in your country](https://support.google.com/accounts/answer/1350409)) or over.
+  - To edit images, you must be 18 or over.
+  - To use Nano Banana 3, you must be 18 or over. If you’re under 18, you can generate images with older Nano Banana models.
+- To get the latest image generation features on your mobile device, you must have:
+  - iOS: 1.2026.4770304 or later
+  - Android: 17.80 or later
 - If you are signed in to a school account, you may be subject to different access restrictions.
 - To create GIFs you must be in Australia, Canada, France, Germany, Japan, Korea, the UK, or the US.
-
-  **Tip:**  The ability to create GIFs is rolling out gradually and may not be available to you yet.
 
  
 
@@ -36,16 +38,9 @@ You can use Google's Nano Banana models to create and refine images. Nano Banana
 
 - If you’re in the US and meet other requirements, Nano Banana 2 can also use Personal Intelligence to create and edit images tailored entirely to you. [Learn how Gemini personalizes images with Personal Intelligence](#image_pi).
 
-## About Nano Banana models
+## About Nano Banana 3
 
-To use a different Nano Banana model, switch your Gemini model before you create your image request.  [Learn how to switch models](https://support.google.com/gemini/answer/18648722#switch). Some models are only available with a Google AI plan. [Learn how to upgrade](https://support.google.com/gemini/answer/14517446)
-
-Nano Banana offers different models designed for various needs.
-
-- **Nano Banana Lite:** This option is used when the Gemini model is set to Flash-Lite. It  is optimized for speed. It is ideal for quick images and basic ideas. It isn’t designed for multiple image references or for multiple edits.
-- **Nano Banana 2:** This option is selected when you make an image request with the Gemini model set to Flash or Pro. It  balances speed with higher image quality, more world knowledge, and reliable text rendering. It can accept multiple reference images.
-- **Nano Banana Pro:** Use Nano Banana Pro when you want to redo an image when additional detail is needed. It has the highest level of world knowledge, advanced text and language capabilities, higher consistency, and more precise creative control. To access this model, set the Gemini model to Pro and state in your prompt that you want to redo an image.
-  
+Nano Banana 3 is our best and most precise image model yet, built to help you bring an idea to life, then edit and transform any piece of it.
 
 ## Generate & review images
 
@@ -53,13 +48,19 @@ Nano Banana offers different models designed for various needs.
 2. On the top left, click Open Sidebar ! ![and then](https://lh3.googleusercontent.com/3_l97rr0GvhSP2XV5OoCkV2ZDTIisAOczrSdzNCBxhIKWrjXjHucxNwocghoUa39gw=h36) Images !.
 3. Choose a template or enter your prompt to generate an image with Nano Banana. Check [tips for image generation prompts](#tips).
 
-**Tip**: You can upload images as reference when you generate images or GIFs.
+**Tips**: 
+
+- You can upload images as reference when you generate images or GIFs.
+- You can prompt Gemini to generate an image on a transparent background or extract an object onto a transparent background.
+- You can ask Gemini to generate up to four images with a single prompt, or up to 10 with a Google AI Pro or Ultra plan.   
+  
 
 ### Examples
 
-- Generate an image of a futuristic car driving through an old mountain road surrounded by nature
-- Create a GIF of a dog riding a surfboard
-- Create an image of a jungle with a river in a splashy watercolor style
+- Generate an image of a futuristic car driving through an old mountain road surrounded by nature.
+- Create a GIF of a dog riding a surfboard.
+- Create an image of a jungle with a river in a splashy watercolor style.
+- Create four different logo ideas for a neighborhood bakery.
 
 ## Create and use an avatar with Nano Banana
 
@@ -84,27 +85,29 @@ Instead of a static image, you can ask Gemini to create a short looping GIF (abo
 
 With Nano Banana, there are a few ways that you can edit images. For example, you can:
 
-- Edit an image that you generated in Gemini Apps.
+- Click on an image in Gemini Apps to open the editor.
 - Upload an image and ask Gemini to make edits.
 - Upload multiple images and ask Gemini to create a new image based on your uploaded images.
+
+When you open an image in the editor, you can refine it in several ways:
+
+- **Describe:** Enter a prompt to describe the changes you want to make.
+- **Restyle:** Apply a different visual style to your image.
+- **Select:** Pick a specific object or person in the image to edit
+  - To target a specific area, click and hold any spot on the image.
+- **Resize:** Change the aspect ratio.
+- **Erase:** Brush over parts of the image you want to remove.
+
+**Tip:**  You can use Undo and Redo at any time as you make edits.
 
 1. Go to [gemini.google.com](https://gemini.google.com).
 2. On the top left, click Open Sidebar ! ![and then](https://lh3.googleusercontent.com/3_l97rr0GvhSP2XV5OoCkV2ZDTIisAOczrSdzNCBxhIKWrjXjHucxNwocghoUa39gw=h36) Library !.
 3. Find the image you want to edit and click it. 
   - **Tip: **You can also upload an image from your device that you want to edit. [Learn how to upload files in Gemini Apps](https://support.google.com/gemini/answer/14903178).
 4. Under the image, click Chat !
-5. In the text box at the bottom, enter your prompt.
+5. In the text box at the bottom, enter your prompt to edit the image.
   - **Tip:** You can upload an image to edit or ask Gemini to edit a generated image.
 6. Click Submit !.
-
-## Redo an image with Nano Banana Pro
-
-If you have a Google AI plan, you can use Nano Banana Pro to regenerate an image. Nano Banana Pro can provide additional detail, especially for images that use text rendering or for infographics. To use Nano Banana Pro:
-
-1. Create an image with Nano Banana or Nano Banana Lite.  
-2. At the bottom right, click More ! ![and then](https://lh3.googleusercontent.com/3_l97rr0GvhSP2XV5OoCkV2ZDTIisAOczrSdzNCBxhIKWrjXjHucxNwocghoUa39gw=h36)  **Redo with Pro**.
-
-**Important:**  If you reach your daily quota of Nano Banana 2 images, you can’t redo any additional images with Nano Banana Pro.
 
 ## Connect Google Photos to edit & transform photos
 
@@ -130,6 +133,8 @@ In the Gemini web app
 
 ## Download, share, or export a generated image or GIF
 
+**Important: **Users under 18 on a school account won’t be able to export to Docs.
+
 #### To download an image or GIF:
 
 Hover over the image or GIF you want to download, and click Download full size !
@@ -140,11 +145,22 @@ Hover over the image or GIF you want to download, and click Download full size !
 2. Click Export to Docs !.
 3. Open the doc to continue editing.
 
-**Important: **Users under 18 on a school account won’t be able to export to Docs.
+### Resolution for downloaded images
+
+ 
+
+| **Google AI Plan**|**Preview resolution**|**Download resolution** |
+| --- | --- | --- |
+| No plan | 1K | 1K |
+| AI Plus | 1K | 2K |
+| AI Pro or Ultra | 2K | 2K |
+
+**Tip:** Images created or extracted to a transparent background will download as a transparent PNG.
 
 ## Tips for image generation prompts
 
 - Start your prompt with words like draw, generate, and create.
+- To use a consistent visual style when you generate an image, type `@[your style name]` as part of your prompt. [Learn how to create & manage styles in Gemini Apps](https://support.google.com/gemini/answer/19038835).
 - Describe the image style you want. Here are a few examples: photorealistic, charcoal drawing, watercolor painting, cartoon illustration.
 - Include a detailed visual description of what you want in the image. This can include the subject of the image, what the subject is doing, and the background or setting.
 
@@ -175,6 +191,7 @@ Users with a work or school account may be subject to different terms. Learn mor
 ## Related resources
 
 - [Use Gemini Apps](https://support.google.com/gemini/answer/13275745)
+- [Create & manage styles with Gemini Apps](https://support.google.com/gemini/answer/19038835)
 - [Gemini Apps Privacy Hub](https://support.google.com/gemini/answer/13594961)
 - [Share your chats from Gemini Apps](https://support.google.com/gemini/answer/13743730)
 

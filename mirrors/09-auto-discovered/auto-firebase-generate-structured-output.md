@@ -3,7 +3,7 @@ title_zh: "[自动发现] Generate structured output (like JSON and enums) using
 title_en: "Generate structured output (like JSON and enums) using the Gemini API"
 official_url: "https://firebase.google.com/docs/ai-logic/generate-structured-output"
 raw_source_url: "https://firebase.google.com/docs/ai-logic/generate-structured-output.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-09"
 source_type: "official_markdown"
 ---
 
@@ -439,7 +439,9 @@ UnityEngine.Debug.Log(response.Text ?? "No text in response.");
 
 Learn how to choose a [model](https://firebase.google.com/docs/ai-logic/models.md.txt)
 
-appropriate for your use case and app.
+appropriate for your use case and app. To manage latency and cost, also
+learn how to set a
+[thinking level](https://firebase.google.com/docs/ai-logic/thinking.md.txt#control-thinking-amount).
 
 ## Additional examples
 
@@ -711,7 +713,9 @@ UnityEngine.Debug.Log(response.Text ?? "No text in response.");
 
 Learn how to choose a [model](https://firebase.google.com/docs/ai-logic/models.md.txt)
 
-appropriate for your use case and app.
+appropriate for your use case and app. To manage latency and cost, also
+learn how to set a
+[thinking level](https://firebase.google.com/docs/ai-logic/thinking.md.txt#control-thinking-amount).
 
 ## Other options to control content generation
 
