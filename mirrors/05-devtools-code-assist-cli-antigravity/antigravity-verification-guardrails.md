@@ -3,7 +3,7 @@ title_zh: "Antigravity 验证闭环与提示护栏指南"
 title_en: "Verification and guardrails - Google Antigravity"
 official_url: "https://antigravity.google/docs/learn/verification-and-guardrails/"
 raw_source_url: "https://antigravity.google/docs/learn/verification-and-guardrails.md"
-archived_at: "2026-12-08"
+archived_at: "2026-12-10"
 source_type: "official_markdown"
 ---
 
@@ -95,13 +95,13 @@ Run the unit tests, start the local dev server, and use /browser to verify the m
 
 [
 
-Put it into practice
+Next in Learn
 
-Build a playable 3D browser world
+Choosing a surface
 
-See unit tests, a dedicated @verifier worker, and /browser visual checks working together.
+Compare the Antigravity App, Antigravity CLI, IDE extensions, and Python SDK for your workflow.
 
-](/docs/learn/build-3d-browser-world/)[
+](/docs/learn/choosing-a-surface/)[
 
 Security
 

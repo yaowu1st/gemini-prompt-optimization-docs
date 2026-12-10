@@ -1,5 +1,5 @@
 {
-  "last_content_updated_at": "2026-12-09",
+  "last_content_updated_at": "2026-12-10",
   "total_mirrored_files": 197,
   "total_portal_links": 3,
   "total_entries": 200,
@@ -1347,12 +1347,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-llms-index.txt",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 74455,
-      "sha256": "40bc13b4c80dd6bb40a476b95deb8ac5a9fee5fdad6307a00f163a8467defc17",
-      "body_sha256": "40bc13b4c80dd6bb40a476b95deb8ac5a9fee5fdad6307a00f163a8467defc17",
+      "bytes": 74925,
+      "sha256": "682b5212d93ad6248e8f17e2607de74d6d327404c70617e2c921007243bb0928",
+      "body_sha256": "682b5212d93ad6248e8f17e2607de74d6d327404c70617e2c921007243bb0928",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-10"
     },
     {
       "id": "antigravity-prompting",
@@ -1995,12 +1995,12 @@
       "local_path": "mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-cot.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 8118,
-      "sha256": "6972eed5edf100bd58431191c03ab15816fe852a37e93bb988f4c5a5400b71d6",
-      "body_sha256": "6972eed5edf100bd58431191c03ab15816fe852a37e93bb988f4c5a5400b71d6",
-      "etag": "W/\"c4eed50dcb283859527926c415472871d8dc8d9a90924e9c680c855b4aae2fef\"",
+      "bytes": 8115,
+      "sha256": "3e3a9cf898f0c50971ea6bec83391f222549edfde34405f7a10649f91d0f7935",
+      "body_sha256": "3e3a9cf898f0c50971ea6bec83391f222549edfde34405f7a10649f91d0f7935",
+      "etag": "W/\"ee34225d1e61a4cbdb7a87e984ccd75c34b1849a6d864b1c037f17ee3d19550a\"",
       "last_modified": null,
-      "archived_at": "2026-12-02"
+      "archived_at": "2026-12-10"
     },
     {
       "id": "nb-cookbook-self-ask",
@@ -2013,12 +2013,12 @@
       "local_path": "mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-self-ask.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 7359,
-      "sha256": "7de3601543617f1e7d7243944e91d820a062c6e5b21b2ddf8a2df25573770cb2",
-      "body_sha256": "7de3601543617f1e7d7243944e91d820a062c6e5b21b2ddf8a2df25573770cb2",
-      "etag": "W/\"16901dd003967bedf845e572240cf171a734b88cffee992a44bb68a105b78191\"",
+      "bytes": 7356,
+      "sha256": "d9c55291e3e8b9609bc9d5d65438f03eeec280a9b399456feee60ab58e28f6f5",
+      "body_sha256": "d9c55291e3e8b9609bc9d5d65438f03eeec280a9b399456feee60ab58e28f6f5",
+      "etag": "W/\"6d5578b2b83fec72cdfa45ec2933a506603de8311d005a88aa80266c7f42b10f\"",
       "last_modified": null,
-      "archived_at": "2026-12-02"
+      "archived_at": "2026-12-10"
     },
     {
       "id": "nb-cookbook-add-prefixes",
@@ -2031,12 +2031,12 @@
       "local_path": "mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-add-prefixes.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 7318,
-      "sha256": "113ece02fb17318bb38c5ed5604d1649561ef826a990c57e3a7cdb90136991cf",
-      "body_sha256": "113ece02fb17318bb38c5ed5604d1649561ef826a990c57e3a7cdb90136991cf",
-      "etag": "W/\"c08f034f65fb7365341f7ff0d7c7adb3f37732c536eae3251e7c30a7d3ce5640\"",
+      "bytes": 7315,
+      "sha256": "e8695faa7b71e5c6248b4704c13586d9f64af641e35053121e9ecd310e4c977e",
+      "body_sha256": "e8695faa7b71e5c6248b4704c13586d9f64af641e35053121e9ecd310e4c977e",
+      "etag": "W/\"763b2c64b45ef7ea0785a9bbaf37fa166e1fbac6a566bf792928f8d1575f39cb\"",
       "last_modified": null,
-      "archived_at": "2026-12-02"
+      "archived_at": "2026-12-10"
     },
     {
       "id": "nb-cookbook-base-cases",
@@ -2049,12 +2049,12 @@
       "local_path": "mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-base-cases.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 13185,
-      "sha256": "18e9e85121dcda4dc38499f392b3dcf0c54bb17fa92b926aa47f0352cc1199e8",
-      "body_sha256": "18e9e85121dcda4dc38499f392b3dcf0c54bb17fa92b926aa47f0352cc1199e8",
-      "etag": "W/\"5281c781fe4328f1fd015db808537f96e07af70d64c03015a9ee8f9624d0af3f\"",
+      "bytes": 13182,
+      "sha256": "4ade05d81e9493debed189f9ead69f1a85e66141f66eb15b0e9e91827efe039c",
+      "body_sha256": "4ade05d81e9493debed189f9ead69f1a85e66141f66eb15b0e9e91827efe039c",
+      "etag": "W/\"0510687d4a0a4ff1b6d7c2e0915d4c9ae087c9f21b5dd90ace541f072493547f\"",
       "last_modified": null,
-      "archived_at": "2026-12-02"
+      "archived_at": "2026-12-10"
     },
     {
       "id": "nb-cookbook-role-prompting",
@@ -2067,12 +2067,12 @@
       "local_path": "mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-role-prompting.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 14413,
-      "sha256": "78de534b9a255a2e30f9d973344fd42ee94ef8557f7fba691e81ca287e31813a",
-      "body_sha256": "78de534b9a255a2e30f9d973344fd42ee94ef8557f7fba691e81ca287e31813a",
-      "etag": "W/\"2353752b82ea3b3c32375e67044cd0de48b47bf2c13c575b671a60cfe7f60603\"",
+      "bytes": 14410,
+      "sha256": "81f83e1a2e5935f248316f35031a4c2562b116664f4d6f4b4a1e0b5fe6792c46",
+      "body_sha256": "81f83e1a2e5935f248316f35031a4c2562b116664f4d6f4b4a1e0b5fe6792c46",
+      "etag": "W/\"4b41190d8c96b7190daea7b6b2705efc5442b2004dd9600ec661458dec024540\"",
       "last_modified": null,
-      "archived_at": "2026-12-02"
+      "archived_at": "2026-12-10"
     },
     {
       "id": "nb-cookbook-few-shot",
@@ -2085,12 +2085,12 @@
       "local_path": "mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-few-shot.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 6903,
-      "sha256": "7aaf3bc56e53b7116be3ee0549a8b2a5047eb183193a47d4a863e3fbf9d5a91b",
-      "body_sha256": "7aaf3bc56e53b7116be3ee0549a8b2a5047eb183193a47d4a863e3fbf9d5a91b",
-      "etag": "W/\"069bd3ecae35ed9852b7a9d2172f5c27862ed5a6a0c8105ee57f64c4b907eeed\"",
+      "bytes": 6900,
+      "sha256": "996ad009c1ef335e1e444d3036dbf0e64cc9382cb6e354938f65ab959640f68b",
+      "body_sha256": "996ad009c1ef335e1e444d3036dbf0e64cc9382cb6e354938f65ab959640f68b",
+      "etag": "W/\"0f19b1018d3c52fe226381cbc292e04fec89543041ab61d690f23b5a8f3fdd87\"",
       "last_modified": null,
-      "archived_at": "2026-12-02"
+      "archived_at": "2026-12-10"
     },
     {
       "id": "nb-cookbook-zero-shot",
@@ -2103,12 +2103,12 @@
       "local_path": "mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-zero-shot.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 14557,
-      "sha256": "034cf53c9a398eb72d84d4bfbce70a40c1671139a759d4cd726cebce2b31da0f",
-      "body_sha256": "034cf53c9a398eb72d84d4bfbce70a40c1671139a759d4cd726cebce2b31da0f",
-      "etag": "W/\"8c37ccc9b851c2b996c43aeee69022167c77a6425e6ec30c4b8465fc833110e9\"",
+      "bytes": 14554,
+      "sha256": "14113a71c09a3beadaf32776393841884ba4f140496ee41584548441f8a576ca",
+      "body_sha256": "14113a71c09a3beadaf32776393841884ba4f140496ee41584548441f8a576ca",
+      "etag": "W/\"56b4f70e3fda39d81319ed2586e84815affb26b47e443139dc75f280246e89a0\"",
       "last_modified": null,
-      "archived_at": "2026-12-02"
+      "archived_at": "2026-12-10"
     },
     {
       "id": "nb-cookbook-adding-context",
@@ -2121,12 +2121,12 @@
       "local_path": "mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-adding-context.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 7914,
-      "sha256": "0c2815c4378238654bff23731b589dba73bd7fb579c23b069aa03c170a081466",
-      "body_sha256": "0c2815c4378238654bff23731b589dba73bd7fb579c23b069aa03c170a081466",
-      "etag": "W/\"ae1bc0354625c78affb00d26800bda702ead8a81126b457267fcb0143e6a5868\"",
+      "bytes": 7911,
+      "sha256": "86b38a734fa30b9a49dd332090ba3dd893bccb47566f476cc6b1d5368d1136db",
+      "body_sha256": "86b38a734fa30b9a49dd332090ba3dd893bccb47566f476cc6b1d5368d1136db",
+      "etag": "W/\"39ec71c81b42996d80bad38a8b798d05a10838b3194060577f5d2846009dbc47\"",
       "last_modified": null,
-      "archived_at": "2026-12-02"
+      "archived_at": "2026-12-10"
     },
     {
       "id": "nb-cookbook-basic-eval",
@@ -2139,12 +2139,12 @@
       "local_path": "mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-basic-eval.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 14658,
-      "sha256": "f5205e0b5cb8e4901d7bb0a8eede1d7faebea74e7ecd56b57d1dd49d8b83fe6d",
-      "body_sha256": "f5205e0b5cb8e4901d7bb0a8eede1d7faebea74e7ecd56b57d1dd49d8b83fe6d",
-      "etag": "W/\"180a90a8c793f048789baf61aad34c45cfcaf90cc5799799911e3e8c87f62252\"",
+      "bytes": 14655,
+      "sha256": "6342e2888cfa7ffcfa37eabc2c2c05dbefac464bf77db48cf64d92dcffb94ca3",
+      "body_sha256": "6342e2888cfa7ffcfa37eabc2c2c05dbefac464bf77db48cf64d92dcffb94ca3",
+      "etag": "W/\"8c388c42e74745ead0cda9757e25c85d6aec4d498fb89d7cfb56317c65fe7d93\"",
       "last_modified": null,
-      "archived_at": "2026-12-02"
+      "archived_at": "2026-12-10"
     },
     {
       "id": "nb-cookbook-basic-classification",
@@ -2157,12 +2157,12 @@
       "local_path": "mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-basic-classification.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 8159,
-      "sha256": "373da1ae92151135aed8cf3a83a7c4b7938e0b24490b566537ccc19f0bb427b9",
-      "body_sha256": "373da1ae92151135aed8cf3a83a7c4b7938e0b24490b566537ccc19f0bb427b9",
-      "etag": "\"eb178fe85deeb00fe76df98233ca0b3de5c4291d3aa615bde47e84b539ec51f8\"",
+      "bytes": 8156,
+      "sha256": "b514696b2d279de789b158dc15e2aab147866a6791c883120d0db1e224f6bdd7",
+      "body_sha256": "b514696b2d279de789b158dc15e2aab147866a6791c883120d0db1e224f6bdd7",
+      "etag": "W/\"4b9ee44e74a83c6867e6dcaeca2687d38de349113b770f4c2b491d65e319be64\"",
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-10"
     },
     {
       "id": "nb-cookbook-basic-extraction",
@@ -2175,12 +2175,12 @@
       "local_path": "mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-basic-extraction.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 11193,
-      "sha256": "4b3787238a474892588b5fc337c944a8d07d564bd2e9d5e6e36207098100529c",
-      "body_sha256": "4b3787238a474892588b5fc337c944a8d07d564bd2e9d5e6e36207098100529c",
-      "etag": "W/\"0bf7939791e201fe29a6181820c802c29993e415586c9a13bf311c8d49e31428\"",
+      "bytes": 11190,
+      "sha256": "2525565ef59fb2c7278caa39bcdd4bf168bc8a2a5e6a5d20fdd860d2452bbd83",
+      "body_sha256": "2525565ef59fb2c7278caa39bcdd4bf168bc8a2a5e6a5d20fdd860d2452bbd83",
+      "etag": "W/\"8a58f056658d6814a00a0d30266f8414e2a6de498a564443bed512296865bcbb\"",
       "last_modified": null,
-      "archived_at": "2026-12-02"
+      "archived_at": "2026-12-10"
     },
     {
       "id": "nb-cookbook-basic-reasoning",
@@ -2193,12 +2193,12 @@
       "local_path": "mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-basic-reasoning.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 14874,
-      "sha256": "c4fa78ab93d697bd5a79836a514934553b41d563cc8953df5a8f6fdbec48c886",
-      "body_sha256": "c4fa78ab93d697bd5a79836a514934553b41d563cc8953df5a8f6fdbec48c886",
-      "etag": "W/\"33c2ce9e2f986224b8cc9790b6ecf58e456b20d3f0d18f4855c21ee2a801925b\"",
+      "bytes": 14871,
+      "sha256": "ad3f2c93fe732da6ad77e87adc55c61cfe21c13f29730c4794dce222c0474413",
+      "body_sha256": "ad3f2c93fe732da6ad77e87adc55c61cfe21c13f29730c4794dce222c0474413",
+      "etag": "W/\"673f2bdc5c99a5406e735bd08c7f1c1d3719ad62f689fd8a7e41fdfcd73e3b3d\"",
       "last_modified": null,
-      "archived_at": "2026-12-02"
+      "archived_at": "2026-12-10"
     },
     {
       "id": "nb-cookbook-basic-codegen",
@@ -2211,12 +2211,12 @@
       "local_path": "mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-basic-codegen.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 15133,
-      "sha256": "9cda9ee3a8f7cac92e7710c0bfab6f1ab7edf4122b28aca9dcf7293f395e8e29",
-      "body_sha256": "9cda9ee3a8f7cac92e7710c0bfab6f1ab7edf4122b28aca9dcf7293f395e8e29",
-      "etag": "W/\"adf056731ff7286d462b23fc88dec0847b2e7d10a061aaa5ef72f19198841cbb\"",
+      "bytes": 15130,
+      "sha256": "fa2bdea96de5fb71f0d424c18b6ae26c5bbace0225c8e135016d6079054bc817",
+      "body_sha256": "fa2bdea96de5fb71f0d424c18b6ae26c5bbace0225c8e135016d6079054bc817",
+      "etag": "W/\"474e4353ac790e68b9c60f951a5f3c51aa7ad624391cbdc96e1618d9195868a1\"",
       "last_modified": null,
-      "archived_at": "2026-12-02"
+      "archived_at": "2026-12-10"
     },
     {
       "id": "nb-cookbook-basic-codereview",
@@ -2229,12 +2229,12 @@
       "local_path": "mirrors/08-notebooks/gemini-cookbook-prompting/nb-cookbook-basic-codereview.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 15678,
-      "sha256": "ff23f4c9c97a3f07b96b0f605d4d99a12daefdd7d28e377e0c0dfc43dfcd9d61",
-      "body_sha256": "ff23f4c9c97a3f07b96b0f605d4d99a12daefdd7d28e377e0c0dfc43dfcd9d61",
-      "etag": "W/\"2e50abf08da34795126af7044292ceffc4b56d99a9c3c81da068e356914c6952\"",
+      "bytes": 15675,
+      "sha256": "da67af320a718f46368a6c0dbc34400c03ad9b7da53c333874d59df53c9e6071",
+      "body_sha256": "da67af320a718f46368a6c0dbc34400c03ad9b7da53c333874d59df53c9e6071",
+      "etag": "W/\"974b5d1672056c02e5e868b58f8c4fec3a1bcb888a0c5813ed9a123329e49267\"",
       "last_modified": null,
-      "archived_at": "2026-12-02"
+      "archived_at": "2026-12-10"
     },
     {
       "id": "adk-llm-agents-instructions",
@@ -2535,12 +2535,12 @@
       "local_path": "mirrors/05-devtools-code-assist-cli-antigravity/antigravity-verification-guardrails.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 7996,
-      "sha256": "18e81952c765d7f5a91d44270e8b51e6b7a5ed944c503f87ba90ad877db7653a",
-      "body_sha256": "a54a49e8e6e045d84bcdf9c875ba56ac715c9f49b0320586ea56be519ebbaeaa",
-      "etag": "W/\"6b179732-1dd7\"",
-      "last_modified": "Tue, 08 Dec 2026 05:35:46 GMT",
-      "archived_at": "2026-12-08"
+      "bytes": 7975,
+      "sha256": "b5b020de91957ac113005f9e92662333431c87252c8879d67ff95f6833d58895",
+      "body_sha256": "13ae7451265f5d9909e8103d3713b461ea21ab977dd4b803c6dba396cd3b5bb5",
+      "etag": "W/\"6b1a5a9c-1dc2\"",
+      "last_modified": "Thu, 10 Dec 2026 07:54:04 GMT",
+      "archived_at": "2026-12-10"
     },
     {
       "id": "antigravity-rules",
@@ -3021,12 +3021,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-firebase-context-caching.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 25348,
-      "sha256": "9fac86a9394dbe32758cb41fbd565643e9ee63bed5c78bec1cf51ea4cd2f3cc6",
-      "body_sha256": "491dffadac51313e480b27b7e3400cb30b348cb1be3a651a1955282a6cd7df76",
+      "bytes": 25346,
+      "sha256": "58d969fef89551ecaab55f880f7fd6783d64d3139daa4d021123121ac4f22e73",
+      "body_sha256": "a032ea7a23306170cff4327d3d29e8dc3ff3e12595f4f9a3bca484e416756e3b",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-10"
     },
     {
       "id": "auto-firebase-generate-structured-output",
@@ -3129,12 +3129,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-firebase-thinking.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 47878,
-      "sha256": "60e67f52011f3b60ade309e559859f5ab9ed93ebd98b7d7e850a9320fc4786c2",
-      "body_sha256": "2d57a3f88a4a92c310b7f03bf2fb25053e06d0eec691635732b177dc3d8fc114",
+      "bytes": 48148,
+      "sha256": "a7f390c74f1b7615214af7b4b0ad79a3cb5c412b46279759e08b179327527e8d",
+      "body_sha256": "1aac81fe08527f9a5236e5ac87d1cefe6b3bd4ae96264c84ba50e75fb6415f00",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-09"
+      "archived_at": "2026-12-10"
     },
     {
       "id": "auto-nb-gcp-guardrail-classifier",

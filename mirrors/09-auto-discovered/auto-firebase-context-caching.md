@@ -3,7 +3,7 @@ title_zh: "[自动发现] Context caching in Firebase AI Logic"
 title_en: "Context caching in Firebase AI Logic"
 official_url: "https://firebase.google.com/docs/ai-logic/context-caching"
 raw_source_url: "https://firebase.google.com/docs/ai-logic/context-caching.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-10"
 source_type: "official_markdown"
 ---
 
@@ -55,7 +55,7 @@ they're no longer recommended for use due to upcoming shutdown dates and/or
 automatic routing to newer models.
 
 Media-generating models (for example, the Gemini Nano Banana models like
-`gemini-nano-banana-2.1`) do *not* support context caching.
+`gemini-nano-banana-3`) do *not* support context caching.
 
 #### Cached content size limits
 

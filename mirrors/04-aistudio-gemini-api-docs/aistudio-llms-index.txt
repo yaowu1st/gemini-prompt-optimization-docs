@@ -54,6 +54,7 @@
 - [Gemini 4 Hydrogen specs](https://aistudio.google.com/docs/models/gemini-4-hydrogen.md): Explore Gemini 4 Hydrogen (gemini-4-hydrogen), bringing cutting-edge intelligence to everyone, with speed and efficiency for everyday coding and agentic workflows.
 - [Gemini 4 Carbon specs](https://aistudio.google.com/docs/models/gemini-4-carbon.md): Explore Gemini 4 Carbon (gemini-4-carbon), Google's latest Gemini 4 model for coding, reasoning, science, and agents, featuring a 1M context window and long decode.
 - [Gemini 4 Argon](https://aistudio.google.com/docs/models/gemini-4-argon.md): Reference for Gemini 4 Argon (gemini-4-argon), a deprecated Gemini 4 frontier reasoning model that routes to Gemini 4 Carbon starting December 15, 2026.
+- [Gemini Nano Banana 3](https://aistudio.google.com/docs/models/gemini-nano-banana-3.md): Learn about Gemini Nano Banana 3, Google's image generation and editing model with native alpha transparency, layer decomposition, and object segmentation.
 - [Gemini Nano Banana 2.1](https://aistudio.google.com/docs/models/gemini-nano-banana-2.1.md): Learn about Gemini Nano Banana 2.1 from Google
 - [Gemini 3.1 Flash image (Nano Banana 2)](https://aistudio.google.com/docs/models/gemini-3.1-flash-image.md): Learn about Gemini 3.1 Flash Image from Google
 - [Gemini 3.1 Pro preview](https://aistudio.google.com/docs/models/gemini-3.1-pro-preview.md): Learn about Gemini 3.1 Pro Preview from Google
@@ -107,7 +108,7 @@
 - [Deep Research Max preview](https://aistudio.google.com/docs/models/deep-research-max-preview-04-2026.md): Learn about Gemini Deep Research Max preview model from Google
 - [Antigravity preview 05-2026](https://aistudio.google.com/docs/models/antigravity-preview-05-2026.md): Learn about Antigravity Agent preview model from Google
 - [Antigravity preview 09-2026](https://aistudio.google.com/docs/models/antigravity-preview-09-2026.md): Learn about Antigravity Agent preview model from Google
-- [Lyria RealTime experimental](https://aistudio.google.com/docs/models/lyria-realtime-exp.md): Learn about the Lyria RealTime experimental music generation model from Google
+- [Lyria RealTime experimental](https://aistudio.google.com/docs/models/lyria-realtime-exp.md): Reference for Lyria RealTime (lyria-realtime-exp), a deprecated experimental music generation model shutting down on December 15, 2026.
 - [Lyria 3.5](https://aistudio.google.com/docs/models/lyria-3.5.md): Learn about Lyria 3.5 from Google DeepMind
 - [Lyria 3 Clip preview](https://aistudio.google.com/docs/models/lyria-3-clip-preview.md): Learn about Lyria 3 Clip Preview from Google DeepMind
 - [Lyria 3 Pro preview](https://aistudio.google.com/docs/models/lyria-3-pro-preview.md): Learn about Lyria 3 Pro Preview from Google DeepMind
@@ -129,7 +130,7 @@
 - [Embeddings](https://aistudio.google.com/docs/embeddings.md): Generate vector embeddings for semantic search and classification using Gemini.
 - [Lyria 3.5 — Lyria 3.5 & Lyria Clip](https://aistudio.google.com/docs/music-generation.md): Generate music with the Gemini API using Lyria 3 Clip and Lyria 3.5.
 - [Lyria 3.5 — Lyria 3.5 & Lyria Clip (generateContent)](https://aistudio.google.com/docs/music-generation.md?generate-content=true): Generate music with the Gemini API using Lyria 3 Clip and Lyria 3.5
-- [Lyria 3.5 — Lyria RealTime](https://aistudio.google.com/docs/realtime-music-generation.md): Get started building with Lyria RealTime's real-time, streaming music generation in the Gemini API
+- [Lyria 3.5 — Lyria RealTime](https://aistudio.google.com/docs/realtime-music-generation.md): Reference documentation for real-time, streaming music generation with the deprecated Lyria RealTime model (shuts down on December 15, 2026).
 - [Lyria 3.5 — Lyria prompt guide](https://aistudio.google.com/docs/lyria-prompt-guide.md): Guide to prompt engineering for music generation with Lyria 3.5 and Lyria RealTime in the Gemini API.
 - [Genie 4 — Overview](https://aistudio.google.com/docs/genie.md): Stream real-time, steerable 24 fps interactive worlds with synchronized 48 kHz stereo audio using Genie 4 on the Interactions API.
 - [Genie 4 — Prompt guide](https://aistudio.google.com/docs/genie-prompting.md): Design responsive, coherent interactive worlds in Google AI Studio and the Interactions API using five tested Genie 4 prompt and control patterns.
@@ -252,7 +253,7 @@
 ## Google AI Studio
 - [Overview](https://aistudio.google.com/docs/ai-studio.md): Prototype prompts and agents, build and publish web and Android apps, and manage your Gemini API account in Google AI Studio.
 - [Playground quickstart](https://aistudio.google.com/docs/ai-studio-quickstart.md): Get started with prompt engineering and prototyping in Google AI Studio.
-- [Agents in AI Studio](https://aistudio.google.com/docs/aistudio-agents.md): Learn how to use Agents in AI Studio
+- [Agents in AI Studio](https://aistudio.google.com/docs/aistudio-agents.md): Observe, configure, trigger, and prototype Gemini Managed Agents in Google AI Studio using the Managed Agents Dashboard and Playground.
 - [Build apps — Overview](https://aistudio.google.com/docs/aistudio-build-mode.md): Learn how to build full-stack applications using the vibe coding experience in Google AI Studio.
 - [Build apps — Full-stack web apps](https://aistudio.google.com/docs/aistudio-fullstack.md): Learn how to develop full-stack applications with server-side logic in Google AI Studio.
 - [Build apps — Android apps](https://aistudio.google.com/docs/aistudio-android.md): Learn how to build native Android apps with Kotlin and Jetpack Compose in Google AI Studio.
@@ -269,7 +270,7 @@
 - [Libraries](https://aistudio.google.com/docs/libraries.md): Download and get started with the Gemini API Libraries + SDKs
 - [Migration — To GenAI SDK](https://aistudio.google.com/docs/migrate.md): Migrate existing applications to the unified Google Gen AI SDK.
 - [Migration — To Interactions API](https://aistudio.google.com/docs/migrate-to-interactions.md): Guide for migrating from generateContent to the Interactions API.
-- [Migration — Interactions breaking changes (May 2026)](https://aistudio.google.com/docs/interactions-breaking-changes-may-2026.md): Guide for migrating to upcoming breaking changes in the Interactions API, including the steps schema and response format changes.
+- [Migration — Interactions breaking changes (May 2026)](https://aistudio.google.com/docs/interactions-breaking-changes-may-2026.md): Historical migration guide for the May 2026 breaking changes in the Interactions API, including the steps schema and response format changes.
 - [Rate limits](https://aistudio.google.com/docs/rate-limits.md): Understand request quotas, token limits, and rate limits for the Gemini API.
 - [Billing info](https://aistudio.google.com/docs/billing.md): Understand Gemini API billing tiers, pricing structures, and usage charges.
 - [Project and account verification](https://aistudio.google.com/docs/verification.md): Verify your Google Cloud project or Google Account with a mobile device to use the Gemini API free tier and Google AI Studio.
@@ -314,8 +315,8 @@
 ## API reference — Real-time APIs
 - [Live API — Overview](https://aistudio.google.com/api-reference/live.md): Reference for the stateful, WebSockets-based Live API, including session configuration and the client and server messages it exchanges.
 - [Live API — Starting a Live session](https://aistudio.google.com/api-reference/live/bidi-generate-content.md): Opens a stateful WebSocket session for exchanging text, audio, and video with the model.
-- [Live Music API — Overview](https://aistudio.google.com/api-reference/live-music.md): Reference for the WebSockets-based Live Music API used for real-time music generation with Lyria RealTime.
-- [Live Music API — Starting a Live Music session](https://aistudio.google.com/api-reference/live-music/bidi-generate-music.md): Opens a WebSocket session that streams music generated in real time from your prompts and playback controls.
+- [Live Music API — Overview](https://aistudio.google.com/api-reference/live-music.md): Reference for the deprecated WebSockets-based Live Music API (Lyria RealTime), shutting down on December 15, 2026.
+- [Live Music API — Starting a Live Music session](https://aistudio.google.com/api-reference/live-music/bidi-generate-music.md): Reference for starting a WebSocket session on the deprecated Live Music API, shutting down on December 15, 2026.
 
 ## API reference — Agent APIs
 - [Agents — Overview](https://aistudio.google.com/api-reference/agents.md): Agents are systems that leverage Gemini models, a set of tools, and reasoning capabilities to perform complex, multi-step tasks and achieve specific goals.

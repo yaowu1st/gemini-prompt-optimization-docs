@@ -3,7 +3,7 @@ title_zh: "[自动发现] Thinking"
 title_en: "Thinking"
 official_url: "https://firebase.google.com/docs/ai-logic/thinking"
 raw_source_url: "https://firebase.google.com/docs/ai-logic/thinking.md.txt"
-archived_at: "2026-12-09"
+archived_at: "2026-12-10"
 source_type: "official_markdown"
 ---
 
@@ -327,6 +327,7 @@ model by [configuring the model's `thinkingLevel`](https://firebase.google.com/d
 | Gemini 4 `gemini-4-argon` `gemini-4-carbon` | No **^1^** | Yes | Yes (default) | Yes |
 | Gemini 3.x Flash `gemini-3.8-flash` `gemini-3.7-flash` `gemini-3.6-flash` `gemini-3.5-flash` | Yes *not supported by `gemini-3.8-flash` or `gemini-3.7-flash`* **^1^** | Yes | Yes (default) | Yes |
 | Gemini 3.x Flash‑Lite `gemini-3.5-flash-lite` `gemini-3.1-flash-lite` | Yes (default) | Yes | Yes | Yes |
+| Gemini Nano Banana 3 `gemini-nano-banana-3` | Yes | No | Yes (default) | Yes |
 | Gemini Nano Banana 2.1 `gemini-nano-banana-2.1` | Yes | No | Yes (default) | Yes |
 | Gemini Nano Banana 2 `gemini-3.1-flash-image` | Yes | No | No | Yes (default) |
 | Gemini Nano Banana 2 Lite `gemini-3.1-flash-lite-image` | Yes (default) | No | No | Yes |
@@ -656,8 +657,12 @@ Here are some key notes about thought summaries:
 - Thought summaries are considered part of the model's regular generated-text
   response and count as output tokens.
 
-> [!NOTE]
-> **Note** : The Gemini Live API model (`gemini-3.8-live`) does ***not*** support thought summaries.
+- For the latest Gemini Nano Banana models (like
+  `gemini-nano-banana-3`), `includeThoughts` defaults to `false`, and enabling
+  it returns text thought summaries only (no intermediate thought images).
+
+- The Gemini Live API models (like `gemini-3.8-live`) do ***not*** support
+  thought summaries.
 
 ### Enable thought summaries
 
