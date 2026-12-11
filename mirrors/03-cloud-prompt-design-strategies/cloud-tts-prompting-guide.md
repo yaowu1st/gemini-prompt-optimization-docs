@@ -3,9 +3,11 @@ title_zh: "语音合成 (TTS) 提示词指南"
 title_en: "Text-to-speech prompting guide"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/text-to-speech/prompting-guide"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/text-to-speech/prompting-guide.md.txt"
-archived_at: "2026-12-08"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
+
+> Documentation index: https://docs.cloud.google.com/gemini-enterprise-agent-platform/llms.txt
 
 This page describes best practices for writing prompts when using
 [Gemini 3.8 Flash TTS](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-8-flash-tts)

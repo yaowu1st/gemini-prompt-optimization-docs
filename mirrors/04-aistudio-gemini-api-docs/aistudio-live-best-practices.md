@@ -3,7 +3,7 @@ title_zh: "Gemini Live API 实时交互最佳实践"
 title_en: "Live API best practices"
 official_url: "https://aistudio.google.com/docs/live-api/best-practices"
 raw_source_url: "https://aistudio.google.com/docs/live-api/best-practices.md"
-archived_at: "2026-12-08"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
 
@@ -120,13 +120,29 @@ replies like "yes" and "no", and barge-in.
 Follow these guidelines to handle session lifecycle and ensure a reliable user
 experience:
 
+*   **Manage the 120-second client inactivity timeout:** Live API sessions close
+    with WebSocket code `1008` (`POLICY_VIOLATION` / HTTP `409 ABORTED`) and no
+    `GoAway` notice after **120 seconds** without post-setup client activity (or
+    active model turn output). WebSocket Ping/Pong control frames do **not**
+    reset this timer. Open sessions only when ready to send input (such as after
+    microphone permission is granted), and avoid pre-warmed idle connection
+    pools. Close sessions cleanly (`session.close()` / `websocket.close(1000)`)
+    when pausing, muting for extended periods, or handling a downstream client
+    disconnect, then reconnect when speech resumes. If a connection must remain
+    open during silence, stream 16kHz PCM silence chunks (billed at standard
+    audio input token rates). See
+    [Client inactivity timeout](/docs/live-api/session-management#inactivity-timeout).
 *   **Enable context window compression:** Audio tokens accumulate at
-    approximately 25 tokens per second. Without compression, audio-only sessions
-    are limited to 15 minutes and audio-video sessions to 2 minutes. Enable
+    approximately 25 tokens per second. Without compression, general audio-only
+    sessions are limited to 15 minutes and audio-video sessions to 2 minutes.
+    Enable
     [context window compression](/docs/live-api/session-management#context-window-compression)
-    to extend sessions to an unlimited duration.
-*   **Implement session resumption:** The server may periodically reset the
-    WebSocket connection. Use
+    to extend sessions to an unlimited duration. *(Note:
+    `gemini-4-live-translate` supports up to 60-minute sessions with automatic
+    backend connection refreshes and does not require manual compression or
+    resumption.)*
+*   **Implement session resumption:** For conversational Live models, the server
+    may periodically reset the WebSocket connection (~10 minutes). Use
     [session resumption](/docs/live-api/session-management#session-resumption)
     to seamlessly reconnect without losing context. Retain the latest resumption
     token from `SessionResumptionUpdate` messages and pass it as the handle when
@@ -134,9 +150,10 @@ experience:
     terminates.
 *   **Handle GoAway messages:** The server sends a
     [GoAway](/docs/live-api/session-management#goaway-message) message
-    before terminating a connection. Listen for this message and use the
-    `timeLeft` field to gracefully wrap up or reconnect before the connection
-    closes.
+    before terminating a connection for max session duration (such as
+    `gemini-4-live-translate`'s 60-minute limit) or planned maintenance. Listen
+    for this message and use the `timeLeft` field to gracefully wrap up or
+    reconnect before the connection closes.
 *   **Handle generationComplete signals:** Use the
     [`generationComplete`](/docs/live-api/session-management#generation-complete-message)
     message to know when the model has finished generating a response, so your

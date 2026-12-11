@@ -3,9 +3,11 @@ title_zh: "调整生成参数优化输出"
 title_en: "Experiment with parameter values"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/adjust-parameter-values"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/adjust-parameter-values.md.txt"
-archived_at: "2026-12-08"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
+
+> Documentation index: https://docs.cloud.google.com/gemini-enterprise-agent-platform/llms.txt
 
 Each call that you send to a model includes parameter values that control how the model generates
 a response. The model can generate different results for different parameter values. Experiment with

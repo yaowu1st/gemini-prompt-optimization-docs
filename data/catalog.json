@@ -1,5 +1,5 @@
 {
-  "last_content_updated_at": "2026-12-10",
+  "last_content_updated_at": "2026-12-11",
   "total_mirrored_files": 197,
   "total_portal_links": 3,
   "total_entries": 200,
@@ -15,12 +15,12 @@
       "local_path": "mirrors/01-cloud-prompt-optimizer/cloud-prompt-optimizer.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 8086,
-      "sha256": "cddba2786607f128257f98483f1f787411dfafa2dadfe51b4a393a16822a8166",
-      "body_sha256": "b37935bc4eb2321d6ac216ec37889bc9c709f16fb22d6b0b1ecfcf50f0821976",
+      "bytes": 8182,
+      "sha256": "9d4fba30aaa9d806e14758c971899af590957740e5f5b021bc8dbced64eac477",
+      "body_sha256": "a68feda5e42630f936fd6089094945a36db38c3d42b957d9705e2a613b253d11",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "cloud-zero-shot-optimizer",
@@ -33,12 +33,12 @@
       "local_path": "mirrors/01-cloud-prompt-optimizer/cloud-zero-shot-optimizer.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 6880,
-      "sha256": "e54df196b97a128349a0ba2841dcfd7c287d1e2b90664249e2f266c071e8be44",
-      "body_sha256": "dcc6ffd11166f11b145db1c4fd1b74963d8ed19f2dd6a4b2fe13e074d712035c",
+      "bytes": 7001,
+      "sha256": "a0172999a0e9b32024c64770204d0a637f5aa52f81e1ebdc627966dfe597e130",
+      "body_sha256": "e0c005c7865022530f38cef79ff1dbb87b22d9038282ec8b1cb9b055b3ca3f57",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "cloud-few-shot-optimizer",
@@ -51,12 +51,12 @@
       "local_path": "mirrors/01-cloud-prompt-optimizer/cloud-few-shot-optimizer.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 4476,
-      "sha256": "8421decbd32cb8759829e81338045141b0cbc9261116270871dd4cb583bf42a7",
-      "body_sha256": "254b50f0db542f94f0144fd1bbefcbc8e8838401df2446bdfdbe781accefdb00",
+      "bytes": 4622,
+      "sha256": "858b540d6fec59d204c50e1574f14c80620130e9a43a28865c99c64543e6358f",
+      "body_sha256": "28f984830e03843ff11005631087e31bdea067e6a479d42fb13c70e9df4dde01",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "cloud-data-driven-optimizer",
@@ -69,12 +69,12 @@
       "local_path": "mirrors/01-cloud-prompt-optimizer/cloud-data-driven-optimizer.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 57595,
-      "sha256": "b857e3febde45a86bf7e79261447db58e20a445c6327996fe7da5e3aa950b57f",
-      "body_sha256": "f18eb57221cb88f7692cd82987f5a82c9e145e3088ef63b1ca04908d098022d3",
+      "bytes": 57491,
+      "sha256": "af74d9fb9a7474c6225a487ff3ea364984ebeec15fab4b58977ad1b3b5627b3d",
+      "body_sha256": "442204df066f7e491409662f096e814a16ca40ef2cd3e0adb49acfdcae87e5cc",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "cloud-ai-powered-prompt-writing",
@@ -87,12 +87,12 @@
       "local_path": "mirrors/01-cloud-prompt-optimizer/cloud-ai-powered-prompt-writing.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 2349,
-      "sha256": "f6600bf499e508cc7b6bc8ebafb4b72a3df38277a2438117ceeb9437ecc539bf",
-      "body_sha256": "08ec8567691704efd3f1a35f73e4b85d281920f8044dba9daaad9185f1a44b78",
+      "bytes": 2438,
+      "sha256": "dcd3c85ab1636f220b63e8ed7c52edb5b8f1e2c45d3a1669ebc715a7f96fe19b",
+      "body_sha256": "3e33075f4e2c008997dedd23a7548dc89a295f7737e18fc706daa4091acd079f",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "cloud-prompt-iteration",
@@ -105,12 +105,12 @@
       "local_path": "mirrors/01-cloud-prompt-optimizer/cloud-prompt-iteration.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 8536,
-      "sha256": "63d956c1b0f65f3dbaec9f51695ebb11d2ac5d28eedecd76accf926ea77ea8c3",
-      "body_sha256": "5c89759db7de1060ce6555821fa30deca3dc2199f5213273dfd22762126ecc48",
+      "bytes": 8632,
+      "sha256": "f87cbe984ecf6486b12233a247f446b94a5afc6eca8a5df819cea24f1231c37a",
+      "body_sha256": "70cbc49acd02c331faa081fcf4dffef1688e0c03ddac6c53c723ba82b5865b69",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "cloud-compare-prompts",
@@ -123,12 +123,12 @@
       "local_path": "mirrors/01-cloud-prompt-optimizer/cloud-compare-prompts.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 6965,
-      "sha256": "8d5b842856cf5a6223e4de0de3d3d2447f94511a9b36e8fc5fc3bed1247ccfaa",
-      "body_sha256": "af5257cff0192f0cbb1b7afd962b45b52e7a7b05594f73e0451a3adf6c5ab3e5",
+      "bytes": 7061,
+      "sha256": "5e9160a925ba76feab83e61587dbe4280e56478a9113b3640999e23c40292b06",
+      "body_sha256": "f2013c1b314715f283106288c8ff963871ca1d16df4f4e4a8b9084cc9dac44c8",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "cloud-prompt-templates",
@@ -141,12 +141,12 @@
       "local_path": "mirrors/01-cloud-prompt-optimizer/cloud-prompt-templates.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 1982,
-      "sha256": "009cbf1e13c4b1f1cd3dde611ac66f04369c23b7c4df95412f60989ae6b96053",
-      "body_sha256": "220b9581e628a988002ac5706292ed3cecd54afa88ac5bd1abefe1deb8be0586",
+      "bytes": 2071,
+      "sha256": "71b7dd5db3f97849eee3bb84f2def9e3b90a62cec874bd7dd1f0d03bc244edb1",
+      "body_sha256": "17cb85e08a65ee7c899c99ebec550f94c3c63fcf3f6b98fdc322a66979070767",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "cloud-prompt-sharing",
@@ -159,12 +159,12 @@
       "local_path": "mirrors/01-cloud-prompt-optimizer/cloud-prompt-sharing.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 3857,
-      "sha256": "256bd172a6f1148735e930e46b04bf4ef5b6e2657d9c8bc2f013c6a5ac840dae",
-      "body_sha256": "38ae6a39f77c6a1b1e65881773726c8b5eb6f3d1cc730771be5fa0584a3fd022",
+      "bytes": 3902,
+      "sha256": "59e1aa43630a679547f676d0f3a995e86159e4a6a36b93f56243c969402a6141",
+      "body_sha256": "d422a62615028645c5398a1088ba329e058d8c7df553c8105d38546b04aa841e",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "cloud-prompt-classes-ref",
@@ -177,12 +177,12 @@
       "local_path": "mirrors/01-cloud-prompt-optimizer/cloud-prompt-classes-ref.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 12727,
-      "sha256": "cd9eece69d4ea493a555a943a22cc84fc09a3b0d6d2ae82f7160d1baedfee4ba",
-      "body_sha256": "8b99696165df83c71fe8a18dddeb9ee784af5499ff3ce3a3daf0315a406b0c3f",
+      "bytes": 12849,
+      "sha256": "da8e307ab91393620debefd5e8ca44e289e43ca3de6a2979c6cc85beb1248a03",
+      "body_sha256": "b78a501e8330ef692e5f89d0f2c752909b499397e4a767586b958e2f42758409",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "sdk-python-prompt-optimizer",
@@ -267,12 +267,12 @@
       "local_path": "mirrors/02-agent-optimization-and-example-store/cloud-optimize-agent.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 1302,
-      "sha256": "e335112efe5c77e065da19fc0d191f9739e2deacdf5fc16ed7c412fa3522ca3a",
-      "body_sha256": "e63a51e356d7a67409dc9cf300b29a377ce7f2fc60dd1e338748375db6920001",
+      "bytes": 1398,
+      "sha256": "8b6132d909efa7d8605a0bd272c0f2d647ce610a6f982b0ca8b55f36bad53c2d",
+      "body_sha256": "c9d85712168ed88e430addf776602d506a564da5219fd8843aafc96b32318162",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "adk-optimize",
@@ -303,12 +303,12 @@
       "local_path": "mirrors/02-agent-optimization-and-example-store/example-store-overview.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 7888,
-      "sha256": "5392ea871d6d8211cc78d64dc1130947c73b135bb59626109c78857142441562",
-      "body_sha256": "1f298eb71d57f9e829e7b92ef5daff98c21518efd886100da62dd3f29ef8652c",
+      "bytes": 7984,
+      "sha256": "3c3b253655b3a752b5ee29670bf21141a0450d05ad5d851965d16d881d7f04d6",
+      "body_sha256": "c540954aa297da1730ff825a11d2b508786d159e2b13e48bee3008d6972d0a51",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "example-store-quickstart",
@@ -321,12 +321,12 @@
       "local_path": "mirrors/02-agent-optimization-and-example-store/example-store-quickstart.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 15450,
-      "sha256": "c0166373427314bf61f01a56e0a023ee8e172642e11b3c56a5fe1661e8697e9e",
-      "body_sha256": "48aab4e5c1a9a2170eae11a75c4cadb0e77d552fd8b9d4f668062da92869594f",
+      "bytes": 15546,
+      "sha256": "ce103ad1fc9ef8aff9ab1e6e465dd64a66da4d31d8313768feb6720e8e4c9342",
+      "body_sha256": "c375551de30188d5fff6d438a867f16ddb8a83ea6d62b9fbf52b4c5a225e85a1",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "example-store-create",
@@ -339,12 +339,12 @@
       "local_path": "mirrors/02-agent-optimization-and-example-store/example-store-create.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 10257,
-      "sha256": "4b6cd2ab9e1c3f70a8063ec3e0fb767bdafad1df2f3298a879bd013bcfbf97b7",
-      "body_sha256": "7b8be28ba09780183a00398d8f26440f11fb3bab47912fa19acac1242d2d72b3",
+      "bytes": 10346,
+      "sha256": "58c4993ad172c98201c074ca37e43062c88bbbe791da1498a694c22ac86bbe36",
+      "body_sha256": "422b4927e915f80c64c730e602d0df3a474b641da9b9a43d231facd38a5d8bb6",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "example-store-upload",
@@ -357,12 +357,12 @@
       "local_path": "mirrors/02-agent-optimization-and-example-store/example-store-upload.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 14774,
-      "sha256": "51cf6c9cca5ba971a639b73393f2aaaf27cd744d56385c86de0d8f6fa1af9a1c",
-      "body_sha256": "765e434c5fd7f9fce40803ac632137afe8d3a9086ffda16273ac30e80a36f21a",
+      "bytes": 14870,
+      "sha256": "e8ccf3d259624a39391c04723d137e1799d52363c3180232dae9afa8db6a3144",
+      "body_sha256": "05c24224500266c978b851562055a871bd47cd9e4aa2d6f297c9f6e554fc79c4",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "example-store-retrieve",
@@ -375,12 +375,12 @@
       "local_path": "mirrors/02-agent-optimization-and-example-store/example-store-retrieve.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 10685,
-      "sha256": "3f631393e3dd059fee31a780712028a5dbeada59bb6d6b7ed1384479f3bdd2bf",
-      "body_sha256": "0b1dddcbe455c8260ae3c62386efdf7f4f87ad23bc80f64f0032afb663d48262",
+      "bytes": 10781,
+      "sha256": "56d48599fb0380e6a07982c8872994feffa9e36d46f67cfe68982fe43b330909",
+      "body_sha256": "d796db6080c36c665bfb397efb620dd81d7a041e3bf5728c7e1f258ecd8de7d8",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "agent-studio-design-agents",
@@ -465,12 +465,12 @@
       "local_path": "mirrors/02-agent-optimization-and-example-store/cloud-rubric-metrics.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 25288,
-      "sha256": "087dd9dfaa349b806510f8d23e24ab6b3708635f3bdc2b328f69557cc4beb3ca",
-      "body_sha256": "99ba2c4381f4a858c8692235e4e48077345cec6d9ec118b5975dedcf069c7bc4",
+      "bytes": 31818,
+      "sha256": "266fff27d5951baec3497b84df18eac68d7ede515b5e1dbdacab06e27fa6f096",
+      "body_sha256": "a774d68dce0700495f0dbe3c3ed970ea03a025729d11da8803602b69137c05e4",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "cloud-intro-prompt-design",
@@ -483,12 +483,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-intro-prompt-design.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 9296,
-      "sha256": "8ea07f0d0d8c5c7e45aefa4a0e484b754b1ebd71db9c57af1ddb9e3f82f72c7b",
-      "body_sha256": "fb57633f7f20216c0d9279a6179feb191a3eb55a80640d54f03c5cdc095da032",
+      "bytes": 9385,
+      "sha256": "e6780b835a610df4da349aa3423dc8b0ceb591b8a8c6871ae0d0d77e70c59e5e",
+      "body_sha256": "50e75b4c97b3f5f53712e370f5100c988425aade9390e587224773ae83b40bbc",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "cloud-prompt-design-strategies",
@@ -501,12 +501,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-prompt-design-strategies.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 15890,
-      "sha256": "f2f4a12904897e7fb1eee905714f35c3b68f346d0ed9c442d82d03f2de9d2dce",
-      "body_sha256": "1255eba072f505959cce72672a5a9e91084a1de9ab6d2b6fa1145a4d03bf5247",
+      "bytes": 15979,
+      "sha256": "739165de87376744b0440e805be67c7b30cd0bcd872380a24b5838b7f57332c9",
+      "body_sha256": "8cb4dbbaa4df2aa2c4e84306e8296b0eaebce76f6b6a56a01b8191b45af8c660",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "cloud-clear-instructions",
@@ -519,12 +519,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-clear-instructions.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 3798,
-      "sha256": "77cdc01814454c7d25de3bc958ec13afa6a39ce558450d27aeee29e8dec13f2c",
-      "body_sha256": "5cc48878680f8cbc6b3516b40caa04e66f39ad82145fef3446a48a29007d48ef",
+      "bytes": 3894,
+      "sha256": "6c5828b193371caff69982cdb750fcf6573e33eef47485d89b6ffbbdf5862592",
+      "body_sha256": "335e0abc1ae7d0df57705cce2ef481a09afc71e976aa392597817b6aecbd7769",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "cloud-structure-prompts",
@@ -537,12 +537,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-structure-prompts.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 3166,
-      "sha256": "c6ac593d8152fd7b8ac7eee486fd6ddecfdd609f2c969f1589e21f22fda14d03",
-      "body_sha256": "9a17021d04318737bd151a43ab14953482ce178e0c76c0ae7b66047808f6d119",
+      "bytes": 3262,
+      "sha256": "9ac4553fee3bcc1caab0fda80da4c0d5265022c36d8b5eedfa8c948ec007f08b",
+      "body_sha256": "2dd99048f7f908cfb40617be58aacbcdbf622d01f82d12fe9ea1fc16fd167025",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "cloud-contextual-information",
@@ -555,12 +555,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-contextual-information.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 4552,
-      "sha256": "3f9d09bc38917f602393cf80db273dfde9c6fb810dbc5ebcf19037392134ba6f",
-      "body_sha256": "1a3a7b815d24156c15f59ecbecf86703e21ffb0898b9357ffb8502fac89b72a3",
+      "bytes": 4648,
+      "sha256": "fdaab671dfc950d381881794d644848083f1d22df525f71921b42e3afe0e5efe",
+      "body_sha256": "fa3f3528718be911d35d1b8f00624bc6b5ba826d5281368e4d32e8b9c3316ac4",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "cloud-few-shot-examples",
@@ -573,12 +573,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-few-shot-examples.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 3832,
-      "sha256": "c73a080dab6b86fa7082fa299e2a7de13a9f42ccd62da41678c5b8a360796b93",
-      "body_sha256": "9f25dea0f0841f8b5d748d0613cc996ac72895cfcdc497c4756d453827fbf4f3",
+      "bytes": 3928,
+      "sha256": "a894b7b17abf628398cba546a25b55425ebc614f876f458af7bad46abb383904",
+      "body_sha256": "10bf26b39b782ebb877f23822e489e709acae447aed684b352f4706eb27f68ee",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "cloud-break-down-prompts",
@@ -591,12 +591,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-break-down-prompts.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 6264,
-      "sha256": "fec0d64d0da5a9e319b353b97703473d4ea00dcd90a1d69accdd0ae3700b274d",
-      "body_sha256": "af10d7393fb3022a3b94dd928a1d884f4b44b66e1381224d75e97c82b243cc54",
+      "bytes": 6360,
+      "sha256": "efd66c16fca5e7f29d4945b711b95fc0bc4bcf4125c50979667bbfa25442731f",
+      "body_sha256": "8b5c9c2eaeafbac95a771f1a5437153561a005da32193a616344905dd0fac579",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "cloud-explain-reasoning",
@@ -609,12 +609,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-explain-reasoning.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 4340,
-      "sha256": "b8a8b6415516d1c1e122a0a3cb5477719872150efa2fdae13c2a3492596c18fb",
-      "body_sha256": "93271348d95ffb2c492d1dcaa1402a95bae59ebf7c516da215778a3fd29a443f",
+      "bytes": 4436,
+      "sha256": "efcc17b906ebffaae1d06e0058ce50c9a67c690739e2a86a6425b7553f60ed34",
+      "body_sha256": "e6d19add38d726b0c2573979082ccdc33921ea523c4dce2232c017de3191c20a",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "cloud-thinking-prompting-guide",
@@ -645,12 +645,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-system-instruction-intro.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 10145,
-      "sha256": "b70539cc75c8bec9cf508d2d114e6826f557d64460ca2ce017df9467792a5406",
-      "body_sha256": "91fc318e65a465ad293a51cf138007567400abda95859a2f124f7a743f90ccd4",
+      "bytes": 10241,
+      "sha256": "731e16fb7be58b6869e745ccf2b4ba817c7536a8fe16ac3935a6da0081faca83",
+      "body_sha256": "138c03a97a0ed78124404de820143dee6f44d812be163b8273e0cd4ff4e70174",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "cloud-system-instructions-use",
@@ -663,12 +663,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-system-instructions-use.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 27102,
-      "sha256": "7f65ebf7a6fbb62a902ff789260811bbb595947398bcae1b3309feb1ed0a8b13",
-      "body_sha256": "d1e3e001a75098fe0f288391b33564c3e6e93b1b622de539fe9e123aa873ae16",
+      "bytes": 27198,
+      "sha256": "e57876e304b44f252c596756d957e07fc4e304696c1c105b6c64ab062407b843",
+      "body_sha256": "d3a42660a4705ba075b4df5399988f8571686a5948c7dcf434cd42eb1d19b057",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "cloud-safety-system-instructions",
@@ -699,12 +699,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-adjust-parameter-values.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 3961,
-      "sha256": "e4abd26b22b60ac46c802408611aa14a20f99c913962a3b2f43972d15cfb359c",
-      "body_sha256": "0f92d9847792c887bf71edcca11ae974266157e2f7fdbb9f97f28cfe7119f1b5",
+      "bytes": 4057,
+      "sha256": "9f70c9f10335c10ad38fdefbe4f1c13d1a04e11bddf9ed32d506f24ae886179b",
+      "body_sha256": "35795c6f0678e96e18ea4159ba1d3470c3ea6dbc2710844134763ceaa546c3c1",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "cloud-content-gen-params",
@@ -807,12 +807,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-video-gen-prompt-guide.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 28648,
-      "sha256": "d59489de49511ff953fb6b3733e7afa68b6360c12c93a019d5d7a6a025697d69",
-      "body_sha256": "7d0d59789c0c5dc47fe90688364805141d1506e72e8589f8306454fc2a9c5814",
+      "bytes": 28744,
+      "sha256": "d376258195bf07dc827cb7a245ba3f08d53d583c4145321141514b2ff883ebc2",
+      "body_sha256": "963d944e87914fff584b2a573fbd77564d4bd9e1e3b66a0f62e9bfaf019f4fa5",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "cloud-video-best-practice",
@@ -825,12 +825,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-video-best-practice.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 13261,
-      "sha256": "2e5bd98f55aba16cdc53beb7235551a9f68697b71f3794cbb0cc6776d0219901",
-      "body_sha256": "3e9d47a564b9481218019d98f7aea763a90a139fe5979c749cb12ae64574a748",
+      "bytes": 13357,
+      "sha256": "18fbb76fcb76daec1345ded2fccac2369d91f6fb96f8be8dbfadf98a7045e778",
+      "body_sha256": "c3b48942a2057312a94e3e7efb9901739c6f80b82ce5dcc524a18ffb0311ae4f",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "cloud-music-gen-prompt-guide",
@@ -843,12 +843,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-music-gen-prompt-guide.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 13446,
-      "sha256": "c6fc091ec555f19a65b1017f8d42db6c32661b5b44bdf830dadc6939a47f387a",
-      "body_sha256": "4ba2734bb14ada2899ddbae8ca4548c6d5d50f4489efdb7f6004c813989276a0",
+      "bytes": 13535,
+      "sha256": "428d78171681a833a7da90d09383abd3ae6e9c7db775de91efb0c8783deec807",
+      "body_sha256": "080de45c15fdd47ffcb86d26dbea7f840cf3421fda98e39348614ed5594a8e32",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "cloud-tts-prompting-guide",
@@ -861,12 +861,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-tts-prompting-guide.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 9549,
-      "sha256": "69f8913255f285bea5578d58ad1ddcc80d10d4dcb6ecc06ffef48c439dfae293",
-      "body_sha256": "e4e06fdaed52d86c5bfee3580c86b80de19cca8c073f2d16ec8cff240af4f418",
+      "bytes": 9645,
+      "sha256": "1acab0f866af438557be814bff2892dfe43d8c7e906cc0c3280eacf046095f74",
+      "body_sha256": "4c2a8c7c151ba59c61ba0af80845cffdae64a3fd009319f0fdb3b82993ada98e",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "cloud-guide-gemini-4-carbon",
@@ -1185,12 +1185,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-omni-flash.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 106270,
-      "sha256": "cf2e5fbb098e8cd787f90e184236fd99fabd4f96b3e03fc6c32beb8874d91559",
-      "body_sha256": "88625083fb1210f452254d8fb3a29b82c69d32ac460e9a3a63fe5cd5c0b88d92",
+      "bytes": 106307,
+      "sha256": "9ff7b9310967b71cdc1455c8e5ca3d024eb46b2b0c5c03d239a5616baf0df9e2",
+      "body_sha256": "ee42e74cdeae519f48781084b36e3f5410118f2735b1f736fc67c7fac9e5c83a",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "aistudio-genie-prompting",
@@ -1275,12 +1275,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-live-best-practices.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 16247,
-      "sha256": "d3d761d0e0766ef2c0547e65651a720c7cc64f16805a04002687f7347c293848",
-      "body_sha256": "50bf86c702e8dd0604519ef0a295f6d2b0f8b3663ed6318de3d36ced0aa2738b",
+      "bytes": 17505,
+      "sha256": "4df5058415d0f67243bf73853f957cc39edd3da5382ae6efeff00e1dae2598a4",
+      "body_sha256": "4c6f1bacc9bef7f5298f406750f3d74dd071450aeedd2f3741a89fc2862d2662",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "aistudio-safety-guidance",
@@ -1347,12 +1347,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-llms-index.txt",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 74925,
-      "sha256": "682b5212d93ad6248e8f17e2607de74d6d327404c70617e2c921007243bb0928",
-      "body_sha256": "682b5212d93ad6248e8f17e2607de74d6d327404c70617e2c921007243bb0928",
+      "bytes": 76635,
+      "sha256": "6de3dbea9b87401da5b0c27dcf30c8bbfcd994e115cc0031811598463aa9ca8a",
+      "body_sha256": "6de3dbea9b87401da5b0c27dcf30c8bbfcd994e115cc0031811598463aa9ca8a",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-10"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "antigravity-prompting",
@@ -1383,12 +1383,12 @@
       "local_path": "mirrors/05-devtools-code-assist-cli-antigravity/gcloud-write-prompts.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 10364,
-      "sha256": "46be757249fb46032c2905c58e3c2a0f6a99c1fa1e5b732f29200c39d0b43981",
-      "body_sha256": "457f4329cf7764d0e54614d1de2886cd54fee274df178d5aaee16b129d0a5aed",
+      "bytes": 10357,
+      "sha256": "7c438e98ce1209014161bd2bcc36c28d33953b3a055b8bc9f88c635b65a6895d",
+      "body_sha256": "11cbf519d246180af50acd589cfa0347c77e4dee4e53816e90507fb74c0ddff2",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "gcloud-engineer-agentic-prompts",
@@ -1401,12 +1401,12 @@
       "local_path": "mirrors/05-devtools-code-assist-cli-antigravity/gcloud-engineer-agentic-prompts.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 17360,
-      "sha256": "9c7382f2491379636cb4caff7a4735cc158182c4621afc68a95ba4f81cb90492",
-      "body_sha256": "0876f3132c9bb82a182dc616319c15c6566361b4592b90ae1fffa82a9144e685",
+      "bytes": 17297,
+      "sha256": "bba8b7610f96cca8953cac309fe7bf76a87a0d4b59bbe1290a1574359912f5d8",
+      "body_sha256": "1407103475de178a70aee43c9ef0b57f2a5bf4ccb0688a749094e757a2bfa069",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "gcloud-bigquery-sql-gemini",
@@ -1671,12 +1671,12 @@
       "local_path": "mirrors/06-firebase-genkit-and-on-device-nano/chrome-prompt-api.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 26124,
-      "sha256": "67efa770c4b444802b90ba03bfdef3488b7577d3546985f48e80421c0d4d8227",
-      "body_sha256": "bcc6fb8afb652b50d421b64ed692756c07aa00dddf094f4974f1025880b64074",
+      "bytes": 26505,
+      "sha256": "852a27d6bfc8bc217e37c250544bdeaa38b359a5089c3d6b87f9a16cbbe3bd7a",
+      "body_sha256": "6f5ca3a43d391015c8844a6abb474d1abcfbfe924032cf05ba0754fc5937be5f",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-02"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "chrome-built-in-ai-dos-donts",
@@ -2391,12 +2391,12 @@
       "local_path": "mirrors/02-agent-optimization-and-example-store/cx-agent-studio-evaluation.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 37954,
-      "sha256": "3becdf97ab7381c4f2e8e7a6dfdb22b867e286999752af5d13706ef6d006f91c",
-      "body_sha256": "27d340e5825560b9a68c2bb86164551d85f1aeccfb320ccd40ca23e82fb8a22d",
+      "bytes": 38436,
+      "sha256": "bcc56256d3881dcfb62f8e404819b456b2c751e5617ea6b3be9e04410fa8f9de",
+      "body_sha256": "d1a569cd974a1545c20bb6f4d4e7d9b2d034d793837f61c5b815be6fa3187e33",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "cloud-agent-evaluation",
@@ -2409,12 +2409,12 @@
       "local_path": "mirrors/02-agent-optimization-and-example-store/cloud-agent-evaluation.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 8263,
-      "sha256": "17618dc904c15ed9b9b934bd72ce1f5516ff3fcf22a05be274a4a669e6c2a104",
-      "body_sha256": "f37aec3559846e731dc6ff6fb74dc93e440c31e2cdb75f24031efa3e961b4ee3",
+      "bytes": 9230,
+      "sha256": "437ef74cec1ea2ee2dc9f151303dc2556f8416dca027da6656d7899df7eede88",
+      "body_sha256": "e7f0d8b14a531f190f6695cc0825de77e5f05e82670c5ad0832c55ffba058958",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "cloud-metrics-prompt-templates",
@@ -2427,12 +2427,12 @@
       "local_path": "mirrors/02-agent-optimization-and-example-store/cloud-metrics-prompt-templates.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 74556,
-      "sha256": "372708216256523915a18ca2a23d31a50b6814ec1f350e934ea905ad49ad58a0",
-      "body_sha256": "8a33629799e054143651ccf1dfa350a55716f9ed5d27fb2612feac25e11a1888",
+      "bytes": 74631,
+      "sha256": "edb33c01caa777d8cb45e6f8ac0e1b11777af7b90ed315458d50252f9ccd3812",
+      "body_sha256": "1f88aab6acf3800e3dcfdfa97d911de78ffc7faaf686b09602ba60ca502234db",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-11"
     },
     {
       "id": "vertex-prompt-gallery-samples",

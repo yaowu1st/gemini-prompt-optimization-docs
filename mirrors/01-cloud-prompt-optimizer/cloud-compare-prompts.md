@@ -3,9 +3,11 @@ title_zh: "对比与评估不同提示词"
 title_en: "Compare prompts"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/compare-prompts"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/compare-prompts.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
+
+> Documentation index: https://docs.cloud.google.com/gemini-enterprise-agent-platform/llms.txt
 
 The Compare feature lets you see how a different prompt, model, or a parameter
 setting changes the model's output. You can view each of the prompts and their

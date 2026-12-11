@@ -3,9 +3,11 @@ title_zh: "系统指令概念介绍"
 title_en: "System instructions introduction"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instruction-introduction"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instruction-introduction.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
+
+> Documentation index: https://docs.cloud.google.com/gemini-enterprise-agent-platform/llms.txt
 
 > [!NOTE]
 > To see an example of system instructions,

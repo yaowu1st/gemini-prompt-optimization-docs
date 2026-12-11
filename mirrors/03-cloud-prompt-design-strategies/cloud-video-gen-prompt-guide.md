@@ -3,9 +3,11 @@ title_zh: "视频生成提示词指南"
 title_en: "Video generation prompt guide"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/video-gen-prompt-guide"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/video-gen-prompt-guide.md.txt"
-archived_at: "2026-12-08"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
+
+> Documentation index: https://docs.cloud.google.com/gemini-enterprise-agent-platform/llms.txt
 
 Gemini Omni Flash and Veo offer endless customization
 through textual prompts. This guide explains how to modify your prompts

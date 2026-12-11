@@ -3,9 +3,11 @@ title_zh: "提示词优化器总览"
 title_en: "Optimize prompts"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-optimizer"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-optimizer.md.txt"
-archived_at: "2026-12-08"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
+
+> Documentation index: https://docs.cloud.google.com/gemini-enterprise-agent-platform/llms.txt
 
 This document describes how to use the Gemini platform prompt optimizer to
 automatically optimize prompt performance by improving the [system

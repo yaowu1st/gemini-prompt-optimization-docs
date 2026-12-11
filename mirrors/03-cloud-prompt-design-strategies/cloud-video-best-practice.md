@@ -3,9 +3,11 @@ title_zh: "视频生成最佳实践"
 title_en: "Best practices for generating videos"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/best-practice"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/best-practice.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
+
+> Documentation index: https://docs.cloud.google.com/gemini-enterprise-agent-platform/llms.txt
 
 This guide provides best practices to help you generate high-quality
 Gemini Omni and Veo videos.

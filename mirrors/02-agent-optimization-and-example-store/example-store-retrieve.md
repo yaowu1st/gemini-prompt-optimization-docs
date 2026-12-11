@@ -3,9 +3,11 @@ title_zh: "检索动态示例注入提示词"
 title_en: "Retrieve examples from Example Store"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/retrieve-examples"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/retrieve-examples.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
+
+> Documentation index: https://docs.cloud.google.com/gemini-enterprise-agent-platform/llms.txt
 
 > [!WARNING]
 >

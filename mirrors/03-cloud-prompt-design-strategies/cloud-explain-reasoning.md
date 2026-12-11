@@ -3,9 +3,11 @@ title_zh: "引导模型解释推理过程 (CoT)"
 title_en: "Instruct the model to explain its reasoning"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/explain-reasoning"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/explain-reasoning.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
+
+> Documentation index: https://docs.cloud.google.com/gemini-enterprise-agent-platform/llms.txt
 
 When you tell the model to explain its reasoning, the model responds with the steps
 that it employs to solve the problem. Going through this process can sometimes improve accuracy and

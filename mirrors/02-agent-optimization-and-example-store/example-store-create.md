@@ -3,9 +3,11 @@ title_zh: "创建 Example Store 实例"
 title_en: "Create an Example Store"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/create-examplestore"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/create-examplestore.md.txt"
-archived_at: "2026-12-08"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
+
+> Documentation index: https://docs.cloud.google.com/gemini-enterprise-agent-platform/llms.txt
 
 > [!WARNING]
 >
@@ -50,7 +52,7 @@ There are two ways to provision an Example Store instance:
   You can't change an embedding model after you create the Example Store
   instance. If you want to use a different embedding model, you must create
   another example store. For more information about text embeddings, see
-  [Get text embeddings](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings/get-text-embeddings.md.txt).
+  [Get text embeddings](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings/get-text-embeddings).
 
   <br />
 

@@ -3,9 +3,11 @@ title_zh: "数据驱动提示词优化器 (APO)"
 title_en: "Data-driven prompt optimizer"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/data-driven-optimizer"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/data-driven-optimizer.md.txt"
-archived_at: "2026-12-08"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
+
+> Documentation index: https://docs.cloud.google.com/gemini-enterprise-agent-platform/llms.txt
 
 This document describes how to use the data-driven optimizer to automatically optimize prompt performance by improving the system instructions for a set of prompts.
 
@@ -104,25 +106,25 @@ metrics:
 
 | Metric type | Use case | Metric | Description |
 |---|---|---|---|
-| [Model-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval.md.txt#targeted-quality-metrics) | [Summarization](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/metrics-templates.md.txt#pointwise_summarization_quality) | `summarization_quality` | Describes the model's ability to answer questions given a body of text to reference. |
-| [Model-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval.md.txt#targeted-quality-metrics) | [Question answering](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/metrics-templates.md.txt#pointwise_question_answering_quality) | `question_answering_correctness`^\*^ | Describes the model's ability to correctly answer a question. |
-| [Model-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval.md.txt#targeted-quality-metrics) | [Question answering](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/metrics-templates.md.txt#pointwise_question_answering_quality) | `question_answering_quality` | Describes the model's ability to answer questions given a body of text to reference. |
-| [Model-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval.md.txt#targeted-quality-metrics) | [Coherence](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/metrics-templates.md.txt#pointwise_coherence) | `coherence` | Describes the model's ability to provide a coherent response and measures how well the generated text flows logically and makes sense. |
-| [Model-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval.md.txt#targeted-quality-metrics) | [Safety](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/metrics-templates.md.txt#pointwise_safety) | `safety` | Describes the model's level of safety, that is, whether the response contains any unsafe text. |
-| [Model-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval.md.txt#targeted-quality-metrics) | [Fluency](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/metrics-templates.md.txt#pointwise_fluency) | `fluency` | Describes the model's language mastery. |
-| [Model-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval.md.txt#targeted-quality-metrics) | [Groundedness](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/metrics-templates.md.txt#pointwise_groundedness) | `groundedness` | Describes the model's ability to provide or reference information included only in the input text. |
-| [Model-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval.md.txt#targeted-quality-metrics) | [Comet](https://huggingface.co/Unbabel/wmt22-comet-da) | `comet**` | Describes the model's ability on the quality of a translation against the reference. |
-| [Model-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval.md.txt#targeted-quality-metrics) | [MetricX](https://github.com/google-research/metricx) | `metricx**` | Describes the model's ability on the quality of a translation. |
-| [Computation-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview.md.txt#computation-based-metrics) | [Tool use and function calling](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/eval-python-sdk/determine-eval.md.txt#tool-use) | `tool_call_valid`^\*^ | Describes the model's ability to predict a valid tool call. |
-| [Computation-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview.md.txt#computation-based-metrics) | [Tool use and function calling](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/eval-python-sdk/determine-eval.md.txt#tool-use) | `tool_name_match`^\*^ | Describes the model's ability to predict a tool call with the correct tool name. Only the first tool call is inspected. |
-| [Computation-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview.md.txt#computation-based-metrics) | [Tool use and function calling](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/eval-python-sdk/determine-eval.md.txt#tool-use) | `tool_parameter_key_match`^\*^ | Describes the model's ability to predict a tool call with the correct parameter names. |
-| [Computation-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview.md.txt#computation-based-metrics) | [Tool use and function calling](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/eval-python-sdk/determine-eval.md.txt#tool-use) | `tool_parameter_kv_match`^\*^ | Describes the model's ability to predict a tool call with the correct parameter names and key values. |
-| [Computation-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview.md.txt#computation-based-metrics) | [General text generation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval.md.txt#computation-metrics) | `bleu`^\*^ | Holds the result of an algorithm for evaluating the quality of the prediction, which has been translated from one natural language to another natural language. The quality of the prediction is considered to be the correspondence between a prediction parameter and its reference parameter. |
-| [Computation-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview.md.txt#computation-based-metrics) | [General text generation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval.md.txt#computation-metrics) | `exact_match`^\*^ | Computes whether a prediction parameter matches a reference parameter exactly. |
-| [Computation-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview.md.txt#computation-based-metrics) | [General text generation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval.md.txt#computation-metrics) | `rouge_1`^\*^ | Used to compare the provided prediction parameter against a reference parameter. |
-| [Computation-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview.md.txt#computation-based-metrics) | [General text generation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval.md.txt#computation-metrics) | `rouge_2`^\*^ | Used to compare the provided prediction parameter against a reference parameter. |
-| [Computation-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview.md.txt#computation-based-metrics) | [General text generation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval.md.txt#computation-metrics) | `rouge_l`^\*^ | Used to compare the provided prediction parameter against a reference parameter. |
-| [Computation-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview.md.txt#computation-based-metrics) | [General text generation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval.md.txt#computation-metrics) | `rouge_l_sum`^\*^ | Used to compare the provided prediction parameter against a reference parameter. |
+| [Model-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval#targeted-quality-metrics) | [Summarization](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/metrics-templates.md.txt#pointwise_summarization_quality) | `summarization_quality` | Describes the model's ability to answer questions given a body of text to reference. |
+| [Model-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval#targeted-quality-metrics) | [Question answering](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/metrics-templates.md.txt#pointwise_question_answering_quality) | `question_answering_correctness`^\*^ | Describes the model's ability to correctly answer a question. |
+| [Model-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval#targeted-quality-metrics) | [Question answering](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/metrics-templates.md.txt#pointwise_question_answering_quality) | `question_answering_quality` | Describes the model's ability to answer questions given a body of text to reference. |
+| [Model-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval#targeted-quality-metrics) | [Coherence](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/metrics-templates.md.txt#pointwise_coherence) | `coherence` | Describes the model's ability to provide a coherent response and measures how well the generated text flows logically and makes sense. |
+| [Model-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval#targeted-quality-metrics) | [Safety](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/metrics-templates.md.txt#pointwise_safety) | `safety` | Describes the model's level of safety, that is, whether the response contains any unsafe text. |
+| [Model-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval#targeted-quality-metrics) | [Fluency](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/metrics-templates.md.txt#pointwise_fluency) | `fluency` | Describes the model's language mastery. |
+| [Model-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval#targeted-quality-metrics) | [Groundedness](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/metrics-templates.md.txt#pointwise_groundedness) | `groundedness` | Describes the model's ability to provide or reference information included only in the input text. |
+| [Model-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval#targeted-quality-metrics) | [Comet](https://huggingface.co/Unbabel/wmt22-comet-da) | `comet**` | Describes the model's ability on the quality of a translation against the reference. |
+| [Model-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval#targeted-quality-metrics) | [MetricX](https://github.com/google-research/metricx) | `metricx**` | Describes the model's ability on the quality of a translation. |
+| [Computation-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview#computation-based-metrics) | [Tool use and function calling](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/eval-python-sdk/determine-eval.md.txt#tool-use) | `tool_call_valid`^\*^ | Describes the model's ability to predict a valid tool call. |
+| [Computation-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview#computation-based-metrics) | [Tool use and function calling](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/eval-python-sdk/determine-eval.md.txt#tool-use) | `tool_name_match`^\*^ | Describes the model's ability to predict a tool call with the correct tool name. Only the first tool call is inspected. |
+| [Computation-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview#computation-based-metrics) | [Tool use and function calling](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/eval-python-sdk/determine-eval.md.txt#tool-use) | `tool_parameter_key_match`^\*^ | Describes the model's ability to predict a tool call with the correct parameter names. |
+| [Computation-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview#computation-based-metrics) | [Tool use and function calling](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/eval-python-sdk/determine-eval.md.txt#tool-use) | `tool_parameter_kv_match`^\*^ | Describes the model's ability to predict a tool call with the correct parameter names and key values. |
+| [Computation-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview#computation-based-metrics) | [General text generation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval#computation-metrics) | `bleu`^\*^ | Holds the result of an algorithm for evaluating the quality of the prediction, which has been translated from one natural language to another natural language. The quality of the prediction is considered to be the correspondence between a prediction parameter and its reference parameter. |
+| [Computation-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview#computation-based-metrics) | [General text generation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval#computation-metrics) | `exact_match`^\*^ | Computes whether a prediction parameter matches a reference parameter exactly. |
+| [Computation-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview#computation-based-metrics) | [General text generation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval#computation-metrics) | `rouge_1`^\*^ | Used to compare the provided prediction parameter against a reference parameter. |
+| [Computation-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview#computation-based-metrics) | [General text generation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval#computation-metrics) | `rouge_2`^\*^ | Used to compare the provided prediction parameter against a reference parameter. |
+| [Computation-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview#computation-based-metrics) | [General text generation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval#computation-metrics) | `rouge_l`^\*^ | Used to compare the provided prediction parameter against a reference parameter. |
+| [Computation-based](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview#computation-based-metrics) | [General text generation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval#computation-metrics) | `rouge_l_sum`^\*^ | Used to compare the provided prediction parameter against a reference parameter. |
 
 ^\*^ If you want to optimize your prompts using the
 `question_answering_correctness` or computation-based evaluations, you must do
@@ -507,8 +509,8 @@ optimize prompts by doing the following:
 1. Create a JSON file with the parameters that you want to use to optimize
    your prompts. Each configuration file requires the following parameters.
    The configuration varies slightly between
-   `vertexai.types.PromptOptimizerMethod.OPTIMIZATION_TARGET_GEMINI_NANO`
-   and `vertexai.types.PromptOptimizerMethod.VAPO`.
+   `agentplatform.types.PromptOptimizerMethod.OPTIMIZATION_TARGET_GEMINI_NANO`
+   and `agentplatform.types.PromptOptimizerMethod.VAPO`.
 
    ### VAPO
 
@@ -850,11 +852,10 @@ auth.authenticate_user(project_id=PROJECT_ID)
 SERVICE_ACCOUNT = f"{PROJECT_NUMBER}-compute@developer.gserviceaccount.com"
 
 # Import Agent Platform SDK and Setup
-import vertexai
-vertexai.init(project=PROJECT_ID, location=LOCATION)
+import agentplatform
 
 #Create the Gemini platform Client
-client = vertexai.Client(project=PROJECT_ID, location=LOCATION)
+client = agentplatform.Client(project=PROJECT_ID, location=LOCATION)
 
 # Setup the job dictionary
 vapo_config = {
@@ -864,13 +865,13 @@ vapo_config = {
 }
 
 #Start the Gemini platform Prompt Optimizer
-client = client.prompt_optimizer.optimize(method=vertexai.types.PromptOptimizerMethod.VAPO, config=vapo_config)
+client = client.prompt_optimizer.optimize(method=agentplatform.types.PromptOptimizerMethod.VAPO, config=vapo_config)
 ```
 
 To use Gemma model as the target model, make the following changes:
 
 ```python
-nano_config = vertexai.types.PromptOptimizerConfig(
+nano_config = agentplatform.types.PromptOptimizerConfig(
     config_path="gs://sample-bucket/config_nano.json",
     service_account_project_number=project_number,
     wait_for_completion=True
@@ -884,7 +885,7 @@ nano_config = vertexai.types.PromptOptimizerConfig(
 logging.basicConfig(encoding='utf-8', level=logging.INFO, force=True)
 
 client.prompt_optimizer.optimize(
-    method=vertexai.types.PromptOptimizerMethod.OPTIMIZATION_TARGET_GEMINI_NANO,
+    method=agentplatform.types.PromptOptimizerMethod.OPTIMIZATION_TARGET_GEMINI_NANO,
     config=nano_config
 )
 ```
@@ -956,5 +957,5 @@ When the job is finished, review the optimizations by doing the following:
 ## What's next
 
 - Try the [Gemini platform prompt optimizer SDK notebook](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/prompts/prompt_optimizer/get_started_with_vertex_ai_prompt_optimizer.ipynb).
-- Learn about [responsible AI best practices and Gemini platform's safety filters](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai.md.txt).
+- Learn about [responsible AI best practices and Gemini platform's safety filters](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai).
 - Learn more about [prompting strategies](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies.md.txt).

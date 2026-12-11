@@ -3,9 +3,11 @@ title_zh: "提示词管理与共享"
 title_en: "Prompt sharing"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompt-sharing"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompt-sharing.md.txt"
-archived_at: "2026-12-08"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
+
+> Documentation index: https://docs.cloud.google.com/gemini-enterprise-agent-platform/llms.txt
 
 This document describes how to save and share prompts in Agent Studio.
 Sharing prompts lets you collaborate with team members, ensure consistency, and
@@ -58,12 +60,12 @@ To share a saved prompt:
    If prompt sharing was enabled successfully, you will see a window similar to
    the following:
 
-   ![Prompt sharing window](https://docs.cloud.google.com/static/gemini-enterprise-agent-platform/models/images/prompt-sharing.png)
+   ![Prompt sharing window](https://docs.cloud.google.com/static/gemini/platform/images/models/prompt-sharing.png)
 
    When a prompt is shared, the recipient(s) of the shared prompt receive an
    email notification similar to the following:
 
-   ![Prompt sharing email](https://docs.cloud.google.com/static/gemini-enterprise-agent-platform/models/images/prompt-sharing-email.png)
+   ![Prompt sharing email](https://docs.cloud.google.com/static/gemini/platform/images/models/prompt-sharing-email.png)
 
 ## Stop sharing a prompt
 
@@ -73,7 +75,7 @@ To revoke access to a prompt:
 
 2. Next to the principals, select **Remove** and then click **Save**.
 
-   ![Prompt sharing stop sharing](https://docs.cloud.google.com/static/gemini-enterprise-agent-platform/models/images/prompt-sharing-stop-sharing.png)
+   ![Prompt sharing stop sharing](https://docs.cloud.google.com/static/gemini/platform/images/models/prompt-sharing-stop-sharing.png)
 
    Note that deleting a saved prompt automatically removes access for anyone it was shared with.
 

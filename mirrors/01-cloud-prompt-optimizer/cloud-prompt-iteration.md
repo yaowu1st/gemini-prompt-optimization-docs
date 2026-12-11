@@ -3,9 +3,11 @@ title_zh: "提示词迭代策略"
 title_en: "Prompt iteration strategies"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-iteration"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-iteration.md.txt"
-archived_at: "2026-12-08"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
+
+> Documentation index: https://docs.cloud.google.com/gemini-enterprise-agent-platform/llms.txt
 
 Prompt design often requires a few iterations before you get the desired response consistently.
 Your prompt design strategy should apply the

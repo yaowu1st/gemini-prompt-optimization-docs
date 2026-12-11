@@ -260,6 +260,8 @@
 - [Build apps — Publish your app](https://aistudio.google.com/docs/aistudio-deploying.md): Publish full-stack generative AI apps directly from Google AI Studio.
 - [Build apps — Custom domains](https://aistudio.google.com/docs/aistudio-custom-domains.md): Buy, connect, and manage custom domains for web apps published in Google AI Studio.
 - [Plans and access — Google AI plans](https://aistudio.google.com/docs/google-ai-plans.md): Use your Google AI subscription plan in Google AI Studio and claim monthly Gemini API credits directly in AI Studio.
+- [Plans and access — Google AI Ultra in coding agents](https://aistudio.google.com/docs/google-ai-plan-in-other-apps.md): Connect your personal Google AI Ultra plan to eligible third-party coding tools and agents to try Gemini 4 models with an added monthly allowance.
+- [Plans and access — Connect with Gemini interest form](https://aistudio.google.com/docs/google-ai-ultra-coding-app-interest.md): Integrate Google AI Ultra plans on the Gemini API
 - [Plans and access — Google Workspace access](https://aistudio.google.com/docs/workspace.md): Access Google AI Studio and manage settings with a Workspace account.
 - [Troubleshoot AI Studio](https://aistudio.google.com/docs/troubleshoot-ai-studio.md): Diagnose and fix access errors, age and account verification blocks, quota issues, Build sharing errors, and Google Cloud IAM permissions in Google AI Studio.
 - [Try out LearnLM](https://aistudio.google.com/docs/learnlm.md): Use pedagogical learning capabilities with standard Gemini models in AI Studio.
@@ -340,13 +342,21 @@
 - [Triggers — update](https://aistudio.google.com/api-reference/triggers/update-trigger.md): Updates a trigger.
 - [Triggers — delete](https://aistudio.google.com/api-reference/triggers/delete-trigger.md): Deletes a trigger.
 - [Webhooks — Overview](https://aistudio.google.com/api-reference/webhooks.md): Webhooks allow the Gemini API to push real-time notifications to your server when asynchronous or Long-Running Operations (LROs) complete.
+- [Webhooks — Overview (v1)](https://aistudio.google.com/api-reference/webhooks.md?api-version=v1): Webhooks allow the Gemini API to push real-time notifications to your server when asynchronous or Long-Running Operations (LROs) complete.
 - [Webhooks — create](https://aistudio.google.com/api-reference/webhooks/create-webhook.md): Creates a new Webhook.
+- [Webhooks — create (v1)](https://aistudio.google.com/api-reference/webhooks/create-webhook.md?api-version=v1): Creates a new Webhook.
 - [Webhooks — pingWebhook](https://aistudio.google.com/api-reference/webhooks/ping-webhook.md): Sends a ping event to a Webhook.
+- [Webhooks — pingWebhook (v1)](https://aistudio.google.com/api-reference/webhooks/ping-webhook.md?api-version=v1): Sends a ping event to a Webhook.
 - [Webhooks — rotateSigningSecret](https://aistudio.google.com/api-reference/webhooks/rotate-signing-secret.md): Generates a new signing secret for a Webhook.
+- [Webhooks — rotateSigningSecret (v1)](https://aistudio.google.com/api-reference/webhooks/rotate-signing-secret.md?api-version=v1): Generates a new signing secret for a Webhook.
 - [Webhooks — list](https://aistudio.google.com/api-reference/webhooks/list-webhooks.md): Lists all Webhooks.
+- [Webhooks — list (v1)](https://aistudio.google.com/api-reference/webhooks/list-webhooks.md?api-version=v1): Lists all Webhooks.
 - [Webhooks — get](https://aistudio.google.com/api-reference/webhooks/get-webhook.md): Gets a specific Webhook.
+- [Webhooks — get (v1)](https://aistudio.google.com/api-reference/webhooks/get-webhook.md?api-version=v1): Gets a specific Webhook.
 - [Webhooks — update](https://aistudio.google.com/api-reference/webhooks/update-webhook.md): Updates an existing Webhook.
+- [Webhooks — update (v1)](https://aistudio.google.com/api-reference/webhooks/update-webhook.md?api-version=v1): Updates an existing Webhook.
 - [Webhooks — delete](https://aistudio.google.com/api-reference/webhooks/delete-webhook.md): Deletes a Webhook.
+- [Webhooks — delete (v1)](https://aistudio.google.com/api-reference/webhooks/delete-webhook.md?api-version=v1): Deletes a Webhook.
 - [Credentials — Overview](https://aistudio.google.com/api-reference/credentials.md): The Credentials API allows you to create, retrieve, update, list, and delete server-managed credentials (such as API keys, OAuth2 tokens, HTTP Bearer tokens, and environment variables) to authenticate tool calls and MCP servers.
 - [Credentials — create](https://aistudio.google.com/api-reference/credentials/create-credential.md): Creates a new credential.
 - [Credentials — list](https://aistudio.google.com/api-reference/credentials/list-credentials.md): Lists credentials.

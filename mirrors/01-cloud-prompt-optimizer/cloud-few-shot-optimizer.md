@@ -3,9 +3,11 @@ title_zh: "少样本提示词优化器"
 title_en: "Few-shot prompt optimizer"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/few-shot-optimizer"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/few-shot-optimizer.md.txt"
-archived_at: "2026-12-08"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
+
+> Documentation index: https://docs.cloud.google.com/gemini-enterprise-agent-platform/llms.txt
 
 The *few-shot prompt optimizer* helps you refine system instructions by
 analyzing examples where a model's response didn't meet expectations. You
@@ -30,12 +32,12 @@ The rubrics can be consistent across all rows or tailored to each example.
 
 ```python
 import pandas as pd
-import vertexai
-from vertexai import types
+import agentplatform
+from agentplatform import types
 
 PROJECT_NAME = "YOUR_PROJECT_NAME"
 LOCATION = "YOUR_LOCATION" # e.g. "us-central1"
-client = vertexai.Client(project=PROJECT_NAME, location=LOCATION)
+client = agentplatform.Client(project=PROJECT_NAME, location=LOCATION)
 
 system_instructions = "You are an AI assistant skilled in analyzing articles. Your task is to extract key arguments, evaluate evidence quality, identify potential biases, and summarize core findings into a concise, actionable, and objective report. Make sure the response is less than 50 words"
 df = pd.DataFrame(
@@ -55,8 +57,8 @@ df = pd.DataFrame(
     ]
 )
 
-config = vertexai.types.OptimizeConfig(
-    optimization_target=vertexai.types.OptimizeTarget.OPTIMIZATION_TARGET_FEW_SHOT_RUBRICS,
+config = agentplatform.types.OptimizeConfig(
+    optimization_target=agentplatform.types.OptimizeTarget.OPTIMIZATION_TARGET_FEW_SHOT_RUBRICS,
     examples_dataframe=df,
 )
 
@@ -77,12 +79,12 @@ Your DataFrame must include these three columns:
 
 ```python
 import pandas as pd
-import vertexai
-from vertexai import types
+import agentplatform
+from agentplatform import types
 
 PROJECT_NAME = "PROJECT"
 LOCATION = "YOUR_LOCATION" # e.g. "us-central1"
-client = vertexai.Client(project=YOUR_PROJECT_NAME, location=LOCATION)
+client = agentplatform.Client(project=YOUR_PROJECT_NAME, location=LOCATION)
 
 system_instructions = "You are an AI assistant skilled in analyzing articles. Your task is to extract key arguments, evaluate evidence quality, identify potential biases, and summarize core findings into a concise, actionable, and objective report. Make sure the response is less than 50 words"
 df = pd.DataFrame(
@@ -92,8 +94,8 @@ df = pd.DataFrame(
         "target_response": ["target1", "target2"],
     }
 )
-config = vertexai.types.OptimizeConfig(
-    optimization_target=vertexai.types.OptimizeTarget.OPTIMIZATION_TARGET_FEW_SHOT_TARGET_RESPONSE,
+config = agentplatform.types.OptimizeConfig(
+    optimization_target=agentplatform.types.OptimizeTarget.OPTIMIZATION_TARGET_FEW_SHOT_TARGET_RESPONSE,
     examples_dataframe=df,
 )
 response = client.prompts.optimize(

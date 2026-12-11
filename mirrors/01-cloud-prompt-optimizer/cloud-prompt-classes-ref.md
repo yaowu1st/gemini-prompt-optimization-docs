@@ -3,9 +3,11 @@ title_zh: "Prompt Management 类参考总览"
 title_en: "Prompt management classes reference"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/prompt-classes"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/prompt-classes.md.txt"
-archived_at: "2026-12-08"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
+
+> Documentation index: https://docs.cloud.google.com/gemini-enterprise-agent-platform/llms.txt
 
 This page introduces a unified set of capabilities to define, save, retrieve,
 and manage prompts within your Google Cloud project using the
@@ -34,12 +36,12 @@ the following:
 2. Create a generative AI client using the following Python code sample:
 
    ```python
-       import vertexai
-       from vertexai import types
+       import agentplatform
+       from agentplatform import types
 
        # Instantiate GenAI client from Gemini platform
        # Replace with your project ID and location
-       client = vertexai.Client(project='my-project', location='my-location')
+       client = agentplatform.Client(project='my-project', location='my-location')
    ```
 
 After you've created a generative AI client, you can use any of the following
@@ -75,16 +77,15 @@ class and includes the following:
 This code sample demonstrates how to define a `types.Prompt` variable.
 
 ```python
-  import vertexai
-  from vertexai import generative_models
-  from vertexai import types
+  from agentplatform import types
+  from google.genai import types as genai_types
 
   prompt = types.Prompt(
       prompt_data=types.PromptData(
-        contents=[generative_models.Content(parts=[generative_models.Part(text="Hello, {name}! How are you?")])],
+        contents=[genai_types.Content(parts=[genai_types.Part(text="Hello, {name}! How are you?")])],
         variables=[
-          {"name": generative_models.Part(text="Alice")},
-          {"name": generative_models.Part(text="Bob")},
+          {"name": genai_types.Part(text="Alice")},
+          {"name": genai_types.Part(text="Bob")},
         ],
         model="your-model",
       ),
@@ -188,12 +189,12 @@ The following code sample shows you how to get a version of a prompt.
 The following code demonstrates how to use the retrieved prompt to generate content:
 
 ```python
-  import vertexai
-  from vertexai import generative_models
+  from google import genai
 
-  model = generative_models.GenerativeModel(retrieved_prompt.prompt_data.model)
+  genai_client = genai.Client(vertexai=True, project='my-project', location='my-location')
 
-  response = model.generate_content(
+  response = genai_client.models.generate_content(
+      model=retrieved_prompt.prompt_data.model,
       contents=retrieved_prompt.assemble_contents(),
   )
 ```

@@ -3,9 +3,11 @@ title_zh: "提供清晰具体的指令"
 title_en: "Give clear and specific instructions"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/clear-instructions"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/clear-instructions.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
+
+> Documentation index: https://docs.cloud.google.com/gemini-enterprise-agent-platform/llms.txt
 
 Giving the model instructions on what to do is an effective and efficient way to customize model
 behavior. Be clear, concise, and direct in the instructions, providing the needed context and

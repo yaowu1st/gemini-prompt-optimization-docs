@@ -3,7 +3,7 @@ title_zh: "CX Agent Studio 智能体效果评估"
 title_en: "CX Agent Studio Evaluation"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/evaluation"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/evaluation.md.txt"
-archived_at: "2026-12-08"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
 
@@ -374,6 +374,9 @@ To add redaction expectations to a golden test case turn:
 2. In the **Run evaluation** dialog, ensure **Score redaction** is checked. This option is checked by default when at least one selected golden test case defines redaction expectations, and is disabled when none do.
    - If your agent application does not have redaction templates configured, a warning links to **Agent settings \> Advanced \> Logging** so you can configure them.
 3. Click **Run** to start the evaluation run.
+
+> [!NOTE]
+> **Note:** Running redaction evaluations with your agent application's saved redaction settings only requires evaluation permissions (for example, `roles/ces.evalsEditor`). Passing a `redaction_config_override` in an evaluation run or scheduled evaluation run using the API additionally requires `ces.apps.update` on the agent application. See [Redaction prerequisites](https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/redaction.md.txt#prerequisites).
 
 ### Review redaction evaluation results
 

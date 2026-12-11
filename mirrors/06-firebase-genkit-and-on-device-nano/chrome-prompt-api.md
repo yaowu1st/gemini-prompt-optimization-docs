@@ -3,7 +3,7 @@ title_zh: "Chrome 内置 AI (Gemini Nano) Prompt API 指南"
 title_en: "Chrome Built-in AI - The Prompt API"
 official_url: "https://developer.chrome.com/docs/ai/prompt-api"
 raw_source_url: "https://developer.chrome.com/docs/ai/prompt-api.md.txt"
-archived_at: "2026-12-02"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
 
@@ -47,8 +47,12 @@ These are just a few possibilities, and we're excited to see what you create.
 The following requirements exist for developers and the users who operate features using these
 APIs in Chrome. Other browsers may have different operating requirements.
 
-The **Language Detector** and **Translator APIs** work in Chrome on
-desktop. These APIs do not work on mobile devices.
+The **Language Detector API** works in Chrome on desktop (from Chrome 138) and in
+Chrome for Android (including Chrome Custom Tabs) from Chrome 157; Android WebView is not
+supported. The **Translator API** works in Chrome on desktop (from Chrome 138) and in
+Chrome for Android (including Chrome Custom Tabs) on supported devices starting in Chrome 161,
+subject to device resource, storage, concurrency, input-size, and Data Saver guardrails; Android
+WebView and Android Automotive are not supported.
 
 The **Prompt API** , **Summarizer API** , **Writer API** ,
 **Rewriter API** , and **Proofreader API** work in Chrome when the

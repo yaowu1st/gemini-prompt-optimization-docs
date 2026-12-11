@@ -3,9 +3,11 @@ title_zh: "将复杂任务拆解为更简单的提示词链"
 title_en: "Break down complex tasks into simpler prompts"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/break-down-prompts"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/break-down-prompts.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
+
+> Documentation index: https://docs.cloud.google.com/gemini-enterprise-agent-platform/llms.txt
 
 For complex tasks that require multiple instructions or steps, you can improve the model's
 responses by breaking your prompts into subtasks. Smaller prompts can help you improve

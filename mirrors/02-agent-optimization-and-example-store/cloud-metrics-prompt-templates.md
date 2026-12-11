@@ -3,13 +3,15 @@ title_zh: "模型评估指标底层裁判提示词模板库 (Metric prompt templ
 title_en: "Metric prompt templates for model-based evaluation"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/metrics-templates"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/metrics-templates.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
 
+> Documentation index: https://docs.cloud.google.com/gemini-enterprise-agent-platform/llms.txt
+
 This page provides a list of templates you can use for model-based evaluation
 using the Gen AI evaluation service. For more information about model-based
-metrics, see [Define your own metrics](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval.md.txt).
+metrics, see [Define your own metrics](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval).
 
 ## Overview
 
@@ -1040,7 +1042,7 @@ This section lists all available metric prompt templates.
 
 ## What's next
 
-- [Prepare your evaluation dataset](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-dataset.md.txt).
+- [Prepare your evaluation dataset](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-dataset).
 
 - Try an
-  [evaluation example notebook](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview.md.txt#use_cases).
+  [evaluation example notebook](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview#use_cases).

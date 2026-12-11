@@ -3,9 +3,11 @@ title_zh: "使用 AI 辅助提示词编写工具"
 title_en: "Use AI-powered prompt writing tools"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/ai-powered-prompt-writing"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/ai-powered-prompt-writing.md.txt"
-archived_at: "2026-12-08"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
+
+> Documentation index: https://docs.cloud.google.com/gemini-enterprise-agent-platform/llms.txt
 
 This document describes how to use the AI assistant in Agent Studio
 to help you refine and generate prompts. AI assistant can speed up your prompt
@@ -67,4 +69,4 @@ To generate prompts, do the following:
 ## What's next
 
 - Learn more about [prompting strategies](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies.md.txt).
-- Learn about [responsible AI best practices and Gemini platform's safety filters](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai.md.txt).
+- Learn about [responsible AI best practices and Gemini platform's safety filters](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai).

@@ -3,9 +3,11 @@ title_zh: "结构化提示词设计 (XML/分隔符)"
 title_en: "Structure prompts"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/structure-prompts"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/structure-prompts.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
+
+> Documentation index: https://docs.cloud.google.com/gemini-enterprise-agent-platform/llms.txt
 
 How you structure a prompt can affect the model's ability to parse the information in the prompt.
 It also helps the model correctly interpret how to use the given information. To give structure to a

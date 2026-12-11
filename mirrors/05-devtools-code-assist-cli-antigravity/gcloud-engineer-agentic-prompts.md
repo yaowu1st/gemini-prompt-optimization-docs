@@ -3,7 +3,7 @@ title_zh: "面向 Agentic AI 的系统指令与提示词工程"
 title_en: "System instructions and prompt engineering for agentic AI"
 official_url: "https://docs.cloud.google.com/gemini/docs/discover/engineer-agentic-prompts"
 raw_source_url: "https://docs.cloud.google.com/gemini/docs/discover/engineer-agentic-prompts.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
 
@@ -23,7 +23,7 @@ interactive prompts for Gemini Cloud Assist or IDE chat, see
 ## System instructions
 
 In agentic architectures, you use
-[system instructions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instruction-introduction.md.txt)
+[system instructions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instruction-introduction)
 to define the agent's baseline identity, rules, and permissions. Unlike
 standard user prompts that change with each turn, you define system
 instructions once and pass them consistently across execution turns.
@@ -52,7 +52,7 @@ are trained on structured code and web pages, they parse XML tags to separate
 instruction types and prevent instruction drift across multi-turn sessions.
 
 When you
-[pass your system instruction](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instructions.md.txt)
+[pass your system instruction](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instructions)
 to the SDK or API, don't wrap the entire instruction block in an outer tag,
 such as `<system_instruction>`. The API already processes the entire string as
 a system instruction. Instead, use individual tags inside the block to group
@@ -101,19 +101,19 @@ uses `<constraints>` for the type of guidance that this document places in
 | `<role>` | Defines the agent's core identity, persona, and main function. |
 | `<rules>` | Lists constraints, formatting rules, and safety boundaries. |
 | `<tool_usage>` | Outlines policies for choosing and calling tools. |
-| `<example>` | Contains a [few-shot example](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/few-shot-examples.md.txt) that shows an expected input and output. Use one tag per example. |
+| `<example>` | Contains a [few-shot example](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/few-shot-examples) that shows an expected input and output. Use one tag per example. |
 
 For more details and prompting patterns, see the following resources:
 
-- [System instructions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instruction-introduction.md.txt)
-- [Use system instructions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instructions.md.txt)
-- [Structure prompts](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/structure-prompts.md.txt)
-- [Get started with Gemini 3](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/get-started-with-gemini-3.md.txt#prompting-best-practices)
+- [System instructions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instruction-introduction)
+- [Use system instructions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instructions)
+- [Structure prompts](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/structure-prompts)
+- [Get started with Gemini 3](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/get-started-with-gemini-3#prompting-best-practices)
 
 ## Tool and function definition best practices
 
 In agentic systems, you use
-[tools and function calling](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tools/function-calling.md.txt)
+[tools and function calling](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tools/function-calling)
 to grant agents the ability to interact with Google Cloud APIs,
 databases, and microservices. Because the model requests execution of
 client-side code by matching schemas you define, providing clear, unambiguous
@@ -171,7 +171,7 @@ tool that restarts a Google Kubernetes Engine (GKE) deployment:
 
 To perform internal reasoning before taking action in complex workflows, agents
 use Gemini
-[thinking capabilities](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking.md.txt)
+[thinking capabilities](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking)
 with the `thinking_config` parameter. This configuration lets agents perform
 plan-verify-execute loops to validate actions before invoking tools.
 

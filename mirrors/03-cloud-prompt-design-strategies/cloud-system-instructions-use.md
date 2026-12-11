@@ -3,9 +3,11 @@ title_zh: "使用系统指令实战配置"
 title_en: "Use system instructions"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instructions"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instructions.md.txt"
-archived_at: "2026-12-08"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
+
+> Documentation index: https://docs.cloud.google.com/gemini-enterprise-agent-platform/llms.txt
 
 This document describes how to use system instructions. To learn about what
 system instructions are and best practices for using system instructions, see

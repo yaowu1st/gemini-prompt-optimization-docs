@@ -3,9 +3,11 @@ title_zh: "添加上下文背景信息"
 title_en: "Add contextual information"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/contextual-information"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/contextual-information.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
+
+> Documentation index: https://docs.cloud.google.com/gemini-enterprise-agent-platform/llms.txt
 
 In your prompt, you can include instructions and information that the model needs to solve a
 problem instead of assuming that the model has all of the required information. This contextual

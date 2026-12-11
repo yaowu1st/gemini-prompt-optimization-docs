@@ -3,9 +3,11 @@ title_zh: "使用提示词模板"
 title_en: "Use prompt templates"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-templates"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-templates.md.txt"
-archived_at: "2026-12-08"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
+
+> Documentation index: https://docs.cloud.google.com/gemini-enterprise-agent-platform/llms.txt
 
 This document describes how to use prompt templates. A prompt template is a
 prompt that includes replaceable variables. Prompt templates enable you to test
@@ -46,4 +48,4 @@ The corresponding prompt template would be similar to the following:
 
 - Start prompting in [Agent Studio](https://console.cloud.google.com/agent-platform/studio/multimodal;mode=prompt).
 - Learn more about [prompting strategies](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies.md.txt).
-- Learn about [responsible AI best practices and Gemini platform's safety filters](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai.md.txt).
+- Learn about [responsible AI best practices and Gemini platform's safety filters](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai).

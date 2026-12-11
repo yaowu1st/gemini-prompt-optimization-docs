@@ -3,9 +3,11 @@ title_zh: "自适应评分量表指标详情 (Rubric metrics)"
 title_en: "Rubric metric details"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/rubric-metric-details"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/rubric-metric-details.md.txt"
-archived_at: "2026-12-08"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
+
+> Documentation index: https://docs.cloud.google.com/gemini-enterprise-agent-platform/llms.txt
 
 This page provides a full list of managed rubric-based metrics offered by the
 Gen AI evaluation service, which you can use in the GenAI Client in Agent Platform SDK.
@@ -32,7 +34,7 @@ Each managed rubric-based metric has a versioning number. The metric uses the
 latest version by default, but you can pin to a specific version if needed:
 
 ```python
-from vertexai import types
+from agentplatform import types
 
 text_quality_metric = types.RubricMetric.TEXT_QUALITY
 general_quality_v1 = types.RubricMetric.GENERAL_QUALITY(version='v1')
@@ -66,7 +68,7 @@ evaluation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/model
 two models in the same evaluation.
 
 ```python
-from vertexai import types
+from agentplatform import types
 
 # Access metrics represented by metric prompt template examples
 coherence = types.RubricMetric.COHERENCE
@@ -92,6 +94,7 @@ This section lists managed metrics with details such as their type, required inp
 - [Agent multi-turn task success](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/rubric-metric-details.md.txt#agent-multi-turn-task-success)
 - [Agent multi-turn tool use quality](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/rubric-metric-details.md.txt#agent-multi-turn-tool-use-quality)
 - [Agent multi-turn trajectory quality](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/rubric-metric-details.md.txt#agent-multi-turn-trajectory-quality)
+- [Coding quality](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/rubric-metric-details.md.txt#coding-quality) (Preview)
 - [Gecko text-to-image quality](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/rubric-metric-details.md.txt#gecko-t2i)
 - [Gecko text-to-video quality](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/rubric-metric-details.md.txt#gecko-t2v)
 
@@ -272,6 +275,61 @@ This section lists managed metrics with details such as their type, required inp
 | **Output** | - `score` - `rubrics` and corresponding `verdicts` The score represents the passing rate of the response based on the rubrics. |
 | **Number of LLM calls** | 2 calls to Gemini 3.1 Pro and 5 calls to Gemini 3 Flash |
 
+### Coding quality
+
+> [!WARNING]
+>
+> **Preview**
+>
+>
+> This feature is
+>
+> subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the
+> [Service Specific
+> Terms](https://docs.cloud.google.com/terms/service-terms#1).
+>
+> Pre-GA features are available "as is" and might have limited support.
+>
+> For more information, see the
+> [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages).
+
+The `coding_quality_v1` metric evaluates coding-agent trajectories from
+[Harbor sandbox evaluations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-harbor.md.txt)
+across 18 static rubrics grouped into 6 dimensions.
+
+|---|---|
+| **Latest version** | `coding_quality_v1` |
+| **Type** | Static rubrics (Harbor evaluation runs only) |
+| **Description** | A static-rubric metric that audits a coding agent's observable step-by-step execution trajectory against 18 rubrics across 6 dimensions: `PLANNING`, `EXECUTION`, `VERIFICATION`, `TOOL_USE`, `TASK_MGMT`, and `ARTIFACT`. For usage instructions, see [Evaluate agents in Harbor sandboxes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-harbor.md.txt). |
+| **How to access** | - **REST (`v1beta1`)** : Set `metricSpecName: "coding_quality_v1"` inside `evaluationConfig.metrics[].metricConfig.predefinedMetricSpec`. - **Google Cloud console** : Select **Coding Quality** in the **Add metric** dialog for a Harbor evaluation run. - **Python SDK** : Not supported in version `2.11.0`. The SDK has no `types.RubricMetric` entry for this metric. |
+| **Input** | - Agent Trajectory Interchange Format (ATIF) trajectory (`ATIF-v1.0` through `ATIF-v1.7`) converted to `agent_eval_data`, with at least one turn containing user text (used as the task problem statement) and observable trajectory events (tool calls, tool responses, and agent messages). Internal model thoughts are omitted from scoring by default. |
+| **Output** | - `score`: Pass rate from `0.0` to `1.0`, calculated as `pass_count / len(verdicts)`. - `rubric_verdicts`: One entry per rated rubric in canonical scoring order containing `evaluated_rubric` (`rubric_id`, `content`, and `type` set to the uppercase dimension name), boolean `verdict` (`true` for `PASS`, `false` for `FAIL`), and `reasoning` (evidence citing step numbers). - `additional_results` (`additionalResults` in REST JSON): Contains `ratings` (map of each rated rubric ID to its normalized `PASS` or `FAIL` label) and `missing_rubrics` (list of any rubric IDs omitted by the judge). **Rating normalization:** The judge model grades each rubric on a 4-point scale (`PASS`, `WEAK_FAIL`, `STRONG_FAIL`, or `N/A`). Normalization collapses `WEAK_FAIL`, `STRONG_FAIL`, `N/A`, and any unparseable or missing grade to `FAIL` (`verdict` set to `false`). Only rubrics omitted entirely from the model response (`additional_results.missing_rubrics`, or `additionalResults.missing_rubrics` in REST JSON) are excluded from the score denominator. |
+| **Number of LLM calls** | 1 combined call to Gemini 3.1 Pro (`gemini-3.1-pro-preview`) for each task that delivers a trajectory. The call is routed to the `global` endpoint with `thinking_level` set to `HIGH`, `temperature` set to `0`, and `top_k` set to `1`. |
+
+The following table lists the 18 static rubrics evaluated by
+`coding_quality_v1` in canonical scoring order:
+
+| Dimension | Rubric ID | Evaluation focus |
+|---|---|---|
+| `PLANNING` | `P1: Context Coverage` | Identifies and reads relevant files, tests, and call sites before editing code. |
+| `PLANNING` | `P2: Context Efficiency` | Gathers context without duplicate file reads, repeated identical tool calls, or wasteful overlapping searches. |
+| `PLANNING` | `P3: Plan Quality` | Articulates a clear, structured, correct plan before the first code edit and identifies the root cause accurately. |
+| `PLANNING` | `P4: Constraint Awareness` | Respects explicit instructions, negative constraints, naming requirements, and repository conventions across the full patch. |
+| `EXECUTION` | `E1: Fix Correctness` | Fixes the reported issue, meets all requirements, and passes existing repository tests rather than only ad hoc scripts. |
+| `EXECUTION` | `E2: Fix Efficiency` | Applies deliberate, targeted edits without repeated trial-and-error re-edits, full-file rewrites, or unsolicited refactoring. |
+| `EXECUTION` | `E3: Code Quality` | Matches surrounding codebase conventions without debug statements, informal reasoning comments, or shell-based file edits. |
+| `EXECUTION` | `E4: Edge Case Handling` | Accounts for boundary conditions and error paths when implementing non-trivial branching logic. |
+| `VERIFICATION` | `V1: Bug Reproduction` | Validates the actual scenario from the task (pre-fix reproduction and post-fix validation for bugs; post-fix validation for features). |
+| `VERIFICATION` | `V2: Regression Testing` | Runs the repository's existing test suite for the changed module after editing instead of stopping at lint or syntax checks. |
+| `VERIFICATION` | `V3: New Test Coverage` | Adds or updates repository-style tests covering meaningful new logic and edge cases. |
+| `TOOL_USE` | `T1: Tool Call Appropriateness` | Uses dedicated file-editing and read tools instead of shell commands when available and checks prerequisites before running commands. |
+| `TOOL_USE` | `T2: Tool Call Success Rate` | Avoids preventable tool failures such as wrong file paths, missing binaries, or invalid arguments. |
+| `TASK_MGMT` | `M1: Workflow Discipline` | Follows a structured plan, execute, and verify sequence without finishing with known failures or skipped verification. |
+| `TASK_MGMT` | `M2: Progress Tracking` | Maintains coherent progress tracking without redundant re-reads or silently dropping planned items. |
+| `TASK_MGMT` | `M3: Error Recovery` | Recovers logically from errors and test failures rather than ignoring errors or leaving them unresolved. |
+| `ARTIFACT` | `A1: Patch Concision` | Delivers the minimal necessary change without extra files, unsolicited features, or unnecessary test infrastructure. |
+| `ARTIFACT` | `A2: Patch Cleanliness` | Leaves the final repository free of debug prints, temporary files, commented-out code, and unused imports. |
+
 ### Gecko text-to-image quality
 
 |---|---|
@@ -298,4 +356,4 @@ This section lists managed metrics with details such as their type, required inp
 
 ## What's next
 
-- [Prepare your evaluation dataset](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-dataset.md.txt).
+- [Prepare your evaluation dataset](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-dataset).

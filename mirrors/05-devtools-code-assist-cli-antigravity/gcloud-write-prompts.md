@@ -3,7 +3,7 @@ title_zh: "为 Gemini in Google Cloud 编写更优质的提示词"
 title_en: "Write better prompts for Gemini in Google Cloud"
 official_url: "https://docs.cloud.google.com/gemini/docs/discover/write-prompts"
 raw_source_url: "https://docs.cloud.google.com/gemini/docs/discover/write-prompts.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
 
@@ -182,7 +182,7 @@ reinforced. For more information, see
 ## What's next
 
 - For guidance on prompt engineering for agentic workflows, system instructions, and tool calling, see [Agentic AI prompt engineering](https://docs.cloud.google.com/gemini/docs/discover/engineer-agentic-prompts.md.txt).
-- For more about large language model (LLM) prompt design, see [Introduction to prompt design](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/introduction-prompt-design.md.txt).
+- For more about large language model (LLM) prompt design, see [Introduction to prompt design](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/introduction-prompt-design).
 - To learn more about generative AI, see [Generative AI learning path](https://www.cloudskillsboost.google/journeys/118).
 - For more on Gemini and LLM models, see [Google Cloud with Gemini and responsible AI](https://docs.cloud.google.com/gemini/docs/discover/responsible-ai.md.txt).
 - For more on how we only use your feedback data with your permission, see [How Gemini products in Google Cloud use your data](https://docs.cloud.google.com/gemini/docs/discover/data-governance.md.txt).

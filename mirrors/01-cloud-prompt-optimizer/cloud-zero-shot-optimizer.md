@@ -3,9 +3,11 @@ title_zh: "零样本实时提示词优化器"
 title_en: "Zero-shot optimizer"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/zero-shot-optimizer"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/zero-shot-optimizer.md.txt"
-archived_at: "2026-12-08"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
+
+> Documentation index: https://docs.cloud.google.com/gemini-enterprise-agent-platform/llms.txt
 
 The **zero-shot optimizer** lets you automatically refine and improve
 user-written prompts. Often, a prompt may not produce the model response you
@@ -65,7 +67,7 @@ and your user account the required permissions through
 
 ```python
 # Import libraries
-import vertexai
+import agentplatform
 import logging
 
 # Google Colab authentication
@@ -74,7 +76,7 @@ PROJECT_NAME = "PROJECT"
 auth.authenticate_user(project_id=PROJECT_NAME)
 
 # Initialize the Gemini platform client
-client = vertexai.Client(project=PROJECT_NAME, location='us-central1')
+client = agentplatform.Client(project=PROJECT_NAME, location='us-central1')
 
 # Input original prompt to optimize
 prompt = """You are a professional chef. Your goal is teaching how to cook healthy cooking recipes to your apprentice.
@@ -132,7 +134,7 @@ helps to generate prompts that better fit the capabilities of smaller models.
 The following example shows how to optimize a prompt for smaller models:
 
 ```python
-client = vertexai.Client(project=PROJECT_NAME, location='us-central1')
+client = agentplatform.Client(project=PROJECT_NAME, location='us-central1')
 prompt = 'Generate system instructions for analyzing medical articles'
 
 # optimize_prompt returns OptimizeResponse type, which has 2 fields: raw_text_response and parsed_response
@@ -142,8 +144,8 @@ prompt = 'Generate system instructions for analyzing medical articles'
 #    optimization_type, applicable_guidelines, original_prompt, suggested_prompt
 response = client.prompt_optimizer.optimize_prompt(
     prompt=prompt,
-    config=vertexai.types.OptimizeConfig(
-        optimization_target=vertexai.types.OptimizeTarget.OPTIMIZATION_TARGET_GEMINI_NANO
+    config=agentplatform.types.OptimizeConfig(
+        optimization_target=agentplatform.types.OptimizeTarget.OPTIMIZATION_TARGET_GEMINI_NANO
         )
     )
 

@@ -3,7 +3,7 @@ title_zh: "Gemini Omni Flash 对话式视频编辑提示词指南"
 title_en: "Gemini Omni Flash prompt guide"
 official_url: "https://aistudio.google.com/docs/omni#prompt-guide"
 raw_source_url: "https://aistudio.google.com/docs/omni.md"
-archived_at: "2026-12-08"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
 
@@ -32,11 +32,12 @@ capabilities include:
     consistent across shots.
 
 {% callout type="note" %}
-  `gemini-omni-1.1-flash` remains available during a 4-week transition window.
-  Effective **December 3, 2026**, all API requests to `gemini-omni-1.1-flash`
-  automatically route to `gemini-omni-1.2-flash` with no code changes required
-  and are billed at the lower [Gemini Omni 1.2 Flash
-  rates](/docs/pricing#gemini-omni-1.2-flash).
+  The `gemini-omni-1.1-flash` model is
+  [deprecated](/docs/deprecations#gemini-omni-flash-deprecated-models) and is no
+  longer available to select in Google AI Studio. API requests to
+  `gemini-omni-1.1-flash` route to `gemini-omni-1.2-flash` at
+  [Gemini Omni 1.2 Flash rates](/docs/pricing#gemini-omni-1.2-flash). Update your
+  model string to `gemini-omni-1.2-flash`.
 
 {% /callout %}
 

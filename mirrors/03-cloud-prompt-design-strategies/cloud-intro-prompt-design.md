@@ -3,9 +3,11 @@ title_zh: "提示词设计导论"
 title_en: "Introduction to prompting"
 official_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/introduction-prompt-design"
 raw_source_url: "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/introduction-prompt-design.md.txt"
-archived_at: "2026-12-08"
+archived_at: "2026-12-11"
 source_type: "official_markdown"
 ---
+
+> Documentation index: https://docs.cloud.google.com/gemini-enterprise-agent-platform/llms.txt
 
 > [!NOTE]
 > To see an example of prompt design,
@@ -124,7 +126,7 @@ following pages:
 
 - [Multimodal prompts](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/design-multimodal-prompts)
 - [Overview of prompting strategies](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies.md.txt)
-- [Chat prompts](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/chat/chat-prompts.md.txt)
+- [Chat prompts](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/chat/chat-prompts)
 
 ## What's next
 
