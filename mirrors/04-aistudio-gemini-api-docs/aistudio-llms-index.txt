@@ -50,6 +50,8 @@
 - [What's new in Gemini 3.5 (generateContent)](https://aistudio.google.com/docs/whats-new-gemini-3.5.md?generate-content=true): Learn about the new features and migration guidance for Gemini 3.5 Flash.
 - [Gemini 4 Live](https://aistudio.google.com/docs/models/gemini-4-live.md): Learn about Gemini 4 Live, our real-time multimodal audio model with configurable thinking levels, over 2,000 preset voices, and Proactive Video.
 - [Gemini 4 Live Translate](https://aistudio.google.com/docs/models/gemini-4-live-translate.md): Learn about Gemini 4 Live Translate, our real-time speech-to-speech translation model supporting over 70 languages and 2,000+ preset voices.
+- [Gemini Transcribe 1](https://aistudio.google.com/docs/models/gemini-transcribe-1.md): Speech-to-text model for audio up to 8 hours, word-level timestamps, 8-speaker diarization, and custom vocabulary.
+- [Gemini Transcribe Live 1](https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md): Low-latency real-time streaming speech-to-text model for voice agents and 8 kHz or 16 kHz audio.
 - [Gemini 4 Neon specs](https://aistudio.google.com/docs/models/gemini-4-neon.md): Explore Gemini 4 Neon (gemini-4-neon), bringing frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows.
 - [Gemini 4 Hydrogen specs](https://aistudio.google.com/docs/models/gemini-4-hydrogen.md): Explore Gemini 4 Hydrogen (gemini-4-hydrogen), bringing cutting-edge intelligence to everyone, with speed and efficiency for everyday coding and agentic workflows.
 - [Gemini 4 Carbon specs](https://aistudio.google.com/docs/models/gemini-4-carbon.md): Explore Gemini 4 Carbon (gemini-4-carbon), Google's latest Gemini 4 model for coding, reasoning, science, and agents, featuring a 1M context window and long decode.
@@ -125,8 +127,8 @@
 - [Text-to-speech — Voice replication (generateContent)](https://aistudio.google.com/docs/voice-replication.md?generate-content=true): Replicate a speaker's voice with persistent voice IDs or stateless client keys in the Gemini API.
 - [Text-to-speech — Voice remixing](https://aistudio.google.com/docs/voice-remixing.md): Edit and remix prebuilt or designed voices using natural-language instructions for Gemini 3.8 TTS models.
 - [Text-to-speech — Voice remixing (generateContent)](https://aistudio.google.com/docs/voice-remixing.md?generate-content=true): Edit and remix prebuilt or designed voices using natural-language instructions for Gemini 3.8 TTS models.
-- [Transcribe](https://aistudio.google.com/docs/transcribe.md): Get started transcribing audio with the Gemini 3.5 Transcribe model in the Gemini API
-- [Transcribe (generateContent)](https://aistudio.google.com/docs/transcribe.md?generate-content=true): Get started transcribing audio with the Gemini 3.5 Transcribe model in the Gemini API
+- [Transcribe](https://aistudio.google.com/docs/transcribe.md): Get started transcribing audio with Gemini Transcribe 1 in the Gemini API
+- [Transcribe (generateContent)](https://aistudio.google.com/docs/transcribe.md?generate-content=true): Get started transcribing audio with Gemini Transcribe 1 in the Gemini API
 - [Embeddings](https://aistudio.google.com/docs/embeddings.md): Generate vector embeddings for semantic search and classification using Gemini.
 - [Lyria 3.5 — Lyria 3.5 & Lyria Clip](https://aistudio.google.com/docs/music-generation.md): Generate music with the Gemini API using Lyria 3 Clip and Lyria 3.5.
 - [Lyria 3.5 — Lyria 3.5 & Lyria Clip (generateContent)](https://aistudio.google.com/docs/music-generation.md?generate-content=true): Generate music with the Gemini API using Lyria 3 Clip and Lyria 3.5
@@ -206,7 +208,7 @@
 - [Get started — Using WebSockets](https://aistudio.google.com/docs/live-api/get-started-websocket.md): Build bidirectional Live API applications directly using raw WebSockets.
 - [Capabilities](https://aistudio.google.com/docs/live-api/capabilities.md): Explore the capabilities and configuration options of the Gemini Live API.
 - [Thinking](https://aistudio.google.com/docs/live-api/thinking.md): Learn about Thinking in the Gemini Live API, including architectural differences, interaction status tracking, and non-blocking tools.
-- [Live transcription](https://aistudio.google.com/docs/live-api/live-transcribe.md): Low-latency, real-time speech-to-text transcription using the gemini-3.5-transcribe-live model.
+- [Live transcription](https://aistudio.google.com/docs/live-api/live-transcribe.md): Low-latency, real-time speech-to-text transcription using the gemini-transcribe-live-1 model.
 - [Tool use](https://aistudio.google.com/docs/live-api/tools.md): Use tools with the Gemini Live API to enable external actions in real time.
 - [Session management](https://aistudio.google.com/docs/live-api/session-management.md): Manage real-time persistent sessions and connection states in the Live API.
 - [Ephemeral tokens](https://aistudio.google.com/docs/live-api/ephemeral-tokens.md): Learn how to generate short-lived ephemeral tokens for client-side authentication in the Live API.

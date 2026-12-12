@@ -1,5 +1,5 @@
 {
-  "last_content_updated_at": "2026-12-11",
+  "last_content_updated_at": "2026-12-12",
   "total_mirrored_files": 197,
   "total_portal_links": 3,
   "total_entries": 200,
@@ -1131,12 +1131,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-caching.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 46424,
-      "sha256": "1b2d4f2e91bb462745312e509c446d3a5b81847a35b669372f7ea60449c10139",
-      "body_sha256": "791361d801f230e7cad85bb1716752b8951c8299a63cdb493664039742ef21ef",
+      "bytes": 50700,
+      "sha256": "fc208b1561827c66c885d8127cebd4e3b1b27c6fc9bdd9ceb6c313804ac8795e",
+      "body_sha256": "868ea7f7e27d2fcb16d3c70487303280a059d334b7fb3e33f6d6cfa79a86e18f",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-12"
     },
     {
       "id": "aistudio-files-prompt-guide",
@@ -1347,12 +1347,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-llms-index.txt",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 76635,
-      "sha256": "6de3dbea9b87401da5b0c27dcf30c8bbfcd994e115cc0031811598463aa9ca8a",
-      "body_sha256": "6de3dbea9b87401da5b0c27dcf30c8bbfcd994e115cc0031811598463aa9ca8a",
+      "bytes": 77009,
+      "sha256": "ab877f96551f214f9703d17bb8024b63df668ddba458edd151587c406f745230",
+      "body_sha256": "ab877f96551f214f9703d17bb8024b63df668ddba458edd151587c406f745230",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-11"
+      "archived_at": "2026-12-12"
     },
     {
       "id": "antigravity-prompting",
@@ -2319,12 +2319,12 @@
       "local_path": "mirrors/02-agent-optimization-and-example-store/adk-skills-progressive-disclosure.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 14534,
-      "sha256": "7ea35d2d644297fbf97173f2401cbbb21b348d110c092cf643725f8678ad57e6",
-      "body_sha256": "8d6a42892e36a4e3e0274bd1ca29ab7b87df116ce0abe6c4983291c6434fc289",
-      "etag": "\"e5ba1a70d3160f159db133f2b577094b8255d93f7fe36d7b2cff0b82080fabab\"",
+      "bytes": 14872,
+      "sha256": "a713b9e2258894a7fd8f3696eb56097c0b5d9ec592ce751ff0cd44eb38ac4a76",
+      "body_sha256": "469eb796be34c7b98e6b7212586008ccd2b2dc9404bf9f72e2101685e20f6559",
+      "etag": "W/\"95063bf65362b6642c333be73681d2edced30b7631ffb4ebc1ff5f2f4f5a9073\"",
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-12"
     },
     {
       "id": "adk-evaluate",
