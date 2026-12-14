@@ -3,7 +3,7 @@ title_zh: "Antigravity CLI 提示与工作流最佳实践"
 title_en: "CLI best practices - Antigravity CLI"
 official_url: "https://antigravity.google/docs/cli/best-practices/"
 raw_source_url: "https://antigravity.google/docs/cli/best-practices.md"
-archived_at: "2026-11-26"
+archived_at: "2026-12-14"
 source_type: "official_markdown"
 ---
 
@@ -123,6 +123,6 @@ Learn how to build durable agent habits, configure settings, and customize visua
 *   **[Prompting and instructions](/docs/learn/prompting)**: Structure goals, constraints, rules, and skills across any Antigravity surface.
 *   **[Context windows and tokens](/docs/learn/context-and-tokens)**: Keep active context focused and compact long sessions cleanly.
 *   **[Verification and guardrails](/docs/learn/verification-and-guardrails)**: Combine unit tests, browser checks, permissions, and sandboxing.
-*   **[Settings, rendering, and keybindings](/docs/cli/settings)**: Customize keyboard hotkeys and buffers.
-*   **[Permissions and sandbox](/docs/cli/sandbox)**: Enforce filesystem containment.
-*   **[Plugins and skills](/docs/cli/plugins)**: Create your own custom slash commands.
+*   **[Settings, rendering, and keybindings](/docs/settings?tab=cli)**: Customize keyboard hotkeys and buffers.
+*   **[Permissions and sandbox](/docs/sandbox?tab=cli)**: Enforce filesystem containment.
+*   **[Plugins and skills](/docs/plugins?tab=cli)**: Create your own custom slash commands.

@@ -3,7 +3,7 @@ title_zh: "Antigravity Agent Skills 模块化指令封装规范"
 title_en: "Agent skills - Google Antigravity"
 official_url: "https://antigravity.google/docs/skills/"
 raw_source_url: "https://antigravity.google/docs/skills.md"
-archived_at: "2026-12-07"
+archived_at: "2026-12-14"
 source_type: "official_markdown"
 ---
 
@@ -74,6 +74,7 @@ The YAML frontmatter supports the following fields:
 | --- | --- | --- |
 | `name` | No | A unique identifier for the skill (lowercase, hyphens for spaces). Defaults to the folder name if not provided. |
 | `description` | Yes | A clear description of what the skill does and when to use it. This is what the agent sees when deciding whether to apply the skill. |
+| `disable-slash-command` | No | Boolean (default `false`). When set to `true`, hides the skill from the `/` slash command menu and disables `/<skill-name>` invocation while keeping the skill discoverable and usable by the agent automatically. |
 
 Tip
 
@@ -97,7 +98,7 @@ To keep the context window responsive and ensure skills load reliably in a singl
 | --- | --- | --- |
 | **Per-read file ceiling** | 800 lines or 45 KiB (`46,080` bytes) | When the agent activates a skill on demand (autonomously or via `/<skill-name>`), each file read returns at most 800 lines or 46,080 bytes. Content past that threshold requires extra read calls and risks being missed. |
 | **Preloaded body limit** | 24 KB (`24,000` bytes) | When Antigravity parses and inlines a skill body directly (for example, for preloaded skills), it truncates the Markdown body after YAML frontmatter at 24,000 bytes from the bottom, keeping the top of the file. Plugin validation also warns when a `SKILL.md` body exceeds 24,000 bytes. |
-| **Aggregate customization budget** | 20,000 tokens | All active skills share a 20,000-token customization budget with custom subagents, workflows, and MCP tools (separate from the 20,000-token [rules budget](/docs/rules#size-limits-and-token-budgets)). Each skill counts its name, path, and `description` toward this budget. When exceeded, Antigravity evicts the largest items first, reducing evicted skills to name-only entries without descriptions. |
+| **Aggregate customization budget** | 20,000 tokens | All active user skills share a 20,000-token customization budget with custom subagents, workflows, and MCP tools (separate from the 20,000-token [rules budget](/docs/rules#size-limits-and-token-budgets)). Built-in skills don’t count against this budget. Each user skill counts its name, path, and `description` toward this budget. When exceeded, Antigravity evicts the largest items first, reducing evicted skills to name-only entries without descriptions. |
 | **Recommended standard bounds** | `name`: 64 chars, `description`: 1,024 chars, body: under 500 lines | Recommended by the Agent Skills open standard for cross-tool portability and reliable single-read loading. |
 
 ### How to fit skills within limits
@@ -157,17 +158,20 @@ Explore how to create and manage skills on your preferred surface:
 
 #### Antigravity App skill locations
 
-The Antigravity App loads skills from two primary locations:
+The Antigravity App loads skills from the following locations:
 
 | Location | Scope |
 | --- | --- |
 | `<workspace-root>/.agents/skills/<skill-folder>/` | Workspace-specific |
-| `~/.gemini/config/skills/<skill-folder>/` | Global (all workspaces) |
+| `~/.gemini/config/skills/<skill-folder>/` | Global (all workspaces; takes precedence over `~/.agents/skills/`) |
+| `~/.agents/skills/<skill-folder>/` | Global (cross-tool Agent Skills location; all workspaces) |
 
 Each scope serves a distinct purpose:
 
-*   **Workspace skills**: Scoped to a single project and committed to version control to share across your engineering team. Antigravity also reads `.agents/skills/` in each parent folder up to the repository root.
-*   **Global skills**: Available across all projects on your workstation.
+*   **Workspace skills**: Scoped to a single project and committed to version control to share across your engineering team. Antigravity also reads `.agents/skills/` in each parent folder up to the repository root (including `.git` and non-colocated `.jj` repositories).
+*   **Global skills**: Available across all projects on your workstation. Skills in `~/.gemini/config/skills/` win over skills with the same name in `~/.agents/skills/`.
+
+Antigravity scans `skills/` one level deep, so each skill folder sits directly inside `skills/`. You can also organize skills in versioned directories (`<package>/<version>/SKILL.md`, where `<version>` is a SemVer directory name such as `1.0.0` or `v2.1.0`); Antigravity automatically resolves the `stable` channel when defined or the highest SemVer version otherwise. To load skills from other directories or deeper subfolders, register them in `.agents/skills.json` (workspace) or `~/.gemini/config/skills.json` (global), which support leading `~` and `~/` (`~\` on Windows) home-directory expansion. Shared repositories can also set `personal_customization_dir` in `.gemini/config.json` at the repository root (with a `{user}` placeholder) to load per-user skills from a repository folder. Refer to [Customization discovery](/docs/customization-discovery#discovery-manifests) for manifest syntax and precedence rules, or run [`/agy-customizations`](/docs/commands/agy-customizations) to load the built-in customization reference in chat.
 
 #### Invoking skills in the Antigravity App
 
@@ -175,6 +179,8 @@ You can invoke skills in the Antigravity App in two ways:
 
 *   **Autonomous invocation**: The agent automatically reads and follows relevant skills based on your prompt.
 *   **Manual slash command**: Type `/<skill-name>` in the message box to explicitly invoke a skill.
+
+Invoked and referenced skills appear as clickable skill pills in the conversation. Hover over a pill to preview the skill’s name and description, or click it to open its `SKILL.md` file directly.
 
 ### Antigravity CLI
 
@@ -185,14 +191,15 @@ The Antigravity CLI features full support for local and global agent skills:
 | Location | Scope |
 | --- | --- |
 | `<workspace-root>/.agents/skills/<skill-folder>/` | Workspace-specific |
-| `~/.gemini/config/skills/<skill-folder>/` | Global (all workspaces, shared with the Antigravity App) |
+| `~/.gemini/config/skills/<skill-folder>/` | Global (all workspaces, shared with the Antigravity App; takes precedence over `~/.agents/skills/`) |
+| `~/.agents/skills/<skill-folder>/` | Global (cross-tool Agent Skills location; all workspaces) |
 | `~/.gemini/config/plugins/<plugin-folder>/skills/` | Plugin-provided skills ([Plugins](/docs/plugins)) |
 
-Antigravity also reads `.agents/skills/` in each parent folder up to the repository root. The Antigravity CLI also loads skills from `~/.gemini/antigravity-cli/skills/` and `~/.gemini/skills/`, which the Antigravity App doesn’t read. For details, see [Customization discovery](/docs/customization-discovery?tab=cli#check-what-antigravity-loaded).
+Antigravity also reads `.agents/skills/` in each parent folder up to the repository root (including `.git` and non-colocated `.jj` repositories) and supports versioned skill directories (`<package>/<version>/SKILL.md`, resolving the `stable` channel or highest SemVer version). The Antigravity CLI also loads skills from `~/.gemini/antigravity-cli/skills/` and `~/.gemini/skills/`, which the Antigravity App doesn’t read. Antigravity scans `skills/` one level deep; to include skills from other directories or nested subfolders, add a `.agents/skills.json` or `~/.gemini/config/skills.json` discovery manifest (with leading `~`/`~/` expansion, or `~\` on Windows), or configure `personal_customization_dir` in `.gemini/config.json` at the repository root for per-user folders in a shared repository. For details, see [Customization discovery](/docs/customization-discovery?tab=cli#discovery-manifests) or run [`/agy-customizations`](/docs/commands/agy-customizations).
 
 #### Slash command conversion
 
-Whenever you define a skill, the CLI **automatically converts it into a slash command** inside the interactive TUI. For example, creating a skill named `deploy-staging` makes `/deploy-staging` available in the prompt box. If you add a skill while the CLI is running, run `/skills reload` or start a new conversation to update the slash commands.
+Whenever you define a skill (unless it sets `disable-slash-command: true`), the CLI **automatically converts it into a slash command** inside the interactive TUI. For example, creating a skill named `deploy-staging` makes `/deploy-staging` available in the prompt box. If you add, edit, or remove skills while the CLI is running, run `/skills reload` to reload skills from disk without restarting your session (the CLI prints a summary of added, updated, and removed skills), or start a new conversation.
 
 #### Managing skills with plugins
 
@@ -228,4 +235,6 @@ You can inspect all active skills from the **Customizations** menu in the agent 
 
 *   [Prompting and instructions](/docs/learn/prompting): See how to layer rules, reusable skills, and focused turn prompts.
 *   [Rules](/docs/rules): Set persistent workspace constraints and coding standards.
+*   [Customization discovery](/docs/customization-discovery): Learn about one-level scan depth, discovery manifests (`skills.json`), personal repository folders, and precedence rules.
+*   [Customizations command (`/agy-customizations`)](/docs/commands/agy-customizations): Load the built-in customization guide in chat to create or troubleshoot skills and manifests.
 *   [Learn command (`/learn`)](/docs/commands/learn): Turn hard-won fixes from a session into reusable skills and rules.

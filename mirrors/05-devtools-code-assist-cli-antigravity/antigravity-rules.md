@@ -3,7 +3,7 @@ title_zh: "Antigravity Rules 持久化规则指令配置"
 title_en: "Rules - Google Antigravity"
 official_url: "https://antigravity.google/docs/rules/"
 raw_source_url: "https://antigravity.google/docs/rules.md"
-archived_at: "2026-12-07"
+archived_at: "2026-12-14"
 source_type: "official_markdown"
 ---
 
@@ -50,7 +50,7 @@ Caution
 
 Frontmatter requirements depend on the file type:
 
-1.  **`AGENTS.md` and `GEMINI.md` do not use frontmatter.** Antigravity treats its entire content as plain Markdown and keeps it continuously active (`always_on`).
+1.  **`AGENTS.md` and `GEMINI.md` don’t require frontmatter.** Antigravity keeps standalone `AGENTS.md` and `GEMINI.md` files continuously active (`always_on`). You can optionally add a leading YAML frontmatter block with a `description` (or `summary` as a fallback) field so Antigravity can display a concise summary and use it as fallback context if the rule is demoted under the 20,000-token rules budget. Missing or malformed frontmatter fails open without modifying the rule content.
 2.  **Every `.md` file inside `rules/` must start with YAML frontmatter** declaring a valid `trigger`.
 
 Caution
@@ -152,6 +152,8 @@ To share rules stored outside `.agents/rules/` or to include nested subdirectori
 }
 ```
 
+Directory entries in `rules.json` follow the same one-level scan depth as `.agents/rules/`, so use `include_only` to point to nested files. Paths starting with `~` or `~/` (`~\` on Windows) expand to your home directory. You can also create `~/.gemini/config/rules.json` to load shared rules across all projects, or configure `personal_customization_dir` in `.gemini/config.json` at the repository root (with a `{user}` placeholder) to load per-user rules from a shared repository. Refer to [Customization discovery](/docs/customization-discovery#discovery-manifests) and [Personal folders in a shared repository](/docs/customization-discovery#personal-folders-in-a-shared-repository) for full details.
+
 ### Size limits and token budgets
 
 To prevent rules from exhausting the context window, Antigravity enforces two limits:
@@ -211,4 +213,6 @@ Antigravity IDE and extensions load rules from the following locations:
 
 *   [Prompting and instructions](/docs/learn/prompting): Learn how workspace rules, reusable skills, and turn prompts layer together.
 *   [Agent skills](/docs/skills): Package multi-step procedures that load on demand.
+*   [Customization discovery](/docs/customization-discovery): Learn about one-level scan depth, discovery manifests (`rules.json`), and per-user repository folders.
+*   [Customizations command (`/agy-customizations`)](/docs/commands/agy-customizations): Load the built-in customization guide in chat to create or troubleshoot rules.
 *   [Learn command (`/learn`)](/docs/commands/learn): Turn session corrections into persistent rules and skills.
