@@ -3,7 +3,7 @@ title_zh: "Gemini Live API 实时交互最佳实践"
 title_en: "Live API best practices"
 official_url: "https://aistudio.google.com/docs/live-api/best-practices"
 raw_source_url: "https://aistudio.google.com/docs/live-api/best-practices.md"
-archived_at: "2026-12-11"
+archived_at: "2026-12-15"
 source_type: "official_markdown"
 ---
 
@@ -20,7 +20,7 @@ optimize your use of the Live API.
 See [Get started with Live API](/docs/live-api)
 page for an overview and sample code for common use cases.
 
-## Design clear system instructions  {% id="system-instruction-guidelines" %}
+## Design clear system instructions {#system-instruction-guidelines}
 
 To get the best performance out of Live API, we recommend having a
 clearly-defined set of system instructions (SIs) that defines the agent persona,
@@ -57,14 +57,14 @@ For best results, separate each agent into a distinct SI.
    *unmistakably* to guide the model to be precise.
 
 
-## Define tools precisely  {% id="tool-definitions" %}
+## Define tools precisely {#tool-definitions}
 
 When using tools with Live API, be specific in your tool definitions.
 Be sure to tell Gemini under what conditions a tool call should be
 invoked. For more details, see [Tool definitions](/docs/live-api/best-practices#tool-definitions-example) in
 the example section.
 
-## Craft effective prompts  {% id="prompt-design" %}
+## Craft effective prompts {#prompt-design}
 
 * **Use clear prompts:** Provide examples of what the models should and
   shouldn't do in the prompts, and try to limit prompts to one prompt per persona
@@ -78,7 +78,7 @@ the example section.
   personalize that greeting.
 
 
-## Specify language  {% id="language-guidelines" %}
+## Specify language {#language-guidelines}
 
 If you want the model to respond in a specific language, include the following
 instruction in your system instructions:
@@ -87,7 +87,7 @@ instruction in your system instructions:
 RESPOND IN {OUTPUT_LANGUAGE}. YOU MUST RESPOND UNMISTAKABLY IN {OUTPUT_LANGUAGE}.
 ```
 
-## Streaming  {% id="streaming-guidelines" %}
+## Streaming {#streaming-guidelines}
 
 When implementing real-time audio, follow these best practices:
 
@@ -96,18 +96,24 @@ When implementing real-time audio, follow these best practices:
     the server sends a `server_content` message with `"interrupted": true`. You
     must immediately discard your client-side audio buffer to prevent the agent
     from continuing to talk over the user.
+*   **Leading Zero-Byte / Tiny PCM Chunks**: Before real 24kHz PCM speech
+    begins, a turn can occasionally emit a tiny leading all-zero audio chunk
+    (for example, 4 bytes or fewer). Filter out empty or `<= 4`-byte all-zero
+    leading PCM chunks before feeding audio into a resampler (such as 24kHz to
+    8kHz telephony) or recording Time to First Audio (TTFA) metrics to avoid
+    clicks and skewed latency measurements.
 
-## Context management  {% id="context-management" %}
+## Context management {#context-management}
 
 Use `ContextWindowCompressionConfig` for long sessions, as native audio tokens
 accumulate rapidly (approximately 25 tokens per sec of audio).
 
-## Client buffering  {% id="client-buffering" %}
+## Client buffering {#client-buffering}
 
 Don't buffer input audio significantly (such as 1 second) before sending. Send
 small chunks (20ms - 100ms) to minimize latency.
 
-## Resampling  {% id="resampling" %}
+## Resampling {#resampling}
 
 Resample wideband microphone input (often 44.1kHz or 48kHz) to 16kHz
 (`audio/pcm;rate=16000`) before sending it. For 8kHz telephony streams
@@ -115,7 +121,7 @@ Resample wideband microphone input (often 44.1kHz or 48kHz) to 16kHz
 upgraded Voice Activity Detection (VAD) tuned for noisy phone lines, short
 replies like "yes" and "no", and barge-in.
 
-## Session management  {% id="session-management" %}
+## Session management {#session-management}
 
 Follow these guidelines to handle session lifecycle and ensure a reliable user
 experience:
@@ -162,7 +168,7 @@ experience:
 For implementation details, see
 [Session management](/docs/live-api/session-management).
 
-## Examples  {% id="best-practices-example" %}
+## Examples {#best-practices-example}
 
 This example combines both the best practices and
 [guidelines for system instruction design](/docs/live-api/best-practices#system-instruction-guidelines) to
@@ -218,7 +224,7 @@ Remember that your ultimate goal is to create a supportive environment for your
 clients to thrive.
 ```
 
-### Tool definitions  {% id="tool-definitions-example" %}
+### Tool definitions {#tool-definitions-example}
 
 This JSON defines the relevant functions called in the career coach example.
 For best results when defining functions, include their names, descriptions,
@@ -312,31 +318,31 @@ parameters, and invocation conditions.
 ]
 ```
 
-## Pricing and billing  {% id="pricing-billing" %}
+## Pricing and billing {#pricing-billing}
 
 The Gemini Live API bills strictly by token usage. Because the Live API maintains a persistent WebSocket session, billing follows a compounding model based on the active context window.
 
-### The session context window (compounding costs)  {% id="session-context-window" %}
+### The session context window (compounding costs) {#session-context-window}
 
 The API charges you per turn for all tokens present in the session context window. A "turn" is defined as one user input and the model's corresponding response.
 
 *   **Accumulation:** The context window includes new tokens from the current turn plus all accumulated tokens from previous turns.
 *   **Re-billing:** Past tokens are re-processed and accounted for in each new turn, up to your configured context window size. As a session lengthens, the cost per turn increases because the conversational history is re-processed.
 
-### Audio tokens and transcriptions  {% id="audio-tokens-and-transcriptions" %}
+### Audio tokens and transcriptions {#audio-tokens-and-transcriptions}
 
 The Live API is natively multimodal. It retains conversational history as raw audio tokens to preserve acoustic nuance and tone.
 
 *   **Audio billing:** The API bills you for the accumulated native audio tokens at the standard audio input rate on every turn.
 *   **Transcription surcharge:** When audio-to-text transcription is enabled (`inputAudioTranscription` or `outputAudioTranscription`), the API charges for all text tokens generated for transcription at the text token output rate in addition to the standard audio token costs.
 
-### Managing costs with context limits  {% id="managing-costs" %}
+### Managing costs with context limits {#managing-costs}
 
 To prevent unbounded cost growth in long sessions, configure your context window size using `contextWindowCompression`.
 
 By setting a compression trigger (e.g., 25,000 tokens) and a sliding window (e.g., 8,000 tokens), the API automatically evicts older tokens once the threshold is reached. The API then bills subsequent turns only for the retained history plus any new tokens.
 
-### Proactive audio mode  {% id="proactive-audio-mode" %}
+### Proactive audio mode {#proactive-audio-mode}
 
 When Proactive Audio Mode is enabled, input tokens are charged the entire time the Live API is listening, while output tokens are only charged when the API responds.
 

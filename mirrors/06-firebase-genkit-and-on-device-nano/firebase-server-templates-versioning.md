@@ -3,7 +3,7 @@ title_zh: "结合 Remote Config 进行提示词版本控制与实验"
 title_en: "Prompt versioning with Remote Config"
 official_url: "https://firebase.google.com/docs/ai-logic/server-prompt-templates/versioning-with-remote-config"
 raw_source_url: "https://firebase.google.com/docs/ai-logic/server-prompt-templates/versioning-with-remote-config.md.txt"
-archived_at: "2026-12-02"
+archived_at: "2026-12-15"
 source_type: "official_markdown"
 ---
 
@@ -116,7 +116,7 @@ Remote Config.
 
    ```kotlin
    dependencies {
-       implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
+       implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
        implementation("com.google.firebase:firebase-ai")
        implementation("com.google.firebase:firebase-config")
        // ... other dependencies
@@ -143,7 +143,7 @@ Remote Config.
 
    ```kotlin
    dependencies {
-       implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
+       implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
        implementation("com.google.firebase:firebase-ai")
        implementation("com.google.firebase:firebase-config")
        // ... other dependencies

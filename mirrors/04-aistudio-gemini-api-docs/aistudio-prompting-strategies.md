@@ -3,7 +3,7 @@ title_zh: "Gemini API 提示词工程与设计策略总指南"
 title_en: "Prompt design strategies"
 official_url: "https://aistudio.google.com/docs/prompting-strategies"
 raw_source_url: "https://aistudio.google.com/docs/prompting-strategies.md"
-archived_at: "2026-12-08"
+archived_at: "2026-12-15"
 source_type: "official_markdown"
 ---
 
@@ -13,7 +13,7 @@ source_type: "official_markdown"
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
 > - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 
-# Prompt design strategies  {% id="general-prompt" %}
+# Prompt design strategies {#general-prompt}
 
 *Prompt design* is the process of creating prompts, or natural language
 requests, that elicit accurate, high quality responses from a language model.
@@ -21,14 +21,11 @@ requests, that elicit accurate, high quality responses from a language model.
 This page introduces basic concepts, strategies, and best practices to get you
 started designing prompts to get the most out of Gemini AI models.
 
-{% callout type="note" %}
-  Note: Prompt engineering is iterative. These guidelines and templates are
-  starting points. Experiment and refine based on your specific use cases and
-  observed model responses.
+> Note: Prompt engineering is iterative. These guidelines and templates are
+> starting points. Experiment and refine based on your specific use cases and
+> observed model responses.
 
-{% /callout %}
-
-## Topic-specific prompt guides  {% id="additional-prompt-guides" %}
+## Topic-specific prompt guides {#additional-prompt-guides}
 
 Looking for more specific prompt strategies? Check out our other prompting
 guides on:
@@ -37,14 +34,14 @@ guides on:
 -  [Prompting for image generation](/docs/image-generation#prompt-guide)
 -  [Prompting for video generation](/docs/veo#prompt-guide)
 
-## Clear and specific instructions  {% id="clear-and-specific-instructions" %}
+## Clear and specific instructions {#clear-and-specific-instructions}
 
 An effective and efficient way to customize model behavior is to provide it with
 clear and specific instructions. Instructions can be in the form of a question,
 step-by-step tasks, or as complex as mapping out a user's experience and
 mindset.
 
-### Input  {% id="input" %}
+### Input {#input}
 
 Input is the required text in the prompt that you want the model to provide a
 response to. Inputs can be a question that the model
@@ -52,7 +49,7 @@ answers (question input), a task the model performs (task input), an entity the
 model operates on (entity input), or partial input that the model completes or
 continues (completion input).
 
-#### Question input  {% id="question" %}
+#### Question input {#question}
 
 **Prompt**
 
@@ -73,7 +70,7 @@ Here are 5 names for a flower shop specializing in dried flowers:
 5. Forever Blooms
 ```
 
-#### Task input  {% id="task" %}
+#### Task input {#task}
 
 **Prompt**
 
@@ -91,7 +88,7 @@ Give me a simple list of just the things that I must bring on a camping trip. Th
 5. **First Aid Kit:** Be prepared for minor injuries.
 ```
 
-#### Entity input  {% id="entity" %}
+#### Entity input {#entity}
 
 **Prompt**
 
@@ -112,7 +109,7 @@ Here's the classification:
 * **Snail:** Small
 ```
 
-#### Partial input completion  {% id="completion" %}
+#### Partial input completion {#completion}
 
 Generative language models work like an advanced auto completion tool. When you
 provide partial content, the model can provide the rest of the content or what
@@ -183,7 +180,7 @@ we recommend using Gemini API's
 [structured output](/docs/structured-output) feature when specifying
 a more complex JSON Schema for the response.
 
-### Constraints  {% id="constraints" %}
+### Constraints {#constraints}
 
 Specify any constraints on reading the prompt or generating a response. You can
 tell the model what to do and not to do. For example, you can specify a
@@ -209,7 +206,7 @@ computers are still largely experimental and impractical.
 Exploiting quantum mechanical phenomena, quantum computers can perform calculations exponentially faster than traditional computers for potential applications like cybersecurity and meteorology, although they are currently largely experimental and impractical.
 ```
 
-### Response format  {% id="response-format" %}
+### Response format {#response-format}
 
 You can give instructions that specify the format of the response. For example,
 you can ask for the response to be formatted as a table, bulleted list, elevator
@@ -228,7 +225,7 @@ All questions should be answered comprehensively with details, unless the user r
 What is a smart way to make a business that sells DVD's in 2026?
 ```
 
-#### Format responses with the completion strategy  {% id="format-responses-with-the-completion-strategy" %}
+#### Format responses with the completion strategy {#format-responses-with-the-completion-strategy}
 
 The [completion strategy](/docs/prompting-strategies#completion) can also help format the response.
 The following example prompts the model to create an essay outline:
@@ -280,7 +277,7 @@ I. Introduction
 .....
 ```
 
-## Zero-shot vs few-shot prompts  {% id="few-shot" %}
+## Zero-shot vs few-shot prompts {#few-shot}
 
 You can include examples in the prompt that show the model what getting it right
 looks like. The model attempts to identify patterns and relationships from the
@@ -362,7 +359,7 @@ Answer:
 Answer: Explanation2
 ```
 
-### Optimal number of examples  {% id="number-examples" %}
+### Optimal number of examples {#number-examples}
 
 Models like Gemini can often pick up on patterns using a few examples, though
 you may need to experiment with the number of examples to provide in the prompt
@@ -370,7 +367,7 @@ for the best results. At the same time, if you include too many examples,
 the model may start to [overfit](https://developers.google.com/machine-learning/glossary#overfitting)
 the response to the examples.
 
-### Consistent formatting  {% id="consistent-formatting" %}
+### Consistent formatting {#consistent-formatting}
 
 Make sure that the structure and formatting of few-shot examples are the same to
 avoid responses with undesired formats. One of the primary objectives of adding
@@ -379,7 +376,7 @@ Therefore, it is essential to ensure a consistent format across all examples,
 especially paying attention to XML tags, white spaces, newlines, and example
 splitters.
 
-## Add context  {% id="context" %}
+## Add context {#context}
 
 You can include instructions and information in a prompt that the model needs
 to solve a problem, instead of assuming that the model has all of the required
@@ -452,7 +449,7 @@ Critical failure. Factory reset the router. If the light stays red, contact Wifi
 Check that the Ethernet cable is connected to both your router and your modem and both devices are turned on. You might need to unplug and plug in each device again.
 ```
 
-## Break down prompts into components  {% id="prompt-components" %}
+## Break down prompts into components {#prompt-components}
 
 For use cases that require complex prompts, you can help the model manage this
 complexity by breaking things down into simpler components.
@@ -474,7 +471,7 @@ complexity by breaking things down into simpler components.
    rest of the data and aggregate the results.
 
 
-## Experiment with model parameters  {% id="model-parameters" %}
+## Experiment with model parameters {#model-parameters}
 
 Each call that you send to a model includes parameter values that control how
 the model generates a response. The model can generate different results for
@@ -495,20 +492,19 @@ different models may differ. The most common parameters are the following:
     response is always selected.
 
 
-{% callout type="note" %}
-  ```
-  Note: <!-- disableFinding(LINE_OVER_80) -->
-  ```
-
-  The `temperature`, `top_p`, and `top_k` parameters control how earlier models
-  generate responses. Gemini 4 and Gemini 3.6+ models ignore custom values for
-  `temperature`, `top_p`, and `top_k` and return deprecation warning headers (and
-  will return `400` errors in a future release). Remove `temperature`, `top_p`,
-  and `top_k` from your request configurations. For earlier Gemini 3 models, keep
-  these parameters at their default values to avoid degraded reasoning
-  performance.
-
-{% /callout %}
+> **Note:**
+> 
+> ```
+> Note: <!-- disableFinding(LINE_OVER_80) -->
+> ```
+> 
+> The `temperature`, `top_p`, and `top_k` parameters control how earlier models
+> generate responses. Gemini 4 and Gemini 3.6+ models ignore custom values for
+> `temperature`, `top_p`, and `top_k` and return deprecation warning headers (and
+> will return `400` errors in a future release). Remove `temperature`, `top_p`,
+> and `top_k` from your request configurations. For earlier Gemini 3 models, keep
+> these parameters at their default values to avoid degraded reasoning
+> performance.
 
 1.  **`topK`:** The `topK` parameter changes how the model selects tokens for
     output. A `topK` of 1 means the selected token is the most probable among
@@ -532,7 +528,7 @@ different models may differ. The most common parameters are the following:
     may appear in the generated content.
 
 
-## Prompt iteration strategies  {% id="iteration" %}
+## Prompt iteration strategies {#iteration}
 
 Prompt design can sometimes require a few iterations before
 you consistently get the response you're looking for. This section provides
@@ -637,7 +633,7 @@ The correct answer is **mythology**.
     ```
 
 
-## Fallback responses  {% id="fallback-responses" %}
+## Fallback responses {#fallback-responses}
 
 A fallback response is a response returned by the model when either the prompt
 or the response triggers a safety filter. An example of a fallback response is
@@ -645,7 +641,7 @@ or the response triggers a safety filter. An example of a fallback response is
 
 If the model responds with a fallback response, try increasing the temperature.
 
-## Grounding and code execution  {% id="grounding-and-code-execution" %}
+## Grounding and code execution {#grounding-and-code-execution}
 
 Gemini is able to use tools to avoid hallucinations in scenarios where it might
 otherwise produce incorrect responses.
@@ -658,7 +654,7 @@ Gemini's [code execution tool](/docs/code-execution) enables the
 model to generate and run Python code, and should be enabled whenever the model
 needs to perform any kind of arithmetic, counting, or calculation.
 
-## Gemini 3  {% id="gemini-3" %}
+## Gemini 3 {#gemini-3}
 
 [Gemini 3 models](/docs/models#gemini-3) are designed for advanced
 reasoning and instruction following.
@@ -666,7 +662,7 @@ They respond best to prompts that are direct, well-structured, and clearly
 define the task and any constraints. The following practices are recommended for
 optimal results with Gemini 3:
 
-### Core prompting principles  {% id="core-prompting-principles" %}
+### Core prompting principles {#core-prompting-principles}
 
 *   **Be precise and direct:** State your goal clearly and concisely. Avoid
     unnecessary or overly persuasive language.
@@ -699,7 +695,7 @@ optimal results with Gemini 3:
     information above..."
 
 
-### Gemini 3 Flash strategies  {% id="gemini-3-flash-strategies" %}
+### Gemini 3 Flash strategies {#gemini-3-flash-strategies}
 
 *   **Current day accuracy:** Add the following clause to the system
     instructions to help the model pay attention to the current day being in
@@ -737,7 +733,7 @@ optimal results with Gemini 3:
     ```
 
 
-### Enhancing reasoning and planning  {% id="enhancing-reasoning-and-planning" %}
+### Enhancing reasoning and planning {#enhancing-reasoning-and-planning}
 
 Gemini 3 and 4 series models automatically generate internal "thinking" text
 to improve reasoning performance. As such, it's generally not necessary to have
@@ -749,7 +745,7 @@ extra thinking tokens.
 See the [Gemini thinking](/docs/thinking) documentation for more
 detail.
 
-### Structured prompting examples  {% id="structured-prompting-examples" %}
+### Structured prompting examples {#structured-prompting-examples}
 
 Using tags or Markdown helps the model distinguish between instructions,
 context, and tasks.
@@ -789,7 +785,7 @@ You are a senior solution architect.
 Return a single code block.
 ```
 
-### Example template combining best practices  {% id="example-template-combining-best-practices" %}
+### Example template combining best practices {#example-template-combining-best-practices}
 
 This template captures the core principles for prompting with Gemini 3. Always
 make sure to iterate and modify for your specific use case.
@@ -838,7 +834,7 @@ Remember to think step-by-step before answering.
 </final_instruction>
 ```
 
-## Agentic workflows  {% id="agentic-workflows" %}
+## Agentic workflows {#agentic-workflows}
 
 For deep agentic workflows, specific instructions are often required to control
 how the model reasons, plans, and executes tasks. While Gemini provides strong
@@ -848,7 +844,7 @@ between computational cost (latency and tokens) and task accuracy.
 When designing prompts for agents, consider the following dimensions of behavior
 that you can steer in the agent:
 
-### Reasoning and strategy  {% id="reasoning-and-strategy" %}
+### Reasoning and strategy {#reasoning-and-strategy}
 
 Configuration for how the model thinks and plans before taking action.
 
@@ -856,7 +852,7 @@ Configuration for how the model thinks and plans before taking action.
 * **Problem diagnosis**: Controls the depth of analysis when identifying causes and the model’s use of abductive reasoning. Determines if the model should accept the most obvious answer or explore complex, less probable explanations.
 * **Information exhaustiveness:** The trade-off between analyzing every available policy and document versus prioritizing efficiency and speed.
 
-### Execution and reliability  {% id="execution-and-reliability" %}
+### Execution and reliability {#execution-and-reliability}
 
 Configuration for how the agent operates autonomously and handles roadblocks.
 
@@ -864,7 +860,7 @@ Configuration for how the agent operates autonomously and handles roadblocks.
 * **Persistence and Recovery:** The degree to which the model attempts to self-correct errors. High persistence increases success rates but risks higher token costs or loops.
 * **Risk Assessment:** The logic for evaluating consequences. Explicitly distinguishes between low-risk exploratory actions (reads) and high-risk state changes (writes).
 
-### Interaction and output  {% id="interaction-and-output" %}
+### Interaction and output {#interaction-and-output}
 
 Configuration for how the agent communicates with the user and formats results.
 
@@ -872,7 +868,7 @@ Configuration for how the agent communicates with the user and formats results.
 * **Verbosity:** Controls the volume of text generated alongside tool calls. This determines if the model explains its actions to the user or remains silent during execution.
 * **Precision and completeness:** The required fidelity of the output. Specifies whether the model must solve for every edge case and provide exact figures or if ballpark estimates are acceptable.
 
-### System instruction template  {% id="agentic-si-template" %}
+### System instruction template {#agentic-si-template}
 
 The following system instruction is an example that has been evaluated by
 researchers to improve performance on agentic benchmarks where the model must
@@ -929,7 +925,7 @@ Before taking any action (either tool calls *or* responses to the user), you mus
 9) Inhibit your response: only take an action after all the above reasoning is completed. Once you've taken an action, you cannot take it back.
 ```
 
-## Next steps  {% id="next-steps" %}
+## Next steps {#next-steps}
 
 -   Now that you have a deeper understanding of prompt design, try writing your
     own prompts using [Google AI Studio](http://aistudio.google.com).

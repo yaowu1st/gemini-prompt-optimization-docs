@@ -3,7 +3,7 @@ title_zh: "Genie 4 交互世界提示词与控制指南"
 title_en: "Genie 4 prompt and controls guide"
 official_url: "https://aistudio.google.com/docs/genie-prompting"
 raw_source_url: "https://aistudio.google.com/docs/genie-prompting.md"
-archived_at: "2026-12-08"
+archived_at: "2026-12-15"
 source_type: "official_markdown"
 ---
 
@@ -27,9 +27,9 @@ This guide covers how to prototype worlds in Google AI Studio and five tested
 prompt and control patterns for building reliable interactive experiences on the
 [Interactions API](/docs/genie).
 
-{% button href="https://aistudio.google.com/live?model=genie-4" variant="ais" %}Open Genie 4 in Google AI Studio{% /button %}
+[Open Genie 4 in Google AI Studio](https://aistudio.google.com/live?model=genie-4)
 
-## Prototyping in Google AI Studio  {% id="ai-studio-playground" %}
+## Prototyping in Google AI Studio {#ai-studio-playground}
 
 Before writing client code, test your world prompt and action bindings in the
 [Google AI Studio Live playground](https://aistudio.google.com/live?model=genie-4)
@@ -56,9 +56,9 @@ Before writing client code, test your world prompt and action bindings in the
     `10 seconds` automatically pauses/ends the stream so idle tabs do not burn
     paid video tokens.
 
-## Five tested patterns for interactive worlds  {% id="patterns" %}
+## Five tested patterns for interactive worlds {#patterns}
 
-### Pattern 1: Causal world rules ("Chekhov's lever")  {% id="causal-world-rules" %}
+### Pattern 1: Causal world rules ("Chekhov's lever") {#causal-world-rules}
 
 You can embed cause-and-effect triggers directly inside your `world_setup`
 prompt using `Rule: ...` clauses so approaching or interacting with an object
@@ -87,16 +87,15 @@ Follow three phrasing rules validated in live testing:
     characters stay idle in their starting pose until the player approaches or
     speaks to them.
 
-{% callout type="note" %}
-  **Treat `Rule:` clauses as probabilistic steering, not a game script:** These
-  three phrasing rules are empirical workarounds for world-model attention rather
-  than a deterministic state machine. When your application needs a guaranteed
-  on-demand trigger at the press of a button, pair `world_setup` with explicit
-  client key bindings ([Pattern 2](/docs/genie-prompting#key-bound-actions)).
+> **Note:**
+> 
+> **Treat `Rule:` clauses as probabilistic steering, not a game script:** These
+> three phrasing rules are empirical workarounds for world-model attention rather
+> than a deterministic state machine. When your application needs a guaranteed
+> on-demand trigger at the press of a button, pair `world_setup` with explicit
+> client key bindings ([Pattern 2](/docs/genie-prompting#key-bound-actions)).
 
-{% /callout %}
-
-### Pattern 2: Key-bound action verbs (`E`, `Q`, `R` controls)  {% id="key-bound-actions" %}
+### Pattern 2: Key-bound action verbs (`E`, `Q`, `R` controls) {#key-bound-actions}
 
 Genie 4's `user_action` protocol natively trains spatial movement (`key_w`,
 `key_a`, `key_s`, `key_d`) and camera look (`arrow_up`, `arrow_down`,
@@ -131,7 +130,7 @@ camera sideways with Arrow keys while holding `W` bends the vehicle's travel
 direction toward the camera gaze; and network latency above `150 ms` makes tight
 canyon turns clip through rock walls.
 
-### Pattern 3: 16:9 landscape painting image seeds  {% id="image-seeded-worlds" %}
+### Pattern 3: 16:9 landscape painting image seeds {#image-seeded-worlds}
 
 Passing a `16:9` `reference_image` alongside `world_prompt` in `world_setup`
 locks frame 1's composition, palette, and art style before handing camera
@@ -165,7 +164,7 @@ control to the user:
     generates a fresh interpretation of the scene rather than restoring the
     exact starting pixels.
 
-### Pattern 4: Broadband Foley audio and frame-0 visible propulsion  {% id="audio-foley-and-motion" %}
+### Pattern 4: Broadband Foley audio and frame-0 visible propulsion {#audio-foley-and-motion}
 
 Genie 4's internal world planner actively rewrites prompts before rendering
 video and `48 kHz` stereo audio. Writing *with* those planner rules instead of
@@ -190,27 +189,62 @@ against them eliminates unexpected visuals and muffled audio:
     foliage, flickering lantern light—so worlds never freeze like a static
     photograph when no keys are held.
 
-{% table %}
-  * Weak prompt phrasing (planner fights or rewrites)
-  * Planner-aligned phrasing (crisp visual & audio uptake)
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Weak prompt phrasing (planner fights or rewrites)
 
-  * `"Gliding fast over an alpine lake. Audio: Deep ambient drone and relaxing piano music."`
-  * `"First-person POV seated in a wooden canoe with a cedar paddle dipping into an alpine lake. Audio: Water lapping against wooden planks, droplets trickling off the paddle, wind in shoreline pines."`
+</th>
+<th>
 
-  ---
+Planner-aligned phrasing (crisp visual & audio uptake)
 
-  * `"Cyberpunk street with neon hum, synthwave soundtrack, and roaring hovercars."`
-  * `"First-person walk down a rain-slicked neon alleyway with steaming street grates. Audio: Footsteps splashing through puddles, steady rain pattering on metal awnings, distant tire hiss on wet asphalt."`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+`"Gliding fast over an alpine lake. Audio: Deep ambient drone and relaxing piano music."`
 
-  * `"Cut to a wide shot when I enter the courtyard."`
-  * `"Continuous first-person walk through a stone archway that opens onto a sunlit courtyard with a splashing fountain."`
-{% /table %}
+</th>
+<th>
 
-### Pattern 5: Short-horizon locked-gaze causal vignettes  {% id="locked-gaze-vignettes" %}
+`"First-person POV seated in a wooden canoe with a cedar paddle dipping into an alpine lake. Audio: Water lapping against wooden planks, droplets trickling off the paddle, wind in shoreline pines."`
+
+</th>
+</tr>
+<tr>
+<td>
+
+`"Cyberpunk street with neon hum, synthwave soundtrack, and roaring hovercars."`
+
+</td>
+<td>
+
+`"First-person walk down a rain-slicked neon alleyway with steaming street grates. Audio: Footsteps splashing through puddles, steady rain pattering on metal awnings, distant tire hiss on wet asphalt."`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`"Cut to a wide shot when I enter the courtyard."`
+
+</td>
+<td>
+
+`"Continuous first-person walk through a stone archway that opens onto a sunlit courtyard with a splashing fountain."`
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### Pattern 5: Short-horizon locked-gaze causal vignettes {#locked-gaze-vignettes}
 
 Because Genie 4 tracks object state across recent frames rather than a permanent
 3D database, tabletop and close-up object interactions work best as **focused
@@ -239,51 +273,135 @@ the counter for `8+ seconds` and look back, the mug may return to empty or the
 brew button may shift position. Design short, forward-facing interactive scenes
 rather than multi-room fetch quests.
 
-## Limitations  {% id="limitations" %}
+## Limitations {#limitations}
 
-{% table %}
-  * Constraint
-  * What happens in practice
-  * How to design around it
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Constraint
 
-  * **Object permanence (`~8s` off-screen)**
-  * Objects and buildings behind you or out of view for `8+ seconds` shift or reset when you look back; coherence degrades past `60-90s` (`120s` session cap).
-  * Design `30-60 second` forward-moving paths or locked-gaze tabletop vignettes instead of backtracking mazes.
+</th>
+<th>
 
-  ---
+What happens in practice
 
-  * **Two-tier control latency**
-  * Native `WASD` / Arrow `user_action` responds in `~0.2-0.5s`; mid-session `input` text steering takes `~1-2s`.
-  * Use `WASD` / Arrows for continuous steering and map `E` / `Q` / `R` to macroscopic world or object events with a `2s` cooldown.
+</th>
+<th>
 
-  ---
+How to design around it
 
-  * **Reserved `user_action` keys**
-  * `key_e` and `space` exist in the `user_action` enum but have no trained "interact" or "jump" model semantics.
-  * Intercept `E`, `Q`, `R`, or `Space` in your client and send explicit `input` text prompts (`10×` every `150 ms`).
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+**Object permanence (`~8s` off-screen)**
 
-  * **Audio soundtrack & drone rewriting**
-  * Background music genres and narrowband drone words (`hum`, `rumble`, `synth`) are stripped or rewritten.
-  * Prompt explicitly for broadband physical contact Foley (footsteps, water, wind, gravel, clinking glass) and quoted character speech.
+</th>
+<th>
 
-  ---
+Objects and buildings behind you or out of view for `8+ seconds` shift or reset when you look back; coherence degrades past `60-90s` (`120s` session cap).
 
-  * **Regional serving latency & WebRTC `64 KB` SCTP cap**
-  * Served from the United States, Western Europe, and Japan. Outside North America, Western and Central Europe, and East Asia, `>150 ms` RTT adds steering lag and can reduce frame rate; oversized base64 images fail on WebRTC data channels.
-  * Prefer walking or director-paced worlds for users outside these regions, and compress `16:9` WebRTC JPEG seed images under `48 KB`.
+</th>
+<th>
 
-  ---
+Design `30-60 second` forward-moving paths or locked-gaze tabletop vignettes instead of backtracking mazes.
 
-  * **Safety & recitation filters**
-  * Real human faces, public figures, and recognizable brand IP can block `world_setup` or close an active session.
-  * Use stylized art, original fictional environments, and public-domain landscape paintings.
-{% /table %}
+</th>
+</tr>
+<tr>
+<td>
 
-## What's next  {% id="whats-next" %}
+**Two-tier control latency**
+
+</td>
+<td>
+
+Native `WASD` / Arrow `user_action` responds in `~0.2-0.5s`; mid-session `input` text steering takes `~1-2s`.
+
+</td>
+<td>
+
+Use `WASD` / Arrows for continuous steering and map `E` / `Q` / `R` to macroscopic world or object events with a `2s` cooldown.
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Reserved `user_action` keys**
+
+</td>
+<td>
+
+`key_e` and `space` exist in the `user_action` enum but have no trained "interact" or "jump" model semantics.
+
+</td>
+<td>
+
+Intercept `E`, `Q`, `R`, or `Space` in your client and send explicit `input` text prompts (`10×` every `150 ms`).
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Audio soundtrack & drone rewriting**
+
+</td>
+<td>
+
+Background music genres and narrowband drone words (`hum`, `rumble`, `synth`) are stripped or rewritten.
+
+</td>
+<td>
+
+Prompt explicitly for broadband physical contact Foley (footsteps, water, wind, gravel, clinking glass) and quoted character speech.
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Regional serving latency & WebRTC `64 KB` SCTP cap**
+
+</td>
+<td>
+
+Served from the United States, Western Europe, and Japan. Outside North America, Western and Central Europe, and East Asia, `>150 ms` RTT adds steering lag and can reduce frame rate; oversized base64 images fail on WebRTC data channels.
+
+</td>
+<td>
+
+Prefer walking or director-paced worlds for users outside these regions, and compress `16:9` WebRTC JPEG seed images under `48 KB`.
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Safety & recitation filters**
+
+</td>
+<td>
+
+Real human faces, public figures, and recognizable brand IP can block `world_setup` or close an active session.
+
+</td>
+<td>
+
+Use stylized art, original fictional environments, and public-domain landscape paintings.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## What's next {#whats-next}
 
 *   Build a browser WebRTC or Python WebSocket client in
     [Interactive world generation with Genie 4](/docs/genie).

@@ -3,7 +3,7 @@ title_zh: "[自动发现] Generate structured output for hybrid experiences in A
 title_en: "Generate structured output for hybrid experiences in Android apps"
 official_url: "https://firebase.google.com/docs/ai-logic/hybrid/android/generate-structured-output"
 raw_source_url: "https://firebase.google.com/docs/ai-logic/hybrid/android/generate-structured-output.md.txt"
-archived_at: "2026-11-26"
+archived_at: "2026-12-15"
 source_type: "official_markdown"
 ---
 
@@ -101,9 +101,9 @@ following setup:
       // ... other androidx dependencies
 
       // Add the dependencies for the Firebase AI Logic and App Check libraries.
-      implementation("com.google.firebase:firebase-ai:18.2.0")
-      implementation("com.google.firebase:firebase-ai-ondevice:16.0.0-beta08")
-      implementation("com.google.firebase:firebase-appcheck-debug:20.1.0")
+      implementation("com.google.firebase:firebase-ai:18.3.0")
+      implementation("com.google.firebase:firebase-ai-ondevice:16.0.0-beta09")
+      implementation("com.google.firebase:firebase-appcheck-debug:20.1.1")
 
       // Add the Firebase AI KSP processor for schema generation.
       ksp("com.google.firebase:firebase-ai-ksp-processor:17.0.0")

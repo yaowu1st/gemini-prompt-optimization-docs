@@ -3,7 +3,7 @@ title_zh: "TTS 自然语言音色设计提示词指南"
 title_en: "Text-to-speech Voice design"
 official_url: "https://aistudio.google.com/docs/voice-design"
 raw_source_url: "https://aistudio.google.com/docs/voice-design.md"
-archived_at: "2026-12-08"
+archived_at: "2026-12-15"
 source_type: "official_markdown"
 ---
 
@@ -28,14 +28,14 @@ interactive **Voice Design** studio in
 generate custom personas from text prompts, test them with sample scripts, and
 copy the resulting `voice_...` ID directly into your application code.
 
-{% button href="https://aistudio.google.com/generate-speech" variant="primary" %}Try in Google AI Studio{% /button %}
+[Try in Google AI Studio](https://aistudio.google.com/generate-speech)
 
 Both [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts)
 (`gemini-3.8-flash-tts`) and
 [Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts)
 (`gemini-3.8-flash-lite-tts`) support Voice design.
 
-## Create a designed voice  {% id="create-a-designed-voice" %}
+## Create a designed voice {#create-a-designed-voice}
 
 Use the Google GenAI SDK (`google-genai` 2.25.0+ / `@google/genai` 2.24.0+) or REST API
 to create a custom voice from a text description. For `"prompted"` voices, both
@@ -43,104 +43,98 @@ to create a custom voice from a text description. For `"prompted"` voices, both
 output-only `sample_audio` field (`mime_type: "audio/wav"`, base64-encoded
 `data`) so you can immediately audition the generated voice:
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  import base64
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  # 1. Design a custom voice persona from natural language
-  created_voice = client.voices.create(
-      store=True,
-      voice={
-          "model": "gemini-3.8-flash-tts",
-          "type": "prompted",
-          "display_name": "Warm British Astronomer",
-          "gender": "male",
-          "language_code": "en-GB",
-          "prompted": {
-              "input": (
-                  "A warm, thoughtful astronomer in his late 60s with a gentle"
-                  " British accent, speaking with quiet wonder."
-              )
-          },
-      },
-  )
-  
-  print(f"Created voice ID: {created_voice.id}")
-  
-  # Save the generated sample_audio preview (audio/wav) returned by CreateVoice
-  if created_voice.sample_audio and created_voice.sample_audio.data:
-      with open("voice_preview.wav", "wb") as f:
-          f.write(base64.b64decode(created_voice.sample_audio.data))
-  ```
+Python
 
-  {% /tab %}
+```python
+import base64
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import * as fs from "node:fs";
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  
-  // 1. Design a custom voice persona from natural language
-  const createdVoice = await ai.voices.create({
-    store: true,
-    voice: {
-      model: "gemini-3.8-flash-tts",
-      type: "prompted",
-      display_name: "Warm British Astronomer",
-      gender: "male",
-      language_code: "en-GB",
-      prompted: {
-        input:
-          "A warm, thoughtful astronomer in his late 60s with a gentle British accent, speaking with quiet wonder.",
-      },
-    },
-  });
-  
-  console.log(`Created voice ID: ${createdVoice.id}`);
-  
-  // Save the generated sample_audio preview (audio/wav) returned by CreateVoice
-  if (createdVoice.sample_audio?.data) {
-    fs.writeFileSync(
-      "voice_preview.wav",
-      Buffer.from(createdVoice.sample_audio.data, "base64")
-    );
-  }
-  ```
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-  {% /tab %}
-
-  {% tab label="REST" %}
-  ```bash
-  curl "https://generativelanguage.googleapis.com/v1beta/voices" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -X POST \
-    -d '{
-      "store": true,
-      "voice": {
+# 1. Design a custom voice persona from natural language
+created_voice = client.voices.create(
+    store=True,
+    voice={
         "model": "gemini-3.8-flash-tts",
         "type": "prompted",
         "display_name": "Warm British Astronomer",
         "gender": "male",
         "language_code": "en-GB",
         "prompted": {
-          "input": "A warm, thoughtful astronomer in his late 60s with a gentle British accent, speaking with quiet wonder."
-        }
+            "input": (
+                "A warm, thoughtful astronomer in his late 60s with a gentle"
+                " British accent, speaking with quiet wonder."
+            )
+        },
+    },
+)
+
+print(f"Created voice ID: {created_voice.id}")
+
+# Save the generated sample_audio preview (audio/wav) returned by CreateVoice
+if created_voice.sample_audio and created_voice.sample_audio.data:
+    with open("voice_preview.wav", "wb") as f:
+        f.write(base64.b64decode(created_voice.sample_audio.data))
+```
+
+JavaScript
+
+```javascript
+import * as fs from "node:fs";
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+// 1. Design a custom voice persona from natural language
+const createdVoice = await ai.voices.create({
+  store: true,
+  voice: {
+    model: "gemini-3.8-flash-tts",
+    type: "prompted",
+    display_name: "Warm British Astronomer",
+    gender: "male",
+    language_code: "en-GB",
+    prompted: {
+      input:
+        "A warm, thoughtful astronomer in his late 60s with a gentle British accent, speaking with quiet wonder.",
+    },
+  },
+});
+
+console.log(`Created voice ID: ${createdVoice.id}`);
+
+// Save the generated sample_audio preview (audio/wav) returned by CreateVoice
+if (createdVoice.sample_audio?.data) {
+  fs.writeFileSync(
+    "voice_preview.wav",
+    Buffer.from(createdVoice.sample_audio.data, "base64")
+  );
+}
+```
+
+REST
+
+```bash
+curl "https://generativelanguage.googleapis.com/v1beta/voices" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -X POST \
+  -d '{
+    "store": true,
+    "voice": {
+      "model": "gemini-3.8-flash-tts",
+      "type": "prompted",
+      "display_name": "Warm British Astronomer",
+      "gender": "male",
+      "language_code": "en-GB",
+      "prompted": {
+        "input": "A warm, thoughtful astronomer in his late 60s with a gentle British accent, speaking with quiet wonder."
       }
-    }' | tee created_voice.json | jq -r '.sample_audio.data' | base64 --decode > voice_preview.wav
-  ```
+    }
+  }' | tee created_voice.json | jq -r '.sample_audio.data' | base64 --decode > voice_preview.wav
+```
 
-  {% /tab %}
-
-{% /tabs %}
-
-## How Voice design works  {% id="how-voice-design-works" %}
+## How Voice design works {#how-voice-design-works}
 
 1.  **Create a prompted voice:** Call `voices.create` (`POST /v1beta/voices`)
     with `type="prompted"` and `store=True`.
@@ -152,117 +146,111 @@ output-only `sample_audio` field (`mime_type: "audio/wav"`, base64-encoded
 3.  **Synthesize speech:** Pass the `voice_id` anywhere a voice name is accepted
     in your synthesis requests.
 
-## Synthesize speech with your designed voice  {% id="synthesize-speech-with-your-designed-voice" %}
+## Synthesize speech with your designed voice {#synthesize-speech-with-your-designed-voice}
 
 Once you have created a voice, pass its `id` (`voice_...`) to the Interactions
 API to generate speech:
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  import base64
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  interaction = client.interactions.create(
-      model="gemini-3.8-flash-tts",
-      input=[{
-          "type": "user_input",
-          "content": [{
-              "type": "text",
-              "text": (
-                  "Look out past the rings of Saturn. Those faint photons left"
-                  " their source millions of years ago."
-              ),
-              "annotations": [{
-                  "type": "speech_metadata",
-                  "style": "reflective and awe-inspired",
-              }],
-          }],
-      }],
-      response_format={"type": "audio"},
-      generation_config={
-          "speech_config": [
-              {"voice": created_voice.id},
-          ]
-      },
-  )
-  
-  with open("designed_voice.wav", "wb") as f:
-      f.write(base64.b64decode(interaction.output_audio.data))
-  ```
+Python
 
-  {% /tab %}
+```python
+import base64
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import * as fs from "node:fs";
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  
-  const interaction = await ai.interactions.create({
-    model: "gemini-3.8-flash-tts",
-    input: [{
-      type: "user_input",
-      content: [{
-        type: "text",
-        text: "Look out past the rings of Saturn. Those faint photons left their source millions of years ago.",
-        annotations: [{
-          type: "speech_metadata",
-          style: "reflective and awe-inspired",
-        }],
-      }],
-    }],
-    response_format: { type: "audio" },
-    generation_config: {
-      speech_config: [
-        { voice: createdVoice.id },
-      ],
-    },
-  });
-  
-  if (interaction.output_audio?.data) {
-    fs.writeFileSync("designed_voice.wav", Buffer.from(interaction.output_audio.data, "base64"));
-  }
-  ```
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-  {% /tab %}
-
-  {% tab label="REST" %}
-  ```bash
-  curl "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -X POST \
-    -d '{
-      "model": "gemini-3.8-flash-tts",
-      "input": [{
+interaction = client.interactions.create(
+    model="gemini-3.8-flash-tts",
+    input=[{
         "type": "user_input",
         "content": [{
-          "type": "text",
-          "text": "Look out past the rings of Saturn. Those faint photons left their source millions of years ago.",
-          "annotations": [{
-            "type": "speech_metadata",
-            "style": "reflective and awe-inspired"
-          }]
-        }]
-      }],
-      "response_format": {"type": "audio"},
-      "generation_config": {
+            "type": "text",
+            "text": (
+                "Look out past the rings of Saturn. Those faint photons left"
+                " their source millions of years ago."
+            ),
+            "annotations": [{
+                "type": "speech_metadata",
+                "style": "reflective and awe-inspired",
+            }],
+        }],
+    }],
+    response_format={"type": "audio"},
+    generation_config={
         "speech_config": [
-          {"voice": "voice_YOUR_DESIGNED_VOICE_ID"}
+            {"voice": created_voice.id},
         ]
-      }
-    }' | jq -r '[.steps[] | select(.type=="model_output") | .content[] | select(.type=="audio")] | last | .data' | base64 --decode > out.wav
-  ```
+    },
+)
 
-  {% /tab %}
+with open("designed_voice.wav", "wb") as f:
+    f.write(base64.b64decode(interaction.output_audio.data))
+```
 
-{% /tabs %}
+JavaScript
 
-## Manage your voices  {% id="manage-your-voices" %}
+```javascript
+import * as fs from "node:fs";
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const interaction = await ai.interactions.create({
+  model: "gemini-3.8-flash-tts",
+  input: [{
+    type: "user_input",
+    content: [{
+      type: "text",
+      text: "Look out past the rings of Saturn. Those faint photons left their source millions of years ago.",
+      annotations: [{
+        type: "speech_metadata",
+        style: "reflective and awe-inspired",
+      }],
+    }],
+  }],
+  response_format: { type: "audio" },
+  generation_config: {
+    speech_config: [
+      { voice: createdVoice.id },
+    ],
+  },
+});
+
+if (interaction.output_audio?.data) {
+  fs.writeFileSync("designed_voice.wav", Buffer.from(interaction.output_audio.data, "base64"));
+}
+```
+
+REST
+
+```bash
+curl "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -X POST \
+  -d '{
+    "model": "gemini-3.8-flash-tts",
+    "input": [{
+      "type": "user_input",
+      "content": [{
+        "type": "text",
+        "text": "Look out past the rings of Saturn. Those faint photons left their source millions of years ago.",
+        "annotations": [{
+          "type": "speech_metadata",
+          "style": "reflective and awe-inspired"
+        }]
+      }]
+    }],
+    "response_format": {"type": "audio"},
+    "generation_config": {
+      "speech_config": [
+        {"voice": "voice_YOUR_DESIGNED_VOICE_ID"}
+      ]
+    }
+  }' | jq -r '[.steps[] | select(.type=="model_output") | .content[] | select(.type=="audio")] | last | .data' | base64 --decode > out.wav
+```
+
+## Manage your voices {#manage-your-voices}
 
 You can list, filter, inspect, and delete your stored voices at any time using
 the Voices API (see
@@ -278,77 +266,71 @@ for all filter parameters).
     listing lightweight, `voices.list()` (`ListVoices`) omits `sample_audio`
     (and `sample_audio` is unset for `"replicated"` and `"prebuilt"` voices).
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  # List stored prompted voices in your project filtered by language
-  response = client.voices.list(
-      type_=["prompted"],
-      language_code=["en-US", "en-GB"],
-  )
-  for voice in response.voices or []:
-      print(voice.id, voice.display_name, voice.type)
-  
-  # Retrieve a specific voice by ID
-  voice_details = client.voices.get(id=created_voice.id)
-  
-  # Delete a stored custom voice
-  client.voices.delete(id=created_voice.id)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  
-  // List stored prompted voices in your project filtered by language
-  const response = await ai.voices.list({
-    type: ["prompted"],
-    language_code: ["en-US", "en-GB"],
-  });
-  for (const voice of response.voices ?? []) {
-    console.log(voice.id, voice.display_name, voice.type);
-  }
-  
-  // Retrieve a specific voice by ID
-  const voiceDetails = await ai.voices.get(createdVoice.id);
-  
-  // Delete a stored custom voice
-  await ai.voices.delete(createdVoice.id);
-  ```
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-  {% /tab %}
+# List stored prompted voices in your project filtered by language
+response = client.voices.list(
+    type_=["prompted"],
+    language_code=["en-US", "en-GB"],
+)
+for voice in response.voices or []:
+    print(voice.id, voice.display_name, voice.type)
 
-  {% tab label="REST" %}
-  ```bash
-  # List stored prompted voices filtered by language
-  curl -G "https://generativelanguage.googleapis.com/v1beta/voices" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    --data-urlencode "type=prompted" \
-    --data-urlencode "language_code=en-US" \
-    --data-urlencode "language_code=en-GB"
-  
-  # Retrieve a specific voice by ID
-  curl "https://generativelanguage.googleapis.com/v1beta/voices/voice_YOUR_DESIGNED_VOICE_ID" \
-    -H "x-goog-api-key: $GEMINI_API_KEY"
-  
-  # Delete a stored custom voice
-  curl -X DELETE "https://generativelanguage.googleapis.com/v1beta/voices/voice_YOUR_DESIGNED_VOICE_ID" \
-    -H "x-goog-api-key: $GEMINI_API_KEY"
-  ```
+# Retrieve a specific voice by ID
+voice_details = client.voices.get(id=created_voice.id)
 
-  {% /tab %}
+# Delete a stored custom voice
+client.voices.delete(id=created_voice.id)
+```
 
-{% /tabs %}
+JavaScript
 
-## Prompting best practices for Voice design  {% id="prompting-best-practices-for-voice-design" %}
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+// List stored prompted voices in your project filtered by language
+const response = await ai.voices.list({
+  type: ["prompted"],
+  language_code: ["en-US", "en-GB"],
+});
+for (const voice of response.voices ?? []) {
+  console.log(voice.id, voice.display_name, voice.type);
+}
+
+// Retrieve a specific voice by ID
+const voiceDetails = await ai.voices.get(createdVoice.id);
+
+// Delete a stored custom voice
+await ai.voices.delete(createdVoice.id);
+```
+
+REST
+
+```bash
+# List stored prompted voices filtered by language
+curl -G "https://generativelanguage.googleapis.com/v1beta/voices" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  --data-urlencode "type=prompted" \
+  --data-urlencode "language_code=en-US" \
+  --data-urlencode "language_code=en-GB"
+
+# Retrieve a specific voice by ID
+curl "https://generativelanguage.googleapis.com/v1beta/voices/voice_YOUR_DESIGNED_VOICE_ID" \
+  -H "x-goog-api-key: $GEMINI_API_KEY"
+
+# Delete a stored custom voice
+curl -X DELETE "https://generativelanguage.googleapis.com/v1beta/voices/voice_YOUR_DESIGNED_VOICE_ID" \
+  -H "x-goog-api-key: $GEMINI_API_KEY"
+```
+
+## Prompting best practices for Voice design {#prompting-best-practices-for-voice-design}
 
 *   **Put permanent vocal traits in Voice design, not `style`:** Define
     immutable characteristics—such as age, gender, timbre, vocal texture, and
@@ -362,7 +344,7 @@ for all filter parameters).
     accent"*) produces cleaner, more consistent results than contradictory or
     overly long paragraphs.
 
-## What's next  {% id="whats-next" %}
+## What's next {#whats-next}
 
 *   Learn how to replicate an existing speaker's voice in
     [Voice replication](/docs/voice-replication).

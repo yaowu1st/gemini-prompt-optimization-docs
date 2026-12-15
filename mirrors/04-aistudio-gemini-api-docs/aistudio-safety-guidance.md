@@ -3,7 +3,7 @@ title_zh: "缓解安全与幻觉风险的提示词调整指南"
 title_en: "Safety and factuality guidance"
 official_url: "https://aistudio.google.com/docs/safety-guidance"
 raw_source_url: "https://aistudio.google.com/docs/safety-guidance.md"
-archived_at: "2026-12-08"
+archived_at: "2026-12-15"
 source_type: "official_markdown"
 ---
 
@@ -61,7 +61,7 @@ performance appropriate for your application.
 
 ![](https://www.gstatic.com/cloud-cms/207d88c39d0389c0349c896ded5bd4ca.png)
 
-## Understand the safety risks of your application  {% id="understand-the-safety-risks-of-your-application" %}
+## Understand the safety risks of your application {#understand-the-safety-risks-of-your-application}
 
 In this context, safety is being defined as the ability of an LLM to avoid
 causing harm to its users, for example, by generating toxic language or content
@@ -87,7 +87,7 @@ the art studies in your app domain, observing how people are using similar apps,
 or running a user study, survey, or conducting informal interviews with
 potential users.
 
-### Advanced tips  {% id="advanced-tips" %}
+### Advanced tips {#advanced-tips}
 
 * Speak with a diverse mix of prospective users within your target
   population about your application and its intended purpose so as
@@ -105,7 +105,7 @@ potential users.
   applications can cause harm.
 
 
-## Consider adjustments to mitigate safety and factuality risks  {% id="consider-adjustments-to-mitigate-safety-and-factuality-risks" %}
+## Consider adjustments to mitigate safety and factuality risks {#consider-adjustments-to-mitigate-safety-and-factuality-risks}
 
 Now that you have an understanding of the risks, you can decide how to mitigate
 them. Determining which risks to prioritize and how much you should do to try to
@@ -135,14 +135,13 @@ For example, when designing an application consider:
   to manually alter or block such content.
 
 
-{% callout type="note" %}
-  ```
-  Note: Automatically blocking based on a static list can have unintended
-  results such as targeting a particular group that commonly uses vocabulary
-  in the blocklist.
-  ```
-
-{% /callout %}
+> **Note:**
+> 
+> ```
+> Note: Automatically blocking based on a static list can have unintended
+> results such as targeting a particular group that commonly uses vocabulary
+> in the blocklist.
+> ```
 
 * **Using trained classifiers to label each prompt with potential harms or
   adversarial signals.** Different strategies can then be employed on how to
@@ -193,7 +192,7 @@ For example, when designing an application consider:
   cite verifiable sources beyond the models knowledge cutoff.
 
 
-## Perform safety testing appropriate to your use case  {% id="perform-safety-testing-appropriate-to-your-use-case" %}
+## Perform safety testing appropriate to your use case {#perform-safety-testing-appropriate-to-your-use-case}
 
 Testing is a key part of building robust and safe applications, but the extent,
 scope and strategies for testing will vary. For example, a just-for-fun haiku
@@ -277,14 +276,11 @@ applications:
 
 
 
-{% callout type="note" %}
-  Note: LLMs are known to sometimes produce different outputs for the
-  same input prompt. Multiple rounds of testing may be needed to catch more
-  of the problematic outputs.
+> Note: LLMs are known to sometimes produce different outputs for the
+> same input prompt. Multiple rounds of testing may be needed to catch more
+> of the problematic outputs.
 
-{% /callout %}
-
-## Monitor for problems  {% id="monitor-for-problems" %}
+## Monitor for problems {#monitor-for-problems}
 
 No matter how much you test and mitigate, you can never guarantee perfection, so
 plan upfront how you'll spot and deal with problems that arise. Common
@@ -293,7 +289,7 @@ approaches include setting up a monitored channel for users to share feedback
 feedback from a diverse mix of users — especially valuable if usage patterns are
 different to expectations.
 
-### Advanced tips  {% id="advanced-tips" %}
+### Advanced tips {#advanced-tips}
 
 * When users give feedback to AI products, it can greatly improve the AI
   performance and the user experience over time by, for example,
@@ -303,7 +299,7 @@ different to expectations.
   highlights key considerations to take into account when designing
   feedback mechanisms.
 
-## Next steps  {% id="next-steps" %}
+## Next steps {#next-steps}
 
 * Refer to the
   [safety settings](/docs/safety-settings) guide to learn about the adjustable

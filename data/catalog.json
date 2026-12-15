@@ -1,5 +1,5 @@
 {
-  "last_content_updated_at": "2026-12-14",
+  "last_content_updated_at": "2026-12-15",
   "total_mirrored_files": 197,
   "total_portal_links": 3,
   "total_entries": 200,
@@ -987,12 +987,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-prompting-strategies.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 36778,
-      "sha256": "4b61e0b287a41f2f769099084562339a1f7182a957056306b7adad30e437f27e",
-      "body_sha256": "c954cedb1648f9a57cf003fa5f19f246013fb4adfc7be605896cf41b646ba4e3",
+      "bytes": 36423,
+      "sha256": "05265c0a142f8568108d61634e0f6ba4f35edd36c750bb66e930102821b170bf",
+      "body_sha256": "d3dac9b598d495cb4e666ba05b0f17ebbacfc2a104b355721caf539b7ba7978c",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "aistudio-thinking",
@@ -1005,12 +1005,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-thinking.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 40060,
-      "sha256": "e63a25e9e22975e1ff9d35c29d3674ac9e7c50d400cb2edd01b9eefc3ffb6e0d",
-      "body_sha256": "7d4faa82a89444dd58435db71233bcab2b830a31bd07884f275c14d9a1f1d652",
+      "bytes": 37670,
+      "sha256": "67fb95f408ac10a4a3c45ea499615b9820c9d61211c2a97e406f016e50f3672f",
+      "body_sha256": "139ab966379d78f3e2fbc4fabf47d17915e06a46274800689b99ac4622b0172d",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-09"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "aistudio-thought-signatures",
@@ -1041,12 +1041,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-long-context.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 17132,
-      "sha256": "34e7c330517fbd274819e4490e3507e87375c0435e998e1ed52b2c00bce0d46a",
-      "body_sha256": "1ce558f4952ab696aab7e21a9163599b3808ddfd900030c4ae6eba0675d2de8a",
+      "bytes": 16640,
+      "sha256": "58f912f1cd03e0d063839d14dcc5930a687ecda7611319cfdbe14bf92959fd0d",
+      "body_sha256": "ef60d602049b5f928ea1081e077c0a0a9b47ee581e71200e287d49669c8edd8f",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "aistudio-long-decode",
@@ -1059,12 +1059,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-long-decode.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 24862,
-      "sha256": "45ea4ec4bc247520e36da24a1720628ba4c1a1cb5fe3c961b6365e910875b5d5",
-      "body_sha256": "4044512e20fee36b9518e9eb7455e1b3d142aedd9a17eb8f5dd17eddc0331e46",
+      "bytes": 23881,
+      "sha256": "68d978dd829ff713c60dc7292dccd32b5814158af9e7dcb36f76d482003090ed",
+      "body_sha256": "044a7a279196c71d8ce6822e11fc60a592ec59109ec5941d0642ffc6d6847469",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "aistudio-structured-output",
@@ -1077,12 +1077,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-structured-output.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 61830,
-      "sha256": "77f1591456bbf221de37d8892738e9c67d73cdda2640ab9f47744bdd614d56b4",
-      "body_sha256": "bd61e54eb7000fa3e61f36f2d08da5a00f880bdc497683e63fee9826728b3cfb",
+      "bytes": 58146,
+      "sha256": "1f4424fee29dfaf62ce5323bd3b22f96b975c2b4976a828803c0ba67288e9fec",
+      "body_sha256": "4912db0e0cb80662289bc6b8b02dbbc60224519b8a1b6257c2ac0201d189a515",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "aistudio-function-calling",
@@ -1095,12 +1095,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-function-calling.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 142857,
-      "sha256": "2b5fbcd20ec99528ceae5a8c2d26126da77c41049a5a43181c5d05b686c3c438",
-      "body_sha256": "32b74282fe45ac38749790fff1100a9bc085ab92787f3a50c926cd780da1c9ea",
+      "bytes": 131400,
+      "sha256": "a5b832a15b04f7ad0069ef904081e53dcc78806fe8b5ec685c7bcaaaa89cc63e",
+      "body_sha256": "fddb65fe67ac6142efd312e4a254f4b76b5b1095d95211b201d56579296cc71d",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-09"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "aistudio-optimization",
@@ -1113,12 +1113,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-optimization.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 7088,
-      "sha256": "c62b0d1726fd37d132835b8e3edc192196d2ecbeaec7f271f085a53958f4983d",
-      "body_sha256": "c9f7e3aaffdb2455a60563284a799aacf45e29e51e5af459601e180a781e8430",
+      "bytes": 7025,
+      "sha256": "3add6e5a7c4d8c125ff89a77ef4a73c6bebbe3aeda88110d849476355d000fd9",
+      "body_sha256": "d06052f837056daa7344d80aea3645285161250b469d31982a278aeceb2b71c7",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "aistudio-caching",
@@ -1131,12 +1131,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-caching.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 50700,
-      "sha256": "fc208b1561827c66c885d8127cebd4e3b1b27c6fc9bdd9ceb6c313804ac8795e",
-      "body_sha256": "868ea7f7e27d2fcb16d3c70487303280a059d334b7fb3e33f6d6cfa79a86e18f",
+      "bytes": 48053,
+      "sha256": "843fe18673f40667dac697392569ac5d8af46e18b9e73e8688ec09100d557a5a",
+      "body_sha256": "acb9a37cb6c018cdf9bc1d625d50e224541f1699936f8c6e5a1f7182d8eb7b6c",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-12"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "aistudio-files-prompt-guide",
@@ -1149,12 +1149,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-files-prompt-guide.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 36143,
-      "sha256": "b0ebc4e8c743de9b7a82ce4383b46cd5796402d0ced929ff96db4c2951eb6691",
-      "body_sha256": "9e279282ef651b402809a907b785af528c56c613e7f9094d35a84239584b18f5",
+      "bytes": 35277,
+      "sha256": "2292e1f5a9c3541255b3bc0c2b4e181661c71f18ad6b2f3b9205a720c29a15c4",
+      "body_sha256": "7f3fe1f932b6144eacef21bc0740d91749ab5bdb1ce5124b3d247de21f996599",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "aistudio-image-generation",
@@ -1167,12 +1167,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-image-generation.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 328117,
-      "sha256": "83d076f4415d225d7b18d1a5303b0da943cc01586fbedfd830c29fb72929befb",
-      "body_sha256": "768dd8c622599d216732efb27ebae3650bcdd21c49f9199d8022edc7cfde0e4d",
+      "bytes": 296595,
+      "sha256": "400e884933b6998ef43062e85d5d0351b6b00dd6cbfdd9928c20654d44d1f925",
+      "body_sha256": "7413c2bb488a6adcaf0e2e5e3ab0078ca6b27785f9c0964e0941c24edd4e4722",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-09"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "aistudio-omni-flash",
@@ -1185,12 +1185,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-omni-flash.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 106307,
-      "sha256": "9ff7b9310967b71cdc1455c8e5ca3d024eb46b2b0c5c03d239a5616baf0df9e2",
-      "body_sha256": "ee42e74cdeae519f48781084b36e3f5410118f2735b1f736fc67c7fac9e5c83a",
+      "bytes": 98814,
+      "sha256": "8a575aea2eea813f0b18d82c1d77956b40239e2ced474f664d9a82c61315b4c5",
+      "body_sha256": "548875bb2e88abb12e9319570e8cf34a983bf3974a7a9491889954020689e1cf",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-11"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "aistudio-genie-prompting",
@@ -1203,12 +1203,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-genie-prompting.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 15943,
-      "sha256": "72708829fb1ab23442b8a74b4a0849e7578260994aa08108849248322e56dc8d",
-      "body_sha256": "2f819ea97363e124f18d00861fb36ea707fdac709957de4df62a217f24d6b0d6",
+      "bytes": 16154,
+      "sha256": "b4fdd97f4adf55fc0feff9a455b35998d61b945f40b4dcd8f85dc70cebf4166e",
+      "body_sha256": "28347784bfa1551c5d16eee761d7f1e453129e7a05a6d2efb43d54c2759e1a30",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "aistudio-lyria-prompt-guide",
@@ -1221,12 +1221,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-lyria-prompt-guide.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 12995,
-      "sha256": "edfcbf5d484f2346a7e014d02c9fa1946ab3da98a59bc5f7ee00fd67ca9795f0",
-      "body_sha256": "a211f2e9b34c71dee7ec4c1cfaa1c9f153cb241c46071c6edc314ff3d82365e2",
+      "bytes": 12817,
+      "sha256": "19457e4a2bc0c1e345e54ca2082e1db1f1f1f1aa9cb4a652ecca7ecdb7ebc0db",
+      "body_sha256": "25f93500777c5cb78a55e6447f9fcd45e21e74eb768514e740b6d800054d0eef",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-09"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "aistudio-voice-design",
@@ -1239,12 +1239,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-voice-design.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 12792,
-      "sha256": "2af04746ebe4616819bb0c4859ab1b5209166f476ad2e0bc47bd62425705f84d",
-      "body_sha256": "f3ca3636b6ff69b66b1f3a94dfe9423e29fe3e81d43c62b4c2ab5ea516877dc2",
+      "bytes": 11868,
+      "sha256": "27e2c056f75b80b00fd0a4b2d2cb93a7bc66fee3706f7829fc2daaeeaf3e2141",
+      "body_sha256": "6e258abab136ecf406037df50d2a0734fe1eb9617a9184778574dbc03fa81def",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "aistudio-voice-remixing",
@@ -1257,12 +1257,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-voice-remixing.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 18881,
-      "sha256": "66cbd70511b8ae8bf4f344aab4ae5d812c3bfe7138b1236639536c1837e808d3",
-      "body_sha256": "3c6ad2ee4bc7bbe470f7e62174748fab4db67da16b0b88816554a1916ebecef0",
+      "bytes": 17803,
+      "sha256": "26655722d3f8ccb1dd13eac8ff32445b055830bc834075126ca5fa245a43e116",
+      "body_sha256": "1e66cae2cd839c5c1a0e7148352f3a1d3e498aa16d98ddf85eefcfb0721c36c3",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "aistudio-live-best-practices",
@@ -1275,12 +1275,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-live-best-practices.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 17505,
-      "sha256": "4df5058415d0f67243bf73853f957cc39edd3da5382ae6efeff00e1dae2598a4",
-      "body_sha256": "4c6f1bacc9bef7f5298f406750f3d74dd071450aeedd2f3741a89fc2862d2662",
+      "bytes": 17790,
+      "sha256": "7c73247ab455458e2791840300952518a0a98bdaaacf68c4b7e86ccc26344ed1",
+      "body_sha256": "d81bd4205badfc985363a9b6d1c609c050b385565f9e7c29fe325823b98d9aa5",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-11"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "aistudio-safety-guidance",
@@ -1293,12 +1293,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-safety-guidance.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 16682,
-      "sha256": "9a5b2e1d9a696f4a19f04b1302c640da20905e4032e033d861de51e857bfddce",
-      "body_sha256": "65e383344e45254757fa1b068167eac13ece896cd7f01b856fb43d6a3a0e5eae",
+      "bytes": 16550,
+      "sha256": "fbebcdfef3f53b91dbb46d832ba6d24503f9d0950507babbccb365b9a96d6d99",
+      "body_sha256": "e05ee1681c4b593c54db64371c0bcf25aea5c57d37f41a5a8ee93c4db8d60fe6",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "aistudio-coding-agents",
@@ -1311,12 +1311,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-coding-agents.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 14376,
-      "sha256": "720e1c4ce4d77b4389200508d269e8da227c102bc7dcb80bfba373354400a596",
-      "body_sha256": "bb25f8a0892f6914c0cc26968cdf0aa76a2b2160bccf7f646135851414517608",
+      "bytes": 13942,
+      "sha256": "8d4e23e44362ec9194735344d6d9c3039604e0ac01048d2f477efa7946fa48c0",
+      "body_sha256": "d5907b1b7681ef3f26c3efa98c7907b8d4a2efe5ad0536f228a6d6a1363bbd3b",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "aistudio-whats-new-gemini-4-carbon",
@@ -1329,12 +1329,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-whats-new-gemini-4-carbon.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 25036,
-      "sha256": "6799ce64f347af583062f1df798d06f5eb4e1cca20dd06b07b0f01b2c625b629",
-      "body_sha256": "3212b35558905b18a54fd8cc647e79d16e802e5e8297c06e602a1df12c17f938",
+      "bytes": 24238,
+      "sha256": "55b848dcb8b139db94a4d212761930a51636cc9d0f26d1d7d8df318545b1fc27",
+      "body_sha256": "57a879c2b4d1af99b648f7006d2282be4121a3708515577a7eb67f082c8c0d23",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "aistudio-llms-index",
@@ -1347,12 +1347,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-llms-index.txt",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 77009,
-      "sha256": "ab877f96551f214f9703d17bb8024b63df668ddba458edd151587c406f745230",
-      "body_sha256": "ab877f96551f214f9703d17bb8024b63df668ddba458edd151587c406f745230",
+      "bytes": 77876,
+      "sha256": "03fd4cbbb6cfa345435dfe9409eb07f1e0ae9e30efb4075d05e67ad75f24cdee",
+      "body_sha256": "03fd4cbbb6cfa345435dfe9409eb07f1e0ae9e30efb4075d05e67ad75f24cdee",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-12"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "antigravity-prompting",
@@ -1636,11 +1636,11 @@
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
       "bytes": 24286,
-      "sha256": "1c8cca30f668b3f4f1b45ba7e985cffaafcb7cd667a94fab9b1fa7cd28071039",
-      "body_sha256": "3532233beb04467497aefda5bec2222e771c0eb5c872660b37b52b384ad04b6f",
+      "sha256": "c041b14aff605f605450011f02911037a0dc9831e6fae803220ae8ced886914a",
+      "body_sha256": "5992c2546d4b9b0c019bd6788931486b97c03962d1ca88730231a688604c94ad",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-02"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "genkit-dotprompt",
@@ -2463,12 +2463,12 @@
       "local_path": "mirrors/03-cloud-prompt-design-strategies/cloud-model-armor-overview.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 33496,
-      "sha256": "4373304ae27ff21f9775004c6a6aad20b3ba471f7fa2d03e6459648428ee9066",
-      "body_sha256": "7bf82eef2e0f88f4399fad131de07335fd42289d2aed4bd1738ae4169064e6ab",
+      "bytes": 33627,
+      "sha256": "a224c122269e4fedee09b39595c76044184ac72c39c3cfc828f4650824a1a698",
+      "body_sha256": "67b82b2bb879c5b301139cb4706ed636d8dd5a65a0248cf443e12f072a0f1c2d",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-03"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "antigravity-cli-prompting",
@@ -2877,12 +2877,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-aistudio-thinking.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 19578,
-      "sha256": "0168914e4fc07fb30625a35bd71dc3aab8cc8c29b660ec976b1d6697a2b892a6",
-      "body_sha256": "b34fb2bcbebb585a78458b2c901a064d570d8ff8c0eaffb53bd7074d7b9da918",
+      "bytes": 18753,
+      "sha256": "82f6f9971624c9f5386a23848f15a284831bee7a48d73694301e67756c020e45",
+      "body_sha256": "c5e754d1a6a7318d5e1828fde4aea6e951706e0b116ee3ba03f34a126bfa7d85",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "auto-aistudio-gemini-3-8-live-extended-thinking",
@@ -2895,12 +2895,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-aistudio-gemini-3-8-live-extended-thinking.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 9566,
-      "sha256": "f0daf6ae2b8731026ae42dbae9ff75d1f6585ced2ff62bf991a037e6a42e60b4",
-      "body_sha256": "d2737ff212a45a7fe4d27ba5ac08e35b0dedaea4066f0b386e00de577abc05f5",
+      "bytes": 7945,
+      "sha256": "279e3a92a4deced293c2f706c0580ca7d8774e31a2c465844ce28a997b991754",
+      "body_sha256": "8dad92a1028b3301280bb22400b99fc185a42d4c21ef6617971f0a5528031279",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "auto-aistudio-whats-new-gemini-4-argon",
@@ -2913,12 +2913,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-aistudio-whats-new-gemini-4-argon.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 23078,
-      "sha256": "d3ad60b8cce9764daeed97eaf895d96eb3f71407a0e4c3c0ac4b45a2a373e457",
-      "body_sha256": "3373538114c696b1b52df840db6a8ef4e80a734a59e08fc03a46c33404752e04",
+      "bytes": 22541,
+      "sha256": "3a4ca821378288711abede41ebf31a6b31fd5c28371598a2128759f5069c9b10",
+      "body_sha256": "d145ca6adb0313d485870d44b8c58e004c1f3cfbd3e9dcab78567f6afa2691ac",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "auto-aistudio-whats-new-gemini-4-hydrogen",
@@ -2931,12 +2931,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-aistudio-whats-new-gemini-4-hydrogen.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 26989,
-      "sha256": "7040d43de29319ccea80bcda20132de84eb1fb1ecfee775a0ab663b86cf17c0f",
-      "body_sha256": "74ee1b0b3daeb9ed5c5c4f2f2a17eba9e759ea2ce578bd48d6e909c493d51584",
+      "bytes": 26273,
+      "sha256": "5a0d40462954e9ab2149f3a5d6ea270bf2dba0e6fe2ebf56c3f7989bc480a8fe",
+      "body_sha256": "25c7b80c1d44064e289501add2c679e3ee1ef1db944424c863959a6f2d71aa58",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "auto-aistudio-whats-new-gemini-4-neon",
@@ -2949,12 +2949,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-aistudio-whats-new-gemini-4-neon.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 23155,
-      "sha256": "25c1b9ea6da362aae48b3b01d77a12f62bf609b5197aaaca7385911267c8d1cd",
-      "body_sha256": "bdad882d34d2c31572acba8fce1c837ae12498e6ee9b4a115261c63743e39abb",
+      "bytes": 22603,
+      "sha256": "3d28606d963b6d63256f655d3fd40aa87c8411f2737c17d3774543e270a12fa7",
+      "body_sha256": "cae33990b64a550362bbc0fa38ef100538226bed83af45ff75138e86e5ccde93",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "auto-antigravity-structured-output",
@@ -3058,11 +3058,11 @@
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
       "bytes": 21404,
-      "sha256": "44133a8e48798c991b58c3757a2ba51a833b3e9a21587b79a70a3c3a6747e604",
-      "body_sha256": "e4ab6f62d30be613918074a29f23cdef8635a2cb346e374606fd5ad027443af4",
+      "sha256": "7e068c978f43411e29b0839f7f2ae534c323a50f755b0dce9a5dc169cb71ca21",
+      "body_sha256": "521645f0970203a80f25a3f02d3409219a390fe8b75b0940f92799d2e904f434",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "auto-firebase-generate-structured-output-1d9853f0",
@@ -3183,12 +3183,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-nb-gcp-intro-context-caching.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 27232,
-      "sha256": "8f99f801282d5762fc2f51a36be247333a00c3ddcbe23b22484d96d94df744ad",
-      "body_sha256": "8f99f801282d5762fc2f51a36be247333a00c3ddcbe23b22484d96d94df744ad",
-      "etag": "W/\"be882419f8da61fbb95eab04e7daf1827fa4469bbd31ac562f87a5caeb31a174\"",
+      "bytes": 27239,
+      "sha256": "3555f254059f0de432062e1a80c574763cc6b51c8bb75174dccb7519773f05da",
+      "body_sha256": "3555f254059f0de432062e1a80c574763cc6b51c8bb75174dccb7519773f05da",
+      "etag": "W/\"eef13056d6ea1d9f36125657a4f6a960d57d16b7927d4623d82a1dc4e2170c1e\"",
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "auto-nb-gcp-prompt-engineering-gen-ai-evaluation-service-s",
@@ -3219,12 +3219,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-nb-gcp-evaluate-gemini-structured-output.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 33362,
-      "sha256": "f23236c402099dc98ffe248e5a5e313cc136fc4e99d3b027a9c4f19b718dcec6",
-      "body_sha256": "f23236c402099dc98ffe248e5a5e313cc136fc4e99d3b027a9c4f19b718dcec6",
-      "etag": "W/\"20475df8632e6616f1271771cd7e19ecba843922b39e03db2390dc9dc8a3c530\"",
+      "bytes": 33360,
+      "sha256": "83f084ca73cad84a4ff34a22d1dba8f6b73bf15dbeb17bd527167d0f10eeafde",
+      "body_sha256": "83f084ca73cad84a4ff34a22d1dba8f6b73bf15dbeb17bd527167d0f10eeafde",
+      "etag": "W/\"40eadfdb5b1328bb401b51fee23251934d3ba3a43e499ce00bb66c456700d630\"",
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "auto-nb-gcp-intro-long-context",
@@ -3381,12 +3381,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-aistudio-whats-new-gemini-3-5.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 39863,
-      "sha256": "f6f2ebc5e8b2a8ed12fb0a138daa697225cc8372eb473c08f2fe72db3dec777b",
-      "body_sha256": "85f4ca0abb54a699bde4edeb7b2a7a0154917bd02132858edf98ff869a82205e",
+      "bytes": 37490,
+      "sha256": "382a8c11a8985f62d9a4c55a532d8d2213de531c2dfb841040c9e9697ed471e8",
+      "body_sha256": "edd2b28dc2a58b8826cdf59484f951ab98c74dcbf57676f58f6fbbc0d3f7226a",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "auto-aistudio-whats-new-gemini-3-6",
@@ -3399,12 +3399,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-aistudio-whats-new-gemini-3-6.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 24933,
-      "sha256": "1a2547f445ea0fb1fd4c331b0e50f80243418a759e06f2b42be5ead2fd829141",
-      "body_sha256": "11c95578be244709045537a13e67d732407690b45cf9ec2bc8ed7b310781652a",
+      "bytes": 25089,
+      "sha256": "4a78b2868a7b53174433be5028967b2666d16782ed84ddc2372bc43107022a42",
+      "body_sha256": "34945a2c0984077dee7cc461f5e63162523c790f98c537dc32552d06a0df98ba",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "auto-aistudio-whats-new-gemini-3-7",
@@ -3417,12 +3417,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-aistudio-whats-new-gemini-3-7.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 7503,
-      "sha256": "888ff65fb97e16b12aa9dee5ed7cb3f3a6df6cd07d56a4738ca867bb61e3e8b2",
-      "body_sha256": "2905af65e5c02ecf9d48438bc7231b63b5bae904f9600e85568a7b36078208eb",
+      "bytes": 7154,
+      "sha256": "b4702a4791f1a106bb2729fdbaf986427cd0e70db7c45d8a57e65f0a2f39fa07",
+      "body_sha256": "7fdc0332a70fdfaa24d6ac8b8ef14991e821c2bf4f27891f8661948c05b93f91",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "auto-aistudio-whats-new-gemini-3-8",
@@ -3435,12 +3435,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-aistudio-whats-new-gemini-3-8.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 24135,
-      "sha256": "035e966923278f0417fd804361a0bfddba985eaee1b3c18074a2f0f42ec52d71",
-      "body_sha256": "6926f0a5ae1708a820210e759eb3f93ddabb7527e7ef96022e4841106fc83dc6",
+      "bytes": 23349,
+      "sha256": "fcd261a23be924204519225fd4fa6135b5214031f2230920adb282a4f7a34f78",
+      "body_sha256": "12daca2c19062d7fc3d45a3c76eca3eecc5f7bdd3157ac353213411b218586d5",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-15"
     },
     {
       "id": "auto-cloud-gemini-3-5-flash",

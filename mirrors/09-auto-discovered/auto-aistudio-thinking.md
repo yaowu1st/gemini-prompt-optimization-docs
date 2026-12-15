@@ -3,7 +3,7 @@ title_zh: "[自动发现] Thinking"
 title_en: "Thinking"
 official_url: "https://aistudio.google.com/docs/live-api/thinking"
 raw_source_url: "https://aistudio.google.com/docs/live-api/thinking.md"
-archived_at: "2026-12-08"
+archived_at: "2026-12-15"
 source_type: "official_markdown"
 ---
 
@@ -50,12 +50,12 @@ voice sessions and Thinking with background reasoning:
 
 ![](https://www.gstatic.com/cloud-cms/d358052eb48e0aed4b9d7b95d66c61c0.svg)
 
-## Choosing the right thinking level  {% id="choosing-a-model" %}
+## Choosing the right thinking level {#choosing-a-model}
 
 When configuring [`gemini-4-live`](/docs/models/gemini-4-live), weigh three main
 considerations: response latency, task complexity, and client state handling.
 
-### When to use fast default mode (`MINIMAL` or omitted)  {% id="when-to-use-live" %}
+### When to use fast default mode (`MINIMAL` or omitted) {#when-to-use-live}
 
 Omit `thinking_level` or set `thinking_level="MINIMAL"` on `gemini-4-live` for
 low-latency conversational voice agents where immediate turn-taking is essential
@@ -69,7 +69,7 @@ and tasks are direct.
     model response, and `turnComplete: true` reliably signals when the session
     is idle.
 
-### When to use deeper thinking (`LOW`, `MEDIUM`, or `HIGH`)  {% id="when-to-use-thinking" %}
+### When to use deeper thinking (`LOW`, `MEDIUM`, or `HIGH`) {#when-to-use-thinking}
 
 Set `thinking_level` to `LOW`, `MEDIUM`, or `HIGH` on `gemini-4-live` when your
 agent must evaluate complex data, plan multiple steps, or handle tools that
@@ -84,59 +84,143 @@ take several seconds to run.
 -   **Masking tool latency**: Voice experiences where long-running functions
     would otherwise create awkward silence for the listener.
 
-### Key differences summary  {% id="key-differences" %}
+### Key differences summary {#key-differences}
 
 The following table summarizes the technical differences between the two
 `gemini-4-live` modes:
 
-{% table %}
-  * Feature
-  * Fast default mode (`MINIMAL` or omitted)
-  * Deeper thinking mode (`LOW`, `MEDIUM`, `HIGH`)
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Feature
 
-  * **Primary use cases**
-  * Low-latency voice agents, direct commands, fast tools
-  * Multi-step problem solving, complex planning, multi-tool workflows
+</th>
+<th>
 
-  ---
+Fast default mode (`MINIMAL` or omitted)
 
-  * **Model endpoint**
-  * `gemini-4-live`
-  * `gemini-4-live`
+</th>
+<th>
 
-  ---
+Deeper thinking mode (`LOW`, `MEDIUM`, `HIGH`)
 
-  * **Reasoning configuration**
-  * Omit `thinking_level` or set `MINIMAL`
-  * Set `thinking_level` to `LOW`, `MEDIUM`, or `HIGH` (supports `include_thoughts`; `thinking_budget` and `XHIGH` are not supported)
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+**Primary use cases**
 
-  * **Turn boundaries**
-  * `turnComplete: true` closes the turn and returns to idle
-  * `turnComplete: true` finishes an utterance; `server_content.interaction_status` controls session lifecycle
+</th>
+<th>
 
-  ---
+Low-latency voice agents, direct commands, fast tools
 
-  * **Conversational fillers**
-  * Model responds directly without background thinking delays
-  * Model streams intermediate conversational updates while processing
+</th>
+<th>
 
-  ---
+Multi-step problem solving, complex planning, multi-tool workflows
 
-  * **Tool execution**
-  * Supports synchronous (`BLOCKING`) and asynchronous (`NON_BLOCKING`) tools, plus function response scheduling
-  * Requires asynchronous (`NON_BLOCKING`) tool declarations; `BLOCKING` calls and function response scheduling are not supported
-{% /table %}
+</th>
+</tr>
+<tr>
+<td>
 
-## Migration and integration paths  {% id="migration-paths" %}
+**Model endpoint**
+
+</td>
+<td>
+
+`gemini-4-live`
+
+</td>
+<td>
+
+`gemini-4-live`
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Reasoning configuration**
+
+</td>
+<td>
+
+Omit `thinking_level` or set `MINIMAL`
+
+</td>
+<td>
+
+Set `thinking_level` to `LOW`, `MEDIUM`, or `HIGH` (supports `include_thoughts`; `thinking_budget` and `XHIGH` are not supported)
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Turn boundaries**
+
+</td>
+<td>
+
+`turnComplete: true` closes the turn and returns to idle
+
+</td>
+<td>
+
+`turnComplete: true` finishes an utterance; `server_content.interaction_status` controls session lifecycle
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Conversational fillers**
+
+</td>
+<td>
+
+Model responds directly without background thinking delays
+
+</td>
+<td>
+
+Model streams intermediate conversational updates while processing
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Tool execution**
+
+</td>
+<td>
+
+Supports synchronous (`BLOCKING`) and asynchronous (`NON_BLOCKING`) tools, plus function response scheduling
+
+</td>
+<td>
+
+Requires asynchronous (`NON_BLOCKING`) tool declarations; `BLOCKING` calls and function response scheduling are not supported
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Migration and integration paths {#migration-paths}
 
 Follow these steps to upgrade existing voice applications or enable Thinking in
 your `gemini-4-live` sessions.
 
-### Upgrading from Gemini 3.8 Live or 3.1 Flash Live  {% id="upgrading-from-31" %}
+### Upgrading from Gemini 3.8 Live or 3.1 Flash Live {#upgrading-from-31}
 
 For existing voice applications using `gemini-3.8-live` or
 `gemini-3.1-flash-live-preview`, update the model string to `gemini-4-live` and
@@ -152,7 +236,7 @@ omit `thinking_level` (or set `MINIMAL`) to keep the same fast turn lifecycle:
 
 The turn lifecycle and `turnComplete` signals remain identical.
 
-### Adopting Thinking  {% id="adopting-thinking" %}
+### Adopting Thinking {#adopting-thinking}
 
 To enable background reasoning on `gemini-4-live` (or migrate from
 `gemini-3.8-live-extended-thinking`), update three integration points:
@@ -163,120 +247,105 @@ To enable background reasoning on `gemini-4-live` (or migrate from
     `turn_complete`) to manage UI state. Only return to idle when
     `interaction_status` is `IDLE`.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  if message.server_content:
-      status = message.server_content.interaction_status
-      if status == types.InteractionStatus.IDLE:
-          # Ready for user input
-          set_ui_state("listening")
-      elif status == types.InteractionStatus.IN_PROGRESS:
-          # Reasoning or executing tools
-          set_ui_state("thinking")
-  ```
+Python
 
-  {% /tab %}
+```python
+if message.server_content:
+    status = message.server_content.interaction_status
+    if status == types.InteractionStatus.IDLE:
+        # Ready for user input
+        set_ui_state("listening")
+    elif status == types.InteractionStatus.IN_PROGRESS:
+        # Reasoning or executing tools
+        set_ui_state("thinking")
+```
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  const status = message.serverContent?.interactionStatus;
-  if (status === 'IDLE') {
-    // Ready for user input
-    setUiState('listening');
-  } else if (status === 'IN_PROGRESS') {
-    // Reasoning or executing tools
-    setUiState('thinking');
-  }
-  ```
+JavaScript
 
-  {% /tab %}
-
-{% /tabs %}
+```javascript
+const status = message.serverContent?.interactionStatus;
+if (status === 'IDLE') {
+  // Ready for user input
+  setUiState('listening');
+} else if (status === 'IN_PROGRESS') {
+  // Reasoning or executing tools
+  setUiState('thinking');
+}
+```
 
 1. **Declare non-blocking functions**: Set `"behavior": "NON_BLOCKING"` on all
    function declarations. Deeper thinking levels run tools asynchronously while
    streaming spoken updates. Synchronous `BLOCKING` tools and function response
    scheduling (`SILENT`, `WHEN_IDLE`, `INTERRUPT`) return an error.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  search_flights = types.FunctionDeclaration(
-      name="search_flights",
-      description="Searches for available flights.",
-      behavior="NON_BLOCKING",
-      parameters={
-          "type": "OBJECT",
-          "properties": {
-              "destination": {"type": "STRING"},
-          },
-          "required": ["destination"],
-      },
-  )
-  ```
+Python
 
-  {% /tab %}
-
-  {% tab label="JavaScript" %}
-  ```javascript
-  const searchFlights = {
-    name: 'search_flights',
-    description: 'Searches for available flights.',
-    behavior: 'NON_BLOCKING',
-    parameters: {
-      type: 'OBJECT',
-      properties: {
-        destination: { type: 'STRING' },
-      },
-      required: ['destination'],
+```python
+search_flights = types.FunctionDeclaration(
+    name="search_flights",
+    description="Searches for available flights.",
+    behavior="NON_BLOCKING",
+    parameters={
+        "type": "OBJECT",
+        "properties": {
+            "destination": {"type": "STRING"},
+        },
+        "required": ["destination"],
     },
-  };
-  ```
+)
+```
 
-  {% /tab %}
+JavaScript
 
-{% /tabs %}
+```javascript
+const searchFlights = {
+  name: 'search_flights',
+  description: 'Searches for available flights.',
+  behavior: 'NON_BLOCKING',
+  parameters: {
+    type: 'OBJECT',
+    properties: {
+      destination: { type: 'STRING' },
+    },
+    required: ['destination'],
+  },
+};
+```
 
 1. **Configure reasoning depth**: Set `thinking_config` in your session
    configuration to adjust reasoning levels (`LOW`, `MEDIUM`, or `HIGH`). Omit
    `thinking_level` or set `MINIMAL` to stay in fast default mode.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  config = types.LiveConnectConfig(
-      response_modalities=["AUDIO"],
-      thinking_config=types.ThinkingConfig(
-          thinking_level="low",
-      ),
-      tools=[types.Tool(function_declarations=[search_flights])],
-  )
-  ```
+Python
 
-  {% /tab %}
+```python
+config = types.LiveConnectConfig(
+    response_modalities=["AUDIO"],
+    thinking_config=types.ThinkingConfig(
+        thinking_level="low",
+    ),
+    tools=[types.Tool(function_declarations=[search_flights])],
+)
+```
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  const config = {
-    responseModalities: [Modality.AUDIO],
-    thinkingConfig: {
-      thinkingLevel: 'low',
-    },
-    tools: [{ functionDeclarations: [searchFlights] }],
-  };
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+const config = {
+  responseModalities: [Modality.AUDIO],
+  thinkingConfig: {
+    thinkingLevel: 'low',
+  },
+  tools: [{ functionDeclarations: [searchFlights] }],
+};
+```
 
-{% /tabs %}
-
-## Protocol side-by-side comparison  {% id="protocol-comparison" %}
+## Protocol side-by-side comparison {#protocol-comparison}
 
 This section compares the WebSocket messages exchanged during each phase of a
 Live API session.
 
-### Step 1: Session setup  {% id="step-1-setup" %}
+### Step 1: Session setup {#step-1-setup}
 
 Both models connect to the same WebSocket endpoint:
 
@@ -291,67 +360,62 @@ wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.G
 -   **Tool behavior**: Deeper thinking levels require `"behavior":
     "NON_BLOCKING"` on function declarations.
 
-{% tabs %}
-  {% tab label="Fast default mode" %}
-  ```json
-  {
-    "setup": {
-      "model": "models/gemini-4-live",
-      "generationConfig": {
-        "responseModalities": ["AUDIO"],
-        "speechConfig": {
-          "voiceConfig": {
-            "prebuiltVoiceConfig": {
-              "voiceName": "Puck"
-            }
+Fast default mode
+
+```json
+{
+  "setup": {
+    "model": "models/gemini-4-live",
+    "generationConfig": {
+      "responseModalities": ["AUDIO"],
+      "speechConfig": {
+        "voiceConfig": {
+          "prebuiltVoiceConfig": {
+            "voiceName": "Puck"
           }
         }
       }
     }
   }
-  ```
+}
+```
 
-  {% /tab %}
+Deeper thinking mode
 
-  {% tab label="Deeper thinking mode" %}
-  ```json
-  {
-    "setup": {
-      "model": "models/gemini-4-live",
-      "generationConfig": {
-        "responseModalities": ["AUDIO"],
-        "speechConfig": {
-          "voiceConfig": {
-            "prebuiltVoiceConfig": {
-              "voiceName": "Puck"
-            }
+```json
+{
+  "setup": {
+    "model": "models/gemini-4-live",
+    "generationConfig": {
+      "responseModalities": ["AUDIO"],
+      "speechConfig": {
+        "voiceConfig": {
+          "prebuiltVoiceConfig": {
+            "voiceName": "Puck"
           }
-        },
-        "thinkingConfig": {
-          "thinkingLevel": "LOW"
         }
       },
-      "tools": [{
-        "functionDeclarations": [{
-          "name": "searchFlights",
-          "description": "Searches for flights between cities.",
-          "behavior": "NON_BLOCKING",
-          "parameters": {
-            "type": "OBJECT",
-            "properties": {
-              "destination": { "type": "STRING" }
-            },
-            "required": ["destination"]
-          }
-        }]
+      "thinkingConfig": {
+        "thinkingLevel": "LOW"
+      }
+    },
+    "tools": [{
+      "functionDeclarations": [{
+        "name": "searchFlights",
+        "description": "Searches for flights between cities.",
+        "behavior": "NON_BLOCKING",
+        "parameters": {
+          "type": "OBJECT",
+          "properties": {
+            "destination": { "type": "STRING" }
+          },
+          "required": ["destination"]
+        }
       }]
-    }
+    }]
   }
-  ```
-
-  {% /tab %}
-
-{% /tabs %}
+}
+```
 
 Both models receive the same server acknowledgment upon connection:
 
@@ -361,7 +425,7 @@ Both models receive the same server acknowledgment upon connection:
 }
 ```
 
-### Step 2: User audio input  {% id="step-2-user-input" %}
+### Step 2: User audio input {#step-2-user-input}
 
 Audio streaming is identical across both models. Real-time 16kHz raw PCM audio
 chunks are streamed using `realtimeInput`:
@@ -377,7 +441,7 @@ chunks are streamed using `realtimeInput`:
 }
 ```
 
-### Step 3: Model response and state lifecycle  {% id="step-3-model-response" %}
+### Step 3: Model response and state lifecycle {#step-3-model-response}
 
 Both models stream 24kHz PCM audio chunks in `serverContent.modelTurn`. However,
 lifecycle management differs:
@@ -495,157 +559,152 @@ lifecycle management differs:
 }
 ```
 
-## SDK implementation examples  {% id="sdk-examples" %}
+## SDK implementation examples {#sdk-examples}
 
 The following examples show how to configure Thinking and handle
 `interaction_status` using the Google GenAI SDK.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  import asyncio
-  from google import genai
-  from google.genai import types
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  model = "gemini-4-live"
-  
-  # Define non-blocking function declaration
-  search_flights = types.FunctionDeclaration(
-      name="search_flights",
-      description="Searches for available flights to a destination.",
-      behavior="NON_BLOCKING",
-      parameters={
-          "type": "OBJECT",
-          "properties": {
-              "destination": {"type": "STRING"}
-          },
-          "required": ["destination"]
-      }
-  )
-  
-  config = types.LiveConnectConfig(
-      response_modalities=["AUDIO"],
-      thinking_config=types.ThinkingConfig(
-          thinking_level="low"
-      ),
-      tools=[types.Tool(function_declarations=[search_flights])]
-  )
-  
-  async def main():
-      async with client.aio.live.connect(model=model, config=config) as session:
-          print("Session connected with Thinking")
-  
-          async for message in session.receive():
-              # Inspect server_content.interaction_status for lifecycle tracking
-              status = (
-                  message.server_content.interaction_status
-                  if message.server_content
-                  else None
-              )
-              if status:
-                  print(f"Interaction status: {status}")
-  
-              # Handle audio output parts
-              if message.server_content and message.server_content.model_turn:
-                  for part in message.server_content.model_turn.parts:
-                      if part.inline_data:
-                          # Process 24kHz audio chunk
-                          pass
-  
-              # Handle asynchronous tool call
-              if message.tool_call:
-                  for call in message.tool_call.function_calls:
-                      print(f"Executing tool: {call.name}")
-                      # Simulate function execution
-                      response = types.FunctionResponse(
-                          id=call.id,
-                          name=call.name,
-                          response={"result": "Flight DL 145 ($145)"}
-                      )
-                      await session.send_tool_response(
-                          function_responses=[response]
-                      )
-  
-              # Status is IDLE when reasoning and all turns are complete
-              if status == types.InteractionStatus.IDLE:
-                  print("Session is idle and ready for user input.")
-  
-  if __name__ == "__main__":
-      asyncio.run(main())
-  ```
+Python
 
-  {% /tab %}
+```python
+import asyncio
+from google import genai
+from google.genai import types
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI, Modality } from '@google/genai';
-  
-  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  const model = 'gemini-4-live';
-  
-  const searchFlights = {
-    name: 'search_flights',
-    description: 'Searches for available flights to a destination.',
-    behavior: 'NON_BLOCKING',
-    parameters: {
-      type: 'OBJECT',
-      properties: {
-        destination: { type: 'STRING' }
-      },
-      required: ['destination']
+client = genai.Client(http_options={"api_version": "v1beta"})
+model = "gemini-4-live"
+
+# Define non-blocking function declaration
+search_flights = types.FunctionDeclaration(
+    name="search_flights",
+    description="Searches for available flights to a destination.",
+    behavior="NON_BLOCKING",
+    parameters={
+        "type": "OBJECT",
+        "properties": {
+            "destination": {"type": "STRING"}
+        },
+        "required": ["destination"]
     }
-  };
-  
-  const config = {
-    responseModalities: [Modality.AUDIO],
-    thinkingConfig: {
-      thinkingLevel: 'low'
+)
+
+config = types.LiveConnectConfig(
+    response_modalities=["AUDIO"],
+    thinking_config=types.ThinkingConfig(
+        thinking_level="low"
+    ),
+    tools=[types.Tool(function_declarations=[search_flights])]
+)
+
+async def main():
+    async with client.aio.live.connect(model=model, config=config) as session:
+        print("Session connected with Thinking")
+
+        async for message in session.receive():
+            # Inspect server_content.interaction_status for lifecycle tracking
+            status = (
+                message.server_content.interaction_status
+                if message.server_content
+                else None
+            )
+            if status:
+                print(f"Interaction status: {status}")
+
+            # Handle audio output parts
+            if message.server_content and message.server_content.model_turn:
+                for part in message.server_content.model_turn.parts:
+                    if part.inline_data:
+                        # Process 24kHz audio chunk
+                        pass
+
+            # Handle asynchronous tool call
+            if message.tool_call:
+                for call in message.tool_call.function_calls:
+                    print(f"Executing tool: {call.name}")
+                    # Simulate function execution
+                    response = types.FunctionResponse(
+                        id=call.id,
+                        name=call.name,
+                        response={"result": "Flight DL 145 ($145)"}
+                    )
+                    await session.send_tool_response(
+                        function_responses=[response]
+                    )
+
+            # Status is IDLE when reasoning and all turns are complete
+            if status == types.InteractionStatus.IDLE:
+                print("Session is idle and ready for user input.")
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI, Modality } from '@google/genai';
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+const model = 'gemini-4-live';
+
+const searchFlights = {
+  name: 'search_flights',
+  description: 'Searches for available flights to a destination.',
+  behavior: 'NON_BLOCKING',
+  parameters: {
+    type: 'OBJECT',
+    properties: {
+      destination: { type: 'STRING' }
     },
-    tools: [{ functionDeclarations: [searchFlights] }]
-  };
-  
-  async function main() {
-    const session = await ai.live.connect({
-      model: model,
-      config: config,
-      callbacks: {
-        onopen: () => console.log('Session connected'),
-        onmessage: (message) => {
-          const status = message.serverContent?.interactionStatus;
-          if (status) {
-            console.log(`Interaction status: ${status}`);
-          }
-  
-          if (message.toolCall) {
-            for (const call of message.toolCall.functionCalls) {
-              console.log(`Executing tool: ${call.name}`);
-              session.sendToolResponse({
-                functionResponses: [{
-                  id: call.id,
-                  name: call.name,
-                  response: { result: 'Flight DL 145 ($145)' }
-                }]
-              });
-            }
-          }
-  
-          if (status === 'IDLE') {
-            console.log('Session is idle and waiting for input.');
+    required: ['destination']
+  }
+};
+
+const config = {
+  responseModalities: [Modality.AUDIO],
+  thinkingConfig: {
+    thinkingLevel: 'low'
+  },
+  tools: [{ functionDeclarations: [searchFlights] }]
+};
+
+async function main() {
+  const session = await ai.live.connect({
+    model: model,
+    config: config,
+    callbacks: {
+      onopen: () => console.log('Session connected'),
+      onmessage: (message) => {
+        const status = message.serverContent?.interactionStatus;
+        if (status) {
+          console.log(`Interaction status: ${status}`);
+        }
+
+        if (message.toolCall) {
+          for (const call of message.toolCall.functionCalls) {
+            console.log(`Executing tool: ${call.name}`);
+            session.sendToolResponse({
+              functionResponses: [{
+                id: call.id,
+                name: call.name,
+                response: { result: 'Flight DL 145 ($145)' }
+              }]
+            });
           }
         }
+
+        if (status === 'IDLE') {
+          console.log('Session is idle and waiting for input.');
+        }
       }
-    });
-  }
-  
-  main();
-  ```
+    }
+  });
+}
 
-  {% /tab %}
+main();
+```
 
-{% /tabs %}
-
-## What's next  {% id="whats-next" %}
+## What's next {#whats-next}
 
 -   Read the [Gemini 4 Live](/docs/models/gemini-4-live) model page.
 -   Check the [Model comparison](/docs/live-api/capabilities#model-comparison) table for detailed feature

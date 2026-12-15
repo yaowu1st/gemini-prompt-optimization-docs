@@ -3,7 +3,7 @@ title_zh: "Model Armor 提示词注入检测与输入输出安全防护"
 title_en: "Model Armor overview (Prompt Injection Defense)"
 official_url: "https://docs.cloud.google.com/model-armor/overview"
 raw_source_url: "https://docs.cloud.google.com/model-armor/overview.md.txt"
-archived_at: "2026-12-03"
+archived_at: "2026-12-15"
 source_type: "official_markdown"
 ---
 
@@ -95,6 +95,9 @@ more events but might increase the frequency of false positives.
 | High | Only flags content with near-certainty of a violation. | Very low | Production environments that prioritize uninterrupted user interactions. |
 | Medium and above | Flags content with a balanced degree of confidence. | Moderate | Standard enterprise applications. Offers a middle ground between strong protection and acceptable false positive rates. Suitable for general content safety. |
 | Low and above | Flags any content with even a slight indication of a violation. | High | Use with caution. Potentially suitable for high-stakes categories like prompt injection and jailbreak detection, where preventing false negatives is critical, even at the risk of accepting false positives. Not recommended for general responsible AI content categories due to the high risk of blocking harmless content. |
+
+> [!NOTE]
+> **Note:** Additional text or context alongside potentially violating content can affect classifier confidence scores.
 
 #### Considerations and best practices
 

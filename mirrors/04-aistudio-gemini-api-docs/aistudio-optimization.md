@@ -3,7 +3,7 @@ title_zh: "API 推理成本与延迟优化总览"
 title_en: "Optimization overview"
 official_url: "https://aistudio.google.com/docs/optimization"
 raw_source_url: "https://aistudio.google.com/docs/optimization.md"
-archived_at: "2026-12-08"
+archived_at: "2026-12-15"
 source_type: "official_markdown"
 ---
 
@@ -29,13 +29,13 @@ costs or boost performance. For help picking the right underlying model first, s
 | **Interface** | Synchronous | Synchronous | Synchronous | Asynchronous | Saved state |
 | **Best use case** | General application workflows | Non-urgent sequential chains | Production, user-facing apps | Massive datasets, offline evals | Recurring queries over same file |
 
-## Inference service tiers (Synchronous)  {% id="inference-tiers" %}
+## Inference service tiers (Synchronous) {#inference-tiers}
 
 You can shift between reliability-optimized and cost-optimized synchronous
 traffic by passing the `service_tier` parameter in your standard generation
 calls.
 
-### Standard inference (Default)  {% id="standard" %}
+### Standard inference (Default) {#standard}
 
 The standard tier is the default option for sequential content generation.
 It provides normal response times without extra premiums or heavy queuing.
@@ -44,7 +44,7 @@ It provides normal response times without extra premiums or heavy queuing.
 * **Price:** Standard pricing.
 * **Best For:** Most interactive day-to-day applications.
 
-### Priority inference (Latency-optimized)  {% id="priority" %}
+### Priority inference (Latency-optimized) {#priority}
 
 [Priority](/docs/priority-inference) processing routes your requests
 to high-criticality compute queues.
@@ -58,7 +58,7 @@ of failing with an error.
 * **Best for:** Customer chatbots, real-time fraud detection, and
   business-critical copilots.
 
-### Flex inference (Cost-optimized)  {% id="flex" %}
+### Flex inference (Cost-optimized) {#flex}
 
 [Flex inference](/docs/flex-inference) offers a 50% discount
 compared to standard rates by utilizing
@@ -72,7 +72,7 @@ experiences standard traffic spikes.
 * **Best for:** Multi-step agentic workflows where call N+1 depends on the
   output of call N, background CRM updates, and offline evaluations.
 
-## Batch API (Bulk, asynchronous)  {% id="batch" %}
+## Batch API (Bulk, asynchronous) {#batch}
 
 [The Batch API](/docs/batch-api) is designed to process large volumes
 of requests asynchronously at
@@ -85,7 +85,7 @@ throughput queues with a target turnaround time of 24 hours.
 * **Best for:** Pre-processing massive datasets, running periodic regression
   test suites, and high-volume image or embedding generations.
 
-## Context caching (Input savings)  {% id="caching" %}
+## Context caching (Input savings) {#caching}
 
 [Context caching](/docs/caching) reduces input token costs when requests reuse a
 shared prompt prefix such as tools, system instructions, documents, or
@@ -112,7 +112,7 @@ conversation history.
   instructions, and recurring queries over long documents or videos.
 
 
-## Reduce video input costs with agentic processing  {% id="agentic-video-processing" %}
+## Reduce video input costs with agentic processing {#agentic-video-processing}
 
 For long-form video content (over 5–10 minutes) or targeted queries, agentic processing can reduce input token costs by
 up to 88% while improving response quality. By default, all models (including Gemini 4) use [static processing](/docs/video-understanding#agentic-video-understanding) to extract frames at 1 FPS. With agentic video understanding, the model inspects the video transcript first and dynamically loads visual segments at higher frame rates and resolutions only where needed. For

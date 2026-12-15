@@ -3,7 +3,7 @@ title_zh: "为编程 Agent 配置官方 Gemini 上下文与 Skills"
 title_en: "Coding agent setup"
 official_url: "https://aistudio.google.com/docs/coding-agents"
 raw_source_url: "https://aistudio.google.com/docs/coding-agents.md"
-archived_at: "2026-12-08"
+archived_at: "2026-12-15"
 source_type: "official_markdown"
 ---
 
@@ -21,7 +21,7 @@ Connecting your agent to official Gemini developer resources helps it write accu
 
 You can connect your coding agent to Gemini documentation, rules, and CLI tools in five ways:
 
-## Summary of agent resources  {% id="summary" %}
+## Summary of agent resources {#summary}
 
 | Resource | What it provides | Availability |
 | :--- | :--- | :--- |
@@ -31,18 +31,17 @@ You can connect your coding agent to Gemini documentation, rules, and CLI tools 
 | **[Machine-Readable Docs](/docs/coding-agents#machine-readable-docs)** | Clean Markdown pages, `llms.txt` indexes, and content negotiation headers. | All documentation pages on `aistudio.google.com/docs`. |
 | **[Gemini API CLI](/docs/cli)** | Stateless CLI (`gemini-api`) to generate media, analyze files, and run managed agents from the shell without writing SDK code. | Install on macOS, Linux, or Windows, and pair with the `gemini-api-cli` skill (`npx skills add google-gemini/gemini-skills --skill gemini-api-cli`). |
 
-## Install Gemini agent skills  {% id="available-skills" %}
+## Install Gemini agent skills {#available-skills}
 
 Agent skills give your coding agent procedural rules, current model names, and SDK code patterns. Instead of adding long instructions to your prompt, your agent loads each skill only when needed. This helps your agent avoid deprecated SDKs and use modern Gemini patterns.
 
 Skills work alongside the Gemini Docs MCP server. If your agent does not have the MCP server installed, the skill falls back to [`llms.txt`](https://aistudio.google.com/llms.txt). To learn more about how skills work, read the [Gemini API Skills guide](https://aistudio.google.com/learn/gemini-api-skills).
 
-{% callout type="note" %}
-  SDK skills come pre-installed in [Google AI Studio Build](https://ai.studio/build). The `gemini-api-cli` skill is for local coding agents with shell access and CI pipelines, not AI Studio Build. All official Gemini skills come bundled in the [Gemini API plugin](/docs/coding-agents#gemini-api-plugin) for Antigravity.
+> **Note:**
+> 
+> SDK skills come pre-installed in [Google AI Studio Build](https://ai.studio/build). The `gemini-api-cli` skill is for local coding agents with shell access and CI pipelines, not AI Studio Build. All official Gemini skills come bundled in the [Gemini API plugin](/docs/coding-agents#gemini-api-plugin) for Antigravity.
 
-{% /callout %}
-
-### Install with the CLI (`skills.sh` or Context7)  {% id="install-skills-cli" %}
+### Install with the CLI (`skills.sh` or Context7) {#install-skills-cli}
 
 Install skills using [skills.sh](https://skills.sh) (recommended) or [Context7](https://context7.com):
 
@@ -57,9 +56,9 @@ npx skills add google-gemini/gemini-skills --skill <skill-name> --global
 npx ctx7 skills install /google-gemini/gemini-skills <skill-name>
 ```
 
-### Available skills  {% id="skills-catalog" %}
+### Available skills {#skills-catalog}
 
-#### `gemini-api-dev` {% id="gemini-api-dev" %}
+#### `gemini-api-dev` {#gemini-api-dev}
 
 Skill for building applications with the [Interactions API](/docs/interactions-overview) and the official Gemini API SDKs (`google-genai` for Python and `@google/genai` for TypeScript). This skill covers:
 
@@ -72,7 +71,7 @@ Skill for building applications with the [Interactions API](/docs/interactions-o
 npx skills add google-gemini/gemini-skills --skill gemini-api-dev --global
 ```
 
-#### `gemini-api-cli` {% id="gemini-api-cli" %}
+#### `gemini-api-cli` {#gemini-api-cli}
 
 Skill for running the stateless [Gemini API CLI](/docs/cli) (`gemini-api`) from local coding agents with shell access, shell scripts, and CI pipelines without adding SDK code to your project. This skill covers:
 
@@ -85,7 +84,7 @@ Skill for running the stateless [Gemini API CLI](/docs/cli) (`gemini-api`) from 
 npx skills add google-gemini/gemini-skills --skill gemini-api-cli --global
 ```
 
-#### `gemini-live-api-dev` {% id="gemini-live-api-dev" %}
+#### `gemini-live-api-dev` {#gemini-live-api-dev}
 
 Skill for building real-time audio and video streaming applications with the [Gemini Live API](/docs/live-api). This skill covers:
 
@@ -97,7 +96,7 @@ Skill for building real-time audio and video streaming applications with the [Ge
 npx skills add google-gemini/gemini-skills --skill gemini-live-api-dev --global
 ```
 
-#### `gemini-omni-flash-api` {% id="gemini-omni-flash-api" %}
+#### `gemini-omni-flash-api` {#gemini-omni-flash-api}
 
 Skill for generating and editing video with Gemini Omni Flash using the Interactions API. Includes helper scripts (`upload_file.py`, `generate_video.py`, `prep_video.py`, `inspect_video.py`) and covers:
 
@@ -109,7 +108,7 @@ Skill for generating and editing video with Gemini Omni Flash using the Interact
 npx skills add google-gemini/gemini-skills --skill gemini-omni-flash-api --global
 ```
 
-### Mount skills in Managed Agents  {% id="managed-agents-skills" %}
+### Mount skills in Managed Agents {#managed-agents-skills}
 
 When you run remote managed agents with the Interactions API, you can mount the `google-gemini/gemini-skills` repository into the agent's workspace. See the [Gemini API Skills guide](https://aistudio.google.com/learn/gemini-api-skills) for details:
 
@@ -134,14 +133,14 @@ interaction = client.interactions.create(
 )
 ```
 
-## Connect the Gemini Docs MCP server  {% id="mcp-setup" %}
+## Connect the Gemini Docs MCP server {#mcp-setup}
 
 The public **Gemini Docs MCP server** (`https://gemini-api-docs-mcp.dev`) gives your agent live access to the entire documentation site. Your agent can search and read documentation pages to check request schemas, model limits, and new features:
 
 - `gemini_search_docs`: Searches Gemini API documentation by topic or query.
 - `gemini_get_doc`: Reads the full Markdown content of a specific documentation page.
 
-### Quick setup  {% id="mcp-quick-setup" %}
+### Quick setup {#mcp-quick-setup}
 
 Run this command in your terminal or project root to configure your detected coding agents automatically:
 
@@ -149,68 +148,61 @@ Run this command in your terminal or project root to configure your detected cod
 npx add-mcp "https://gemini-api-docs-mcp.dev"
 ```
 
-### Configuration by environment  {% id="mcp-by-environment" %}
+### Configuration by environment {#mcp-by-environment}
 
-{% tabs %}
-  {% tab label="Claude Code" %}
-  Run in your terminal:
+Claude Code
 
-  ```bash
-  $ claude mcp add --transport http geminiDocs https://gemini-api-docs-mcp.dev
-  ```
+Run in your terminal:
 
-  {% /tab %}
+```bash
+$ claude mcp add --transport http geminiDocs https://gemini-api-docs-mcp.dev
+```
 
-  {% tab label="Cursor" %}
-  Add to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project):
+Cursor
 
-  ```json
-  {
-    "mcpServers": {
-      "geminiDocs": {
-        "url": "https://gemini-api-docs-mcp.dev"
-      }
+Add to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project):
+
+```json
+{
+  "mcpServers": {
+    "geminiDocs": {
+      "url": "https://gemini-api-docs-mcp.dev"
     }
   }
-  ```
+}
+```
 
-  {% /tab %}
+OpenAI Codex
 
-  {% tab label="OpenAI Codex" %}
-  Run in your terminal:
+Run in your terminal:
 
-  ```bash
-  $ codex mcp add geminiDocs --url https://gemini-api-docs-mcp.dev
-  ```
+```bash
+$ codex mcp add geminiDocs --url https://gemini-api-docs-mcp.dev
+```
 
-  Or add to `~/.codex/config.toml`:
+Or add to `~/.codex/config.toml`:
 
-  ```toml
-  [mcp_servers.geminiDocs]
-  url = "https://gemini-api-docs-mcp.dev"
-  ```
+```toml
+[mcp_servers.geminiDocs]
+url = "https://gemini-api-docs-mcp.dev"
+```
 
-  {% /tab %}
+VS Code (Copilot)
 
-  {% tab label=VS Code (Copilot) %}
-  Add to `.vscode/mcp.json` in your workspace:
+Add to `.vscode/mcp.json` in your workspace:
 
-  ```json
-  {
-    "servers": {
-      "geminiDocs": {
-        "type": "http",
-        "url": "https://gemini-api-docs-mcp.dev"
-      }
+```json
+{
+  "servers": {
+    "geminiDocs": {
+      "type": "http",
+      "url": "https://gemini-api-docs-mcp.dev"
     }
   }
-  ```
+}
+```
 
-  {% /tab %}
-
-{% /tabs %}
-
-## Gemini API plugin  {% id="gemini-api-plugin" %}
+## Gemini API plugin {#gemini-api-plugin}
 
 If you use **Antigravity**, the **Gemini API plugin** is the fastest way to set up your workspace. It bundles the Gemini Docs MCP server and the official Gemini skills (`gemini-api-dev`, `gemini-api-cli`, `gemini-live-api-dev`, `gemini-omni-flash-api`, `genie-4-live-world`) in one download.
 
@@ -221,11 +213,11 @@ If you use **Antigravity**, the **Gemini API plugin** is the fastest way to set 
   ```
 
 
-## Machine-readable documentation  {% id="machine-readable-docs" %}
+## Machine-readable documentation {#machine-readable-docs}
 
 Standard web pages include HTML tags, navigation bars, and scripts that take up context window space. AI Studio serves documentation as clean Markdown to save tokens and help agents read documentation directly.
 
-### How to access Markdown  {% id="markdown-access-methods" %}
+### How to access Markdown {#markdown-access-methods}
 
 | Method | How to use | Why use it |
 | :--- | :--- | :--- |
@@ -243,7 +235,7 @@ curl --header "Accept: text/markdown" https://aistudio.google.com/docs/interacti
 
 You can also click **Copy page** at the top of any documentation page to copy the Markdown source to your clipboard.
 
-## Recommended project rules (`AGENTS.md`)  {% id="project-rules" %}
+## Recommended project rules (`AGENTS.md`) {#project-rules}
 
 A project rules file (`AGENTS.md`, `.cursorrules`, or `CLAUDE.md`) sets baseline rules that load at the start of every agent session. Add these guidelines to your project root so coding agents default to current models and SDKs:
 
@@ -256,9 +248,9 @@ A project rules file (`AGENTS.md`, `.cursorrules`, or `CLAUDE.md`) sets baseline
 - Use current recommended models (see https://aistudio.google.com/docs/models) and avoid deprecated models.
 ```
 
-## Verify and troubleshoot  {% id="verification-troubleshooting" %}
+## Verify and troubleshoot {#verification-troubleshooting}
 
-### Verify your setup  {% id="verify-setup" %}
+### Verify your setup {#verify-setup}
 
 To test your setup, ask your coding agent:
 
@@ -268,7 +260,7 @@ Look up the request schema for the Gemini Interactions API in the documentation.
 
 A configured agent will use `gemini_search_docs` on the `geminiDocs` MCP server and write code using `client.interactions.create` with the `google-genai` or `@google/genai` SDK.
 
-### Status commands  {% id="status-commands" %}
+### Status commands {#status-commands}
 
 | Environment | MCP verification | Skills verification |
 | :--- | :--- | :--- |
@@ -278,7 +270,7 @@ A configured agent will use `gemini_search_docs` on the `geminiDocs` MCP server 
 | **Antigravity** | Open **Customizations > Connections** | Open **Customizations > Rules** or run `/skills list` |
 | **VS Code (Copilot)** | Open **Extensions > MCP** or Output panel | Click **Select Tools** in Copilot Chat |
 
-### Troubleshooting  {% id="troubleshooting" %}
+### Troubleshooting {#troubleshooting}
 
 - **Skill or MCP server not detected:** Restart your editor (Cursor or VS Code) or terminal session (Claude Code or Codex). Most agents load MCP servers and skills only when they start.
 - **Global skill conflict:** If your agent ignores a globally installed skill, install the skill in your project root without `--global`:
@@ -288,7 +280,7 @@ A configured agent will use `gemini_search_docs` on the `geminiDocs` MCP server 
 
 - **Rules ignored:** Make sure your `AGENTS.md`, `.cursorrules`, or `CLAUDE.md` file is in the root directory of your project.
 
-## What's next  {% id="whats-next" %}
+## What's next {#whats-next}
 
 - [Gemini API CLI](/docs/cli)
 - [Gemini API Skills guide](https://aistudio.google.com/learn/gemini-api-skills)

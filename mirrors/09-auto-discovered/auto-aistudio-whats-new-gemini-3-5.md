@@ -3,7 +3,7 @@ title_zh: "[自动发现] Latest Gemini models — Gemini 3.5 Flash - what's new
 title_en: "Latest Gemini models — Gemini 3.5 Flash - what's new"
 official_url: "https://aistudio.google.com/docs/whats-new-gemini-3.5"
 raw_source_url: "https://aistudio.google.com/docs/whats-new-gemini-3.5.md"
-archived_at: "2026-12-08"
+archived_at: "2026-12-15"
 source_type: "official_markdown"
 ---
 
@@ -15,17 +15,16 @@ source_type: "official_markdown"
 
 # What's new in Gemini 3.5 Flash
 
-{% callout type="caution" %}
-   **Deprecated:** Gemini 3.5 Flash
-  (`gemini-3.5-flash`) is deprecated and has been replaced by
-  [Gemini 3.6 Flash (`gemini-3.6-flash`)](/docs/whats-new-gemini-3.6). It is no
-  longer available to select in Google AI Studio, and API requests to
-  `gemini-3.5-flash` are automatically routed to `gemini-3.6-flash`. Update your
-  model string to `gemini-3.6-flash` (or
-  [Gemini 3.8 Flash](/docs/latest-model)) and review the
-  [Gemini 3.6 Flash guide](/docs/whats-new-gemini-3.6). 
-
-{% /callout %}
+> **Caution:**
+> 
+>  **Deprecated:** Gemini 3.5 Flash
+> (`gemini-3.5-flash`) is deprecated and has been replaced by
+> [Gemini 3.6 Flash (`gemini-3.6-flash`)](/docs/whats-new-gemini-3.6). It is no
+> longer available to select in Google AI Studio, and API requests to
+> `gemini-3.5-flash` are automatically routed to `gemini-3.6-flash`. Update your
+> model string to `gemini-3.6-flash` (or
+> [Gemini 3.8 Flash](/docs/latest-model)) and review the
+> [Gemini 3.6 Flash guide](/docs/whats-new-gemini-3.6).
 
 Gemini 3.5 Flash (`gemini-3.5-flash`) is an earlier-generation Flash model in
 the Gemini 3 series, now deprecated and automatically routed to
@@ -34,7 +33,7 @@ the Gemini 3 series, now deprecated and automatically routed to
 This guide is preserved for reference and documents the capabilities and
 baseline Gemini 3.x parameter updates introduced in Gemini 3.5 Flash.
 
-## Model overview  {% id="new-model" %}
+## Model overview {#new-model}
 
 | Model | Model ID | Description |
 | :--- | :--- | :--- |
@@ -44,128 +43,120 @@ Gemini 3.5 Flash supports the 1M token context window, 65k max output tokens, th
 
 For complete specs, see the [models overview](/docs/models/gemini-3.5-flash).
 
-## Quickstart  {% id="quickstart" %}
+## Quickstart {#quickstart}
 
 All examples in this guide use the Interactions API. The GenerateContent API is
 also supported; the same configuration options and recommendations apply.
 
-{% tabs %}
-  {% tab filename="quickstart.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-3.6-flash",
-      input="Explain how parallel agentic execution works in three sentences."
-  )
-  print(interaction.output_text)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab filename="quickstart.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const client = new GoogleGenAI({});
-  
-  async function main() {
-    const interaction = await client.interactions.create({
-      model: "gemini-3.6-flash",
-      input: "Explain how parallel agentic execution works in three sentences.",
-    });
-    console.log(interaction.output_text);
-  }
-  
-  await main();
-  ```
+client = genai.Client()
 
-  {% /tab %}
+interaction = client.interactions.create(
+    model="gemini-3.6-flash",
+    input="Explain how parallel agentic execution works in three sentences."
+)
+print(interaction.output_text)
+```
 
-  {% tab label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -H "Api-Revision: 2026-05-20" \
-    -d '{
-      "model": "gemini-3.6-flash",
-      "input": "Explain how parallel agentic execution works in three sentences."
-    }'
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+import { GoogleGenAI } from "@google/genai";
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  
-  Client client = new Client();
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.5-flash"))
-          .input(
-              InteractionsInput.of(
-                  "Explain how parallel agentic execution works in three sentences."))
-          .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  System.out.println(interaction.outputText().orElse(""));
-  ```
+const client = new GoogleGenAI({});
 
-  {% /tab %}
+async function main() {
+  const interaction = await client.interactions.create({
+    model: "gemini-3.6-flash",
+    input: "Explain how parallel agentic execution works in three sentences.",
+  });
+  console.log(interaction.output_text);
+}
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.5-flash"),
-              Input: interactions.NewInteractionsInput("Explain how parallel agentic execution works in three sentences."),
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-      if res.Interaction.OutputText != nil {
-          fmt.Println(*res.Interaction.OutputText)
-      }
-  }
-  ```
+await main();
+```
 
-  {% /tab %}
+REST
 
-{% /tabs %}
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -H "Api-Revision: 2026-05-20" \
+  -d '{
+    "model": "gemini-3.6-flash",
+    "input": "Explain how parallel agentic execution works in three sentences."
+  }'
+```
 
-## What's new  {% id="whats-new" %}
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+
+Client client = new Client();
+
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model(Model.of("gemini-3.5-flash"))
+        .input(
+            InteractionsInput.of(
+                "Explain how parallel agentic execution works in three sentences."))
+        .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+System.out.println(interaction.outputText().orElse(""));
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-3.5-flash"),
+            Input: interactions.NewInteractionsInput("Explain how parallel agentic execution works in three sentences."),
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Interaction.OutputText != nil {
+        fmt.Println(*res.Interaction.OutputText)
+    }
+}
+```
+
+## What's new {#whats-new}
 
 *   **Sustained frontier performance:** Our most intelligent Flash model, optimized for agentic and coding tasks at scale.
 *   **Agentic execution:** Sub-agent deployment, problem solving, and rapid agentic loops at scale.
@@ -176,7 +167,7 @@ also supported; the same configuration options and recommendations apply.
 *   **Improved `low` thinking:** `low` is now significantly improved for code and agentic tasks that require fewer steps, offering strong quality at lower latency and cost.
 *   **GA release:** Stable model for scaled production use.
 
-### Choosing the right Flash model  {% id="choose-model" %}
+### Choosing the right Flash model {#choose-model}
 
 Gemini 3.5 Flash is deprecated and automatically routed to
 [Gemini 3.6 Flash](/docs/whats-new-gemini-3.6). Depending on your cost, latency,
@@ -193,9 +184,9 @@ and capability requirements, we recommend the following models:
     [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite) or
     [Gemini 3.1 Flash-Lite](/docs/models/gemini-3.1-flash-lite).
 
-## Behavioral changes  {% id="behavioral-changes" %}
+## Behavioral changes {#behavioral-changes}
 
-### New default effort level: `medium` {% id="default-effort-level" %}
+### New default effort level: `medium` {#default-effort-level}
 
 The default thinking effort is now **`medium`**, changed from `high` in Gemini 3
 Flash Preview. `medium` yields very good results across a wide range of tasks
@@ -211,191 +202,303 @@ encourages the model to think more deeply.
 
 To override the default, set `thinking_level` in your config:
 
-{% tabs %}
-  {% tab filename="thinking_level.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-3.6-flash",
-      input="Prove that the square root of 2 is irrational.",
-      generation_config={"thinking_level": "high"},
-  )
-  print(interaction.output_text)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab filename="thinking_level.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const client = new GoogleGenAI({});
-  
-  async function main() {
-    const interaction = await client.interactions.create({
-      model: "gemini-3.6-flash",
-      input: "Prove that the square root of 2 is irrational.",
-      generation_config: { thinking_level: "high" },
-    });
-    console.log(interaction.output_text);
-  }
-  
-  await main();
-  ```
+client = genai.Client()
 
-  {% /tab %}
+interaction = client.interactions.create(
+    model="gemini-3.6-flash",
+    input="Prove that the square root of 2 is irrational.",
+    generation_config={"thinking_level": "high"},
+)
+print(interaction.output_text)
+```
 
-  {% tab label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -H "Api-Revision: 2026-05-20" \
-    -d '{
-      "model": "gemini-3.6-flash",
-      "input": "Prove that the square root of 2 is irrational.",
-      "generation_config": {"thinking_level": "high"}
-    }'
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+import { GoogleGenAI } from "@google/genai";
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.GenerationConfig;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.interactions.ThinkingLevel;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  
-  Client client = new Client();
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.5-flash"))
-          .input(InteractionsInput.of("Prove that the square root of 2 is irrational."))
-          .generationConfig(GenerationConfig.builder().thinkingLevel(ThinkingLevel.HIGH).build())
-          .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  System.out.println(interaction.outputText().orElse(""));
-  ```
+const client = new GoogleGenAI({});
 
-  {% /tab %}
+async function main() {
+  const interaction = await client.interactions.create({
+    model: "gemini-3.6-flash",
+    input: "Prove that the square root of 2 is irrational.",
+    generation_config: { thinking_level: "high" },
+  });
+  console.log(interaction.output_text);
+}
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.5-flash"),
-              Input: interactions.NewInteractionsInput("Prove that the square root of 2 is irrational."),
-              GenerationConfig: &interactions.GenerationConfig{
-                  ThinkingLevel: interactions.ThinkingLevelHigh.ToPointer(),
-              },
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-      if res.Interaction.OutputText != nil {
-          fmt.Println(*res.Interaction.OutputText)
-      }
-  }
-  ```
+await main();
+```
 
-  {% /tab %}
+REST
 
-{% /tabs %}
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -H "Api-Revision: 2026-05-20" \
+  -d '{
+    "model": "gemini-3.6-flash",
+    "input": "Prove that the square root of 2 is irrational.",
+    "generation_config": {"thinking_level": "high"}
+  }'
+```
 
-{% callout type="note" %}
-  Start with `medium`, it provides the best quality for the vast majority of
-  tasks. Try `low` for a faster, cheaper experience with strong quality. Switch to
-  `high` for complex reasoning, hard math, or difficult coding challenges. Use
-  `minimal` to optimize for speed in simple queries.
+Java
 
-{% /callout %}
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.GenerationConfig;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.ThinkingLevel;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+
+Client client = new Client();
+
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model(Model.of("gemini-3.5-flash"))
+        .input(InteractionsInput.of("Prove that the square root of 2 is irrational."))
+        .generationConfig(GenerationConfig.builder().thinkingLevel(ThinkingLevel.HIGH).build())
+        .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+System.out.println(interaction.outputText().orElse(""));
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-3.5-flash"),
+            Input: interactions.NewInteractionsInput("Prove that the square root of 2 is irrational."),
+            GenerationConfig: &interactions.GenerationConfig{
+                ThinkingLevel: interactions.ThinkingLevelHigh.ToPointer(),
+            },
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Interaction.OutputText != nil {
+        fmt.Println(*res.Interaction.OutputText)
+    }
+}
+```
+
+> **Note:**
+> 
+> Start with `medium`, it provides the best quality for the vast majority of
+> tasks. Try `low` for a faster, cheaper experience with strong quality. Switch to
+> `high` for complex reasoning, hard math, or difficult coding challenges. Use
+> `minimal` to optimize for speed in simple queries.
 
 The following table shows which thinking levels are supported per model:
 
-{% table %}
-  * Thinking Level
-  * Gemini 3.5 Flash
-  * Gemini 3.1 Pro
-  * Gemini 3.1 Flash-Lite
-  * Gemini 3 Flash
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Thinking Level
 
-  * **`minimal`**
-  * Supported
-  * Not supported
-  * Supported (Default)
-  * Supported
-  * Matches the "no thinking" setting for most queries. Note, `minimal` does not guarantee that thinking is off, the model may reason very minimally for complex tasks.
+</th>
+<th>
 
-  ---
+Gemini 3.5 Flash
 
-  * **`low`**
-  * Supported
-  * Supported
-  * Supported
-  * Supported
-  * Minimizes latency and cost.
+</th>
+<th>
 
-  ---
+Gemini 3.1 Pro
 
-  * **`medium`**
-  * Supported (Default)
-  * Supported
-  * Supported
-  * Supported
-  * Balanced thinking for most tasks.
+</th>
+<th>
 
-  ---
+Gemini 3.1 Flash-Lite
 
-  * **`high`**
-  * Supported (Dynamic)
-  * Supported (Default, Dynamic)
-  * Supported (Dynamic)
-  * Supported (Default, Dynamic)
-  * Maximizes reasoning depth.
-{% /table %}
+</th>
+<th>
 
-{% callout type="caution" %}
-  You cannot use both `thinking_level` and the legacy `thinking_budget` parameter
-  in the same request. Doing so will return a 400 error.
+Gemini 3 Flash
 
-{% /callout %}
+</th>
+<th>
 
-### Thought preservation  {% id="thought-preservation" %}
+Description
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+**`minimal`**
+
+</th>
+<th>
+
+Supported
+
+</th>
+<th>
+
+Not supported
+
+</th>
+<th>
+
+Supported (Default)
+
+</th>
+<th>
+
+Supported
+
+</th>
+<th>
+
+Matches the "no thinking" setting for most queries. Note, `minimal` does not guarantee that thinking is off, the model may reason very minimally for complex tasks.
+
+</th>
+</tr>
+<tr>
+<td>
+
+**`low`**
+
+</td>
+<td>
+
+Supported
+
+</td>
+<td>
+
+Supported
+
+</td>
+<td>
+
+Supported
+
+</td>
+<td>
+
+Supported
+
+</td>
+<td>
+
+Minimizes latency and cost.
+
+</td>
+</tr>
+<tr>
+<td>
+
+**`medium`**
+
+</td>
+<td>
+
+Supported (Default)
+
+</td>
+<td>
+
+Supported
+
+</td>
+<td>
+
+Supported
+
+</td>
+<td>
+
+Supported
+
+</td>
+<td>
+
+Balanced thinking for most tasks.
+
+</td>
+</tr>
+<tr>
+<td>
+
+**`high`**
+
+</td>
+<td>
+
+Supported (Dynamic)
+
+</td>
+<td>
+
+Supported (Default, Dynamic)
+
+</td>
+<td>
+
+Supported (Dynamic)
+
+</td>
+<td>
+
+Supported (Default, Dynamic)
+
+</td>
+<td>
+
+Maximizes reasoning depth.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+> **Caution:**
+> 
+> You cannot use both `thinking_level` and the legacy `thinking_budget` parameter
+> in the same request. Doing so will return a 400 error.
+
+### Thought preservation {#thought-preservation}
 
 The model maintains intermediate reasoning across multi-turn conversations
 automatically. When present in the conversation history, reasoning context
@@ -405,7 +508,7 @@ iterative debugging and code refactoring. No API changes needed:
 *   **Interactions API**: Thoughts are already preserved automatically. No change in behavior.
 *   **GenerateContent API**: Beginning with Gemini 3.5 Flash, the model uses reasoning context from all previous turns when thought signatures are present in the conversation history. To enable this, pass the full, unmodified conversation history (including [thought signatures](/docs/thinking#signatures)) in `contents`. The SDKs handle this automatically.
 
-## Parameter updates and best practices in Gemini 3.x  {% id="parameter-updates" %}
+## Parameter updates and best practices in Gemini 3.x {#parameter-updates}
 
 The following apply to **all Gemini 3.x models**, including Gemini 3.5 Flash.
 
@@ -418,7 +521,7 @@ The following apply to **all Gemini 3.x models**, including Gemini 3.5 Flash.
 
 See the sections below for how to update your code.
 
-### Sampling parameters (no longer recommended)  {% id="sampling-parameters" %}
+### Sampling parameters (no longer recommended) {#sampling-parameters}
 
 `temperature`, `top_p`, and `top_k` are no longer recommended for all Gemini 3.x
 models. Gemini 3's reasoning capabilities are optimized for the default
@@ -436,7 +539,7 @@ generation_config = {
 To ensure determinism, we recommend defining a system instruction with explicit
 rules for your specific use case.
 
-### `thinking_budget` (no longer recommended)  {% id="thinking-budget" %}
+### `thinking_budget` (no longer recommended) {#thinking-budget}
 
 The raw numeric `thinking_budget` parameter is no longer recommended across all
 Gemini 3.x models. Use the `thinking_level` string enum instead.
@@ -455,7 +558,7 @@ generation_config = {
 
 Available values: `minimal`, `low`, `medium` (default), and `high`.
 
-### Function calling: strict response matching  {% id="function-calling" %}
+### Function calling: strict response matching {#function-calling}
 
 The Interactions API already errors on mismatched function responses. The
 GenerateContent API does not yet error, but mismatched responses cause the model
@@ -468,334 +571,319 @@ follow these conventions:
 | Match `name` | The `name` in the response must match the `name` in the call |
 | Match counts | Return exactly one `FunctionResponse` for each `FunctionCall` received |
 
-{% tabs %}
-  {% tab filename="function_calling_match.py" label="Python" %}
-  ```python
-  # ✅ Include matching call_id and name in the function_result
-  final_interaction = client.interactions.create(
-      model="gemini-3.6-flash",
-      previous_interaction_id=interaction.id,
-      tools=[my_tool],
-      input=[{
-          "type": "function_result",
-          "name": fc_step.name,
-          "call_id": fc_step.id,
-          "result": [{"type": "text", "text": json.dumps(result)}],
-      }],
-  )
-  ```
+Python
 
-  {% /tab %}
-
-  {% tab filename="function_calling_match.js" label="JavaScript" %}
-  ```javascript
-  // ✅ Include matching call_id and name in the function_result
-  const finalInteraction = await client.interactions.create({
-    model: "gemini-3.6-flash",
-    previousInteractionId: interaction.id,
-    tools: [myTool],
-    input: [{
-      type: "function_result",
-      name: fcStep.name,
-      call_id: fcStep.id,
-      result: [{ type: "text", text: JSON.stringify(result) }],
-    }],
-  });
-  ```
-
-  {% /tab %}
-
-  {% tab label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -H "Api-Revision: 2026-05-20" \
-    -d '{
-      "model": "gemini-3.6-flash",
-      "previous_interaction_id": "<INTERACTION_ID>",
-      "tools": [...],
-      "input": [{
+```python
+# ✅ Include matching call_id and name in the function_result
+final_interaction = client.interactions.create(
+    model="gemini-3.6-flash",
+    previous_interaction_id=interaction.id,
+    tools=[my_tool],
+    input=[{
         "type": "function_result",
-        "name": "my_function",
-        "call_id": "<CALL_ID>",
-        "result": [{"type": "text", "text": "..."}]
-      }]
-    }'
-  ```
+        "name": fc_step.name,
+        "call_id": fc_step.id,
+        "result": [{"type": "text", "text": json.dumps(result)}],
+    }],
+)
+```
 
-  {% /tab %}
+JavaScript
 
-  {% tab label="Java" %}
-  ```java
-  import java.util.Arrays;
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.Function;
-  import com.google.genai.gaos.models.interactions.FunctionResultStep;
-  import com.google.genai.gaos.models.interactions.FunctionResultStepResultUnion;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.interactions.TextContent;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.List;
-  
-  Client client = new Client();
-  
-  // Assumes interactionId, callId, functionName, myTool, and resultJson from previous step
-  String interactionId = "interaction-id-123";
-  String callId = "call-id-123";
-  String functionName = "get_weather";
-  Function myTool = Function.builder().name(functionName).build();
-  String resultJson = "{\"temperature\": \"72F\"}";
-  
-  // ✅ Include matching callId and name in the FunctionResultStep
-  FunctionResultStep functionResult =
-      FunctionResultStep.builder()
-          .name(functionName)
-          .callId(callId)
-          .result(
-              FunctionResultStepResultUnion.of(
-                  Arrays.asList(TextContent.builder().text(resultJson).build())))
-          .build();
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.5-flash"))
-          .previousInteractionId(interactionId)
-          .tools(Arrays.asList(myTool))
-          .input(InteractionsInput.ofStep(Arrays.asList(functionResult)))
-          .build();
-  
-  Interaction finalInteraction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  ```
+```javascript
+// ✅ Include matching call_id and name in the function_result
+const finalInteraction = await client.interactions.create({
+  model: "gemini-3.6-flash",
+  previousInteractionId: interaction.id,
+  tools: [myTool],
+  input: [{
+    type: "function_result",
+    name: fcStep.name,
+    call_id: fcStep.id,
+    result: [{ type: "text", text: JSON.stringify(result) }],
+  }],
+});
+```
 
-  {% /tab %}
+REST
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      // Assumes interactionID, callID, functionName, myTool, and resultJSON from previous step
-      interactionID := "interaction-id-123"
-      callID := "call-id-123"
-      functionName := "get_weather"
-      myTool := interactions.NewTool(interactions.Function{Name: genai.Ptr(functionName)})
-      resultJSON := `{"temperature": "72F"}`
-  
-      // ✅ Include matching CallID and Name in the FunctionResultStep
-      functionResult := interactions.NewStep(interactions.FunctionResultStep{
-          Name:   genai.Ptr(functionName),
-          CallID: callID,
-          Result: interactions.NewFunctionResultStepResultUnion([]interactions.FunctionResultSubcontent{
-              interactions.NewFunctionResultSubcontent(interactions.TextContent{Text: resultJSON}),
-          }),
-      })
-  
-      finalRes, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model:                 interactions.Model("gemini-3.5-flash"),
-              PreviousInteractionID: genai.Ptr(interactionID),
-              Tools:                 []interactions.Tool{myTool},
-              Input:                 interactions.NewInteractionsInput([]interactions.Step{functionResult}),
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-      _ = finalRes
-  }
-  ```
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -H "Api-Revision: 2026-05-20" \
+  -d '{
+    "model": "gemini-3.6-flash",
+    "previous_interaction_id": "<INTERACTION_ID>",
+    "tools": [...],
+    "input": [{
+      "type": "function_result",
+      "name": "my_function",
+      "call_id": "<CALL_ID>",
+      "result": [{"type": "text", "text": "..."}]
+    }]
+  }'
+```
 
-  {% /tab %}
+Java
 
-{% /tabs %}
+```java
+import java.util.Arrays;
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Function;
+import com.google.genai.gaos.models.interactions.FunctionResultStep;
+import com.google.genai.gaos.models.interactions.FunctionResultStepResultUnion;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.TextContent;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.List;
 
-### Multimodal function responses  {% id="multimodal-function-responses" %}
+Client client = new Client();
+
+// Assumes interactionId, callId, functionName, myTool, and resultJson from previous step
+String interactionId = "interaction-id-123";
+String callId = "call-id-123";
+String functionName = "get_weather";
+Function myTool = Function.builder().name(functionName).build();
+String resultJson = "{\"temperature\": \"72F\"}";
+
+// ✅ Include matching callId and name in the FunctionResultStep
+FunctionResultStep functionResult =
+    FunctionResultStep.builder()
+        .name(functionName)
+        .callId(callId)
+        .result(
+            FunctionResultStepResultUnion.of(
+                Arrays.asList(TextContent.builder().text(resultJson).build())))
+        .build();
+
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model(Model.of("gemini-3.5-flash"))
+        .previousInteractionId(interactionId)
+        .tools(Arrays.asList(myTool))
+        .input(InteractionsInput.ofStep(Arrays.asList(functionResult)))
+        .build();
+
+Interaction finalInteraction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    // Assumes interactionID, callID, functionName, myTool, and resultJSON from previous step
+    interactionID := "interaction-id-123"
+    callID := "call-id-123"
+    functionName := "get_weather"
+    myTool := interactions.NewTool(interactions.Function{Name: genai.Ptr(functionName)})
+    resultJSON := `{"temperature": "72F"}`
+
+    // ✅ Include matching CallID and Name in the FunctionResultStep
+    functionResult := interactions.NewStep(interactions.FunctionResultStep{
+        Name:   genai.Ptr(functionName),
+        CallID: callID,
+        Result: interactions.NewFunctionResultStepResultUnion([]interactions.FunctionResultSubcontent{
+            interactions.NewFunctionResultSubcontent(interactions.TextContent{Text: resultJSON}),
+        }),
+    })
+
+    finalRes, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model:                 interactions.Model("gemini-3.5-flash"),
+            PreviousInteractionID: genai.Ptr(interactionID),
+            Tools:                 []interactions.Tool{myTool},
+            Input:                 interactions.NewInteractionsInput([]interactions.Step{functionResult}),
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    _ = finalRes
+}
+```
+
+### Multimodal function responses {#multimodal-function-responses}
 
 We often see clients provide images outside function response. This can lead to unexpected model behavior (e.g. thought leakage) and result in lower quality outputs. Follow the recommendation in [Multimodal Function Responses API docs](/docs/function-calling?example=meeting#multimodal) instead and include multimodal content in the function response parts that you send to the model. The model can process this multimodal content in its next turn to produce a more informed response.
 
-{% tabs %}
-  {% tab filename="multimodal_function.py" label="Python" %}
-  ```python
-  # ✅ Include multimodal content in the function response
-  final_interaction = client.interactions.create(
-      model="gemini-3.6-flash",
-      previous_interaction_id=interaction.id,
-      input=[
-          {
-              "type": "function_result",
-              "name": tool_call.name,
-              "call_id": tool_call.id,
-              "result": [
-                  {"type": "text", "text": "instrument.jpg"},
-                  {
-                      "type": "image",
-                      "mime_type": "image/jpeg",
-                      "data": base64_image_data,
-                  },
-              ],
-          }
-      ],
-  )
-  ```
+Python
 
-  {% /tab %}
-
-  {% tab filename="multimodal_function.js" label="JavaScript" %}
-  ```javascript
-  // ✅ Include multimodal content in the function response
-  const finalInteraction = await client.interactions.create({
-    model: "gemini-3.6-flash",
-    previousInteractionId: interaction.id,
-    input: [{
-      type: "function_result",
-      name: toolCall.name,
-      call_id: toolCall.id,
-      result: [
-        { type: "text", text: "instrument.jpg" },
+```python
+# ✅ Include multimodal content in the function response
+final_interaction = client.interactions.create(
+    model="gemini-3.6-flash",
+    previous_interaction_id=interaction.id,
+    input=[
         {
-          type: "image",
-          mime_type: "image/jpeg",
-          data: base64ImageData,
-        },
-      ],
-    }],
-  });
-  ```
+            "type": "function_result",
+            "name": tool_call.name,
+            "call_id": tool_call.id,
+            "result": [
+                {"type": "text", "text": "instrument.jpg"},
+                {
+                    "type": "image",
+                    "mime_type": "image/jpeg",
+                    "data": base64_image_data,
+                },
+            ],
+        }
+    ],
+)
+```
 
-  {% /tab %}
+JavaScript
 
-  {% tab label="Java" %}
-  ```java
-  import java.util.Arrays;
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.FunctionResultStep;
-  import com.google.genai.gaos.models.interactions.FunctionResultStepResultUnion;
-  import com.google.genai.gaos.models.interactions.ImageContent;
-  import com.google.genai.gaos.models.interactions.ImageContentMimeType;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.interactions.TextContent;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.List;
-  
-  Client client = new Client();
-  
-  // Assumes interactionId, callId, functionName, and base64ImageData from previous step
-  String interactionId = "interaction-id-123";
-  String callId = "call-id-123";
-  String functionName = "get_instrument_image";
-  String base64ImageData = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=";
-  
-  // ✅ Include multimodal content in the function response
-  FunctionResultStep functionResult =
-      FunctionResultStep.builder()
-          .name(functionName)
-          .callId(callId)
-          .result(
-              FunctionResultStepResultUnion.of(
-                  Arrays.asList(
-                      TextContent.builder().text("instrument.jpg").build(),
-                      ImageContent.builder()
-                          .mimeType(ImageContentMimeType.IMAGE_JPEG)
-                          .data(base64ImageData)
-                          .build())))
-          .build();
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.5-flash"))
-          .previousInteractionId(interactionId)
-          .input(InteractionsInput.ofStep(Arrays.asList(functionResult)))
-          .build();
-  
-  Interaction finalInteraction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  ```
+```javascript
+// ✅ Include multimodal content in the function response
+const finalInteraction = await client.interactions.create({
+  model: "gemini-3.6-flash",
+  previousInteractionId: interaction.id,
+  input: [{
+    type: "function_result",
+    name: toolCall.name,
+    call_id: toolCall.id,
+    result: [
+      { type: "text", text: "instrument.jpg" },
+      {
+        type: "image",
+        mime_type: "image/jpeg",
+        data: base64ImageData,
+      },
+    ],
+  }],
+});
+```
 
-  {% /tab %}
+Java
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      // Assumes interactionID, callID, functionName, and base64ImageData from previous step
-      interactionID := "interaction-id-123"
-      callID := "call-id-123"
-      functionName := "get_instrument_image"
-      base64ImageData := "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
-  
-      // ✅ Include multimodal content in the function response
-      functionResult := interactions.NewStep(interactions.FunctionResultStep{
-          Name:   genai.Ptr(functionName),
-          CallID: callID,
-          Result: interactions.NewFunctionResultStepResultUnion([]interactions.FunctionResultSubcontent{
-              interactions.NewFunctionResultSubcontent(interactions.TextContent{
-                  Text: "instrument.jpg",
-              }),
-              interactions.NewFunctionResultSubcontent(interactions.ImageContent{
-                  MimeType: interactions.ImageContentMimeType("image/jpeg").ToPointer(),
-                  Data:     genai.Ptr(base64ImageData),
-              }),
-          }),
-      })
-  
-      finalRes, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model:                 interactions.Model("gemini-3.5-flash"),
-              PreviousInteractionID: genai.Ptr(interactionID),
-              Input:                 interactions.NewInteractionsInput([]interactions.Step{functionResult}),
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-      _ = finalRes
-  }
-  ```
+```java
+import java.util.Arrays;
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.FunctionResultStep;
+import com.google.genai.gaos.models.interactions.FunctionResultStepResultUnion;
+import com.google.genai.gaos.models.interactions.ImageContent;
+import com.google.genai.gaos.models.interactions.ImageContentMimeType;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.TextContent;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.List;
 
-  {% /tab %}
+Client client = new Client();
 
-{% /tabs %}
+// Assumes interactionId, callId, functionName, and base64ImageData from previous step
+String interactionId = "interaction-id-123";
+String callId = "call-id-123";
+String functionName = "get_instrument_image";
+String base64ImageData = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=";
 
-### Inline instructions in function responses  {% id="inline-instructions" %}
+// ✅ Include multimodal content in the function response
+FunctionResultStep functionResult =
+    FunctionResultStep.builder()
+        .name(functionName)
+        .callId(callId)
+        .result(
+            FunctionResultStepResultUnion.of(
+                Arrays.asList(
+                    TextContent.builder().text("instrument.jpg").build(),
+                    ImageContent.builder()
+                        .mimeType(ImageContentMimeType.IMAGE_JPEG)
+                        .data(base64ImageData)
+                        .build())))
+        .build();
+
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model(Model.of("gemini-3.5-flash"))
+        .previousInteractionId(interactionId)
+        .input(InteractionsInput.ofStep(Arrays.asList(functionResult)))
+        .build();
+
+Interaction finalInteraction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    // Assumes interactionID, callID, functionName, and base64ImageData from previous step
+    interactionID := "interaction-id-123"
+    callID := "call-id-123"
+    functionName := "get_instrument_image"
+    base64ImageData := "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+
+    // ✅ Include multimodal content in the function response
+    functionResult := interactions.NewStep(interactions.FunctionResultStep{
+        Name:   genai.Ptr(functionName),
+        CallID: callID,
+        Result: interactions.NewFunctionResultStepResultUnion([]interactions.FunctionResultSubcontent{
+            interactions.NewFunctionResultSubcontent(interactions.TextContent{
+                Text: "instrument.jpg",
+            }),
+            interactions.NewFunctionResultSubcontent(interactions.ImageContent{
+                MimeType: interactions.ImageContentMimeType("image/jpeg").ToPointer(),
+                Data:     genai.Ptr(base64ImageData),
+            }),
+        }),
+    })
+
+    finalRes, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model:                 interactions.Model("gemini-3.5-flash"),
+            PreviousInteractionID: genai.Ptr(interactionID),
+            Input:                 interactions.NewInteractionsInput([]interactions.Step{functionResult}),
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    _ = finalRes
+}
+```
+
+### Inline instructions in function responses {#inline-instructions}
 
 We often see clients provide additional instructions along with function
 responses as subsequent `Parts`. This can lead to unexpected model behavior
@@ -803,155 +891,148 @@ responses as subsequent `Parts`. This can lead to unexpected model behavior
 extra instructions to the end of the function response text separated by two
 newlines.
 
-{% tabs %}
-  {% tab filename="inline_instructions.py" label="Python" %}
-  ```python
-  # ✅ Append inline instructions to the end of the function response separated by two newlines
-  result_text = f"{json.dumps(result)}\n\n<your inline instructions>"
-  
-  final_interaction = client.interactions.create(
-      model="gemini-3.6-flash",
-      previous_interaction_id=interaction.id,
-      tools=[my_tool],
-      input=[{
-          "type": "function_result",
-          "name": fc_step.name,
-          "call_id": fc_step.id,
-          "result": [{"type": "text", "text": result_text}],
-      }],
-  )
-  ```
+Python
 
-  {% /tab %}
+```python
+# ✅ Append inline instructions to the end of the function response separated by two newlines
+result_text = f"{json.dumps(result)}\n\n<your inline instructions>"
 
-  {% tab filename="inline_instructions.js" label="JavaScript" %}
-  ```javascript
-  // ✅ Append inline instructions to the end of the function response separated by two newlines
-  const resultText = `${JSON.stringify(result)}\n\n<your inline instructions>`;
-  
-  const finalInteraction = await client.interactions.create({
-    model: "gemini-3.6-flash",
-    previousInteractionId: interaction.id,
-    tools: [myTool],
-    input: [{
-      type: "function_result",
-      name: fcStep.name,
-      call_id: fcStep.id,
-      result: [{ type: "text", text: resultText }],
+final_interaction = client.interactions.create(
+    model="gemini-3.6-flash",
+    previous_interaction_id=interaction.id,
+    tools=[my_tool],
+    input=[{
+        "type": "function_result",
+        "name": fc_step.name,
+        "call_id": fc_step.id,
+        "result": [{"type": "text", "text": result_text}],
     }],
-  });
-  ```
+)
+```
 
-  {% /tab %}
+JavaScript
 
-  {% tab label="Java" %}
-  ```java
-  import java.util.Arrays;
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.Function;
-  import com.google.genai.gaos.models.interactions.FunctionResultStep;
-  import com.google.genai.gaos.models.interactions.FunctionResultStepResultUnion;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.interactions.TextContent;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.List;
-  
-  Client client = new Client();
-  
-  // Assumes interactionId, callId, functionName, myTool, and resultJson from previous step
-  String interactionId = "interaction-id-123";
-  String callId = "call-id-123";
-  String functionName = "get_weather";
-  Function myTool = Function.builder().name(functionName).build();
-  String resultJson = "{\"temperature\": \"72F\"}";
-  
-  // ✅ Append inline instructions to the end of the function response separated by two newlines
-  String resultText = resultJson + "\n\n<your inline instructions>";
-  
-  FunctionResultStep functionResult =
-      FunctionResultStep.builder()
-          .name(functionName)
-          .callId(callId)
-          .result(
-              FunctionResultStepResultUnion.of(
-                  Arrays.asList(TextContent.builder().text(resultText).build())))
-          .build();
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.5-flash"))
-          .previousInteractionId(interactionId)
-          .tools(Arrays.asList(myTool))
-          .input(InteractionsInput.ofStep(Arrays.asList(functionResult)))
-          .build();
-  
-  Interaction finalInteraction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  ```
+```javascript
+// ✅ Append inline instructions to the end of the function response separated by two newlines
+const resultText = `${JSON.stringify(result)}\n\n<your inline instructions>`;
 
-  {% /tab %}
+const finalInteraction = await client.interactions.create({
+  model: "gemini-3.6-flash",
+  previousInteractionId: interaction.id,
+  tools: [myTool],
+  input: [{
+    type: "function_result",
+    name: fcStep.name,
+    call_id: fcStep.id,
+    result: [{ type: "text", text: resultText }],
+  }],
+});
+```
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      // Assumes interactionID, callID, functionName, myTool, and resultJSON from previous step
-      interactionID := "interaction-id-123"
-      callID := "call-id-123"
-      functionName := "get_weather"
-      myTool := interactions.NewTool(interactions.Function{Name: genai.Ptr(functionName)})
-      resultJSON := `{"temperature": "72F"}`
-  
-      // ✅ Append inline instructions to the end of the function response separated by two newlines
-      resultText := resultJSON + "\n\n<your inline instructions>"
-  
-      functionResult := interactions.NewStep(interactions.FunctionResultStep{
-          Name:   genai.Ptr(functionName),
-          CallID: callID,
-          Result: interactions.NewFunctionResultStepResultUnion([]interactions.FunctionResultSubcontent{
-              interactions.NewFunctionResultSubcontent(interactions.TextContent{Text: resultText}),
-          }),
-      })
-  
-      finalRes, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model:                 interactions.Model("gemini-3.5-flash"),
-              PreviousInteractionID: genai.Ptr(interactionID),
-              Tools:                 []interactions.Tool{myTool},
-              Input:                 interactions.NewInteractionsInput([]interactions.Step{functionResult}),
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-      _ = finalRes
-  }
-  ```
+Java
 
-  {% /tab %}
+```java
+import java.util.Arrays;
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Function;
+import com.google.genai.gaos.models.interactions.FunctionResultStep;
+import com.google.genai.gaos.models.interactions.FunctionResultStepResultUnion;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.TextContent;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.List;
 
-{% /tabs %}
+Client client = new Client();
 
-### Reducing unnecessary tool calls  {% id="reducing-tool-calls" %}
+// Assumes interactionId, callId, functionName, myTool, and resultJson from previous step
+String interactionId = "interaction-id-123";
+String callId = "call-id-123";
+String functionName = "get_weather";
+Function myTool = Function.builder().name(functionName).build();
+String resultJson = "{\"temperature\": \"72F\"}";
+
+// ✅ Append inline instructions to the end of the function response separated by two newlines
+String resultText = resultJson + "\n\n<your inline instructions>";
+
+FunctionResultStep functionResult =
+    FunctionResultStep.builder()
+        .name(functionName)
+        .callId(callId)
+        .result(
+            FunctionResultStepResultUnion.of(
+                Arrays.asList(TextContent.builder().text(resultText).build())))
+        .build();
+
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model(Model.of("gemini-3.5-flash"))
+        .previousInteractionId(interactionId)
+        .tools(Arrays.asList(myTool))
+        .input(InteractionsInput.ofStep(Arrays.asList(functionResult)))
+        .build();
+
+Interaction finalInteraction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    // Assumes interactionID, callID, functionName, myTool, and resultJSON from previous step
+    interactionID := "interaction-id-123"
+    callID := "call-id-123"
+    functionName := "get_weather"
+    myTool := interactions.NewTool(interactions.Function{Name: genai.Ptr(functionName)})
+    resultJSON := `{"temperature": "72F"}`
+
+    // ✅ Append inline instructions to the end of the function response separated by two newlines
+    resultText := resultJSON + "\n\n<your inline instructions>"
+
+    functionResult := interactions.NewStep(interactions.FunctionResultStep{
+        Name:   genai.Ptr(functionName),
+        CallID: callID,
+        Result: interactions.NewFunctionResultStepResultUnion([]interactions.FunctionResultSubcontent{
+            interactions.NewFunctionResultSubcontent(interactions.TextContent{Text: resultText}),
+        }),
+    })
+
+    finalRes, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model:                 interactions.Model("gemini-3.5-flash"),
+            PreviousInteractionID: genai.Ptr(interactionID),
+            Tools:                 []interactions.Tool{myTool},
+            Input:                 interactions.NewInteractionsInput([]interactions.Step{functionResult}),
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    _ = finalRes
+}
+```
+
+### Reducing unnecessary tool calls {#reducing-tool-calls}
 
 If you experience an overuse of tool calls, two techniques help minimize them:
 
@@ -967,16 +1048,15 @@ If you experience an overuse of tool calls, two techniques help minimize them:
     ```
 
 
-{% callout type="caution" %}
-   **We strongly recommend updating to `google-genai`
-  SDK v2.0.0 or later.** This version introduces breaking changes to the
-  Interactions API. See the
-  [breaking changes migration guide](/docs/interactions-breaking-changes-may-2026)
-  for details. 
+> **Caution:**
+> 
+>  **We strongly recommend updating to `google-genai`
+> SDK v2.0.0 or later.** This version introduces breaking changes to the
+> Interactions API. See the
+> [breaking changes migration guide](/docs/interactions-breaking-changes-may-2026)
+> for details.
 
-{% /callout %}
-
-## Gemini 3 family features  {% id="gemini-3-features" %}
+## Gemini 3 family features {#gemini-3-features}
 
 Gemini 3.5 Flash inherits all Gemini 3 family capabilities, including Computer Use.
 Features introduced in Gemini 3 that carry forward:
@@ -992,7 +1072,7 @@ Features introduced in Gemini 3 that carry forward:
     function calling in stateless mode; managed automatically by the
     Interactions API and the official SDKs.
 
-## Prompting best practices  {% id="prompting-best-practices" %}
+## Prompting best practices {#prompting-best-practices}
 
 Gemini 3.x models are reasoning models, which changes how you should prompt.
 
@@ -1012,13 +1092,13 @@ Gemini 3.x models are reasoning models, which changes how you should prompt.
 Learn more about prompt design strategies in the
 [prompt engineering guide](/docs/prompting-strategies).
 
-## Limitations  {% id="limitations" %}
+## Limitations {#limitations}
 
 *   Image segmentation is not supported in Gemini 3.x. For segmentation
     workloads, use [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen) or
     [Gemini Robotics ER 2](/docs/robotics-overview).
 
-## FAQ  {% id="faq" %}
+## FAQ {#faq}
 
 1.  **What is the knowledge cutoff for Gemini 3.5 Flash?** Gemini 3.5 Flash has
     a knowledge cutoff of January 2025. For more recent information, use the
@@ -1042,7 +1122,7 @@ Learn more about prompt design strategies in the
     [combined tool use](/docs/tool-combination), and
     [Computer Use](/docs/computer-use).
 
-## Other models  {% id="other-models" %}
+## Other models {#other-models}
 
 *   [Latest Gemini models](/docs/latest-model)
 *   [Gemini 4 Neon](/docs/whats-new-gemini-4-neon)
@@ -1053,7 +1133,7 @@ Learn more about prompt design strategies in the
 *   [Gemini 3.6 Flash and 3.5 Flash-Lite](/docs/whats-new-gemini-3.6)
 *   [See all models](/docs/models)
 
-## What's next  {% id="whats-next" %}
+## What's next {#whats-next}
 
 *   Learn more about prompt design strategies in the
     [prompt engineering guide](/docs/prompting-strategies).

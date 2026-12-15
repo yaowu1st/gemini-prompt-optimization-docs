@@ -325,8 +325,14 @@
 ## API reference — Agent APIs
 - [Agents — Overview](https://aistudio.google.com/api-reference/agents.md): Agents are systems that leverage Gemini models, a set of tools, and reasoning capabilities to perform complex, multi-step tasks and achieve specific goals.
 - [Agents — create](https://aistudio.google.com/api-reference/agents/create-agent.md): Creates a new Agent (Typed version for SDK).
+- [Agents — createAgentTemplate](https://aistudio.google.com/api-reference/agents/create-agent-template.md): Creates a new AgentTemplate.
 - [Agents — list](https://aistudio.google.com/api-reference/agents/list-agents.md): Lists all Agents.
+- [Agents — listAgentTemplates](https://aistudio.google.com/api-reference/agents/list-agent-templates.md): Lists all AgentTemplates.
+- [Agents — getAgentTemplate](https://aistudio.google.com/api-reference/agents/get-agent-template.md): Gets a specific AgentTemplate.
 - [Agents — get](https://aistudio.google.com/api-reference/agents/get-agent.md): Gets a specific Agent.
+- [Agents — updateAgentTemplate](https://aistudio.google.com/api-reference/agents/update-agent-template.md): Updates an existing AgentTemplate by creating a new immutable version.
+- [Agents — update](https://aistudio.google.com/api-reference/agents/update-agent.md): Updates an existing Agent.
+- [Agents — deleteAgentTemplate](https://aistudio.google.com/api-reference/agents/delete-agent-template.md): Deletes an AgentTemplate and all its versions.
 - [Agents — delete](https://aistudio.google.com/api-reference/agents/delete-agent.md): Deletes an Agent.
 - [Environments — Overview](https://aistudio.google.com/api-reference/environments.md): Environments provide isolated execution contexts for running agent code, tools, and services securely.
 - [Environments — create](https://aistudio.google.com/api-reference/environments/create-environment.md): Creates an environment.

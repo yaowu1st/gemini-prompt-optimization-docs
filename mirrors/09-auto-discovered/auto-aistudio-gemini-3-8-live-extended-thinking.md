@@ -3,7 +3,7 @@ title_zh: "[自动发现] Gemini 3.8 Live Extended Thinking"
 title_en: "Gemini 3.8 Live Extended Thinking"
 official_url: "https://aistudio.google.com/docs/models/gemini-3.8-live-extended-thinking"
 raw_source_url: "https://aistudio.google.com/docs/models/gemini-3.8-live-extended-thinking.md"
-archived_at: "2026-12-08"
+archived_at: "2026-12-15"
 source_type: "official_markdown"
 ---
 
@@ -15,13 +15,12 @@ source_type: "official_markdown"
 
 # Gemini 3.8 Live Extended Thinking
 
-{% callout type="note" %}
-  [Gemini 4 Live](/docs/models/gemini-4-live) (`gemini-4-live`) is now available,
-  unifying fast default mode and configurable thinking levels (`LOW`,
-  `MEDIUM`, `HIGH`) on a single endpoint. See the
-  [migration guide](/docs/models/gemini-4-live#migrating).
-
-{% /callout %}
+> **Note:**
+> 
+> [Gemini 4 Live](/docs/models/gemini-4-live) (`gemini-4-live`) is now available,
+> unifying fast default mode and configurable thinking levels (`LOW`,
+> `MEDIUM`, `HIGH`) on a single endpoint. See the
+> [migration guide](/docs/models/gemini-4-live#migrating).
 
 Gemini 3.8 Live Extended Thinking (`gemini-3.8-live-extended-thinking`) is our
 high-reasoning audio-to-audio Live API model for complex, multi-step problem
@@ -32,261 +31,313 @@ asynchronous tool calls while streaming continuous audio responses.
 For low-latency conversational voice experiences without background reasoning
 delays, see [Gemini 3.8 Live](/docs/models/gemini-3.8-live).
 
-{% button href="https://aistudio.google.com/live?model=gemini-3.8-live-extended-thinking" variant="ais" %} Try in Google AI Studio {% /button %}
+[Try in Google AI Studio](https://aistudio.google.com/live?model=gemini-3.8-live-extended-thinking)
 
-## Documentation  {% id="documentation" %}
+## Documentation {#documentation}
 
 Visit the [Live API](/docs/live-api) and
 [Thinking in the Live API](/docs/live-api/thinking) guides for full coverage of
 reasoning configurations and asynchronous tool integrations.
 
-## gemini-3.8-live-extended-thinking  {% id="gemini-38-live-extended-thinking" %}
+## gemini-3.8-live-extended-thinking {#gemini-38-live-extended-thinking}
 
-{% table variant="model" %}
-  * Property
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Property
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+</th>
+<th>
 
-    {% /section %}
+Description
 
-  * `gemini-3.8-live-extended-thinking`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Model code
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+</th>
+<th>
 
-    {% /section %}
+`gemini-3.8-live-extended-thinking`
 
-  *     **Inputs** Text, images, audio
+</th>
+</tr>
+<tr>
+<td>
 
-    **Output** Text and audio
+Supported data types
 
+</td>
+<td>
 
-  ---
+**Inputs**
+Text, images, audio
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Token limits{% sup %}[[*]](/docs/tokens){% /sup %}
+**Output**
+Text and audio
 
-    {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  *     **Input token limit** 131,072
+Token limits[[*]](/docs/tokens)
 
-    **Output token limit** 65,536
+</td>
+<td>
 
+**Input token limit**
+131,072
 
-  ---
+**Output token limit**
+65,536
 
-  *     {% section class="model-property" %}
-  {% icon name="handyman" /%}Capabilities
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Capabilities
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Audio generation**](/docs/speech-generation)
+</td>
+<td>
 
-  {% badge type="supported" /%}
+[**Audio generation**](/docs/speech-generation)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Code execution**](/docs/code-execution)
+[**Code execution**](/docs/code-execution)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Context caching**](/docs/caching)
 
-  {% section %}
-  [**Context caching**](/docs/caching)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**File search**](/docs/file-search)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**File search**](/docs/file-search)
+[**Function calling**](/docs/function-calling)
 
-  {% badge type="not-supported" /%}
+Supported (Async only)
 
-  {% /section %}
+[**Grounding with Google Maps**](/docs/maps-grounding)
 
-  {% section %}
-  [**Function calling**](/docs/function-calling)
+not-supported
 
-  {% badge label=Supported (Async only) type="supported" /%}
+[**Grounding with Google Search**](/docs/google-search)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Grounding with Google Maps**](/docs/maps-grounding)
+[**Image generation**](/docs/image-generation)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Live API**](/docs/live-api)
 
-  {% section %}
-  [**Grounding with Google Search**](/docs/google-search)
+supported
 
-  {% badge type="supported" /%}
+[**Structured outputs**](/docs/structured-output)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Image generation**](/docs/image-generation)
+[**Thinking**](/docs/thinking)
 
-  {% badge type="not-supported" /%}
+supported
 
-  {% /section %}
+[**URL context**](/docs/url-context)
 
-  {% section %}
-  [**Live API**](/docs/live-api)
+not-supported
 
-  {% badge type="supported" /%}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Consumption options
 
-  {% section %}
-  [**Structured outputs**](/docs/structured-output)
+</td>
+<td>
 
-  {% badge type="not-supported" /%}
+[**Batch API**](/docs/batch-api)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Thinking**](/docs/thinking)
+[**Flex inference**](/docs/flex-inference)
 
-  {% badge type="supported" /%}
+not-supported
 
-  {% /section %}
+[**Priority inference**](/docs/priority-inference)
 
-  {% section %}
-  [**URL context**](/docs/url-context)
+not-supported
 
-  {% badge type="not-supported" /%}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Versions
 
-    {% /section %}
+</td>
+<td>
 
+Read the [model version patterns](/docs/models#model-versions) for more
+details.
 
-  ---
+*     Stable: `gemini-3.8-live-extended-thinking`
 
-  *     {% section class="model-property" %}
-  {% icon name="speed" /%}Consumption options
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Latest update
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Batch API**](/docs/batch-api)
+</td>
+<td>
 
-  {% badge type="not-supported" /%}
+September 2026
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% section %}
-  [**Flex inference**](/docs/flex-inference)
+Model card
 
-  {% badge type="not-supported" /%}
+</td>
+<td>
 
-  {% /section %}
+[Model card](https://deepmind.google/models/model-cards/gemini-3-8-audio/)
 
-  {% section %}
-  [**Priority inference**](/docs/priority-inference)
+</td>
+</tr>
+<tr>
+<td>
 
-  {% badge type="not-supported" /%}
+Pricing
 
-  {% /section %}
+</td>
+<td>
 
-    {% /section %}
+See [Pricing](/docs/models/gemini-3.8-live-extended-thinking#pricing) below.
 
+</td>
+</tr>
+</tbody>
+</table>
 
-  ---
+## Pricing {#pricing}
 
-  *     {% section class="model-property" %}
-  {% icon name="123" /%}Versions
+<table>
+<thead>
+<tr>
+<th>
 
-    {% /section %}
+Feature
 
-  *     Read the [model version patterns](/docs/models#model-versions) for more details.
+</th>
+<th>
 
-    *     Stable: `gemini-3.8-live-extended-thinking`
+Free Tier
 
+</th>
+<th>
 
-  ---
+Paid Tier, per 1M tokens in USD
 
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-    {% /section %}
+Input price
 
-  * September 2026
+</th>
+<th>
 
-  ---
+Free of charge
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model card
+</th>
+<th>
 
-    {% /section %}
+$0.75 (text)    
+$3.00 or $0.005/min (audio)    
+$1.00 or $0.002/min (image/video)
 
-  * [Model card](https://deepmind.google/models/model-cards/gemini-3-8-audio/)
+</th>
+</tr>
+<tr>
+<td>
 
-  ---
+Output price (including thinking tokens)
 
-  *     {% section class="model-property" %}
-  {% icon name="paid" /%}Pricing
+</td>
+<td>
 
-    {% /section %}
+Free of charge
 
-  * See [Pricing](/docs/models/gemini-3.8-live-extended-thinking#pricing) below.
-{% /table %}
+</td>
+<td>
 
-## Pricing  {% id="pricing" %}
+$4.50 (text)    
+$12.00 or $0.018/min (audio)
 
-{% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+Grounding with Google Search*
 
-  * Input price
-  * Free of charge
-  * $0.75 (text)    
-    $3.00 or $0.005/min (audio)    
-    $1.00 or $0.002/min (image/video)
+</td>
+<td>
 
-  ---
+Supported
 
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $4.50 (text)    
-    $12.00 or $0.018/min (audio)
+</td>
+<td>
 
-  ---
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
 
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Supported
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-    then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+Used to improve our products
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-{% /table %}
+</td>
+<td>
 
-{% sup %}*{% /sup %} A customer-submitted request to Gemini may result in one or
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* A customer-submitted request to Gemini may result in one or
 more queries to Google Search. You will be charged for each individual search
 query performed.
 
-## Upgrading to Gemini 3.8 Live Extended Thinking  {% id="upgrading" %}
+## Upgrading to Gemini 3.8 Live Extended Thinking {#upgrading}
 
 Gemini 3.8 Live Extended Thinking introduces background reasoning during live
 audio sessions. When integrating this model, update your client state management
