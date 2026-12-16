@@ -3,7 +3,7 @@ title_zh: "Gemini 4 Carbon 新特性与思考层级指南"
 title_en: "Gemini 4 Carbon - what's new"
 official_url: "https://aistudio.google.com/docs/whats-new-gemini-4-carbon"
 raw_source_url: "https://aistudio.google.com/docs/whats-new-gemini-4-carbon.md"
-archived_at: "2026-12-15"
+archived_at: "2026-12-16"
 source_type: "official_markdown"
 ---
 
@@ -860,6 +860,112 @@ Not available
 * A customer-submitted request to Gemini may result in one or
 more queries to Google Search. You will be charged for each individual search
 query performed.
+
+
+Contributor
+
+> **Note:**
+> 
+> The Gemini API Contributor Tier is invite-only and gives you 50% off Standard
+> token rates. In exchange, Google may use your prompts and responses on
+> participating models to improve our products. Speed and reliability match
+> [Standard Tier inference](/docs/optimization). If you're eligible, you'll
+> receive an email invite and see a banner in Google AI Studio.
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD*
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$2.00
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$10.00
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.10   
+Implicit caching only (explicit caching is not supported).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+[Yes](/docs/logs-policy#contributor-tier)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* Discounts and model availability are subject to change.
 
 
 ## Other models {#other-models}

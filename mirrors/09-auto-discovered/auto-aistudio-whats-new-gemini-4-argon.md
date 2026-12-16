@@ -3,7 +3,7 @@ title_zh: "[自动发现] Latest Gemini models — Gemini 4 Argon - what's new"
 title_en: "Latest Gemini models — Gemini 4 Argon - what's new"
 official_url: "https://aistudio.google.com/docs/whats-new-gemini-4-argon"
 raw_source_url: "https://aistudio.google.com/docs/whats-new-gemini-4-argon.md"
-archived_at: "2026-12-15"
+archived_at: "2026-12-16"
 source_type: "official_markdown"
 ---
 
@@ -851,111 +851,6 @@ Not available
 * A customer-submitted request to Gemini may result in one or
 more queries to Google Search. You will be charged for each individual search
 query performed.
-
-
-Contributor
-
-> **Note:**
-> 
-> The Gemini API Contributor Tier is offered as a private preview on an
-> invite-only basis. Speed and reliability are equivalent to
-> [Standard Tier inference](/docs/optimization). Eligible users will be invited by
-> email and see a callout in AI Studio.
-
-<table>
-<thead>
-<tr>
-<th>
-
-Feature
-
-</th>
-<th>
-
-Free Tier
-
-</th>
-<th>
-
-Paid Tier, per 1M tokens in USD*
-
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th>
-
-Input price
-
-</th>
-<th>
-
-Not available
-
-</th>
-<th>
-
-$2.00
-
-</th>
-</tr>
-<tr>
-<td>
-
-Output price (including thinking tokens)
-
-</td>
-<td>
-
-Not available
-
-</td>
-<td>
-
-$10.00
-
-</td>
-</tr>
-<tr>
-<td>
-
-Context caching price
-
-</td>
-<td>
-
-Not available
-
-</td>
-<td>
-
-$0.10   
-Implicit caching only (explicit caching is not supported).
-
-</td>
-</tr>
-<tr>
-<td>
-
-Used to improve our products
-
-</td>
-<td>
-
-Not available
-
-</td>
-<td>
-
-[Yes](/docs/logs-policy#contributor-tier)
-
-</td>
-</tr>
-</tbody>
-</table>
-
-* Discounts and model availability are subject to change.
 
 
 ## Other models {#other-models}

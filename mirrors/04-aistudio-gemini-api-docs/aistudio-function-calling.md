@@ -3,7 +3,7 @@ title_zh: "函数调用提示词与工具声明最佳实践"
 title_en: "Function calling best practices"
 official_url: "https://aistudio.google.com/docs/function-calling#best-practices"
 raw_source_url: "https://aistudio.google.com/docs/function-calling.md"
-archived_at: "2026-12-15"
+archived_at: "2026-12-16"
 source_type: "official_markdown"
 ---
 
@@ -4092,6 +4092,15 @@ Then the model will make two calls in the same step: the `update()` call that re
 ## Notes and limitations {#limitations}
 
 * Only a [subset of the OpenAPI schema](/api-reference/generate-content#Resource:Tool) is supported.
+* **Conditional `anyOf` and `oneOf` parameter schemas:** Top-level function
+  `parameters` must use `"type": "object"` and cannot be a top-level `anyOf`
+  union. When you combine `"type": "object"` and `properties` with a sibling
+  `anyOf` or `oneOf`, the API ignores the union branches during generation. To
+  enforce conditional object schemas, place a standalone `anyOf` with
+  self-contained object branches inside a nested parameter property. You can
+  also split mutually exclusive actions into separate functions or validate the
+  arguments in your application code. See
+  [Combining schemas](/docs/structured-output#combining-schemas) for details.
 * For `any` mode, very large or deeply nested schemas may be rejected.
 * Supported parameter types in Python are limited.
 

@@ -3,7 +3,7 @@ title_zh: "[自动发现] Latest Gemini models — Gemini 4 Hydrogen - what's ne
 title_en: "Latest Gemini models — Gemini 4 Hydrogen - what's new"
 official_url: "https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen"
 raw_source_url: "https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen.md"
-archived_at: "2026-12-15"
+archived_at: "2026-12-16"
 source_type: "official_markdown"
 ---
 
@@ -847,111 +847,6 @@ Used to improve our products
 * A customer-submitted request to Gemini may result in one or
 more queries to Google Search. You will be charged for each individual search
 query performed.
-
-
-Contributor
-
-> **Note:**
-> 
-> The Gemini API Contributor Tier is offered as a private preview on an
-> invite-only basis. Speed and reliability are equivalent to
-> [Standard Tier inference](/docs/optimization). Eligible users will be invited by
-> email and see a callout in AI Studio.
-
-<table>
-<thead>
-<tr>
-<th>
-
-Feature
-
-</th>
-<th>
-
-Free Tier
-
-</th>
-<th>
-
-Paid Tier, per 1M tokens in USD*
-
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th>
-
-Input price
-
-</th>
-<th>
-
-Free of charge
-
-</th>
-<th>
-
-$0.75
-
-</th>
-</tr>
-<tr>
-<td>
-
-Output price (including thinking tokens)
-
-</td>
-<td>
-
-Free of charge
-
-</td>
-<td>
-
-$3.75
-
-</td>
-</tr>
-<tr>
-<td>
-
-Context caching price
-
-</td>
-<td>
-
-Free of charge
-
-</td>
-<td>
-
-$0.0375   
-Implicit caching only (explicit caching is not supported).
-
-</td>
-</tr>
-<tr>
-<td>
-
-Used to improve our products
-
-</td>
-<td>
-
-[Yes](/docs/terms)
-
-</td>
-<td>
-
-[Yes](/docs/logs-policy#contributor-tier)
-
-</td>
-</tr>
-</tbody>
-</table>
-
-* Discounts and model availability are subject to change.
 
 
 For rate limits, see the [rate limits page](/docs/rate-limits).

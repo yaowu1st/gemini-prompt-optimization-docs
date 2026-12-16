@@ -3,7 +3,7 @@ title_zh: "结构化 JSON 输出控制"
 title_en: "Structured outputs"
 official_url: "https://aistudio.google.com/docs/structured-output"
 raw_source_url: "https://aistudio.google.com/docs/structured-output.md"
-archived_at: "2026-12-15"
+archived_at: "2026-12-16"
 source_type: "official_markdown"
 ---
 
@@ -32,9 +32,9 @@ allow defining schemas using
 
 > **Note:**
 > 
-> If you need yes/no probabilities, single-select choices, or rubric scores with
-> calibrated confidence and zero output tokens, use the
-> [Gemini Decision 1](/docs/models/gemini-decision-1) model with the
+>  If you need yes/no probabilities, single-select
+> choices, or rubric scores with calibrated confidence and zero output tokens, use
+> the [Gemini Decision 2](/docs/models/gemini-decision-2) model with the
 > [Decisions API](/docs/decisions-api).
 
 ## Structured output examples {#structured-output-examples}
@@ -1582,6 +1582,24 @@ These descriptive properties help guide the model:
   by the server. Deduplicate items or check array contents in your application
   code if needed.
 
+### Combining schemas {#combining-schemas}
+
+* **`anyOf`**: Matches at least one subschema in the array (see
+  [Content Moderation](/docs/structured-output#feedback)). Define `anyOf`
+  without a sibling `type` so constrained decoding enforces the union. Make
+  each branch a self-contained schema (for example, `"type": "object"` with
+  its own `properties` and `required`).
+* **`oneOf`**: Behaves like `anyOf`. The API does not enforce mutual
+  exclusivity between branches.
+* **Conditional branches alongside `type` (not enforced)**: The API ignores
+  `anyOf` and `oneOf` on any node that also sets a sibling `type` (such as
+  `"type": "object"` with `properties`). Conditional `required` lists that
+  reference parent `properties` are not enforced during generation. Use a
+  standalone `anyOf` with self-contained object branches, or validate the
+  combination in your application code.
+* **`allOf` (not enforced)**: The API ignores `allOf` during schema
+  compilation and does not enforce it during generation.
+
 ## Structured outputs versus function calling {#vs-function-calling}
 
 | Feature | Primary Use Case |
@@ -1602,6 +1620,11 @@ These descriptive properties help guide the model:
 ## Limitations {#limitations}
 
 * **Schema subset:** Not all JSON Schema features are supported.
+* **Conditional and combining keywords:** The API ignores `allOf` and treats
+  `oneOf` like `anyOf`. It also ignores `anyOf` or `oneOf` placed alongside a
+  sibling `type` (such as `"type": "object"` with `properties`). See
+  [Combining schemas](/docs/structured-output#combining-schemas) for supported
+  union patterns.
 * **Schema complexity:** Very large or deeply nested schemas may be rejected.
 * **Unenforced constraints:** `minLength`, `maxLength`, `minProperties`,
   `maxProperties`, `uniqueItems`, `contains`, `minContains`, and `maxContains`

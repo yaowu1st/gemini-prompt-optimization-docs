@@ -3,7 +3,7 @@ title_zh: "Lyria 3.5 音乐生成提示词指南"
 title_en: "Lyria prompt guide"
 official_url: "https://aistudio.google.com/docs/lyria-prompt-guide"
 raw_source_url: "https://aistudio.google.com/docs/lyria-prompt-guide.md"
-archived_at: "2026-12-15"
+archived_at: "2026-12-16"
 source_type: "official_markdown"
 ---
 
@@ -15,24 +15,25 @@ source_type: "official_markdown"
 
 # Lyria prompt guide
 
-The Gemini API offers two ways to generate music with Lyria:
+The Gemini API offers Lyria models for music generation and editing:
 
-* **Lyria 3.5 & Lyria 3 Clip**: Non-streaming generation for 30-second clips or full-length songs with lyrics and vocals. See [Generate music with Lyria 3.5](/docs/music-generation).
-* **Lyria RealTime** ([Deprecated](/docs/deprecations#lyria-preview-models)): Real-time, interactive music streaming and live steering over WebSockets. Lyria RealTime will shut down on December 15, 2026, with no automatic rerouting. See [Real-time music generation using Lyria RealTime](/docs/realtime-music-generation).
+* **Lyria 4 (`lyria-4`)**: 48 kHz stereo songs (~45 seconds to 5 minutes) with instrumental audio references, multi-turn editing, inpainting, outpainting, and single-stem edits. See [Generate and edit music with Lyria](/docs/music-generation).
+* **Lyria 3.5 and Lyria 3 Clip**: Text- and image-to-music generation for 30-second clips or full-length songs.
+* **Lyria RealTime** ([Shut down](/docs/deprecations#lyria-deprecated-models)): Experimental model for real-time music streaming over WebSockets, shut down on December 15, 2026, with no automatic rerouting. See the archived [Real-time music generation using Lyria RealTime](/docs/realtime-music-generation) reference.
 
-Both models respond to descriptive text prompts, musical terminology, and structural directions. This guide covers how to write effective prompts for both batch generation and real-time steering.
+Use descriptive text prompts, musical terms, and structural cues across these models.
 
 ## Prompt fundamentals {#prompt-fundamentals}
 
 Your prompt can be a short phrase:
 
-```none
+```prompt
 A folk song about cute cats avoiding puddles, female vocals, acoustic guitar, sound of rain
 ```
 
 Or a structured, detailed description:
 
-```none
+```prompt
 A 1980s-style synth-pop track with a driving beat, shimmering synthesizers, and a catchy, anthemic chorus. The song should have a retro-futuristic feel with modern production polish. Upbeat tempo around 120 BPM, clear verse-chorus structure, and a memorable instrumental hook. The lyrics describe getting ready for a party.
 ```
 
@@ -57,7 +58,7 @@ You can also specify a musical era or regional variant:
 
 ### Genre keywords {#genre-keywords}
 
-Use these recognized genre terms in your prompts for Lyria 3.5 and Lyria RealTime:
+Use these recognized genre terms in your prompts for Lyria models:
 
 * **Electronic & Dance**: `Acid House, Breakbeat, Chillout, Chiptune, Deep House, Drum & Bass, Dubstep, EDM, Electro Swing, Glitch Hop, Hyperpop, Minimal Techno, Moombahton, Psytrance, Synthpop, Techno, Trance, Trip Hop, Vaporwave`
 * **Hip-Hop & R&B**: `808 Hip Hop, Boom-Bap, Contemporary R&B, G-funk, Grime, Lo-Fi Hip Hop, Neo-Soul, New Jack Swing, Trap Beat`
@@ -70,7 +71,7 @@ Use these recognized genre terms in your prompts for Lyria 3.5 and Lyria RealTim
 
 Lyria selects appropriate instrumentation for the requested genre automatically. If you want specific instruments or unusual combinations, declare them explicitly:
 
-```none
+```prompt
 A dance track with a driving beat, shimmering synthesizers, and a catchy, anthemic chorus. A saxophone solo enters during the bridge.
 ```
 
@@ -90,7 +91,7 @@ Describe how instruments sound and interact to set mood and texture:
 
 ## Song structure and timing {#structure-and-timing}
 
-For Lyria 3.5, define song progression using tags or arrows:
+For Lyria 4 and Lyria 3.5, define song progression with section tags or arrows:
 
 * `[Intro] -> [Verse 1] -> [Chorus] -> [Verse 2] -> [Chorus] -> [Bridge] -> [Outro]`
 * Start with a quiet piano intro, build into an energetic verse, pause for a moment of silence, then explode into the chorus.
@@ -109,13 +110,13 @@ You can also prompt specific timing markers:
 
 ## Lyrics and vocals {#lyrics-and-vocals}
 
-Lyria 3.5 generates vocal tracks with lyrics by default. You can provide your own lyrics, ask the model to generate them, or request an instrumental track.
+Lyria 4 and Lyria 3.5 generate vocal tracks with lyrics by default. Provide your own lyrics, ask the model to write them, or request an instrumental track.
 
-### Using your own lyrics {#own-lyrics}
+### Use your own lyrics {#own-lyrics}
 
 Include your lyrics directly in the prompt beneath a `Lyrics:` header. Tag each section to guide vocal delivery:
 
-```none
+```prompt
 Lyrics:
 
 [Intro]
@@ -134,17 +135,17 @@ Everything will be alright
 
 Use parentheses for backing vocals, echoes, or ad-libs, like `(moving on)`.
 
-### Directing generated lyrics {#generated-lyrics}
+### Direct generated lyrics {#generated-lyrics}
 
-When asking Lyria 3.5 to write lyrics, outline the narrative, emotion, or key phrases:
+When asking Lyria 4 or Lyria 3.5 to write lyrics, outline the narrative, emotion, or key phrases:
 
-```none
+```prompt
 The lyrics describe driving down the Pacific Coast Highway at sunset. The mood is nostalgic and reflective. Include an uplifting, anthemic chorus about second chances and starting over.
 ```
 
 For electronic and dance genres, request short repeating vocal hooks:
 
-```none
+```prompt
 An upbeat dance-pop track with a repetitive, high-energy vocal hook: "Feel the rhythm all night long."
 ```
 
@@ -175,27 +176,105 @@ Refine your prompt with standard musical properties:
 * **Mood and Atmosphere**: Use descriptive emotional adjectives:
   `Ambient, Bright, Chill, Dark, Dreamy, Emotional, Ethereal, Euphoric, Funky, Groovy, Melancholic, Nostalgic, Ominous, Psychedelic, Relaxed, Soulful, Triumphant, Upbeat, Whimsical`
 
-## Prompting Lyria RealTime {#realtime-prompting}
+## Audio references, inpainting, outpainting, and editing (Lyria 4) {#editing-prompts}
 
-> **Caution:**
+With `lyria-4`, your phrasing selects how an uploaded instrumental clip is used.
+Specify a loose style reference or a timeline-locked source track, and name the
+exact span, boundary, or stem to change.
+
+### Steer instrumental audio references {#audio-ref-prompts}
+
+*   **Condition a new song on style:** Ask for a *new* composition inspired by
+    the upload's mood, groove, or palette:
+    ```prompt
+    Using the warm analog texture and 92 BPM pocket of this instrumental reference, compose a new 2-minute neo-soul track with mellow Fender Rhodes, muted trumpet fills, and smooth male vocals.
+    ```
+
+*   **Build an arrangement around a sketch (timeline-locked):** State that the
+    uploaded recording stays intact on its original timeline:
+    ```prompt
+    Keep this acoustic guitar riff intact on its exact timeline and build a full indie-folk band around it: brushed snare, warm upright bass, subtle Hammond organ, and intimate female vocals.
+    ```
+
+*   **Swap the lead instrument on a melodic clip:** Ask to replace the
+    instrument performing the melody:
+    ```prompt
+    Re-perform this solo piano melody on a soaring cinematic string quartet with warm hall reverb, removing the piano completely.
+    ```
+
+
+### Edit and inpaint localized spans {#inpaint-prompts}
+
+Specify exact timestamps (`M:SS` to `M:SS`) or section headers from the
+generated song plan (`interaction.output_text` in the Interactions API or text
+parts in `generateContent`), and state what stays unchanged:
+
+*   **Timestamp window inpaint:**
+    ```prompt
+    Between 0:32 and 0:48, replace the synth lead with a gritty blues electric guitar solo while keeping everything before 0:32 and after 0:48 completely unchanged.
+    ```
+
+*   **Section-scoped arrangement edit:**
+    ```prompt
+    In the second Chorus, keep the lead vocal melody and lyrics identical, drop the drums to half-time, and bring in a punchy brass section.
+    ```
+
+*   **Targeted lyric edit or translation:**
+    ```prompt
+    Translate the Chorus into Spanish while keeping the exact same melody, tempo, vocal timbre, and backing arrangement.
+    ```
+
+
+### Extend, prepend, and insert sections {#outpaint-prompts}
+
+*   **Extend the ending (append):**
+    ```prompt
+    Extend the end of this song by 45 seconds: drop into a stripped-back piano bridge, build through a drum roll into one bigger final chorus, and finish with a clean acoustic fade-out.
+    ```
+
+*   **Prepend an intro before `0:00`:** Use *prepend* ("replace the intro" edits
+    the existing intro in place):
+    ```prompt
+    Prepend a 15-second atmospheric intro with distant rain and solo electric piano chords before the current track starts, keeping the existing song intact after it.
+    ```
+
+*   **Insert a section:**
+    ```prompt
+    Insert a 16-second percussive breakdown between the second Chorus and the Outro.
+    ```
+
+
+### Single-stem edits {#stem-prompts}
+
+Request one stem change per turn. Chain turns by using `previous_interaction_id`
+(or `Part.thought_signature` on `generateContent`) for multi-stem workflows:
+
+*   **Isolate:** `Isolate only the drum kit and percussion.`
+*   **Remove:** `Remove the lead guitar across the entire song while keeping vocals, bass, and drums unchanged.`
+*   **Add:** `Add a warm cello counter-melody starting in Verse 2 through the final chorus.`
+*   **Swap:** `Swap the synth bass for a warm, fingerpicked Motown electric bass.`
+
+## Lyria RealTime prompts (shut down) {#realtime-prompting}
+
+> **Warning:**
 > 
 > Lyria RealTime (`lyria-realtime-exp`) and the
 > [Live Music API](/api-reference/live-music) (`BidiGenerateMusic` endpoint) are
-> [deprecated](/docs/deprecations#lyria-preview-models) and will shut down on
-> December 15, 2026. Starting on that date, API requests to `lyria-realtime-exp`
-> will fail and won't reroute automatically.
+> [deprecated](/docs/deprecations#lyria-deprecated-models) and were shut down on
+> December 15, 2026. API requests to `lyria-realtime-exp` fail, and the API
+> doesn't automatically reroute requests.
 > 
-> Remove or disable Live Music API and Google GenAI SDK `live.music.connect` calls
-> before December 15, 2026. For non-real-time music generation, use the
-> [`lyria-3.5`](/docs/models/lyria-3.5) or
-> [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview) models. See
-> [Generate music with Lyria 3.5](/docs/music-generation).
+> Remove or disable Live Music API and Google GenAI SDK `live.music.connect`
+> calls. For non-real-time music generation, use
+> [`lyria-4`](/docs/models/lyria-4), [`lyria-3.5`](/docs/models/lyria-3.5), or
+> [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview). See
+> [Generate and edit music with Lyria](/docs/music-generation).
 
-Lyria RealTime uses **weighted prompts** rather than a single monolithic prompt string. This lets you blend multiple musical influences dynamically and steer music continuously over a WebSocket connection.
+Lyria RealTime used weighted prompts rather than a single monolithic prompt string. That approach blended multiple musical influences dynamically and steered music continuously over a WebSocket connection.
 
 ### Weighted prompt structure {#weighted-prompts}
 
-Each weighted prompt consists of a descriptive text phrase and a floating-point weight:
+Each weighted prompt consisted of a descriptive text phrase and a floating-point weight:
 
 ```python
 prompts = [
@@ -207,16 +286,16 @@ prompts = [
 
 ### Real-time steering strategies {#steering-strategies}
 
-* **Blending genres**: Blend distinct styles by assigning balanced weights:
+* **Blending genres**: Weighted prompts blended distinct styles by assigning balanced weights:
   * `ambient synth pads (weight: 0.8)` + `lo-fi hip-hop drums (weight: 0.6)`
   * `flamenco guitar (weight: 0.7)` + `deep house groove (weight: 0.5)`
 
-* **Dynamic transitions**: To transition the music smoothly, adjust prompt weights over time:
-  1. Start with `chill jazz piano (weight: 1.0)`.
-  2. Gradually add `electronic breakbeat (weight: 0.3)`.
-  3. Increase `electronic breakbeat` to `0.8` while lowering `chill jazz piano` to `0.3`.
+* **Dynamic transitions**: Sessions transitioned smoothly by adjusting prompt weights over time:
+  1. Started with `chill jazz piano (weight: 1.0)`.
+  2. Gradually added `electronic breakbeat (weight: 0.3)`.
+  3. Increased `electronic breakbeat` to `0.8` while lowering `chill jazz piano` to `0.3`.
 
-* **Layering elements**: Keep instrument tags and mood tags separate so you can adjust them independently:
+* **Layering elements**: Separating instrument tags and mood tags allowed independent weight adjustments:
   * Prompt 1: `bossa nova guitar (weight: 0.9)`
   * Prompt 2: `warm acoustic bass (weight: 0.7)`
   * Prompt 3: `subtle vinyl crackle (weight: 0.3)`
@@ -224,27 +303,27 @@ prompts = [
 
 ## Example prompts {#example-prompts}
 
-### Lyria 3.5 examples
+### Lyria 4, Lyria 3.5, and Lyria 3 Clip examples
 
-* **Lo-Fi Study Beat**:
-  ```none
+* **Lo-Fi Study Beat (`lyria-3-clip-preview`)**:
+  ```prompt
   A 30-second lofi hip hop beat with dusty vinyl crackle, mellow Rhodes piano chords, a relaxed boom-bap drum groove at 82 BPM, and a warm upright bassline. Instrumental only.
   ```
 
 * **Pop Anthem**:
-  ```none
+  ```prompt
   An upbeat, feel-good indie-pop song in G major at 122 BPM. Bright acoustic guitar strumming, driving kick drum, handclaps, and warm female vocal harmonies. The lyrics describe an unforgettable summer road trip with friends.
   ```
 
 * **Cinematic Cyberpunk**:
-  ```none
+  ```prompt
   Dark, cinematic cyberpunk synthwave at 110 BPM in D minor. Heavy distorted bass, ominous arpeggiated analog synthesizers, distant metallic percussion, and an ethereal female vocalise swelling during the climax.
   ```
 
 
-### Lyria RealTime steering set (deprecated)
+### Lyria RealTime steering set (shut down)
 
-This reference example is for the deprecated Lyria RealTime model, which shuts down on December 15, 2026.
+This archived reference example is for Lyria RealTime, which was shut down on December 15, 2026.
 
 ```python
 # Initial high-energy groove
@@ -267,6 +346,7 @@ await session.set_weighted_prompts(
 
 ## What's next {#whats-next}
 
-* [Generate music with Lyria 3.5](/docs/music-generation): Generate full songs and 30-second clips using the Interactions API.
+* [Generate and edit music with Lyria](/docs/music-generation): Generate and edit full songs and 30-second clips with the Interactions API or `generateContent`.
+* [Real-time music generation using Lyria RealTime](/docs/realtime-music-generation) ([Shut down](/docs/deprecations#lyria-deprecated-models)): View archived reference documentation for Lyria RealTime, which was shut down on December 15, 2026.
 * [Real-time music generation using Lyria RealTime](/docs/realtime-music-generation) ([Deprecated](/docs/deprecations#lyria-preview-models)): Review reference documentation for Lyria RealTime before shutdown on December 15, 2026.
 
