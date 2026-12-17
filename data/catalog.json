@@ -987,12 +987,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-prompting-strategies.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 36423,
-      "sha256": "05265c0a142f8568108d61634e0f6ba4f35edd36c750bb66e930102821b170bf",
-      "body_sha256": "d3dac9b598d495cb4e666ba05b0f17ebbacfc2a104b355721caf539b7ba7978c",
+      "bytes": 36383,
+      "sha256": "ef9992e335de8f624643ed140cc7179ca47fc4e6207c014b91b55530a14d910b",
+      "body_sha256": "e9f541345568791a1caf2989b953befa8b140081e14e714e90e7542ad7455f82",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-15"
+      "archived_at": "2026-12-17"
     },
     {
       "id": "aistudio-thinking",
@@ -1347,9 +1347,9 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-llms-index.txt",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 77678,
-      "sha256": "dd9dcc95935bb5ef124dcee8f89b6338a9ce111069690861ad801b01efce65f7",
-      "body_sha256": "dd9dcc95935bb5ef124dcee8f89b6338a9ce111069690861ad801b01efce65f7",
+      "bytes": 78612,
+      "sha256": "f39d8e505238404dd867ff06b705b5f6381efa5817eaad6fbc70e1c6fd5e7956",
+      "body_sha256": "f39d8e505238404dd867ff06b705b5f6381efa5817eaad6fbc70e1c6fd5e7956",
       "etag": null,
       "last_modified": null,
       "archived_at": "2026-12-17"
@@ -2373,12 +2373,12 @@
       "local_path": "mirrors/02-agent-optimization-and-example-store/cx-agent-studio-guardrails.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 5696,
-      "sha256": "3777621aac019dd5cff4c0fa91f5ff93bf0a78767f1a3c8ad0148594bcd040d2",
-      "body_sha256": "44647b6058467ed8274e651f6fae69ec8707e232d162bdd7402b88602d4d2dc2",
+      "bytes": 32257,
+      "sha256": "b0cd2c89dded018f1802b3d1db9134c943e6c4cef0dbf57485e90c23f8d6dc3d",
+      "body_sha256": "4ec54fc57fcfd4e8b46584ed06481ef92b5f86b3a121ea99ac962c04498f46b9",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-08"
+      "archived_at": "2026-12-17"
     },
     {
       "id": "cx-agent-studio-evaluation",
@@ -2715,12 +2715,12 @@
       "local_path": "mirrors/05-devtools-code-assist-cli-antigravity/dialogflow-playbook-examples.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 11788,
-      "sha256": "a64642db200a1edad7427edd075727b9b73945564ba2612287d49d870d0c3d6e",
-      "body_sha256": "902b749185e2041472db201c07ac1da6f7bbafeb3139ebb806c80002850fccdf",
+      "bytes": 11810,
+      "sha256": "e074dbb63fe37e96db01b6f91e0a5ee8eb18569aa2f4aa4780ade1a926755e1d",
+      "body_sha256": "c0620b9d0dc605d59620e4ab73cef65812d09e79372a29a6158e6269887aed89",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-02"
+      "archived_at": "2026-12-17"
     },
     {
       "id": "dialogflow-playbook-goals",
@@ -3381,9 +3381,9 @@
       "local_path": "mirrors/09-auto-discovered/auto-aistudio-whats-new-gemini-3-6.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 25036,
-      "sha256": "01a24bc9e66857cda3f8a26bafa6d700368ac89ec673bb3a37b8b6cb6183330c",
-      "body_sha256": "ca2a11770530d3a29853f65e1f38f7c8ea352e0ec9a78c3bad6d240716e1a189",
+      "bytes": 25420,
+      "sha256": "1abfd943f2c9bb8070b80fe22c0ff963dfb6729d1f191eece559c42d6a1cbd09",
+      "body_sha256": "1ce7a91e3732cccc00b503142f8ee6300a42de08499bf50ed93e3b223a8b875e",
       "etag": null,
       "last_modified": null,
       "archived_at": "2026-12-17"

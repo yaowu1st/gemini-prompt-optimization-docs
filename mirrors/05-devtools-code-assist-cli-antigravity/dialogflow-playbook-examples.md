@@ -3,7 +3,7 @@ title_zh: "Dialogflow CX Playbook 少样本对话轨迹示例设计"
 title_en: "Playbook examples - Dialogflow CX"
 official_url: "https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/example"
 raw_source_url: "https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/example.md.txt"
-archived_at: "2026-12-02"
+archived_at: "2026-12-17"
 source_type: "official_markdown"
 ---
 
@@ -204,7 +204,7 @@ Specify the following details for this action:
 
 A playbook transition action is a terminal action that shouldn't be followed by
 other actions, indicating that the
-[routine playbook](https://docs.cloud.google.com/dialogflow/vertex/docs/playbook#routine) has decided to
+[routine playbook](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook.md.txt#routine) has decided to
 exit and transition to a target routine playbook. Because this action indicates
 that the playbook exits, add the playbook's output parameters to the example's
 playbook output.
@@ -223,7 +223,7 @@ This action should specify the following details:
 
 A flow transition action is a terminal action that shouldn't be followed by
 other actions, indicating that the
-[routine playbook](https://docs.cloud.google.com/dialogflow/vertex/docs/playbook#routine) has decided to
+[routine playbook](https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook.md.txt#routine) has decided to
 exit and transition to a target flow. Because this action indicates that the
 playbook exits, add the playbook's output parameters to the example's playbook
 output.

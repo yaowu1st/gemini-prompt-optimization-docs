@@ -165,14 +165,14 @@ For current code samples and the latest default agent configuration, see the [An
 
 Starting with Gemini 3.6 Flash and Gemini 3.5 Flash-Lite, the following API changes apply to these models and all future Gemini model releases.
 
-* **Sampling parameter deprecation**: `temperature`, `top_p`, and `top_k` are deprecated. The API ignores these parameters and returns an error in future model generations.
+* **Sampling parameter deprecation**: `temperature`, `top_p`, and `top_k` are deprecated. The Interactions API silently ignores in-range `temperature` and `top_p` values with HTTP `200` and no warning. Passing `top_k` or out-of-range values returns `400`. Future models may return `400` for any custom value.
 * **Prefilled model turn validation**: Prefilling model turns is no longer supported. If the last non-empty turn in the request is a `model` turn, the API returns a `400` error.
 
 The following sections provide detailed explanations and code samples for each API change.
 
 ### 1. Sampling parameter deprecation (temperature, top_p, top_k) {#sampling-parameter-deprecation}
 
-`temperature`, `top_p`, and `top_k` are deprecated and ignored. In future model generations, supplying these parameters returns an HTTP 400 error. **Remove these parameters from all requests.**
+Gemini 3.5 Flash, Gemini 3.5 Flash-Lite, Gemini 3.6 Flash, Gemini 3.7 Flash, Gemini 3.8 Flash, and all Gemini 4 models deprecate `temperature`, `top_p`, and `top_k`. The Interactions API silently ignores in-range `temperature` and `top_p` values with HTTP `200` and no warning. Passing `top_k` or out-of-range values returns HTTP `400`. Future models may return HTTP `400` for any custom value. **Remove these parameters from all requests.**
 
 ```python
 # ⚠️ Remove these parameters (deprecated)

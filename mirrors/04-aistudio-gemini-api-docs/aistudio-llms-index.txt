@@ -38,8 +38,8 @@
 - [Gemini 4 Hydrogen (generateContent)](https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen.md?generate-content=true): Learn what's new in Gemini 4 Hydrogen (gemini-4-hydrogen), bringing cutting-edge intelligence to everyone, with speed and efficiency for everyday coding and agentic workflows.
 - [Latest Gemini models](https://aistudio.google.com/docs/latest-model.md): Compare the latest Gemini models across text, code, images, video, and audio, run a quickstart, and connect your coding agent.
 - [Latest Gemini models (generateContent)](https://aistudio.google.com/docs/latest-model.md?generate-content=true): Compare the latest Gemini models across text, code, images, video, and audio, run a quickstart, and connect your coding agent.
-- [What's new in Gemini 4 Argon](https://aistudio.google.com/docs/whats-new-gemini-4-argon.md): Reference for Gemini 4 Argon (gemini-4-argon), a deprecated Gemini 4 frontier reasoning model that routes to Gemini 4 Carbon starting December 15, 2026. Covers the 1M shared context window, long decode, pricing, and API details.
-- [What's new in Gemini 4 Argon (generateContent)](https://aistudio.google.com/docs/whats-new-gemini-4-argon.md?generate-content=true): Reference for Gemini 4 Argon (gemini-4-argon), a deprecated Gemini 4 frontier reasoning model that routes to Gemini 4 Carbon starting December 15, 2026. Covers the 1M shared context window, long decode, pricing, and API details.
+- [What's new in Gemini 4 Argon](https://aistudio.google.com/docs/whats-new-gemini-4-argon.md): Reference for Gemini 4 Argon (gemini-4-argon), a deprecated Gemini 4 frontier reasoning model that automatically routes to Gemini 4 Carbon. Covers the 1M shared context window, long decode, and API details.
+- [What's new in Gemini 4 Argon (generateContent)](https://aistudio.google.com/docs/whats-new-gemini-4-argon.md?generate-content=true): Reference for Gemini 4 Argon (gemini-4-argon), a deprecated Gemini 4 frontier reasoning model that automatically routes to Gemini 4 Carbon. Covers the 1M shared context window, long decode, and API details.
 - [What's new in Gemini 3.8](https://aistudio.google.com/docs/whats-new-gemini-3.8.md): Learn about what's new in Gemini 3.8 Flash, including model capabilities, API changes, and migration guidance.
 - [What's new in Gemini 3.8 (generateContent)](https://aistudio.google.com/docs/whats-new-gemini-3.8.md?generate-content=true): Learn about what's new in Gemini 3.8 Flash, including model capabilities, API changes, and migration guidance.
 - [What's new in Gemini 3.6 and 3.5 Flash-Lite](https://aistudio.google.com/docs/whats-new-gemini-3.6.md): Learn about what's new in Gemini 3.6 Flash and Gemini 3.5 Flash-Lite, including model capabilities, API changes, and migration guidance.
@@ -48,6 +48,8 @@
 - [What's new in Gemini 3.7 (generateContent)](https://aistudio.google.com/docs/whats-new-gemini-3.7.md?generate-content=true): Learn about what's new in Gemini 3.7 Flash, including model capabilities, API changes, and migration guidance.
 - [What's new in Gemini 3.5](https://aistudio.google.com/docs/whats-new-gemini-3.5.md): Learn about the new features and migration guidance for Gemini 3.5 Flash.
 - [What's new in Gemini 3.5 (generateContent)](https://aistudio.google.com/docs/whats-new-gemini-3.5.md?generate-content=true): Learn about the new features and migration guidance for Gemini 3.5 Flash.
+- [Gemini Live 1](https://aistudio.google.com/docs/models/gemini-live-1.md): Learn about Gemini Live 1, our production real-time conversational audio and video model across the Live Interactions API and BidiGenerateContent.
+- [Gemini Live Duplex 1](https://aistudio.google.com/docs/models/gemini-live-duplex-1.md): Learn about Gemini Live Duplex 1, Google's full-duplex audio-visual model on the Live Interactions API.
 - [Gemini 4 Live](https://aistudio.google.com/docs/models/gemini-4-live.md): Learn about Gemini 4 Live, our real-time multimodal audio model with configurable thinking levels, over 2,000 preset voices, and Proactive Video.
 - [Gemini 4 Live Translate](https://aistudio.google.com/docs/models/gemini-4-live-translate.md): Learn about Gemini 4 Live Translate, our real-time speech-to-speech translation model supporting over 70 languages and 2,000+ preset voices.
 - [Gemini Transcribe 1](https://aistudio.google.com/docs/models/gemini-transcribe-1.md): Speech-to-text model for audio up to 8 hours, word-level timestamps, 8-speaker diarization, and custom vocabulary.
@@ -55,7 +57,7 @@
 - [Gemini 4 Neon specs](https://aistudio.google.com/docs/models/gemini-4-neon.md): Explore Gemini 4 Neon (gemini-4-neon), bringing frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows.
 - [Gemini 4 Hydrogen specs](https://aistudio.google.com/docs/models/gemini-4-hydrogen.md): Explore Gemini 4 Hydrogen (gemini-4-hydrogen), bringing cutting-edge intelligence to everyone, with speed and efficiency for everyday coding and agentic workflows.
 - [Gemini 4 Carbon specs](https://aistudio.google.com/docs/models/gemini-4-carbon.md): Explore Gemini 4 Carbon (gemini-4-carbon), Google's latest Gemini 4 model for coding, reasoning, science, and agents, featuring a 1M context window and long decode.
-- [Gemini 4 Argon](https://aistudio.google.com/docs/models/gemini-4-argon.md): Reference for Gemini 4 Argon (gemini-4-argon), a deprecated Gemini 4 frontier reasoning model that routes to Gemini 4 Carbon starting December 15, 2026.
+- [Gemini 4 Argon](https://aistudio.google.com/docs/models/gemini-4-argon.md): Reference for Gemini 4 Argon (gemini-4-argon), a deprecated Gemini 4 frontier reasoning model that automatically routes to Gemini 4 Carbon.
 - [Gemini Nano Banana 3](https://aistudio.google.com/docs/models/gemini-nano-banana-3.md): Learn about Gemini Nano Banana 3, Google's image generation and editing model with native alpha transparency, layer decomposition, and object segmentation.
 - [Gemini Nano Banana 2.1](https://aistudio.google.com/docs/models/gemini-nano-banana-2.1.md): Learn about Gemini Nano Banana 2.1 from Google
 - [Gemini 3.1 Flash image (Nano Banana 2)](https://aistudio.google.com/docs/models/gemini-3.1-flash-image.md): Learn about Gemini 3.1 Flash Image from Google
@@ -119,8 +121,9 @@
 - [Decisions](https://aistudio.google.com/docs/decisions-api.md): Answer typed yes/no, choice, and score questions about text, images, audio, video, and PDFs with the Gemini Decisions API.
 - [Nano Banana](https://aistudio.google.com/docs/image-generation.md): Get started generating images with the Gemini API using Nano Banana and Nano Banana Pro
 - [Nano Banana (generateContent)](https://aistudio.google.com/docs/image-generation.md?generate-content=true): Get started generating images with the Gemini API using Nano Banana and Nano Banana Pro
-- [Live](https://aistudio.google.com/docs/live-api.md): Enable low-latency, real-time voice and video interactions with the Live API.
-- [Live translate](https://aistudio.google.com/docs/live-api/live-translate.md): Perform low-latency, real-time speech-to-speech translation with Live API.
+- [Live — Overview](https://aistudio.google.com/docs/live-api.md): Build real-time voice and video applications with Gemini Live 1 and Gemini Live Duplex 1 over WebRTC and WebSockets.
+- [Live — Full-duplex (Gemini Live Duplex 1)](https://aistudio.google.com/docs/live-api/duplex.md): Build real-time, overlapping audio-visual peer experiences with Gemini Live Duplex 1 over WebRTC and WebSockets.
+- [Live — Live translate](https://aistudio.google.com/docs/live-api/live-translate.md): Perform low-latency, real-time speech-to-speech translation with Live API.
 - [Text-to-speech — Overview](https://aistudio.google.com/docs/speech-generation.md): Generate high-fidelity speech and multi-speaker audio with the Gemini API using gemini-3.8-flash-tts and gemini-3.8-flash-lite-tts.
 - [Text-to-speech — Overview (generateContent)](https://aistudio.google.com/docs/speech-generation.md?generate-content=true): Generate high-fidelity speech and multi-speaker audio with the Gemini API using gemini-3.8-flash-tts and gemini-3.8-flash-lite-tts.
 - [Text-to-speech — Voice design](https://aistudio.google.com/docs/voice-design.md): Create persistent custom vocal personas from natural-language descriptions with Gemini 3.8 TTS.
@@ -173,8 +176,8 @@
 - [Function calling](https://aistudio.google.com/docs/function-calling.md): Get started using Function Calling with the Gemini API
 - [Function calling (generateContent)](https://aistudio.google.com/docs/function-calling.md?generate-content=true): Get started using Function Calling with the Gemini API
 - [Long context](https://aistudio.google.com/docs/long-context.md): Learn about how to get started building with long context (1 million context window) on Gemini.
-- [Long decode](https://aistudio.google.com/docs/long-decode.md): Use long decode with Gemini 4 models (gemini-4-carbon, gemini-4-argon, gemini-4-neon, and gemini-4-hydrogen) on the Interactions API to generate past 64K tokens up to the 1M-token context window with background execution or client-side continuation.
-- [Long decode (generateContent)](https://aistudio.google.com/docs/long-decode.md?generate-content=true): Use long decode with Gemini 4 models (gemini-4-carbon, gemini-4-argon, gemini-4-neon, and gemini-4-hydrogen) in generateContent and streamGenerateContent to generate up to the 1M-token unified context window across continuation hops.
+- [Long decode](https://aistudio.google.com/docs/long-decode.md): Use long decode with Gemini 4 models (gemini-4-carbon, gemini-4-neon, and gemini-4-hydrogen) on the Interactions API to generate past 64K tokens up to the 1M-token context window with background execution or client-side continuation.
+- [Long decode (generateContent)](https://aistudio.google.com/docs/long-decode.md?generate-content=true): Use long decode with Gemini 4 models (gemini-4-carbon, gemini-4-neon, and gemini-4-hydrogen) in generateContent and streamGenerateContent to generate up to the 1M-token unified context window across continuation hops.
 
 ## Agents
 - [Overview](https://aistudio.google.com/docs/agents.md): Build agents that reason, write code, manage files, and browse the web with the Gemini API.
@@ -205,8 +208,9 @@
 - [Combine tools and function calling (generateContent)](https://aistudio.google.com/docs/tool-combination.md?generate-content=true): Learn how to maintain context and enable built-in and custom tool combinations in the Gemini API.
 
 ## Live API
-- [Get started — Using GenAI SDK](https://aistudio.google.com/docs/live-api/get-started-sdk.md): Build real-time Live API applications using the Google GenAI SDK.
-- [Get started — Using WebSockets](https://aistudio.google.com/docs/live-api/get-started-websocket.md): Build bidirectional Live API applications directly using raw WebSockets.
+- [Get started — Live Interactions API (WebRTC and WebSocket)](https://aistudio.google.com/docs/live-api/live-interactions.md): Stream real-time audio and video over WebRTC and WebSockets with Gemini Live 1 and Gemini Live Duplex 1 on the Live Interactions API.
+- [Get started — Using GenAI SDK (BidiGenerateContent)](https://aistudio.google.com/docs/live-api/get-started-sdk.md): Build real-time Live API applications using the Google GenAI SDK.
+- [Get started — Using WebSockets (BidiGenerateContent)](https://aistudio.google.com/docs/live-api/get-started-websocket.md): Build bidirectional Live API applications directly using raw WebSockets.
 - [Capabilities](https://aistudio.google.com/docs/live-api/capabilities.md): Explore the capabilities and configuration options of the Gemini Live API.
 - [Thinking](https://aistudio.google.com/docs/live-api/thinking.md): Learn about Thinking in the Gemini Live API, including architectural differences, interaction status tracking, and non-blocking tools.
 - [Live transcription](https://aistudio.google.com/docs/live-api/live-transcribe.md): Low-latency, real-time speech-to-text transcription using the gemini-transcribe-live-1 model.
@@ -264,7 +268,7 @@
 - [Build apps — Custom domains](https://aistudio.google.com/docs/aistudio-custom-domains.md): Buy, connect, and manage custom domains for web apps published in Google AI Studio.
 - [Plans and access — Google AI plans](https://aistudio.google.com/docs/google-ai-plans.md): Use your Google AI subscription plan in Google AI Studio and claim monthly Gemini API credits directly in AI Studio.
 - [Plans and access — Google AI Ultra in coding agents](https://aistudio.google.com/docs/google-ai-plan-in-other-apps.md): Connect your personal Google AI Ultra plan to eligible third-party coding tools and agents to try Gemini 4 models with an added monthly allowance.
-- [Plans and access — Connect with Gemini interest form](https://aistudio.google.com/docs/google-ai-ultra-coding-app-interest.md): Integrate Google AI Ultra plans on the Gemini API
+- [Plans and access — AI Ultra in 3P coding agents: Partner interest form](https://aistudio.google.com/docs/google-ai-ultra-coding-agent-interest.md): Integrate Google AI Ultra plans on the Gemini API
 - [Plans and access — Google Workspace access](https://aistudio.google.com/docs/workspace.md): Access Google AI Studio and manage settings with a Workspace account.
 - [Troubleshoot AI Studio](https://aistudio.google.com/docs/troubleshoot-ai-studio.md): Diagnose and fix access errors, age and account verification blocks, quota issues, Build sharing errors, and Google Cloud IAM permissions in Google AI Studio.
 - [Try out LearnLM](https://aistudio.google.com/docs/learnlm.md): Use pedagogical learning capabilities with standard Gemini models in AI Studio.
