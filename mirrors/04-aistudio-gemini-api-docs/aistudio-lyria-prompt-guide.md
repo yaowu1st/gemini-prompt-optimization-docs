@@ -3,7 +3,7 @@ title_zh: "Lyria 3.5 音乐生成提示词指南"
 title_en: "Lyria prompt guide"
 official_url: "https://aistudio.google.com/docs/lyria-prompt-guide"
 raw_source_url: "https://aistudio.google.com/docs/lyria-prompt-guide.md"
-archived_at: "2026-12-16"
+archived_at: "2026-12-17"
 source_type: "official_markdown"
 ---
 
@@ -348,5 +348,4 @@ await session.set_weighted_prompts(
 
 * [Generate and edit music with Lyria](/docs/music-generation): Generate and edit full songs and 30-second clips with the Interactions API or `generateContent`.
 * [Real-time music generation using Lyria RealTime](/docs/realtime-music-generation) ([Shut down](/docs/deprecations#lyria-deprecated-models)): View archived reference documentation for Lyria RealTime, which was shut down on December 15, 2026.
-* [Real-time music generation using Lyria RealTime](/docs/realtime-music-generation) ([Deprecated](/docs/deprecations#lyria-preview-models)): Review reference documentation for Lyria RealTime before shutdown on December 15, 2026.
 

@@ -2,7 +2,7 @@
 title_zh: "Gemini App 生成与编辑图像提示词帮助"
 title_en: "Generate & edit images with Gemini Apps"
 official_url: "https://support.google.com/gemini/answer/14286560?hl=en"
-archived_at: "2026-12-09"
+archived_at: "2026-12-17"
 source_type: "html_extracted_snapshot"
 ---
 
@@ -28,8 +28,6 @@ You can use Google's Nano Banana to create and refine images. Nano Banana uses w
   - Android: 17.80 or later
 - If you are signed in to a school account, you may be subject to different access restrictions.
 - To create GIFs you must be in Australia, Canada, France, Germany, Japan, Korea, the UK, or the US.
-
- 
 
 **Tips:**
 

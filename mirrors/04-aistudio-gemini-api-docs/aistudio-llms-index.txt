@@ -16,8 +16,8 @@
 - [Gemini Docs MCP server](https://gemini-api-docs-mcp.dev): Model Context Protocol server providing live documentation search (`npx add-mcp "https://gemini-api-docs-mcp.dev"`).
 
 ## Get started
-- [Overview](https://aistudio.google.com/docs.md): Build apps and agents with Gemini, Gemini Decision 1, Nano Banana, Gemini Omni, and Lyria using the Gemini API documentation and reference.
-- [Overview (generateContent)](https://aistudio.google.com/docs.md?generate-content=true): Build apps and agents with Gemini, Gemini Decision 1, Nano Banana, Gemini Omni, and Lyria using the Gemini API documentation and reference.
+- [Overview](https://aistudio.google.com/docs.md): Build apps and agents with Gemini, Gemini Decision, Nano Banana, Gemini Omni, and Lyria using the Gemini API documentation and reference.
+- [Overview (generateContent)](https://aistudio.google.com/docs.md?generate-content=true): Build apps and agents with Gemini, Gemini Decision, Nano Banana, Gemini Omni, and Lyria using the Gemini API documentation and reference.
 - [Get started](https://aistudio.google.com/docs/get-started.md): Get started with the Gemini API for Developers using the Interactions API
 - [Get started (generateContent)](https://aistudio.google.com/docs/get-started.md?generate-content=true): Get started with the Gemini API for Developers using generateContent
 - [API keys](https://aistudio.google.com/docs/api-key.md): Get your Gemini API key and start building in less than 5 minutes using the Interactions API.
@@ -100,6 +100,7 @@
 - [Gemini Embedding model](https://aistudio.google.com/docs/models/gemini-embedding-001.md): Learn about the Gemini Embedding model from Google
 - [Gemini Embedding 2 model](https://aistudio.google.com/docs/models/gemini-embedding-2.md): Learn about the Gemini Embedding 2 model from Google
 - [Gemini Embedding 2 preview model](https://aistudio.google.com/docs/models/gemini-embedding-2-preview.md): Learn about the Gemini Embedding 2 model from Google
+- [Gemini Decision 2](https://aistudio.google.com/docs/models/gemini-decision-2.md): Fast, calibrated multimodal yes/no, choice, and score decisions with zero output tokens.
 - [Gemini Decision 1](https://aistudio.google.com/docs/models/gemini-decision-1.md): Fast, calibrated multimodal yes/no, choice, and score decisions with zero output tokens.
 - [Gemini Robotics ER 2](https://aistudio.google.com/docs/models/gemini-robotics-er-2-preview.md): Learn about Gemini Robotics ER 2 from Google
 - [Gemini Robotics ER 2 streaming](https://aistudio.google.com/docs/models/gemini-robotics-er-2-streaming-preview.md): Learn about Gemini Robotics ER 2 Streaming from Google
@@ -110,7 +111,8 @@
 - [Deep Research Max preview](https://aistudio.google.com/docs/models/deep-research-max-preview-04-2026.md): Learn about Gemini Deep Research Max preview model from Google
 - [Antigravity preview 05-2026](https://aistudio.google.com/docs/models/antigravity-preview-05-2026.md): Learn about Antigravity Agent preview model from Google
 - [Antigravity preview 09-2026](https://aistudio.google.com/docs/models/antigravity-preview-09-2026.md): Learn about Antigravity Agent preview model from Google
-- [Lyria RealTime experimental](https://aistudio.google.com/docs/models/lyria-realtime-exp.md): Reference for Lyria RealTime (lyria-realtime-exp), a deprecated experimental music generation model shutting down on December 15, 2026.
+- [Lyria RealTime experimental](https://aistudio.google.com/docs/models/lyria-realtime-exp.md): Reference for Lyria RealTime (lyria-realtime-exp), an experimental music generation model that was shut down on December 15, 2026.
+- [Lyria 4](https://aistudio.google.com/docs/models/lyria-4.md): Learn about Lyria 4 from Google DeepMind for 48 kHz stereo song generation up to 5 minutes, instrumental audio references, and iterative song and stem editing.
 - [Lyria 3.5](https://aistudio.google.com/docs/models/lyria-3.5.md): Learn about Lyria 3.5 from Google DeepMind
 - [Lyria 3 Clip preview](https://aistudio.google.com/docs/models/lyria-3-clip-preview.md): Learn about Lyria 3 Clip Preview from Google DeepMind
 - [Lyria 3 Pro preview](https://aistudio.google.com/docs/models/lyria-3-pro-preview.md): Learn about Lyria 3 Pro Preview from Google DeepMind
@@ -130,10 +132,9 @@
 - [Transcribe](https://aistudio.google.com/docs/transcribe.md): Get started transcribing audio with Gemini Transcribe 1 in the Gemini API
 - [Transcribe (generateContent)](https://aistudio.google.com/docs/transcribe.md?generate-content=true): Get started transcribing audio with Gemini Transcribe 1 in the Gemini API
 - [Embeddings](https://aistudio.google.com/docs/embeddings.md): Generate vector embeddings for semantic search and classification using Gemini.
-- [Lyria 3.5 — Lyria 3.5 & Lyria Clip](https://aistudio.google.com/docs/music-generation.md): Generate music with the Gemini API using Lyria 3 Clip and Lyria 3.5.
-- [Lyria 3.5 — Lyria 3.5 & Lyria Clip (generateContent)](https://aistudio.google.com/docs/music-generation.md?generate-content=true): Generate music with the Gemini API using Lyria 3 Clip and Lyria 3.5
-- [Lyria 3.5 — Lyria RealTime](https://aistudio.google.com/docs/realtime-music-generation.md): Reference documentation for real-time, streaming music generation with the deprecated Lyria RealTime model (shuts down on December 15, 2026).
-- [Lyria 3.5 — Lyria prompt guide](https://aistudio.google.com/docs/lyria-prompt-guide.md): Guide to prompt engineering for music generation with Lyria 3.5 and Lyria RealTime in the Gemini API.
+- [Lyria 4 — Music generation](https://aistudio.google.com/docs/music-generation.md): Generate and edit full-length music with Lyria 4, Lyria 3.5, and Lyria 3 Clip in the Gemini API.
+- [Lyria 4 — Music generation (generateContent)](https://aistudio.google.com/docs/music-generation.md?generate-content=true): Generate and edit full-length music with Lyria 4, Lyria 3.5, and Lyria 3 Clip by using generateContent.
+- [Lyria 4 — Lyria prompt guide](https://aistudio.google.com/docs/lyria-prompt-guide.md): Guide to prompt engineering, audio references, inpainting, outpainting, and stem editing for music generation with Lyria 4 and Lyria 3.5 in the Gemini API.
 - [Genie 4 — Overview](https://aistudio.google.com/docs/genie.md): Stream real-time, steerable 24 fps interactive worlds with synchronized 48 kHz stereo audio using Genie 4 on the Interactions API.
 - [Genie 4 — Prompt guide](https://aistudio.google.com/docs/genie-prompting.md): Design responsive, coherent interactive worlds in Google AI Studio and the Interactions API using five tested Genie 4 prompt and control patterns.
 - [Gemini Omni Flash](https://aistudio.google.com/docs/omni.md): Get started with Gemini Omni Flash for fast, conversational video generation and editing using the Interactions API.
@@ -319,8 +320,6 @@
 ## API reference — Real-time APIs
 - [Live API — Overview](https://aistudio.google.com/api-reference/live.md): Reference for the stateful, WebSockets-based Live API, including session configuration and the client and server messages it exchanges.
 - [Live API — Starting a Live session](https://aistudio.google.com/api-reference/live/bidi-generate-content.md): Opens a stateful WebSocket session for exchanging text, audio, and video with the model.
-- [Live Music API — Overview](https://aistudio.google.com/api-reference/live-music.md): Reference for the deprecated WebSockets-based Live Music API (Lyria RealTime), shutting down on December 15, 2026.
-- [Live Music API — Starting a Live Music session](https://aistudio.google.com/api-reference/live-music/bidi-generate-music.md): Reference for starting a WebSocket session on the deprecated Live Music API, shutting down on December 15, 2026.
 
 ## API reference — Agent APIs
 - [Agents — Overview](https://aistudio.google.com/api-reference/agents.md): Agents are systems that leverage Gemini models, a set of tools, and reasoning capabilities to perform complex, multi-step tasks and achieve specific goals.

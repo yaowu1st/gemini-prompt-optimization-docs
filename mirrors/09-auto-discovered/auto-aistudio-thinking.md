@@ -3,7 +3,7 @@ title_zh: "[自动发现] Thinking"
 title_en: "Thinking"
 official_url: "https://aistudio.google.com/docs/live-api/thinking"
 raw_source_url: "https://aistudio.google.com/docs/live-api/thinking.md"
-archived_at: "2026-12-15"
+archived_at: "2026-12-17"
 source_type: "official_markdown"
 ---
 
@@ -25,9 +25,12 @@ limit. The model must either answer without reasoning or pause silently while
 waiting for tools to finish.
 
 Thinking in the Live API adds background reasoning to real-time voice sessions
-on [`gemini-4-live`](/docs/models/gemini-4-live) (and legacy
-`gemini-3.8-live-extended-thinking`). On `gemini-4-live`, the `thinking_level`
-parameter selects the mode on a single unified endpoint:
+on [`gemini-live-1`](/docs/models/gemini-live-1) and
+[`gemini-4-live`](/docs/models/gemini-4-live) (as well as legacy
+`gemini-3.8-live-extended-thinking`). `gemini-live-1` provides spoken progress
+updates while reasoning in the background. On both `gemini-live-1` and
+`gemini-4-live`, the `thinking_level` parameter selects the mode on a single
+unified endpoint:
 
 -   **Fast default mode** (omit `thinking_level` or set `MINIMAL`): Lowest
     latency for immediate back-and-forth dialogue.
@@ -36,14 +39,31 @@ parameter selects the mode on a single unified endpoint:
     while speaking natural conversational updates to keep the interaction
     active.
 
+> **Note:**
+> 
+> Full-duplex background reasoning (Duplex 1): On the
+> [Live Interactions API](/docs/live-api/live-interactions),
+> [`gemini-live-duplex-1`](/docs/models/gemini-live-duplex-1) runs an asynchronous
+> background reasoning model alongside its continuous full-duplex audio stream.
+> Pass `generation_config.thinking_level` as `"low"`, `"medium"` (default), or
+> `"high"` (`"minimal"` is rejected). See
+> [Background reasoning and async tools in Duplex 1](/docs/live-api/duplex#async-tools).
+
 Background reasoning changes the conversational lifecycle in two key ways:
 
 -   **Conversational fillers**: The model speaks intermediate updates (such as
     "Checking flight options now") while executing tools in the background.
--   **Interaction status tracking**: Because the model can speak multiple times
-    during a single request, the server emits `interaction_status:
-    "IN_PROGRESS"` during background processing and `interaction_status: "IDLE"`
-    when the overall task completes.
+-   **Multi-segment turn tracking**: Because the model can speak multiple times
+    during a single request, turn completion signals depend on the API surface:
+    -   **`gemini-live-1` on Live Interactions API**: Track
+        `interaction.status_update` (`"in_progress"` vs. `"idle"`).
+    -   **`gemini-live-1`, `gemini-4-live`, and
+        `gemini-3.8-live-extended-thinking` on `BidiGenerateContent`**: Emit
+        `server_content.turn_complete: true` on each spoken Talker utterance
+        alongside `server_content.interaction_status` (`"IN_PROGRESS"` vs.
+        `"IDLE"`). Wait for `interaction_status == "IDLE"` to know the full
+        multi-step turn is complete.
+
 
 The following diagram compares the interaction lifecycles between standard Live
 voice sessions and Thinking with background reasoning:
@@ -52,12 +72,13 @@ voice sessions and Thinking with background reasoning:
 
 ## Choosing the right thinking level {#choosing-a-model}
 
-When configuring [`gemini-4-live`](/docs/models/gemini-4-live), weigh three main
+When configuring [`gemini-live-1`](/docs/models/gemini-live-1) (or
+[`gemini-4-live`](/docs/models/gemini-4-live)), weigh three main
 considerations: response latency, task complexity, and client state handling.
 
 ### When to use fast default mode (`MINIMAL` or omitted) {#when-to-use-live}
 
-Omit `thinking_level` or set `thinking_level="MINIMAL"` on `gemini-4-live` for
+Omit `thinking_level` or set `thinking_level="MINIMAL"` on `gemini-live-1` for
 low-latency conversational voice agents where immediate turn-taking is essential
 and tasks are direct.
 
@@ -71,7 +92,7 @@ and tasks are direct.
 
 ### When to use deeper thinking (`LOW`, `MEDIUM`, or `HIGH`) {#when-to-use-thinking}
 
-Set `thinking_level` to `LOW`, `MEDIUM`, or `HIGH` on `gemini-4-live` when your
+Set `thinking_level` to `LOW`, `MEDIUM`, or `HIGH` on `gemini-live-1` when your
 agent must evaluate complex data, plan multiple steps, or handle tools that
 take several seconds to run.
 
@@ -87,7 +108,7 @@ take several seconds to run.
 ### Key differences summary {#key-differences}
 
 The following table summarizes the technical differences between the two
-`gemini-4-live` modes:
+`gemini-live-1` modes:
 
 <table>
 <thead>
@@ -135,12 +156,12 @@ Multi-step problem solving, complex planning, multi-tool workflows
 </td>
 <td>
 
-`gemini-4-live`
+`gemini-live-1`
 
 </td>
 <td>
 
-`gemini-4-live`
+`gemini-live-1`
 
 </td>
 </tr>
@@ -157,7 +178,7 @@ Omit `thinking_level` or set `MINIMAL`
 </td>
 <td>
 
-Set `thinking_level` to `LOW`, `MEDIUM`, or `HIGH` (supports `include_thoughts`; `thinking_budget` and `XHIGH` are not supported)
+Set `thinking_level` to `LOW`, `MEDIUM`, or `HIGH` (`thinking_budget` and `XHIGH` are rejected on `gemini-live-1`; `include_thoughts` is accepted and ignored on `gemini-live-1`, and supported on `gemini-4-live`)
 
 </td>
 </tr>
@@ -174,7 +195,7 @@ Set `thinking_level` to `LOW`, `MEDIUM`, or `HIGH` (supports `include_thoughts`;
 </td>
 <td>
 
-`turnComplete: true` finishes an utterance; `server_content.interaction_status` controls session lifecycle
+On `BidiGenerateContent` (`gemini-live-1` and `gemini-4-live`): `turn_complete: true` fires on each spoken utterance; track `server_content.interaction_status` (`IN_PROGRESS` vs. `IDLE`) for full turn completion. On Live Interactions: track `interaction.status_update` (`"in_progress"` vs. `"idle"`)
 
 </td>
 </tr>
@@ -218,45 +239,49 @@ Requires asynchronous (`NON_BLOCKING`) tool declarations; `BLOCKING` calls and f
 ## Migration and integration paths {#migration-paths}
 
 Follow these steps to upgrade existing voice applications or enable Thinking in
-your `gemini-4-live` sessions.
+your `gemini-live-1` sessions.
 
-### Upgrading from Gemini 3.8 Live or 3.1 Flash Live {#upgrading-from-31}
+### Upgrading from Gemini 4 Live, 3.8 Live, or 3.1 Flash Live {#upgrading-from-31}
 
-For existing voice applications using `gemini-3.8-live` or
-`gemini-3.1-flash-live-preview`, update the model string to `gemini-4-live` and
+For existing voice applications using `gemini-4-live`, `gemini-3.8-live`, or
+`gemini-3.1-flash-live-preview`, update the model string to `gemini-live-1` and
 omit `thinking_level` (or set `MINIMAL`) to keep the same fast turn lifecycle:
 
 ```json
 {
   "setup": {
-    "model": "models/gemini-4-live"
+    "model": "models/gemini-live-1"
   }
 }
 ```
 
-The turn lifecycle and `turnComplete` signals remain identical.
+In the default `minimal` mode, `turnComplete` works the same as on
+`gemini-4-live`. Before switching, check
+[what's different on Gemini Live 1](/docs/models/gemini-live-1#upgrade-bidi).
 
 ### Adopting Thinking {#adopting-thinking}
 
-To enable background reasoning on `gemini-4-live` (or migrate from
+To enable background reasoning on `gemini-live-1` (or migrate from
 `gemini-3.8-live-extended-thinking`), update three integration points:
 
-1.  **Track `server_content.interaction_status` instead of `turnComplete`**: In
-    Thinking sessions, the model emits intermediate spoken updates while
-    reasoning. Inspect `interaction_status` on `server_content` (sent alongside
-    `turn_complete`) to manage UI state. Only return to idle when
-    `interaction_status` is `IDLE`.
+1.  **Track multi-segment turn completion**: In Thinking sessions, the model
+    emits intermediate spoken updates while reasoning. On `BidiGenerateContent`
+    (`gemini-live-1`, `gemini-4-live`, and `gemini-3.8-live-extended-thinking`),
+    each spoken utterance emits `server_content.turn_complete: true` alongside
+    `server_content.interaction_status` (`IN_PROGRESS` vs. `IDLE`). Wait for
+    `IDLE` before treating the full multi-step turn as complete. On the Live
+    Interactions API, inspect `interaction.status_update` for `"idle"` instead.
 
 Python
 
 ```python
-if message.server_content:
-    status = message.server_content.interaction_status
-    if status == types.InteractionStatus.IDLE:
-        # Ready for user input
+if message.server_content and message.server_content.interaction_status:
+    status = str(message.server_content.interaction_status)
+    if status.endswith("IDLE"):
+        # Full multi-step turn is complete and idle
         set_ui_state("listening")
-    elif status == types.InteractionStatus.IN_PROGRESS:
-        # Reasoning or executing tools
+    elif status.endswith("IN_PROGRESS"):
+        # Intermediate spoken filler ended; background reasoning continues
         set_ui_state("thinking")
 ```
 
@@ -265,10 +290,10 @@ JavaScript
 ```javascript
 const status = message.serverContent?.interactionStatus;
 if (status === 'IDLE') {
-  // Ready for user input
+  // Full multi-step turn is complete and idle
   setUiState('listening');
 } else if (status === 'IN_PROGRESS') {
-  // Reasoning or executing tools
+  // Intermediate spoken filler ended; background reasoning continues
   setUiState('thinking');
 }
 ```
@@ -354,7 +379,7 @@ wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.G
 ```
 
 -   **Identical**: WebSocket URL, API key authentication, and model string
-    (`models/gemini-4-live`).
+    (`models/gemini-live-1`).
 -   **Thinking configuration**: Adding `thinkingConfig` with `thinkingLevel` set
     to `LOW`, `MEDIUM`, or `HIGH` enables background reasoning.
 -   **Tool behavior**: Deeper thinking levels require `"behavior":
@@ -365,7 +390,7 @@ Fast default mode
 ```json
 {
   "setup": {
-    "model": "models/gemini-4-live",
+    "model": "models/gemini-live-1",
     "generationConfig": {
       "responseModalities": ["AUDIO"],
       "speechConfig": {
@@ -385,7 +410,7 @@ Deeper thinking mode
 ```json
 {
   "setup": {
-    "model": "models/gemini-4-live",
+    "model": "models/gemini-live-1",
     "generationConfig": {
       "responseModalities": ["AUDIO"],
       "speechConfig": {
@@ -479,15 +504,20 @@ lifecycle management differs:
 
 #### Deeper thinking mode response flow
 
+On `BidiGenerateContent` (`gemini-live-1`, `gemini-4-live`, and
+`gemini-3.8-live-extended-thinking`), each spoken Talker utterance ends with
+`turnComplete: true` accompanied by `interactionStatus` (`"IN_PROGRESS"` while
+background reasoning or tool work continues, and `"IDLE"` once the entire
+multi-step turn finishes):
+
 1.  **Spoken filler**: The model emits intermediate speech (such as *"Checking
-    flights to Seattle..."*) with `turnComplete: true` and `interactionStatus:
-    "IN_PROGRESS"`.
-2.  **Asynchronous tool call**: The server emits the tool call while
-    `interactionStatus` remains `"IN_PROGRESS"`, indicating that the server is
-    actively processing the multi-step turn and waiting for the tool response.
+    flights to Seattle..."*) followed by `turnComplete: true` and
+    `interactionStatus: "IN_PROGRESS"` while background reasoning continues.
+2.  **Asynchronous tool call**: The server emits the tool call while the
+    multi-step turn remains active and waits for the tool response.
 3.  **Tool response**: The client executes the function and returns the output.
-4.  **Final response**: The server delivers the complete answer with
-    `turnComplete: true` and `interactionStatus: "IDLE"`.
+4.  **Final response**: The server delivers the complete answer followed by
+    `turnComplete: true` and `interactionStatus: "IDLE"` when the turn is idle.
 
 ```json
 // 1. Spoken verbal filler while background reasoning proceeds
@@ -508,7 +538,7 @@ lifecycle management differs:
   }
 }
 
-// 2. Asynchronous tool call emitted while the interaction remains in progress
+// 2. Asynchronous tool call emitted while the turn remains active
 {
   "toolCall": {
     "functionCalls": [
@@ -540,7 +570,7 @@ lifecycle management differs:
   }
 }
 
-// 4. Final spoken answer delivered -> session transitions to IDLE when done
+// 4. Final spoken answer delivered -> interactionStatus switches to IDLE
 {
   "serverContent": {
     "modelTurn": {
@@ -553,16 +583,19 @@ lifecycle management differs:
         }
       ]
     },
-    "interactionStatus": "IDLE",
-    "turnComplete": true
+    "turnComplete": true,
+    "interactionStatus": "IDLE"
   }
 }
 ```
 
 ## SDK implementation examples {#sdk-examples}
 
-The following examples show how to configure Thinking and handle
-`interaction_status` using the Google GenAI SDK.
+The following examples show how to configure Thinking on `gemini-live-1` over
+`BidiGenerateContent` and track multi-segment completion with
+`server_content.interaction_status` (`IN_PROGRESS` vs. `IDLE`) using the Google
+GenAI SDK. (On the [Live Interactions API](/docs/live-api/live-interactions),
+inspect `interaction.status_update` instead.)
 
 Python
 
@@ -572,7 +605,7 @@ from google import genai
 from google.genai import types
 
 client = genai.Client(http_options={"api_version": "v1beta"})
-model = "gemini-4-live"
+model = "gemini-live-1"
 
 # Define non-blocking function declaration
 search_flights = types.FunctionDeclaration(
@@ -591,7 +624,7 @@ search_flights = types.FunctionDeclaration(
 config = types.LiveConnectConfig(
     response_modalities=["AUDIO"],
     thinking_config=types.ThinkingConfig(
-        thinking_level="low"
+        thinking_level="LOW"
     ),
     tools=[types.Tool(function_declarations=[search_flights])]
 )
@@ -601,15 +634,6 @@ async def main():
         print("Session connected with Thinking")
 
         async for message in session.receive():
-            # Inspect server_content.interaction_status for lifecycle tracking
-            status = (
-                message.server_content.interaction_status
-                if message.server_content
-                else None
-            )
-            if status:
-                print(f"Interaction status: {status}")
-
             # Handle audio output parts
             if message.server_content and message.server_content.model_turn:
                 for part in message.server_content.model_turn.parts:
@@ -631,9 +655,14 @@ async def main():
                         function_responses=[response]
                     )
 
-            # Status is IDLE when reasoning and all turns are complete
-            if status == types.InteractionStatus.IDLE:
-                print("Session is idle and ready for user input.")
+            # Track full multi-step turn completion via interaction_status
+            # (turn_complete fires on each spoken Talker utterance).
+            if message.server_content and message.server_content.interaction_status:
+                status = str(message.server_content.interaction_status)
+                if status.endswith("IDLE"):
+                    print("Session is idle and ready for user input.")
+                elif status.endswith("IN_PROGRESS"):
+                    print("Spoken segment ended; background reasoning continues.")
 
 if __name__ == "__main__":
     asyncio.run(main())
@@ -645,7 +674,7 @@ JavaScript
 import { GoogleGenAI, Modality } from '@google/genai';
 
 const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-const model = 'gemini-4-live';
+const model = 'gemini-live-1';
 
 const searchFlights = {
   name: 'search_flights',
@@ -663,7 +692,7 @@ const searchFlights = {
 const config = {
   responseModalities: [Modality.AUDIO],
   thinkingConfig: {
-    thinkingLevel: 'low'
+    thinkingLevel: 'LOW'
   },
   tools: [{ functionDeclarations: [searchFlights] }]
 };
@@ -675,11 +704,6 @@ async function main() {
     callbacks: {
       onopen: () => console.log('Session connected'),
       onmessage: (message) => {
-        const status = message.serverContent?.interactionStatus;
-        if (status) {
-          console.log(`Interaction status: ${status}`);
-        }
-
         if (message.toolCall) {
           for (const call of message.toolCall.functionCalls) {
             console.log(`Executing tool: ${call.name}`);
@@ -693,8 +717,13 @@ async function main() {
           }
         }
 
+        // Track full multi-step turn completion via interactionStatus
+        // (turnComplete fires on each spoken Talker utterance).
+        const status = message.serverContent?.interactionStatus;
         if (status === 'IDLE') {
           console.log('Session is idle and waiting for input.');
+        } else if (status === 'IN_PROGRESS') {
+          console.log('Spoken segment ended; background reasoning continues.');
         }
       }
     }
@@ -706,7 +735,7 @@ main();
 
 ## What's next {#whats-next}
 
--   Read the [Gemini 4 Live](/docs/models/gemini-4-live) model page.
+-   Read the [Gemini Live 1](/docs/models/gemini-live-1) and [Gemini Live Duplex 1](/docs/models/gemini-live-duplex-1) model pages.
 -   Check the [Model comparison](/docs/live-api/capabilities#model-comparison) table for detailed feature
     comparisons across all Live API models.
 -   Learn more about function calling in the [Live API Tool use](/docs/live-api/tools)

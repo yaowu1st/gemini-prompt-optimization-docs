@@ -3,7 +3,7 @@ title_zh: "[自动发现] Thinking"
 title_en: "Thinking"
 official_url: "https://firebase.google.com/docs/ai-logic/thinking"
 raw_source_url: "https://firebase.google.com/docs/ai-logic/thinking.md.txt"
-archived_at: "2026-12-10"
+archived_at: "2026-12-17"
 source_type: "official_markdown"
 ---
 
@@ -47,7 +47,7 @@ for using thinking models.
 >
 > - The Gemini 2.5 models use *thinking budget* instead of *thinking level* . The general-use Gemini 3.x models and the latest Gemini Nano Banana models support *thinking budget* for backwards-compatibility. However, the Gemini 4.x models do ***not*** support *thinking budget* (and will return a 400 error if it's set).
 > - The Gemini TTS models do ***not*** support the thinking capability.
-> - The Gemini Live API model (`gemini-3.8-live`) uses built-in interleaved reasoning with a fixed latency profile and does ***not*** support `thinkingConfig` (thinking levels, thinking budgets, or thought summaries).
+> - Firebase AI Logic does ***not yet*** support `thinkingConfig` (thinking levels, thinking budgets, or thought summaries) for Gemini Live API models. `gemini-4-live` runs in its default low-latency mode, and `gemini-3.8-live` uses built-in interleaved reasoning with a fixed latency profile.
 
 <br />
 
@@ -661,8 +661,8 @@ Here are some key notes about thought summaries:
   `gemini-nano-banana-3`), `includeThoughts` defaults to `false`, and enabling
   it returns text thought summaries only (no intermediate thought images).
 
-- The Gemini Live API models (like `gemini-3.8-live`) do ***not*** support
-  thought summaries.
+- Firebase AI Logic does ***not yet*** support enabling thought summaries
+  for Gemini Live API models (like `gemini-4-live` and `gemini-3.8-live`).
 
 ### Enable thought summaries
 

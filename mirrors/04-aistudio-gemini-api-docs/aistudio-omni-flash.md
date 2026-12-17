@@ -3,7 +3,7 @@ title_zh: "Gemini Omni Flash 对话式视频编辑提示词指南"
 title_en: "Gemini Omni Flash prompt guide"
 official_url: "https://aistudio.google.com/docs/omni#prompt-guide"
 raw_source_url: "https://aistudio.google.com/docs/omni.md"
-archived_at: "2026-12-15"
+archived_at: "2026-12-17"
 source_type: "official_markdown"
 ---
 
@@ -155,6 +155,28 @@ func main() {
             log.Fatal(err)
         }
     }
+}
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-omni-1.2-flash",
+    Input = InteractionsInput.CreateStr(
+        "A marble rolling fast on a chain reaction style track, continuous smooth shot."),
+});
+
+if (response.Interaction?.OutputVideo?.Data != null)
+{
+    var videoBytes = Convert.FromBase64String(response.Interaction.OutputVideo.Data);
+    await File.WriteAllBytesAsync("marble.mp4", videoBytes);
 }
 ```
 
@@ -351,6 +373,33 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-omni-1.2-flash",
+    Input = InteractionsInput.CreateStr(
+        "A futuristic city with neon lights and flying cars, cyberpunk style"),
+    ResponseFormat = CreateModelInteractionResponseFormat.CreateResponseFormat(
+        ResponseFormat.CreateVideoResponseFormat(new VideoResponseFormat
+        {
+            AspectRatio = VideoResponseFormatAspectRatio.Of("9:16"), // Supported values: "9:16", "16:9"
+        })),
+});
+
+if (response.Interaction?.OutputVideo?.Data != null)
+{
+    var videoBytes = Convert.FromBase64String(response.Interaction.OutputVideo.Data);
+    await File.WriteAllBytesAsync("example.mp4", videoBytes);
+}
+```
+
 REST
 
 ```bash
@@ -517,6 +566,32 @@ func main() {
             log.Fatal(err)
         }
     }
+}
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-omni-1.2-flash",
+    Input = InteractionsInput.CreateStr("A drone shot of a mountain landscape at sunrise."),
+    ResponseFormat = CreateModelInteractionResponseFormat.CreateResponseFormat(
+        ResponseFormat.CreateVideoResponseFormat(new VideoResponseFormat
+        {
+            Resolution = Resolution.Of("1080p"),
+        })),
+});
+
+if (response.Interaction?.OutputVideo?.Data != null)
+{
+    var videoBytes = Convert.FromBase64String(response.Interaction.OutputVideo.Data);
+    await File.WriteAllBytesAsync("hires.mp4", videoBytes);
 }
 ```
 
@@ -697,6 +772,33 @@ func main() {
             log.Fatal(err)
         }
     }
+}
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-omni-1.2-flash",
+    Input = InteractionsInput.CreateStr(
+        "A single unbroken tracking shot following a paper airplane gliding through a bustling library."),
+    ResponseFormat = CreateModelInteractionResponseFormat.CreateResponseFormat(
+        ResponseFormat.CreateVideoResponseFormat(new VideoResponseFormat
+        {
+            Duration = "15s", // Supported values: "3s" to "15s" (default: "10s")
+        })),
+});
+
+if (response.Interaction?.OutputVideo?.Data != null)
+{
+    var videoBytes = Convert.FromBase64String(response.Interaction.OutputVideo.Data);
+    await File.WriteAllBytesAsync("library_flight.mp4", videoBytes);
 }
 ```
 
@@ -894,6 +996,41 @@ func main() {
             log.Fatal(err)
         }
     }
+}
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var imageBytes = await File.ReadAllBytesAsync("drawing.jpg");
+var base64Image = Convert.ToBase64String(imageBytes);
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-omni-1.2-flash",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateImage(new ImageContent
+        {
+            Data = base64Image,
+            MimeType = ImageContentMimeType.ImageJpeg,
+        }),
+        Content.CreateText(new TextContent
+        {
+            Text = "turn this into realistic footage, using the drawing only as a guide for movement, do not show the drawing in the final video",
+        }),
+    }),
+});
+
+if (response.Interaction?.OutputVideo?.Data != null)
+{
+    var videoBytes = Convert.FromBase64String(response.Interaction.OutputVideo.Data);
+    await File.WriteAllBytesAsync("clownfish.mp4", videoBytes);
 }
 ```
 
@@ -1122,6 +1259,46 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var firstFrameB64 = Convert.ToBase64String(await File.ReadAllBytesAsync("first_frame.jpg"));
+var lastFrameB64 = Convert.ToBase64String(await File.ReadAllBytesAsync("last_frame.jpg"));
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-omni-1.2-flash",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateImage(new ImageContent
+        {
+            Data = firstFrameB64,
+            MimeType = ImageContentMimeType.ImageJpeg,
+        }),
+        Content.CreateImage(new ImageContent
+        {
+            Data = lastFrameB64,
+            MimeType = ImageContentMimeType.ImageJpeg,
+        }),
+        Content.CreateText(new TextContent
+        {
+            Text = "A smooth cinematic transition from a lush green forest at sunrise to a snowy forest under a starry night sky.",
+        }),
+    }),
+});
+
+if (response.Interaction?.OutputVideo?.Data != null)
+{
+    var videoBytes = Convert.FromBase64String(response.Interaction.OutputVideo.Data);
+    await File.WriteAllBytesAsync("interpolation.mp4", videoBytes);
+}
+```
+
 REST
 
 ```bash
@@ -1325,6 +1502,46 @@ func main() {
             log.Fatal(err)
         }
     }
+}
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var catB64 = Convert.ToBase64String(await File.ReadAllBytesAsync("cat.png"));
+var yarnB64 = Convert.ToBase64String(await File.ReadAllBytesAsync("yarn.png"));
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-omni-1.2-flash",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateImage(new ImageContent
+        {
+            Data = catB64,
+            MimeType = ImageContentMimeType.ImagePng,
+        }),
+        Content.CreateImage(new ImageContent
+        {
+            Data = yarnB64,
+            MimeType = ImageContentMimeType.ImagePng,
+        }),
+        Content.CreateText(new TextContent
+        {
+            Text = "A cat playfully batting at a ball of yarn.",
+        }),
+    }),
+});
+
+if (response.Interaction?.OutputVideo?.Data != null)
+{
+    var videoBytes = Convert.FromBase64String(response.Interaction.OutputVideo.Data);
+    await File.WriteAllBytesAsync("cat.mp4", videoBytes);
 }
 ```
 
@@ -1558,6 +1775,48 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var imageBytes = await File.ReadAllBytesAsync("drawing.jpg");
+var base64Image = Convert.ToBase64String(imageBytes);
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-omni-1.2-flash",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateImage(new ImageContent
+        {
+            Data = base64Image,
+            MimeType = ImageContentMimeType.ImageJpeg,
+        }),
+        Content.CreateText(new TextContent
+        {
+            Text = "turn this into realistic footage, using the drawing only as a guide for movement, do not show the drawing in the final video",
+        }),
+    }),
+    GenerationConfig = new GenerationConfig
+    {
+        VideoConfig = new VideoConfig
+        {
+            Task = VideoGenerationTask.ImageToVideo,
+        },
+    },
+});
+
+if (response.Interaction?.OutputVideo?.Data != null)
+{
+    var videoBytes = Convert.FromBase64String(response.Interaction.OutputVideo.Data);
+    await File.WriteAllBytesAsync("example.mp4", videoBytes);
+}
+```
+
 REST
 
 ```bash
@@ -1753,6 +2012,36 @@ func main() {
             log.Fatal(err)
         }
     }
+}
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+// Turn 1: Generate initial video
+var res1 = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-omni-1.2-flash",
+    Input = InteractionsInput.CreateStr("A woman playing violin outdoors."),
+});
+
+// Turn 2: Edit the previous video
+var res2 = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-omni-1.2-flash",
+    PreviousInteractionId = res1.Interaction!.Id,
+    Input = InteractionsInput.CreateStr("Make the violin invisible."),
+});
+
+if (res2.Interaction?.OutputVideo?.Data != null)
+{
+    var videoBytes = Convert.FromBase64String(res2.Interaction.OutputVideo.Data);
+    await File.WriteAllBytesAsync("example.mp4", videoBytes);
 }
 ```
 
@@ -2015,6 +2304,53 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+// Upload video using the file API
+var videoFile = await client.Files.UploadAsync(
+    "Video.mp4",
+    new Google.GenAI.Types.UploadFileConfig { MimeType = "video/mp4" });
+
+while (videoFile.State == Google.GenAI.Types.FileState.Processing)
+{
+    Console.WriteLine("Waiting for video to be processed.");
+    await Task.Delay(10000);
+    videoFile = await client.Files.GetAsync(videoFile.Name!);
+}
+
+if (videoFile.State == Google.GenAI.Types.FileState.Failed)
+{
+    throw new InvalidOperationException($"Video processing failed: {videoFile.State}");
+}
+Console.WriteLine($"Video processing complete: {videoFile.Uri}");
+
+// Edit your video
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-omni-1.2-flash",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateVideo(new VideoContent { Uri = videoFile.Uri }),
+        Content.CreateText(new TextContent
+        {
+            Text = "When the person touches the mirror, make the mirror ripple beautifully like liquid, and the person's arm turns into reflective mirror material",
+        }),
+    }),
+});
+
+if (response.Interaction?.OutputVideo?.Data != null)
+{
+    var videoBytes = Convert.FromBase64String(response.Interaction.OutputVideo.Data);
+    await System.IO.File.WriteAllBytesAsync("example.mp4", videoBytes);
+}
+```
+
 REST
 
 ```bash
@@ -2270,6 +2606,49 @@ func main() {
         log.Fatal(err)
     }
 }
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+// 1. Request video using URI delivery
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-omni-1.2-flash",
+    Input = InteractionsInput.CreateStr("A beautiful sunset."),
+    ResponseFormat = CreateModelInteractionResponseFormat.CreateResponseFormat(
+        ResponseFormat.CreateVideoResponseFormat(new VideoResponseFormat
+        {
+            Delivery = VideoResponseFormatDelivery.Uri,
+        })),
+});
+
+// 2. Extract filename and poll for ACTIVE state
+var uri = response.Interaction!.OutputVideo!.Uri!;
+var fileName = uri.Split('/')[^1];
+
+Console.WriteLine("Waiting for video processing...");
+while (true)
+{
+    var fileInfo = await client.Files.GetAsync($"files/{fileName}");
+    if (fileInfo.State == Google.GenAI.Types.FileState.Active)
+    {
+        break;
+    }
+    if (fileInfo.State == Google.GenAI.Types.FileState.Failed)
+    {
+        throw new InvalidOperationException("Generation failed.");
+    }
+    await Task.Delay(5000);
+}
+
+// 3. Download the final video
+await client.Files.DownloadToFileAsync($"files/{fileName}", "output.mp4");
 ```
 
 REST
@@ -2530,6 +2909,37 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+// Upload your video using the Files API
+var videoFile = await client.Files.UploadAsync(
+    "my_video.mp4",
+    new Google.GenAI.Types.UploadFileConfig { MimeType = "video/mp4" });
+
+// Extend the video using prompt-based extension
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-omni-1.2-flash",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateVideo(new VideoContent { Uri = videoFile.Uri }),
+        Content.CreateText(new TextContent { Text = "Continue the scene." }),
+    }),
+});
+
+if (response.Interaction?.OutputVideo?.Data != null)
+{
+    var videoBytes = Convert.FromBase64String(response.Interaction.OutputVideo.Data);
+    await System.IO.File.WriteAllBytesAsync("extended.mp4", videoBytes);
+}
+```
+
 REST
 
 ```bash
@@ -2741,6 +3151,44 @@ func main() {
             log.Fatal(err)
         }
     }
+}
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+// Upload base video and reference image using the Files API
+var videoFile = await client.Files.UploadAsync(
+    "my_video.mp4",
+    new Google.GenAI.Types.UploadFileConfig { MimeType = "video/mp4" });
+var characterImg = await client.Files.UploadAsync(
+    "character.png",
+    new Google.GenAI.Types.UploadFileConfig { MimeType = "image/png" });
+
+// Extend the video while introducing the reference character
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-omni-1.2-flash",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateVideo(new VideoContent { Uri = videoFile.Uri }),
+        Content.CreateImage(new ImageContent { Uri = characterImg.Uri }),
+        Content.CreateText(new TextContent
+        {
+            Text = "Extend this video: have the character shown in the reference image enter the scene and wave.",
+        }),
+    }),
+});
+
+if (response.Interaction?.OutputVideo?.Data != null)
+{
+    var videoBytes = Convert.FromBase64String(response.Interaction.OutputVideo.Data);
+    await System.IO.File.WriteAllBytesAsync("extended_with_character.mp4", videoBytes);
 }
 ```
 

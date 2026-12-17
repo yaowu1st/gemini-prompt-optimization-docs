@@ -3,7 +3,7 @@ title_zh: "[自动发现] Latest Gemini models — Gemini 4 Neon - what's new"
 title_en: "Latest Gemini models — Gemini 4 Neon - what's new"
 official_url: "https://aistudio.google.com/docs/whats-new-gemini-4-neon"
 raw_source_url: "https://aistudio.google.com/docs/whats-new-gemini-4-neon.md"
-archived_at: "2026-12-16"
+archived_at: "2026-12-17"
 source_type: "official_markdown"
 ---
 
@@ -902,7 +902,6 @@ For rate limits, see the [rate limits page](/docs/rate-limits).
 
 * [Latest Gemini models](/docs/latest-model)
 * [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon)
-* [Gemini 4 Argon](/docs/whats-new-gemini-4-argon)
 * [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen)
 * [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8)
 * [Gemini 3.6 Flash and 3.5 Flash-Lite](/docs/whats-new-gemini-3.6)

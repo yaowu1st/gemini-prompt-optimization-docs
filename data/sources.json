@@ -1483,17 +1483,6 @@
       "discovered_at": "2026-11-26"
     },
     {
-      "id": "auto-aistudio-whats-new-gemini-4-argon",
-      "cat": "09-auto-discovered",
-      "suggested_cat": "04-aistudio-gemini-api-docs",
-      "title_zh": "[自动发现] Latest Gemini models — Gemini 4 Argon - what's new",
-      "title_en": "Latest Gemini models — Gemini 4 Argon - what's new",
-      "web_url": "https://aistudio.google.com/docs/whats-new-gemini-4-argon",
-      "raw_url": "https://aistudio.google.com/docs/whats-new-gemini-4-argon.md",
-      "ext": "md",
-      "discovered_at": "2026-11-26"
-    },
-    {
       "id": "auto-aistudio-whats-new-gemini-4-hydrogen",
       "cat": "09-auto-discovered",
       "suggested_cat": "04-aistudio-gemini-api-docs",

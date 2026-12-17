@@ -3,7 +3,7 @@ title_zh: "[自动发现] Latest Gemini models — Gemini 3.8 Flash - what's new
 title_en: "Latest Gemini models — Gemini 3.8 Flash - what's new"
 official_url: "https://aistudio.google.com/docs/whats-new-gemini-3.8"
 raw_source_url: "https://aistudio.google.com/docs/whats-new-gemini-3.8.md"
-archived_at: "2026-12-15"
+archived_at: "2026-12-17"
 source_type: "official_markdown"
 ---
 
@@ -130,6 +130,25 @@ func main() {
         fmt.Println(*res.Interaction.OutputText)
     }
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-3.8-flash",
+    Input = InteractionsInput.CreateStr("Write a three.js script that renders a realistic 3D black hole."),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
 ```
 
 REST
@@ -275,6 +294,31 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-3.8-flash",
+    Input = InteractionsInput.CreateStr(
+        "Analyze this payment processing pipeline for race conditions during retry attempts and rewrite the transaction locks safely."
+    ),
+    GenerationConfig = new GenerationConfig
+    {
+        ThinkingLevel = ThinkingLevel.Medium, // Balanced reasoning effort for complex tasks
+    },
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```bash
@@ -405,6 +449,31 @@ func main() {
         fmt.Println(*res.Interaction.OutputText)
     }
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "antigravity-preview-09-2026",
+    Input = InteractionsInput.CreateStr(
+        "Audit https://web.dev for performance, Core Web Vitals, and SEO. " +
+        "Query Google's PageSpeed Insights API for both Mobile and Desktop strategies. " +
+        "Check search indexing with Google Search for site:web.dev. " +
+        "Format the output as a side-by-side scorecard table with prioritized fixes."
+    ),
+    Environment = CreateAgentInteractionEnvironment.CreateStr("remote"),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
 ```
 
 REST
@@ -928,7 +997,6 @@ query performed.
 * [Gemini 4 Neon](/docs/whats-new-gemini-4-neon)
 * [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen)
 * [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon)
-* [Gemini 4 Argon](/docs/whats-new-gemini-4-argon)
 * [Gemini 3.6 Flash and 3.5 Flash-Lite](/docs/whats-new-gemini-3.6)
 * [See all models](/docs/models)
 

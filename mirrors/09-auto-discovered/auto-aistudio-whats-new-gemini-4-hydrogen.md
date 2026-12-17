@@ -3,7 +3,7 @@ title_zh: "[自动发现] Latest Gemini models — Gemini 4 Hydrogen - what's ne
 title_en: "Latest Gemini models — Gemini 4 Hydrogen - what's new"
 official_url: "https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen"
 raw_source_url: "https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen.md"
-archived_at: "2026-12-16"
+archived_at: "2026-12-17"
 source_type: "official_markdown"
 ---
 
@@ -374,7 +374,7 @@ Gemini 4 Hydrogen uses the same Gemini 4 API design as Carbon and Argon. Review 
 
 ### Migrate from or pair with other Gemini 4 models {#migrate-from-gemini-4-argon}
 
-If you run `gemini-4-carbon`, `gemini-4-neon`, or `gemini-4-argon` today, adding or switching to `gemini-4-hydrogen` requires no request schema changes:
+If you run `gemini-4-carbon` or `gemini-4-neon`, switching to `gemini-4-hydrogen` requires no request schema changes. If you still call `gemini-4-argon` from an existing project, requests route to `gemini-4-carbon`, or you can switch directly to `gemini-4-hydrogen`. New projects cannot call `gemini-4-argon`.
 
 * **Update model ID:** Set `model` to `gemini-4-hydrogen` for standalone requests or subagent turns.
 * **Check default thinking level:** Hydrogen and Neon default to `high` and support `xhigh`, whereas Carbon and Argon default to `medium` and cap at `high`. Set `thinking_level` when you want `medium` or `xhigh` behavior.
@@ -856,7 +856,6 @@ For rate limits, see the [rate limits page](/docs/rate-limits).
 * [Choosing a model](/docs/choosing-a-model)
 * [Latest Gemini models](/docs/latest-model)
 * [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon)
-* [Gemini 4 Argon](/docs/whats-new-gemini-4-argon)
 * [Gemini 4 Neon](/docs/whats-new-gemini-4-neon)
 * [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8)
 * [Gemini 3.6 Flash and 3.5 Flash-Lite](/docs/whats-new-gemini-3.6)

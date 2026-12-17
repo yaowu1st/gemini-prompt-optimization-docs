@@ -3,7 +3,7 @@ title_zh: "Gemini Live API 实时交互最佳实践"
 title_en: "Live API best practices"
 official_url: "https://aistudio.google.com/docs/live-api/best-practices"
 raw_source_url: "https://aistudio.google.com/docs/live-api/best-practices.md"
-archived_at: "2026-12-15"
+archived_at: "2026-12-17"
 source_type: "official_markdown"
 ---
 
@@ -16,9 +16,20 @@ source_type: "official_markdown"
 # Live API best practices
 
 This guide covers best practices you can follow to
-optimize your use of the Live API.
+optimize your use of the Live API with turn-based models such as
+[Gemini Live 1](/docs/models/gemini-live-1) and
+[Gemini 4 Live](/docs/models/gemini-4-live).
 See [Get started with Live API](/docs/live-api)
 page for an overview and sample code for common use cases.
+
+> **Note:**
+> 
+> Building with Gemini Live Duplex 1? Full-duplex peer sessions follow different
+> rules: prefer WebRTC, keep WebSocket playback buffers near 250 ms (no
+> `output.interrupted` event), stream continuous zero-PCM silence on WebSockets,
+> and write concise peer-style system instructions. See
+> [Prompting a real-time peer](/docs/live-api/duplex#prompting) and
+> [Direct WebSocket requirements](/docs/live-api/duplex#websocket-keepalive).
 
 ## Design clear system instructions {#system-instruction-guidelines}
 
@@ -96,6 +107,12 @@ When implementing real-time audio, follow these best practices:
     the server sends a `server_content` message with `"interrupted": true`. You
     must immediately discard your client-side audio buffer to prevent the agent
     from continuing to talk over the user.
+*   **Open-mic echo cancellation**: Use WebRTC with browser acoustic echo
+    cancellation (`echoCancellation: true`) for clean barge-in on speakerphone
+    and open-mic devices. Without client or hardware AEC (or headphones), the
+    model's own spoken playback can leak back into the microphone and be
+    transcribed as user speech, especially during continuous full-duplex
+    sessions (`gemini-live-duplex-1`).
 *   **Leading Zero-Byte / Tiny PCM Chunks**: Before real 24kHz PCM speech
     begins, a turn can occasionally emit a tiny leading all-zero audio chunk
     (for example, 4 bytes or fewer). Filter out empty or `<= 4`-byte all-zero
@@ -117,26 +134,34 @@ small chunks (20ms - 100ms) to minimize latency.
 
 Resample wideband microphone input (often 44.1kHz or 48kHz) to 16kHz
 (`audio/pcm;rate=16000`) before sending it. For 8kHz telephony streams
-(`audio/pcm;rate=8000`), [`gemini-4-live`](/docs/models/gemini-4-live) uses
-upgraded Voice Activity Detection (VAD) tuned for noisy phone lines, short
-replies like "yes" and "no", and barge-in.
+(`audio/pcm;rate=8000`), [`gemini-live-1`](/docs/models/gemini-live-1) and
+[`gemini-4-live`](/docs/models/gemini-4-live) use upgraded Voice Activity
+Detection (VAD) tuned for noisy phone lines, short replies like "yes" and "no",
+and barge-in.
 
-## Session management {#session-management}
+## Session management (`BidiGenerateContent`) {#session-management}
 
-Follow these guidelines to handle session lifecycle and ensure a reliable user
-experience:
+The guidelines below apply to `BidiGenerateContent` WebSocket sessions. On the
+[Live Interactions API](/docs/live-api/live-interactions), `gemini-live-1` and
+`gemini-live-duplex-1` handle context compaction automatically server-side, have
+no 2-minute audio-video cutoff, and signal periodic server drains through
+`interaction.requires_reconnection` (`gemini-live-1` suspends idle model streams
+automatically and retains detached state up to 1 hour, whereas idle or detached
+`gemini-live-duplex-1` sessions terminate after the 60-second
+`session_idle_timeout`; see
+[Handle server reconnection](/docs/live-api/live-interactions#reconnection)).
 
-*   **Manage the 120-second client inactivity timeout:** Live API sessions close
-    with WebSocket code `1008` (`POLICY_VIOLATION` / HTTP `409 ABORTED`) and no
-    `GoAway` notice after **120 seconds** without post-setup client activity (or
-    active model turn output). WebSocket Ping/Pong control frames do **not**
-    reset this timer. Open sessions only when ready to send input (such as after
-    microphone permission is granted), and avoid pre-warmed idle connection
-    pools. Close sessions cleanly (`session.close()` / `websocket.close(1000)`)
-    when pausing, muting for extended periods, or handling a downstream client
-    disconnect, then reconnect when speech resumes. If a connection must remain
-    open during silence, stream 16kHz PCM silence chunks (billed at standard
-    audio input token rates). See
+*   **Manage the client inactivity timeout:** `BidiGenerateContent` sessions
+    close with WebSocket code `1008` (`POLICY_VIOLATION` / HTTP `409 ABORTED`)
+    and no `GoAway` notice after **120 seconds** without post-setup
+    client activity (or active model turn output). WebSocket Ping/Pong control
+    frames do **not** reset this timer. Open sessions only when ready to send
+    input (such as after microphone permission is granted), and avoid pre-warmed
+    idle connection pools. Close sessions cleanly (`session.close()` /
+    `websocket.close(1000)`) when pausing, muting for extended periods, or
+    handling a downstream client disconnect, then reconnect when speech resumes.
+    If a connection must remain open during silence, stream 16kHz PCM silence
+    chunks (billed at standard audio input token rates). See
     [Client inactivity timeout](/docs/live-api/session-management#inactivity-timeout).
 *   **Enable context window compression:** Audio tokens accumulate at
     approximately 25 tokens per second. Without compression, general audio-only
@@ -147,13 +172,17 @@ experience:
     `gemini-4-live-translate` supports up to 60-minute sessions with automatic
     backend connection refreshes and does not require manual compression or
     resumption.)*
-*   **Implement session resumption:** For conversational Live models, the server
-    may periodically reset the WebSocket connection (~10 minutes). Use
-    [session resumption](/docs/live-api/session-management#session-resumption)
+*   **Implement session resumption:** On `BidiGenerateContent`, the server may
+    periodically reset conversational Live WebSocket connections (around 60
+    minutes on `gemini-live-1` and `gemini-4-live`, with `GoAway` arriving
+    around 57 minutes, or around 10 minutes on earlier conversational Live
+    models). Use [session resumption](/docs/live-api/session-management#session-resumption)
     to seamlessly reconnect without losing context. Retain the latest resumption
     token from `SessionResumptionUpdate` messages and pass it as the handle when
     reconnecting. Resumption tokens are valid for 2 hours after the last session
-    terminates.
+    terminates on `gemini-4-live` and earlier models; on `gemini-live-1`,
+    in-memory session state expires after 1 hour with no connected client (and
+    does not survive host task restarts).
 *   **Handle GoAway messages:** The server sends a
     [GoAway](/docs/live-api/session-management#goaway-message) message
     before terminating a connection for max session duration (such as
@@ -320,7 +349,7 @@ parameters, and invocation conditions.
 
 ## Pricing and billing {#pricing-billing}
 
-The Gemini Live API bills strictly by token usage. Because the Live API maintains a persistent WebSocket session, billing follows a compounding model based on the active context window.
+Token-billed Live API models (such as `gemini-live-1` and `gemini-4-live`) follow a compounding billing model based on the active context window (with equivalent per-minute audio rates shown on the [Pricing](/docs/pricing#gemini-live-1) page). `gemini-live-duplex-1` uses session-duration billing instead; see [Gemini Live Duplex 1 pricing](/docs/pricing#gemini-live-duplex-1).
 
 ### The session context window (compounding costs) {#session-context-window}
 
@@ -344,12 +373,14 @@ By setting a compression trigger (e.g., 25,000 tokens) and a sliding window (e.g
 
 ### Proactive audio mode {#proactive-audio-mode}
 
-When Proactive Audio Mode is enabled, input tokens are charged the entire time the Live API is listening, while output tokens are only charged when the API responds.
+Proactive audio is always on for `gemini-live-1`, `gemini-4-live`,
+`gemini-3.8-live`, and `gemini-3.8-live-extended-thinking`, so input audio is
+charged the entire time the session is listening, while output tokens are only
+charged when the API responds.
 
-*   **Note for Gemini 4, 3.8, and 3.1:** Proactive Audio Mode is supported on
-    `gemini-4-live`, `gemini-3.8-live`, and `gemini-3.8-live-extended-thinking`.
-    It is not supported on `gemini-3.1-flash-live-preview`; for that model, you
-    are only billed for audio when actively streaming input.
+*   **Note for legacy preview models:** Proactive audio is not supported on
+    `gemini-3.1-flash-live-preview`; for that model, you are only billed for
+    audio when actively streaming input.
 
 For detailed pricing information, see the [Gemini API pricing page](/docs/pricing).
 

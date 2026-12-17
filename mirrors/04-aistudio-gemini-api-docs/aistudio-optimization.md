@@ -3,7 +3,7 @@ title_zh: "API 推理成本与延迟优化总览"
 title_en: "Optimization overview"
 official_url: "https://aistudio.google.com/docs/optimization"
 raw_source_url: "https://aistudio.google.com/docs/optimization.md"
-archived_at: "2026-12-15"
+archived_at: "2026-12-17"
 source_type: "official_markdown"
 ---
 
@@ -93,7 +93,7 @@ conversation history.
 
 * **Implicit caching:** Enabled by default on Gemini 2.5 and newer models with
   no setup calls or storage fees. Matching prefixes of at least 4,096 tokens on
-  Gemini 4 (`gemini-4-carbon`, `gemini-4-argon`, `gemini-4-neon`, and
+  Gemini 4 (`gemini-4-carbon`, `gemini-4-neon`, and
   `gemini-4-hydrogen`) receive a 95% input discount. Gemini 3 (4,096-token
   minimum) and Gemini 2.5 (2,048-token minimum) receive a 90% discount. See
   [Prompt-prefix engineering for Gemini 4](/docs/caching#prompt-prefix-engineering)
@@ -119,7 +119,7 @@ up to 88% while improving response quality. By default, all models (including Ge
 short clips (under 5 minutes) or broad full-video summaries, keep the default static processing mode
 for a faster Time to First Token (TTFT) and lower token overhead. Agentic mode incurs internal reasoning (`total_thought_tokens`) and tool round-trips (`total_tool_use_tokens`) during timeline navigation.
 
-To use agentic processing with Gemini 4 Carbon, Gemini 4 Argon, Gemini 4 Neon, Gemini 4 Hydrogen, 3.8 Flash, 3.6 Flash, or 3.5 Flash Lite,
+To use agentic processing with Gemini 4 Carbon, Gemini 4 Neon, Gemini 4 Hydrogen, 3.8 Flash, 3.6 Flash, or 3.5 Flash Lite,
 set `processing: "agentic"` (Interactions API) or
 `media_processing: "AGENTIC"` (GenerateContent API) on your video input. If the
 model does not support agentic processing, it will return an error.

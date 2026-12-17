@@ -3,7 +3,7 @@ title_zh: "思考与推理能力调优指南"
 title_en: "Thinking capabilities"
 official_url: "https://aistudio.google.com/docs/thinking"
 raw_source_url: "https://aistudio.google.com/docs/thinking.md"
-archived_at: "2026-12-15"
+archived_at: "2026-12-17"
 source_type: "official_markdown"
 ---
 
@@ -195,6 +195,24 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr(
+        "Explain the concept of Occam's Razor and provide a simple, everyday example."),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```shell
@@ -379,6 +397,53 @@ func main() {
 
     if res.Interaction.OutputText != nil {
         fmt.Printf("Answer:\n%s\n", *res.Interaction.OutputText)
+    }
+}
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("What is the sum of the first 50 prime numbers?"),
+    GenerationConfig = new GenerationConfig
+    {
+        ThinkingSummaries = ThinkingSummaries.Auto,
+    },
+});
+
+foreach (var step in response.Interaction?.Steps ?? [])
+{
+    if (step.ThoughtStep is { } thoughtStep)
+    {
+        Console.WriteLine("Thought summary:");
+        foreach (var contentBlock in thoughtStep.Summary ?? [])
+        {
+            if (contentBlock.TextContent is { } textContent)
+            {
+                Console.WriteLine(textContent.Text);
+            }
+        }
+        Console.WriteLine();
+    }
+    else if (step.ModelOutputStep is { } outputStep)
+    {
+        foreach (var contentBlock in outputStep.Content ?? [])
+        {
+            if (contentBlock.TextContent is { } textContent)
+            {
+                Console.WriteLine("Answer:");
+                Console.WriteLine(textContent.Text);
+                Console.WriteLine();
+            }
+        }
     }
 }
 ```
@@ -642,6 +707,66 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using System.Text;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var prompt = """
+    Alice, Bob, and Carol each live in a different house on the same street: red, green, and blue.
+    Alice does not live in the red house.
+    Bob does not live in the green house.
+    Carol does not live in the red or green house.
+    Which house does each person live in?
+    """;
+
+var thoughts = new StringBuilder();
+var answer = new StringBuilder();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr(prompt),
+    GenerationConfig = new GenerationConfig
+    {
+        ThinkingSummaries = ThinkingSummaries.Auto,
+    },
+    Stream = true,
+});
+
+if (response.InteractionSSEStreamEvent != null)
+{
+    await foreach (var sseEvent in response.InteractionSSEStreamEvent)
+    {
+        if (sseEvent.GetDataStepDelta() is { } stepDelta)
+        {
+            if (stepDelta.GetDeltaThoughtSummary()?.GetContentText() is { } thoughtText)
+            {
+                if (thoughts.Length == 0)
+                {
+                    Console.WriteLine("Thinking...");
+                }
+                Console.Write($"[Thought] {thoughtText.Text}");
+                thoughts.Append(thoughtText.Text);
+            }
+            else if (stepDelta.GetDeltaText() is { Text: { Length: > 0 } text })
+            {
+                if (answer.Length == 0)
+                {
+                    Console.WriteLine("\nAnswer:");
+                }
+                Console.Write(text);
+                answer.Append(text);
+            }
+        }
+    }
+}
+```
+
 REST
 
 ```shell
@@ -701,7 +826,6 @@ control this behavior using the `thinking_level` parameter. To compare models ac
 | Model | Default Thinking | Levels Supported |
 | --- | --- | --- |
 | gemini-4-carbon | On (medium) | low, medium, high |
-| gemini-4-argon | On (medium) | low, medium, high |
 | gemini-4-neon | On (high) | low, medium, high, xhigh |
 | gemini-4-hydrogen | On (high) | low, medium, high, xhigh |
 | gemini-3.8-flash | On (medium) | low, medium, high |
@@ -724,8 +848,8 @@ The `thinking_level` is your main control over quality, latency, and token use i
 | Thinking level | Token use | When to use |
 | :--- | :--- | :--- |
 | `low` | Fewest tokens, lowest latency | Cost- and latency-sensitive workloads, such as fast chat and high-throughput processing. Still capable on agentic tasks. |
-| `medium` | Lower token use, faster responses | Interactive coding, live UI prototyping, responsive chat, and latency-sensitive tool calls. (Default on `gemini-4-carbon`, `gemini-4-argon`, `gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-nano-banana-3`, and `gemini-nano-banana-2.1`.) |
-| `high` (default on `gemini-4-neon` and `gemini-4-hydrogen`) | Balanced intelligence and speed | Recommended default on `gemini-4-neon` and `gemini-4-hydrogen` for most tasks, including complex coding, agentic execution, tool calling, and multimodal knowledge work. Maximum reasoning depth on `gemini-4-carbon`, `gemini-4-argon`, and Gemini 3 models. |
+| `medium` | Lower token use, faster responses | Interactive coding, live UI prototyping, responsive chat, and latency-sensitive tool calls. (Default on `gemini-4-carbon`, `gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-nano-banana-3`, and `gemini-nano-banana-2.1`.) |
+| `high` (default on `gemini-4-neon` and `gemini-4-hydrogen`) | Balanced intelligence and speed | Recommended default on `gemini-4-neon` and `gemini-4-hydrogen` for most tasks, including complex coding, agentic execution, tool calling, and multimodal knowledge work. Maximum reasoning depth on `gemini-4-carbon` and Gemini 3 models. |
 | `xhigh` | Most tokens, deepest reasoning | Reserve for hard, multi-step coding and agentic problems where `high` falls short, when you can trade higher latency and token use (supported on `gemini-4-neon` and `gemini-4-hydrogen`). |
 | `minimal` | Near-off thinking, lowest latency | Matches a near-off setting for most queries on `gemini-3.6-flash`, `gemini-3.5-flash-lite` (default), `gemini-3.1-flash-lite`, `gemini-nano-banana-3`, `gemini-nano-banana-2.1`, `gemini-3-flash-preview`, and `gemini-robotics-er-2-preview`. Not supported on Gemini 4 models or `gemini-3.8-flash`. |
 
@@ -765,6 +889,28 @@ const interaction = await client.interactions.create({
 });
 
 console.log(interaction.output_text);
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr(
+        "Audit this payment retry queue for race conditions and rewrite the lock acquisition logic."),
+    GenerationConfig = new GenerationConfig
+    {
+        ThinkingLevel = ThinkingLevel.Xhigh,
+    },
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
 ```
 
 REST
@@ -889,6 +1035,28 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr(
+        "Provide a list of 3 famous physicists and their key contributions"),
+    GenerationConfig = new GenerationConfig
+    {
+        ThinkingLevel = ThinkingLevel.Low,
+    },
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```shell
@@ -930,10 +1098,10 @@ small `max_output_tokens`.
 > or failed requests. On supported models, adjust `thinking_level` and
 > `image_size` to control latency and output tokens.
 
-For Gemini 4 models (`gemini-4-carbon`, `gemini-4-argon`, `gemini-4-neon`, and `gemini-4-hydrogen`), keep the following context and output limits in mind:
+For Gemini 4 models (`gemini-4-carbon`, `gemini-4-neon`, and `gemini-4-hydrogen`), keep the following context and output limits in mind:
 
 * **Shared 1M context window:** Input, thinking, and output tokens share a single 1M-token context window (`1,048,576` tokens). If your input tokens plus `max_output_tokens` exceed 1,048,576 tokens, the API automatically caps the output limit to the remaining space in the context window (`1,048,576` minus your input tokens).
-* **Default synchronous output cap (64K):** When `background=False`, the default `max_output_tokens` cap is 65,536 tokens. A single foreground hop generates up to 65,536 tokens for streaming calls and non-streaming calls on `gemini-4-neon` and `gemini-4-hydrogen`, or up to 32,768 tokens for non-streaming calls on `gemini-4-carbon` and `gemini-4-argon`.
+* **Default synchronous output cap (64K):** When `background=False`, the default `max_output_tokens` cap is 65,536 tokens. A single foreground hop generates up to 65,536 tokens for streaming calls and non-streaming calls on `gemini-4-neon` and `gemini-4-hydrogen`, or up to 32,768 tokens for non-streaming calls on `gemini-4-carbon`.
 * **Long decode (up to 1M tokens):** To allow Gemini 4 to reason and generate beyond `65,536` tokens (up to `1,048,576` tokens), configure `max_output_tokens` greater than `65,536` with `background=True` or client-side continuation. See [Long decode](/docs/long-decode) for details.
 
 ## Thought signatures {#signatures}
@@ -1055,6 +1223,27 @@ func main() {
             fmt.Println("Output tokens:", *usage.TotalOutputTokens)
         }
     }
+}
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Explain the concept of Occam's Razor."),
+});
+
+if (response.Interaction?.Usage is { } usage)
+{
+    Console.WriteLine($"Thoughts tokens: {usage.TotalThoughtTokens}");
+    Console.WriteLine($"Output tokens: {usage.TotalOutputTokens}");
 }
 ```
 

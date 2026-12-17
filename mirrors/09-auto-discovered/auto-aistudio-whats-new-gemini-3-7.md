@@ -3,7 +3,7 @@ title_zh: "[自动发现] Latest Gemini models — Gemini 3.7 Flash - what's new
 title_en: "Latest Gemini models — Gemini 3.7 Flash - what's new"
 official_url: "https://aistudio.google.com/docs/whats-new-gemini-3.7"
 raw_source_url: "https://aistudio.google.com/docs/whats-new-gemini-3.7.md"
-archived_at: "2026-12-15"
+archived_at: "2026-12-17"
 source_type: "official_markdown"
 ---
 
@@ -95,6 +95,25 @@ import com.google.genai.Client;
     System.out.println(interaction.outputText().orElse(""));
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-3.7-flash",
+    Input = InteractionsInput.CreateStr("Write a responsive navigation component in React with smooth animations and dark mode toggle."),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```bash
@@ -153,7 +172,6 @@ For current code samples and the latest default agent configuration, see the [An
 *   [Gemini 4 Neon](/docs/whats-new-gemini-4-neon)
 *   [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen)
 *   [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon)
-*   [Gemini 4 Argon](/docs/whats-new-gemini-4-argon)
 *   [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8)
 *   [Gemini 3.6 Flash and 3.5 Flash-Lite](/docs/whats-new-gemini-3.6)
 *   [See all models](/docs/models)

@@ -3,7 +3,7 @@ title_zh: "多模态媒体文件提示词技巧"
 title_en: "Prompting with media files"
 official_url: "https://aistudio.google.com/docs/files#prompt-guide"
 raw_source_url: "https://aistudio.google.com/docs/files.md"
-archived_at: "2026-12-15"
+archived_at: "2026-12-17"
 source_type: "official_markdown"
 ---
 
@@ -182,6 +182,36 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var myFile = await client.Files.UploadAsync(
+    "path/to/sample.mp3",
+    new Google.GenAI.Types.UploadFileConfig { MimeType = "audio/mp3" }
+);
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateText(new TextContent { Text = "Describe this audio clip" }),
+        Content.CreateAudio(new AudioContent
+        {
+            Uri = myFile.Uri,
+            MimeType = AudioContentMimeType.Of(myFile.MimeType ?? "audio/mp3"),
+        }),
+    }),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```shell
@@ -338,6 +368,24 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using System.Text.Json;
+using Google.GenAI;
+using Google.GenAI.Types;
+
+var client = new Client();
+
+var myFile = await client.Files.UploadAsync(
+    "path/to/sample.mp3",
+    new UploadFileConfig { MimeType = "audio/mp3" }
+);
+
+var fileMetadata = await client.Files.GetAsync(myFile.Name!);
+Console.WriteLine(JsonSerializer.Serialize(fileMetadata));
+```
+
 REST
 
 ```shell
@@ -436,6 +484,20 @@ func main() {
         }
         fmt.Println(" ", f.Name)
     }
+}
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+
+var client = new Client();
+
+Console.WriteLine("My files:");
+await foreach (var file in await client.Files.ListAsync())
+{
+    Console.WriteLine($"  {file.Name}");
 }
 ```
 
@@ -539,6 +601,22 @@ func main() {
         log.Fatal(err)
     }
 }
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Types;
+
+var client = new Client();
+
+var myFile = await client.Files.UploadAsync(
+    "path/to/sample.mp3",
+    new UploadFileConfig { MimeType = "audio/mp3" }
+);
+
+await client.Files.DeleteAsync(myFile.Name!);
 ```
 
 REST

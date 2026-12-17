@@ -3,7 +3,7 @@ title_zh: "[自动发现] Gemini 3.8 Live Extended Thinking"
 title_en: "Gemini 3.8 Live Extended Thinking"
 official_url: "https://aistudio.google.com/docs/models/gemini-3.8-live-extended-thinking"
 raw_source_url: "https://aistudio.google.com/docs/models/gemini-3.8-live-extended-thinking.md"
-archived_at: "2026-12-15"
+archived_at: "2026-12-17"
 source_type: "official_markdown"
 ---
 
@@ -17,10 +17,10 @@ source_type: "official_markdown"
 
 > **Note:**
 > 
-> [Gemini 4 Live](/docs/models/gemini-4-live) (`gemini-4-live`) is now available,
-> unifying fast default mode and configurable thinking levels (`LOW`,
-> `MEDIUM`, `HIGH`) on a single endpoint. See the
-> [migration guide](/docs/models/gemini-4-live#migrating).
+> [Gemini Live 1](/docs/models/gemini-live-1) (`gemini-live-1`) is now available,
+> unifying fast default mode and configurable thinking levels (`LOW`, `MEDIUM`,
+> `HIGH`) across the Live Interactions API and `BidiGenerateContent`. See the
+> [migration guide](/docs/models/gemini-live-1#migrating).
 
 Gemini 3.8 Live Extended Thinking (`gemini-3.8-live-extended-thinking`) is our
 high-reasoning audio-to-audio Live API model for complex, multi-step problem
