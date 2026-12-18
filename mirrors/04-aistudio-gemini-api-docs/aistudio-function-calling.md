@@ -3,7 +3,7 @@ title_zh: "函数调用提示词与工具声明最佳实践"
 title_en: "Function calling best practices"
 official_url: "https://aistudio.google.com/docs/function-calling#best-practices"
 raw_source_url: "https://aistudio.google.com/docs/function-calling.md"
-archived_at: "2026-12-17"
+archived_at: "2026-12-18"
 source_type: "official_markdown"
 ---
 
@@ -60,7 +60,7 @@ schedule_meeting_function = {
 client = genai.Client()
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Schedule a meeting with Bob and Alice for 03/14/2025 at 10:00 AM about Q3 planning.",
     tools=[{"type": "function", **schedule_meeting_function}],
 )
@@ -79,7 +79,7 @@ import { GoogleGenAI } from '@google/genai';
 const client = new GoogleGenAI({});
 
 const interaction = await client.interactions.create({
-  model: 'gemini-4-hydrogen',
+  model: 'gemini-helium',
   input: 'Schedule a meeting with Bob and Alice for 03/27/2025 at 10:00 AM about Q3 planning.',
   tools: [
     {
@@ -119,7 +119,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "Schedule a meeting with Bob and Alice for 03/27/2025 at 10:00 AM about Q3 planning.",
     "tools": [{
         "type": "function",
@@ -265,7 +265,7 @@ func main() {
     resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(
             interactions.CreateModelInteraction{
-                Model: interactions.Model("gemini-4-hydrogen"),
+                Model: interactions.Model("gemini-helium"),
                 Input: interactions.NewInteractionsInput("Schedule a meeting with Bob and Alice for 03/14/2025 at 10:00 AM about Q3 planning."),
                 Tools: []interactions.Tool{scheduleMeetingFunction},
             },
@@ -330,7 +330,7 @@ var scheduleMeetingFunction = new Function
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr(
         "Schedule a meeting with Bob and Alice for 03/14/2025 at 10:00 AM about Q3 planning."),
     Tools = new List<Tool> { Tool.CreateFunction(scheduleMeetingFunction) },
@@ -374,7 +374,7 @@ weather_function = {
 client = genai.Client()
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="What's the temperature in London?",
     tools=[weather_function],
 )
@@ -393,7 +393,7 @@ import { GoogleGenAI } from '@google/genai';
 const client = new GoogleGenAI({});
 
 const interaction = await client.interactions.create({
-  model: 'gemini-4-hydrogen',
+  model: 'gemini-helium',
   input: "What's the temperature in London?",
   tools: [
     {
@@ -427,7 +427,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "What'\''s the temperature in London?",
     "tools": [{
       "type": "function",
@@ -543,7 +543,7 @@ func main() {
     resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(
             interactions.CreateModelInteraction{
-                Model: interactions.Model("gemini-4-hydrogen"),
+                Model: interactions.Model("gemini-helium"),
                 Input: interactions.NewInteractionsInput("What's the temperature in London?"),
                 Tools: []interactions.Tool{weatherFunction},
             },
@@ -593,7 +593,7 @@ var weatherFunction = new Function
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("What's the temperature in London?"),
     Tools = new List<Tool> { Tool.CreateFunction(weatherFunction) },
 });
@@ -635,7 +635,7 @@ create_chart_function = {
 client = genai.Client()
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Create a bar chart titled 'Quarterly Sales' with Q1: 50000, Q2: 75000, Q3: 60000.",
     tools=[create_chart_function],
 )
@@ -654,7 +654,7 @@ import { GoogleGenAI } from '@google/genai';
 const client = new GoogleGenAI({});
 
 const interaction = await client.interactions.create({
-  model: 'gemini-4-hydrogen',
+  model: 'gemini-helium',
   input: "Create a bar chart titled 'Quarterly Sales' with Q1: 50000, Q2: 75000, Q3: 60000.",
   tools: [
     {
@@ -688,7 +688,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "Create a bar chart titled '\''Quarterly Sales'\'' with Q1: 50000, Q2: 75000, Q3: 60000.",
     "tools": [{
         "type": "function",
@@ -811,7 +811,7 @@ func main() {
     resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(
             interactions.CreateModelInteraction{
-                Model: interactions.Model("gemini-4-hydrogen"),
+                Model: interactions.Model("gemini-helium"),
                 Input: interactions.NewInteractionsInput("Create a bar chart titled 'Quarterly Sales' with Q1: 50000, Q2: 75000, Q3: 60000."),
                 Tools: []interactions.Tool{createChartFunction},
             },
@@ -871,7 +871,7 @@ var createChartFunction = new Function
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr(
         "Create a bar chart titled 'Quarterly Sales' with Q1: 50000, Q2: 75000, Q3: 60000."),
     Tools = new List<Tool> { Tool.CreateFunction(createChartFunction) },
@@ -1091,7 +1091,7 @@ from google import genai
 client = genai.Client()
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Turn the lights down to a romantic level",
     tools=[set_light_values_declaration],
 )
@@ -1108,7 +1108,7 @@ import { GoogleGenAI } from '@google/genai';
 const client = new GoogleGenAI({});
 
 const interaction = await client.interactions.create({
-  model: 'gemini-4-hydrogen',
+  model: 'gemini-helium',
   input: 'Turn the lights down to a romantic level',
   tools: [
     {
@@ -1228,7 +1228,7 @@ func main() {
     resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(
             interactions.CreateModelInteraction{
-                Model: interactions.Model("gemini-4-hydrogen"),
+                Model: interactions.Model("gemini-helium"),
                 Input: interactions.NewInteractionsInput("Turn the lights down to a romantic level"),
                 Tools: []interactions.Tool{setLightValuesDeclaration},
             },
@@ -1260,7 +1260,7 @@ var client = new Client();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Turn the lights down to a romantic level"),
     Tools = new List<Tool> { setLightValuesDeclaration },
 });
@@ -1411,7 +1411,7 @@ func main() {
     resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(
             interactions.CreateModelInteraction{
-                Model: interactions.Model("gemini-4-hydrogen"),
+                Model: interactions.Model("gemini-helium"),
                 Input: interactions.NewInteractionsInput("Turn the lights down to a romantic level"),
                 Tools: []interactions.Tool{setLightValuesDeclaration},
             },
@@ -1462,7 +1462,7 @@ Python
 
 ```python
 final_interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=[
         {
             "type": "function_result",
@@ -1482,7 +1482,7 @@ JavaScript
 
 ```javascript
 const finalInteraction = await client.interactions.create({
-  model: 'gemini-4-hydrogen',
+  model: 'gemini-helium',
   input: [{
     type: 'function_result',
     name: fcStep.name,
@@ -1601,7 +1601,7 @@ func main() {
     resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(
             interactions.CreateModelInteraction{
-                Model: interactions.Model("gemini-4-hydrogen"),
+                Model: interactions.Model("gemini-helium"),
                 Input: interactions.NewInteractionsInput("Turn the lights down to a romantic level"),
                 Tools: []interactions.Tool{setLightValuesDeclaration},
             },
@@ -1634,7 +1634,7 @@ func main() {
         finalResp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
             Body: operations.NewCreateInteractionRequestBody(
                 interactions.CreateModelInteraction{
-                    Model:                 interactions.Model("gemini-4-hydrogen"),
+                    Model:                 interactions.Model("gemini-helium"),
                     PreviousInteractionID: resp.Interaction.ID,
                     Tools:                 []interactions.Tool{setLightValuesDeclaration},
                     Input:                 interactions.NewInteractionsInput([]interactions.Step{resultStep}),
@@ -1673,7 +1673,7 @@ var resultStep = Step.CreateFunctionResult(new FunctionResultStep
 
 var finalResponse = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     PreviousInteractionId = response.Interaction?.Id,
     Tools = new List<Tool> { setLightValuesDeclaration },
     Input = InteractionsInput.CreateArrayOfStep(new List<Step> { resultStep }),
@@ -1719,7 +1719,7 @@ history = [
 ]
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     store=False,
     input=history,
     tools=[set_light_values_declaration],
@@ -1740,7 +1740,7 @@ history.append({
 })
 
 final_interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     store=False,
     input=history,
     tools=[set_light_values_declaration],
@@ -1765,7 +1765,7 @@ async function main() {
   ];
 
   const interaction = await client.interactions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     store: false,
     input: history,
     tools: [setLightValuesTool],
@@ -1787,7 +1787,7 @@ async function main() {
   });
 
   const finalInteraction = await client.interactions.create({
-    model: 'gemini-4-hydrogen',
+    model: 'gemini-helium',
     store: false,
     input: history,
     tools: [setLightValuesTool],
@@ -1807,7 +1807,7 @@ RESPONSE1=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/in
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "store": false,
     "input": [
       {
@@ -1854,7 +1854,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d "{
-    \"model\": \"gemini-4-hydrogen\",
+    \"model\": \"gemini-helium\",
     \"store\": false,
     \"input\": $HISTORY,
     \"tools\": [{
@@ -1974,7 +1974,7 @@ func main() {
     resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(
             interactions.CreateModelInteraction{
-                Model: interactions.Model("gemini-4-hydrogen"),
+                Model: interactions.Model("gemini-helium"),
                 Store: genai.Ptr(false),
                 Input: interactions.NewInteractionsInput(history),
                 Tools: []interactions.Tool{setLightValuesDeclaration},
@@ -2009,7 +2009,7 @@ func main() {
         finalResp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
             Body: operations.NewCreateInteractionRequestBody(
                 interactions.CreateModelInteraction{
-                    Model: interactions.Model("gemini-4-hydrogen"),
+                    Model: interactions.Model("gemini-helium"),
                     Store: genai.Ptr(false),
                     Input: interactions.NewInteractionsInput(history),
                     Tools: []interactions.Tool{setLightValuesDeclaration},
@@ -2047,7 +2047,7 @@ var history = new List<Step>
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Store = false,
     Input = InteractionsInput.CreateArrayOfStep(history),
     Tools = new List<Tool> { setLightValuesDeclaration },
@@ -2084,7 +2084,7 @@ if (fcStep?.Name == "set_light_values" && fcStep.Arguments != null)
 
     var finalResponse = await client.Interactions.CreateAsync(new CreateModelInteraction
     {
-        Model = "gemini-4-hydrogen",
+        Model = "gemini-helium",
         Store = false,
         Input = InteractionsInput.CreateArrayOfStep(history),
         Tools = new List<Tool> { setLightValuesDeclaration },
@@ -2136,7 +2136,7 @@ dim_lights = {"type": "function", "name": "dim_lights", "description": "Dim the 
 client = genai.Client()
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Turn this place into a party!",
     tools=[power_disco_ball, start_music, dim_lights],
     generation_config={"tool_choice": "any"},
@@ -2159,7 +2159,7 @@ const dimLights = { type: 'function', name: 'dim_lights', description: 'Dim the 
   parameters: { type: 'object', properties: { brightness: { type: 'number' } }, required: ['brightness'] } };
 
 const interaction = await client.interactions.create({
-  model: 'gemini-4-hydrogen',
+  model: 'gemini-helium',
   input: 'Turn this place into a party!',
   tools: [powerDiscoBall, startMusic, dimLights],
   generation_config: { tool_choice: 'any' },
@@ -2179,7 +2179,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "Turn this place into a party!",
     "tools": [
       {
@@ -2331,7 +2331,7 @@ func main() {
     resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(
             interactions.CreateModelInteraction{
-                Model: interactions.Model("gemini-4-hydrogen"),
+                Model: interactions.Model("gemini-helium"),
                 Input: interactions.NewInteractionsInput("Turn this place into a party!"),
                 Tools: []interactions.Tool{powerDiscoBall, startMusic, dimLights},
                 GenerationConfig: &interactions.GenerationConfig{
@@ -2410,7 +2410,7 @@ var dimLights = Tool.CreateFunction(new Function
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Turn this place into a party!"),
     Tools = new List<Tool> { powerDiscoBall, startMusic, dimLights },
     GenerationConfig = new GenerationConfig
@@ -2468,7 +2468,7 @@ set_thermostat_temperature_declaration = {
 client = genai.Client()
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="If it's warmer than 20°C in London, set the thermostat to 20°C, otherwise 18°C.",
     tools=[
         get_weather_forecast_declaration,
@@ -2494,7 +2494,7 @@ import { GoogleGenAI } from '@google/genai';
 const client = new GoogleGenAI({});
 
 const interaction = await client.interactions.create({
-  model: 'gemini-4-hydrogen',
+  model: 'gemini-helium',
   input: "If it's warmer than 20°C in London, set the thermostat to 20°C, otherwise 18°C.",
   tools: [
     {
@@ -2546,7 +2546,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "If it'\''s warmer than 20°C in London, set the thermostat to 20°C, otherwise 18°C.",
     "tools": [
       {
@@ -2678,7 +2678,7 @@ func main() {
     resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(
             interactions.CreateModelInteraction{
-                Model: interactions.Model("gemini-4-hydrogen"),
+                Model: interactions.Model("gemini-helium"),
                 Input: interactions.NewInteractionsInput("If it's warmer than 20°C in London, set the thermostat to 20°C, otherwise 18°C."),
                 Tools: []interactions.Tool{getWeatherForecastDeclaration, setThermostatTemperatureDeclaration},
             },
@@ -2753,7 +2753,7 @@ var setThermostatTemperature = Tool.CreateFunction(new Function
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr(
         "If it's warmer than 20°C in London, set the thermostat to 20°C, otherwise 18°C."),
     Tools = new List<Tool> { getWeatherForecast, setThermostatTemperature },
@@ -2857,7 +2857,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "What is the temperature in Boston?",
     "tools": [{
       "type": "function",
@@ -3006,7 +3006,7 @@ tools = [
 ]
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="What is the northernmost city in the United States? What's the weather like there today?",
     tools=tools
 )
@@ -3016,7 +3016,7 @@ for step in interaction.steps:
         print(f"Function call: {step.name} (ID: {step.id})")
         result = {"response": "Very cold. 22 degrees Fahrenheit."}
         interaction_2 = client.interactions.create(
-            model="gemini-4-hydrogen",
+            model="gemini-helium",
             previous_interaction_id=interaction.id,
             tools=tools,
             input=[{
@@ -3059,7 +3059,7 @@ const tools = [
 ];
 
 const interaction = await client.interactions.create({
-  model: 'gemini-4-hydrogen',
+  model: 'gemini-helium',
   input: "What is the northernmost city in the United States? What's the weather like there today?",
   tools: tools,
 });
@@ -3069,7 +3069,7 @@ for (const step of interaction.steps) {
     console.log(`Function call: ${step.name} (ID: ${step.id})`);
     const result = { response: 'Very cold. 22 degrees Fahrenheit.' };
     const interaction_2 = await client.interactions.create({
-      model: 'gemini-4-hydrogen',
+      model: 'gemini-helium',
       previous_interaction_id: interaction.id,
       tools: tools,
       input: [
@@ -3095,7 +3095,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "What is the northernmost city in the United States? What'\''s the weather like there today?",
     "tools": [
       {"type": "google_search"},
@@ -3119,7 +3119,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "previous_interaction_id": "INTERACTION_ID",
     "tools": [
       {"type": "google_search"},
@@ -3238,7 +3238,7 @@ func main() {
     resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(
             interactions.CreateModelInteraction{
-                Model: interactions.Model("gemini-4-hydrogen"),
+                Model: interactions.Model("gemini-helium"),
                 Input: interactions.NewInteractionsInput("What is the northernmost city in the United States? What's the weather like there today?"),
                 Tools: tools,
             },
@@ -3267,7 +3267,7 @@ func main() {
             resp2, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
                 Body: operations.NewCreateInteractionRequestBody(
                     interactions.CreateModelInteraction{
-                        Model:                 interactions.Model("gemini-4-hydrogen"),
+                        Model:                 interactions.Model("gemini-helium"),
                         PreviousInteractionID: resp.Interaction.ID,
                         Tools:                 tools,
                         Input:                 interactions.NewInteractionsInput([]interactions.Step{resultStep}),
@@ -3320,7 +3320,7 @@ var tools = new List<Tool>
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr(
         "What is the northernmost city in the United States? What's the weather like there today?"),
     Tools = tools,
@@ -3346,7 +3346,7 @@ foreach (var step in response.Interaction?.Steps ?? [])
 
         var response2 = await client.Interactions.CreateAsync(new CreateModelInteraction
         {
-            Model = "gemini-4-hydrogen",
+            Model = "gemini-helium",
             PreviousInteractionId = response.Interaction?.Id,
             Tools = tools,
             Input = InteractionsInput.CreateArrayOfStep(new List<Step> { resultStep }),
@@ -3400,7 +3400,7 @@ image_bytes = requests.get(image_path).content
 base64_image_data = base64.b64encode(image_bytes).decode("utf-8")
 
 final_interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     previous_interaction_id=interaction.id,
     input=[
         {
@@ -3440,7 +3440,7 @@ for (const s of interaction.steps || []) {
 const base64ImageData = "BASE64_IMAGE_DATA";
 
 const finalInteraction = await client.interactions.create({
-    model: 'gemini-4-hydrogen',
+    model: 'gemini-helium',
     previous_interaction_id: interaction.id,
     input: [{
         type: 'function_result',
@@ -3467,7 +3467,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "previous_interaction_id": "INTERACTION_ID",
     "input": [
       {
@@ -3566,7 +3566,7 @@ func main() {
     resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(
             interactions.CreateModelInteraction{
-                Model: interactions.Model("gemini-4-hydrogen"),
+                Model: interactions.Model("gemini-helium"),
                 Input: interactions.NewInteractionsInput("Show me the instrument."),
                 Tools: []interactions.Tool{getInstrumentImage},
             },
@@ -3604,7 +3604,7 @@ func main() {
         finalResp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
             Body: operations.NewCreateInteractionRequestBody(
                 interactions.CreateModelInteraction{
-                    Model:                 interactions.Model("gemini-4-hydrogen"),
+                    Model:                 interactions.Model("gemini-helium"),
                     PreviousInteractionID: resp.Interaction.ID,
                     Input:                 interactions.NewInteractionsInput([]interactions.Step{resultStep}),
                 },
@@ -3653,7 +3653,7 @@ var resultStep = Step.CreateFunctionResult(new FunctionResultStep
 
 var finalResponse = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     PreviousInteractionId = interaction.Id,
     Input = InteractionsInput.CreateArrayOfStep(new List<Step> { resultStep }),
 });
@@ -3690,7 +3690,7 @@ sheet = client.files.upload(
 clip = client.files.upload(file="store_walkthrough.mp4")
 
 final_interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     previous_interaction_id=interaction.id,
     input=[
         {
@@ -3735,7 +3735,7 @@ const sheet = await client.files.upload({
 const clip = await client.files.upload({ file: 'store_walkthrough.mp4' });
 
 const finalInteraction = await client.interactions.create({
-    model: 'gemini-4-hydrogen',
+    model: 'gemini-helium',
     previous_interaction_id: interaction.id,
     input: [{
         type: 'function_result',
@@ -3807,7 +3807,7 @@ var resultStep = Step.CreateFunctionResult(new FunctionResultStep
 
 var finalResponse = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     PreviousInteractionId = interaction.Id,
     Input = InteractionsInput.CreateArrayOfStep(new List<Step> { resultStep }),
 });
@@ -3822,7 +3822,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "previous_interaction_id": "INTERACTION_ID",
     "input": [
       {
@@ -3887,7 +3887,7 @@ tools = [
 ]
 
 turn1 = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     tools=tools,
     input="Use inspect_document_pages to read pages 14-16 of service_manual.pdf.",
 )
@@ -3895,7 +3895,7 @@ turn1 = client.interactions.create(
 call = next(s for s in turn1.steps if s.type == "function_call")
 
 turn2 = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     previous_interaction_id=turn1.id,
     tools=tools,
     input=[
@@ -3955,7 +3955,7 @@ const tools = [
 ];
 
 const turn1 = await ai.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   tools,
   input: "Use inspect_document_pages to read pages 14-16 of service_manual.pdf.",
 });
@@ -3963,7 +3963,7 @@ const turn1 = await ai.interactions.create({
 const toolCall = turn1.steps.find((s) => s.type === "function_call");
 
 const turn2 = await ai.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   previous_interaction_id: turn1.id,
   tools,
   input: [
@@ -4033,7 +4033,7 @@ var tools = new List<Tool>
 
 var turn1 = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Tools = tools,
     Input = InteractionsInput.CreateStr(
         "Use inspect_document_pages to read pages 14-16 of service_manual.pdf."),
@@ -4079,7 +4079,7 @@ var resultStep = Step.CreateFunctionResult(new FunctionResultStep
 
 var turn2 = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     PreviousInteractionId = turn1.Interaction?.Id,
     Tools = tools,
     Input = InteractionsInput.CreateArrayOfStep(new List<Step> { resultStep }),
@@ -4095,7 +4095,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1/interactions" \
   -H "Content-Type: application/json" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "previous_interaction_id": "INTERACTION_ID",
     "input": [
       {
@@ -4156,7 +4156,7 @@ from google import genai
 client = genai.Client()
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Check the weather in San Francisco.",
     tools=[
         {
@@ -4176,7 +4176,7 @@ import { GoogleGenAI } from '@google/genai';
 const client = new GoogleGenAI({});
 
 const interaction = await client.interactions.create({
-    model: 'gemini-4-hydrogen',
+    model: 'gemini-helium',
     input: 'Check the weather in San Francisco.',
     tools: [
         {
@@ -4195,7 +4195,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "Content-Type: application/json" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
 -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "Check the weather in San Francisco.",
     "tools": [
         {
@@ -4277,7 +4277,7 @@ func main() {
     resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(
             interactions.CreateModelInteraction{
-                Model: interactions.Model("gemini-4-hydrogen"),
+                Model: interactions.Model("gemini-helium"),
                 Input: interactions.NewInteractionsInput("Check the weather in San Francisco."),
                 Tools: []interactions.Tool{
                     interactions.NewTool(interactions.MCPServer{
@@ -4305,7 +4305,7 @@ var client = new Client();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Check the weather in San Francisco."),
     Tools = new List<Tool>
     {
@@ -4347,7 +4347,7 @@ weather_tool = {
 }
 
 stream = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="What is the weather in Paris?",
     tools=[weather_tool],
     stream=True
@@ -4403,7 +4403,7 @@ import { GoogleGenAI } from '@google/genai';
 const client = new GoogleGenAI({});
 
 const stream = await client.interactions.create({
-    model: 'gemini-4-hydrogen',
+    model: 'gemini-helium',
     input: 'What is the weather in Paris?',
     tools: [
         {
@@ -4470,7 +4470,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?alt=
   -H "Content-Type: application/json" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
 -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "What is the weather in Paris?",
     "tools": [{
         "type": "function",
@@ -4581,7 +4581,7 @@ func main() {
     resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(
             interactions.CreateModelInteraction{
-                Model:  interactions.Model("gemini-4-hydrogen"),
+                Model:  interactions.Model("gemini-helium"),
                 Input:  interactions.NewInteractionsInput("What is the weather in Paris?"),
                 Tools:  []interactions.Tool{weatherTool},
                 Stream: genai.Ptr(true),
@@ -4669,7 +4669,7 @@ var weatherTool = Tool.CreateFunction(new Function
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("What is the weather in Paris?"),
     Tools = new List<Tool> { weatherTool },
     Stream = true,
@@ -4750,7 +4750,7 @@ write_file_tool = {
 }
 
 stream = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Write a haiku about rain to rain.txt.",
     tools=[write_file_tool],
     generation_config={
@@ -4781,7 +4781,7 @@ import { GoogleGenAI } from '@google/genai';
 const client = new GoogleGenAI({ httpOptions: { apiVersion: 'v1beta' } });
 
 const stream = await client.interactions.create({
-  model: 'gemini-4-hydrogen',
+  model: 'gemini-helium',
   input: 'Write a haiku about rain to rain.txt.',
   tools: [
     {
@@ -4848,7 +4848,7 @@ var writeFileTool = Tool.CreateFunction(new Function
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Write a haiku about rain to rain.txt."),
     Tools = new List<Tool> { writeFileTool },
     GenerationConfig = new GenerationConfig
@@ -4895,7 +4895,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?alt=
   -H "Content-Type: application/json" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "Write a haiku about rain to rain.txt.",
     "generation_config": {
       "stream_function_call_arguments": true,

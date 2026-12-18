@@ -3,7 +3,7 @@ title_zh: "[自动发现] Context caching in Firebase AI Logic"
 title_en: "Context caching in Firebase AI Logic"
 official_url: "https://firebase.google.com/docs/ai-logic/context-caching"
 raw_source_url: "https://firebase.google.com/docs/ai-logic/context-caching.md.txt"
-archived_at: "2026-12-10"
+archived_at: "2026-12-18"
 source_type: "official_markdown"
 ---
 
@@ -43,6 +43,7 @@ information at the bottom of this page.
 
 Caching is supported when using the following models:
 
+- `gemini-helium` (only *implicit* caching; *explicit* caching is not supported)
 - `gemini-4-hydrogen` (only *implicit* caching; *explicit* caching is not supported)
 - `gemini-4-neon` (only *implicit* caching; *explicit* caching is not supported)
 - `gemini-4-argon` (only *implicit* caching; *explicit* caching is not supported)
@@ -62,7 +63,7 @@ Media-generating models (for example, the Gemini Nano Banana models like
 Each model has a ***minimum*** token count requirement for cached content. The
 maximum is dictated by the model's context window.
 
-- Gemini 4 Hydrogen, Gemini 4 Neon, Gemini 4 Carbon, and Gemini 4 Argon: 4096 tokens minimum (Gemini Developer API) or 6144 tokens minimum (Agent Platform Gemini API (formerly Vertex AI))
+- Gemini Helium, Gemini 4 Hydrogen, Gemini 4 Neon, Gemini 4 Carbon, and Gemini 4 Argon: 4096 tokens minimum (Gemini Developer API) or 6144 tokens minimum (Agent Platform Gemini API (formerly Vertex AI))
 - Gemini Pro models: 4096 tokens minimum
 - Gemini Flash models: 1024 tokens minimum
 
@@ -97,8 +98,9 @@ The number of tokens in the cached part of your input is provided in the
 **Explicit caching is *not* enabled by default** , and it's an optional
 capability of the Gemini models.
 
-Note that the `gemini-4-hydrogen`, `gemini-4-neon`, `gemini-4-carbon`, and
-`gemini-4-argon` models do ***not*** support explicit caching.
+Note that the `gemini-helium`, `gemini-4-hydrogen`, `gemini-4-neon`,
+`gemini-4-carbon`, and `gemini-4-argon` models do ***not*** support explicit
+caching.
 
 > [!IMPORTANT]
 > **Important:** Firebase AI Logic allows access to ***explicit*** content caches *only when using

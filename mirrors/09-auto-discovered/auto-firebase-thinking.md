@@ -3,7 +3,7 @@ title_zh: "[自动发现] Thinking"
 title_en: "Thinking"
 official_url: "https://firebase.google.com/docs/ai-logic/thinking"
 raw_source_url: "https://firebase.google.com/docs/ai-logic/thinking.md.txt"
-archived_at: "2026-12-17"
+archived_at: "2026-12-18"
 source_type: "official_markdown"
 ---
 
@@ -323,6 +323,7 @@ model by [configuring the model's `thinkingLevel`](https://firebase.google.com/d
 |   | `MINIMAL` | `LOW` | `MEDIUM` | `HIGH` |
 |---|---|---|---|---|
 |   | Model uses as few tokens as possible; close to no thinking Low-complexity tasks | Model uses fewer tokens; minimizes latency \& cost Simple tasks and high-throughput tasks | Model uses a balanced approach Moderate complexity tasks | Model uses tokens up to its maximum level Complex prompts that require deep reasoning |
+| Gemini Helium `gemini-helium` ^2^ | Yes | Yes | Yes | Yes (default) |
 | Gemini 4 `gemini-4-hydrogen` ^2^ `gemini-4-neon` ^2^ | No **^1^** | Yes | Yes | Yes (default) |
 | Gemini 4 `gemini-4-argon` `gemini-4-carbon` | No **^1^** | Yes | Yes (default) | Yes |
 | Gemini 3.x Flash `gemini-3.8-flash` `gemini-3.7-flash` `gemini-3.6-flash` `gemini-3.5-flash` | Yes *not supported by `gemini-3.8-flash` or `gemini-3.7-flash`* **^1^** | Yes | Yes (default) | Yes |

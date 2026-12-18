@@ -3,7 +3,7 @@ title_zh: "Gemini 4 Carbon 新特性与思考层级指南"
 title_en: "Gemini 4 Carbon - what's new"
 official_url: "https://aistudio.google.com/docs/whats-new-gemini-4-carbon"
 raw_source_url: "https://aistudio.google.com/docs/whats-new-gemini-4-carbon.md"
-archived_at: "2026-12-17"
+archived_at: "2026-12-18"
 source_type: "official_markdown"
 ---
 
@@ -973,6 +973,7 @@ Not available
 * [Choosing a model](/docs/choosing-a-model)
 * [Latest Gemini models](/docs/latest-model)
 * [Gemini 4 Neon](/docs/whats-new-gemini-4-neon)
+* [Gemini Helium](/docs/whats-new-gemini-helium)
 * [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen)
 * [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8)
 * [Gemini 3.6 Flash and 3.5 Flash-Lite](/docs/whats-new-gemini-3.6)

@@ -3,7 +3,7 @@ title_zh: "[自动发现] Generate structured output (like JSON and enums) using
 title_en: "Generate structured output (like JSON and enums) using the Gemini API"
 official_url: "https://firebase.google.com/docs/ai-logic/generate-structured-output"
 raw_source_url: "https://firebase.google.com/docs/ai-logic/generate-structured-output.md.txt"
-archived_at: "2026-12-09"
+archived_at: "2026-12-18"
 source_type: "official_markdown"
 ---
 
@@ -74,6 +74,7 @@ For testing and iterating on your prompts, we recommend using [Google AI Studio]
 
 #### Models that support this capability
 
+- `gemini-helium`
 - `gemini-4-hydrogen`
 - `gemini-4-neon`
 - `gemini-4-argon`
