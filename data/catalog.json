@@ -1,5 +1,5 @@
 {
-  "last_content_updated_at": "2026-12-18",
+  "last_content_updated_at": "2026-12-19",
   "total_mirrored_files": 197,
   "total_portal_links": 3,
   "total_entries": 200,
@@ -1005,12 +1005,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-thinking.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 42705,
-      "sha256": "b95b07cae866bd57503eba18baf74bd2389537ffdca250089870e4686e664313",
-      "body_sha256": "bc76967807c22557d0b9ecc764782362e9a1ef173f67c22e3129da60d950a59b",
+      "bytes": 42701,
+      "sha256": "f7df681f682721097ab0507b4ef8d6ce11a531de78d517d3298bbfb9b513384e",
+      "body_sha256": "87ef0341b014dd7ab808cee3cad89daf6c34850ad08c8ff79e23b8ec132df745",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-18"
+      "archived_at": "2026-12-19"
     },
     {
       "id": "aistudio-thought-signatures",
@@ -1113,12 +1113,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-optimization.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 7099,
-      "sha256": "ff4382ee71a2c53cd5f36942f3fc599489413218dafcf0beea66fe18faa83955",
-      "body_sha256": "d5d5728cb829113424a9218e442bbe31ee60c215637ec7d1940aa7312b8e96e4",
+      "bytes": 7093,
+      "sha256": "5df233ae7e299f23988cc97e424a30f046e5efa9f5a56fb56d21620fce44ff73",
+      "body_sha256": "8cada11d133ac2fb3d94bb382f0b10d631fa9be8cbb0e47434752b6c931d82b3",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-18"
+      "archived_at": "2026-12-19"
     },
     {
       "id": "aistudio-caching",
@@ -1131,12 +1131,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-caching.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 48274,
-      "sha256": "23c36205fc69c7ab952511bc96fb6d0a7204d365e62b361deb58e8e1bfcdc283",
-      "body_sha256": "841952a0c9acfb63b2c8d64c7a28d888f0090b99fb718e6ae1dc911a2d3eda02",
+      "bytes": 48268,
+      "sha256": "864f670735763bf7e4e5cb56adb0110b6be88089ea17d0126352e8656e48630b",
+      "body_sha256": "8cbed79fa0a91b30ddc60b8d30f0be1661a29a6290326c5af6a56ccb51b0859a",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-18"
+      "archived_at": "2026-12-19"
     },
     {
       "id": "aistudio-files-prompt-guide",
@@ -1329,12 +1329,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-whats-new-gemini-4-carbon.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 25876,
-      "sha256": "fcdae66b0b2bf9fdacb7f02a92a5ae03a6006aaad7e06e770f4d848e6b534573",
-      "body_sha256": "80fa11867aadd7c5193a40ab1ef3f85e13fa0ec992d74ac37cd490f2b4751635",
+      "bytes": 25819,
+      "sha256": "94f0c952df8c176b2fa696677f752237599e4198d5868903ed244964feb9b97f",
+      "body_sha256": "e207118b9a07cfe8bd7d3f1426562aa1efb2f36100a00da6ec41577e032a2d1f",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-18"
+      "archived_at": "2026-12-19"
     },
     {
       "id": "aistudio-llms-index",
@@ -2517,12 +2517,12 @@
       "local_path": "mirrors/05-devtools-code-assist-cli-antigravity/antigravity-context-and-tokens.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 6780,
-      "sha256": "0624384f47353602af7fb7e9ed65867ed1ad15781142c7d5b3496eeee54061cf",
-      "body_sha256": "4f4fa8186ec9551ebf461e4309161c549fc3bf0c38a1a6e29e365f060af2b82b",
-      "etag": "W/\"6b0779cf-1926\"",
-      "last_modified": "Thu, 26 Nov 2026 00:14:07 GMT",
-      "archived_at": "2026-11-26"
+      "bytes": 6773,
+      "sha256": "eeba74f27b194dbb833415dbd1e8c97d3a0bfe327839376d1203fb2bb9c5fcdc",
+      "body_sha256": "a128b29e7fa353529cdbe4fab015a5b085fef41622b85702fe59c32562053f83",
+      "etag": "W/\"6b2631a5-191f\"",
+      "last_modified": "Sat, 19 Dec 2026 07:26:29 GMT",
+      "archived_at": "2026-12-19"
     },
     {
       "id": "antigravity-verification-guardrails",
@@ -2535,12 +2535,12 @@
       "local_path": "mirrors/05-devtools-code-assist-cli-antigravity/antigravity-verification-guardrails.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 7975,
-      "sha256": "b5b020de91957ac113005f9e92662333431c87252c8879d67ff95f6833d58895",
-      "body_sha256": "13ae7451265f5d9909e8103d3713b461ea21ab977dd4b803c6dba396cd3b5bb5",
-      "etag": "W/\"6b1a5a9c-1dc2\"",
-      "last_modified": "Thu, 10 Dec 2026 07:54:04 GMT",
-      "archived_at": "2026-12-10"
+      "bytes": 7969,
+      "sha256": "5599af41742aa2bfe51f4a541e2cd40186854b01d74bffe95b62ec4e7172e512",
+      "body_sha256": "5d95159f28734fba2c03c11cfeb871c6aec70fcdfc09d69019d8ddad09776d4d",
+      "etag": "W/\"6b2631a5-1dbc\"",
+      "last_modified": "Sat, 19 Dec 2026 07:26:29 GMT",
+      "archived_at": "2026-12-19"
     },
     {
       "id": "antigravity-rules",
@@ -2553,12 +2553,12 @@
       "local_path": "mirrors/05-devtools-code-assist-cli-antigravity/antigravity-rules.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 12766,
-      "sha256": "5984d8e6ef9f8b0b886268fbb6beea67882d76bfa4b0c43079883f7557ac0368",
-      "body_sha256": "2fe999e4b36c87f3542f14fe2e74e2b26dd5eaf0a8c5df38b30bf0bda91a6810",
-      "etag": "W/\"6b1f6b08-30c7\"",
-      "last_modified": "Mon, 14 Dec 2026 04:05:28 GMT",
-      "archived_at": "2026-12-14"
+      "bytes": 12759,
+      "sha256": "29bede69fec306296bb7750544d48afb5cc9ab652fcbf99bb17f3a71a53d0318",
+      "body_sha256": "be625cba264f6f86bcf14ea9fbc31dc33f8205b3a8ecbedf6db1f1169b0e0341",
+      "etag": "W/\"6b2631a5-30c0\"",
+      "last_modified": "Sat, 19 Dec 2026 07:26:29 GMT",
+      "archived_at": "2026-12-19"
     },
     {
       "id": "antigravity-skills",
@@ -2913,12 +2913,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-aistudio-whats-new-gemini-4-hydrogen.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 25359,
-      "sha256": "53688e767019d3c4cf106247ef334027c657ab43ef86774459619cda8a582384",
-      "body_sha256": "d840ff404909eabb4ab8323c75b0a6f7279bf00504a42f7233fbba316dc3b529",
+      "bytes": 25316,
+      "sha256": "21a4b61ef657f80debb4c6033a00b22129c8a3ec5ae6bf48d6c2abb42458c8f3",
+      "body_sha256": "d94e4ea4e5af84868106eae5dc45a9ed937fd72846e02d41c1c9914e8331da00",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-18"
+      "archived_at": "2026-12-19"
     },
     {
       "id": "auto-aistudio-whats-new-gemini-4-neon",
@@ -2931,12 +2931,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-aistudio-whats-new-gemini-4-neon.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 23695,
-      "sha256": "869e04a3e1d068b49c0149064a1788e8a7422ea77fa9d35b882154d5c4336eba",
-      "body_sha256": "1b2383903ea65958d35a249072dcb06de30024f1bf5c895876fc049244dfac40",
+      "bytes": 23664,
+      "sha256": "4c34b2a542af1bf8580f3d3c02661ac1f037289cc1168ad4566053eae38330f5",
+      "body_sha256": "f8f9050d4073e94b51baa65d9125f076d3e288c679f16b4db07b0d3dc72eb55d",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-18"
+      "archived_at": "2026-12-19"
     },
     {
       "id": "auto-antigravity-structured-output",
@@ -3363,12 +3363,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-aistudio-whats-new-gemini-3-5.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 42144,
-      "sha256": "2202cd751eaa378756e2cb53e94d4df3dd23850f3aedcea33f6fc97df8d12c33",
-      "body_sha256": "abdb3afe8a27a65892722f5589d2c112193983b7cb8fe9650eb7ea70347b475a",
+      "bytes": 42136,
+      "sha256": "b653ff96b96ca66b654016196fe1c7de609465a1d360ee2743b5604266a3f344",
+      "body_sha256": "890731982fb03d8b6781ef82ca57b895f9d404c2ba5616d93ae28586573fe5cb",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-17"
+      "archived_at": "2026-12-19"
     },
     {
       "id": "auto-aistudio-whats-new-gemini-3-6",
@@ -3381,12 +3381,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-aistudio-whats-new-gemini-3-6.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 25420,
-      "sha256": "1abfd943f2c9bb8070b80fe22c0ff963dfb6729d1f191eece559c42d6a1cbd09",
-      "body_sha256": "1ce7a91e3732cccc00b503142f8ee6300a42de08499bf50ed93e3b223a8b875e",
+      "bytes": 25414,
+      "sha256": "19a5eaf1d71a245016db1bdf7c844d09e4249175575f644d09606f76b3cdd89e",
+      "body_sha256": "89489a7f21f19375e366c51392c5b5f0b422f1b441bf30db9e8924231bef8daf",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-17"
+      "archived_at": "2026-12-19"
     },
     {
       "id": "auto-aistudio-whats-new-gemini-3-7",
@@ -3399,12 +3399,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-aistudio-whats-new-gemini-3-7.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 7534,
-      "sha256": "3aff1ab6d4100fe5d9ef97cc2aaca23c47ba23b7a375c0c5db610c77dae0d57f",
-      "body_sha256": "3daaf21eafa4afee6f8e9ba42cf77b8feada3485f7bbbf3d77f8c4a79b20c984",
+      "bytes": 7528,
+      "sha256": "4443ff8222b098442227acae19e9bbf17b817b6b51577452b3e088520752821c",
+      "body_sha256": "a5c3aa32659ec14927b9cd14d3a08b3c3361fb842df1a3dfb46f5e533c646aae",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-17"
+      "archived_at": "2026-12-19"
     },
     {
       "id": "auto-aistudio-whats-new-gemini-3-8",
@@ -3418,11 +3418,11 @@
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
       "bytes": 25156,
-      "sha256": "5299851c438f745b44cda134c8def043e0789805c490ee889aa256132daacc46",
-      "body_sha256": "d56a3c9ec074b9fff0d49607d10c92b0bd5488a262ac606ea6c2f13d9e5d9217",
+      "sha256": "f8afe3d6591c7031164f03f6e4c9d4f7de9459abb00b5c365bfc90083de153bc",
+      "body_sha256": "465e25c5e2688027636bce3510887697e26a27fcba61dd1a520e1073d70f19ad",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-17"
+      "archived_at": "2026-12-19"
     },
     {
       "id": "auto-cloud-gemini-3-5-flash",

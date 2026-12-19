@@ -3,7 +3,7 @@ title_zh: "[自动发现] Latest Gemini models — Gemini 3.6 & 3.5 Flash-Lite -
 title_en: "Latest Gemini models — Gemini 3.6 & 3.5 Flash-Lite - what's new"
 official_url: "https://aistudio.google.com/docs/whats-new-gemini-3.6"
 raw_source_url: "https://aistudio.google.com/docs/whats-new-gemini-3.6.md"
-archived_at: "2026-12-17"
+archived_at: "2026-12-19"
 source_type: "official_markdown"
 ---
 
@@ -1386,9 +1386,9 @@ query performed.
 
 *   [Choosing a model](/docs/choosing-a-model)
 *   [Latest Gemini models](/docs/latest-model)
-*   [Gemini 4 Neon](/docs/whats-new-gemini-4-neon)
-*   [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen)
-*   [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon)
+*   [Gemini Neon](/docs/whats-new-gemini-4-neon)
+*   [Gemini Hydrogen](/docs/whats-new-gemini-4-hydrogen)
+*   [Gemini Carbon](/docs/whats-new-gemini-4-carbon)
 *   [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8)
 *   [See all models](/docs/models)
 

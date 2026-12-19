@@ -3,7 +3,7 @@ title_zh: "Antigravity 上下文窗口与 Token 优化指南"
 title_en: "Context windows and tokens - Google Antigravity"
 official_url: "https://antigravity.google/docs/learn/context-and-tokens/"
 raw_source_url: "https://antigravity.google/docs/learn/context-and-tokens.md"
-archived_at: "2026-11-26"
+archived_at: "2026-12-19"
 source_type: "official_markdown"
 ---
 
@@ -89,7 +89,7 @@ Run compact-and-continue right after finishing codebase exploration:
 
 Trim noisy logs and unused MCP servers
 
-Run targeted tests (one test file or `--bail`) so passing logs do not flood your context. Disable unused MCP servers in **Customizations** > **Installed** (App) or `/mcp` (CLI). Reserve `"eager": true` for tools you call on nearly every turn.
+Run targeted tests (one test file or `--bail`) so passing logs do not flood your context. Disable unused MCP servers in **Plugins** > **Installed** (App) or `/mcp` (CLI). Reserve `"eager": true` for tools you call on nearly every turn.
 
 * * *
 

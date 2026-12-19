@@ -3,7 +3,7 @@ title_zh: "思考与推理能力调优指南"
 title_en: "Thinking capabilities"
 official_url: "https://aistudio.google.com/docs/thinking"
 raw_source_url: "https://aistudio.google.com/docs/thinking.md"
-archived_at: "2026-12-18"
+archived_at: "2026-12-19"
 source_type: "official_markdown"
 ---
 
@@ -844,7 +844,7 @@ control this behavior using the `thinking_level` parameter. To compare models ac
 
 ### Understanding thinking levels {#understanding-thinking-levels}
 
-The `thinking_level` is your main control over quality, latency, and token use in [Gemini 4 Neon](/docs/whats-new-gemini-4-neon), [Gemini Helium](/docs/whats-new-gemini-helium), and [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen). All three models default to `high` and support `xhigh`, and Gemini Helium also supports `minimal`:
+The `thinking_level` is your main control over quality, latency, and token use in [Gemini Neon](/docs/whats-new-gemini-4-neon), [Gemini Helium](/docs/whats-new-gemini-helium), and [Gemini Hydrogen](/docs/whats-new-gemini-4-hydrogen). All three models default to `high` and support `xhigh`, and Gemini Helium also supports `minimal`:
 
 | Thinking level | Token use | When to use |
 | :--- | :--- | :--- |

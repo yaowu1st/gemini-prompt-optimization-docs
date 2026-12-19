@@ -3,7 +3,7 @@ title_zh: "上下文缓存优化 (Context caching)"
 title_en: "Context caching"
 official_url: "https://aistudio.google.com/docs/caching"
 raw_source_url: "https://aistudio.google.com/docs/caching.md"
-archived_at: "2026-12-18"
+archived_at: "2026-12-19"
 source_type: "official_markdown"
 ---
 
@@ -150,10 +150,10 @@ Implicit caching is enabled by default on all Gemini 2.5 and newer models. When 
 
 | Model | Minimum input tokens | Cache discount | Storage fee |
 | :--- | :--- | :--- | :--- |
-| Gemini 4 Neon (`gemini-4-neon`) | 4,096 | 95% (all tiers) | None |
-| Gemini 4 Carbon (`gemini-4-carbon`) | 4,096 | 95% (all tiers) | None |
+| Gemini Neon (`gemini-4-neon`) | 4,096 | 95% (all tiers) | None |
+| Gemini Carbon (`gemini-4-carbon`) | 4,096 | 95% (all tiers) | None |
 | Gemini Helium (`gemini-helium`) | 4,096 | 95% (all tiers) | None |
-| Gemini 4 Hydrogen (`gemini-4-hydrogen`) | 4,096 | 95% (all tiers) | None |
+| Gemini Hydrogen (`gemini-4-hydrogen`) | 4,096 | 95% (all tiers) | None |
 | Gemini Live 1 (`gemini-live-1`) | Automatic (session prefix) | 95% (Standard; implicit only) | None |
 | Gemini Live Duplex 1 (`gemini-live-duplex-1`) | Automatic (thinking tokens) | 95% (Standard; implicit only) | None |
 | Gemini 3.8 Flash (`gemini-3.8-flash`) | 4,096 | 90% (all tiers) | None |
