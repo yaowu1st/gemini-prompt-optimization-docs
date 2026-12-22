@@ -3,13 +3,13 @@ title_zh: "Antigravity Agent Skills 模块化指令封装规范"
 title_en: "Agent skills - Google Antigravity"
 official_url: "https://antigravity.google/docs/skills/"
 raw_source_url: "https://antigravity.google/docs/skills.md"
-archived_at: "2026-12-14"
+archived_at: "2026-12-22"
 source_type: "official_markdown"
 ---
 
 # Agent skills
 
-Available on: Antigravity App, Antigravity CLI, Web, IDE extensions (VS Code, Visual Studio, Eclipse, JetBrains, Android Studio, Zed, Xcode), Antigravity IDE
+Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, Web, IDE extensions (VS Code, Visual Studio, Eclipse, JetBrains, Android Studio, Zed, Xcode), Antigravity IDE
 
 Skills are an [open standard](https://agentskills.io/home) for extending agent capabilities. A skill is a folder containing a `SKILL.md` file with instructions that the agent can follow when working on specific tasks.
 
@@ -230,6 +230,8 @@ In the standalone Antigravity IDE, skills are discovered from the following loca
 | `~/.gemini/config/skills/<skill-folder>/` | Global (all workspaces; legacy `~/.gemini/antigravity/skills/` is also supported) |
 
 You can inspect all active skills from the **Customizations** menu in the agent side panel.
+
+On **Antigravity Mobile** (Android, iOS, and iPadOS) and **Antigravity Web**, skills configured in your Cloud environment (repository `.agents/skills/`, uploaded personal skills, and connected [plugins](/docs/plugins/?tab=mobile)) or on a paired [Remote Control](/docs/remote-control/?tab=mobile) computer load automatically, and you can invoke them manually by typing `/` in the composer. Author or edit `SKILL.md` files on the desktop App, CLI, or your IDE; see [Mobile workflows and UI](/docs/mobile/workflows/).
 
 ## Next steps
 

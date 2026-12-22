@@ -1,8 +1,8 @@
 {
-  "last_content_updated_at": "2026-12-19",
-  "total_mirrored_files": 197,
+  "last_content_updated_at": "2026-12-22",
+  "total_mirrored_files": 198,
   "total_portal_links": 3,
-  "total_entries": 200,
+  "total_entries": 201,
   "resources": [
     {
       "id": "cloud-prompt-optimizer",
@@ -1347,12 +1347,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-llms-index.txt",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 92257,
-      "sha256": "405ef27b43bd711671b1bed1a804bb026dde859040a2f677c9ff6a83cc6ea699",
-      "body_sha256": "405ef27b43bd711671b1bed1a804bb026dde859040a2f677c9ff6a83cc6ea699",
+      "bytes": 93069,
+      "sha256": "796f5509a4c9c3cbeafbd86701580e7327d551d22af09443f478e462cd998971",
+      "body_sha256": "796f5509a4c9c3cbeafbd86701580e7327d551d22af09443f478e462cd998971",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-18"
+      "archived_at": "2026-12-22"
     },
     {
       "id": "antigravity-prompting",
@@ -1959,12 +1959,12 @@
       "local_path": "mirrors/08-notebooks/vertex-prompt-optimizer/nb-gcp-intro-prompt-design.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 37796,
-      "sha256": "44a591c8fd3998f9d074f62a93638bd7dad99fe9d2b91f250fc36f577205cb0b",
-      "body_sha256": "44a591c8fd3998f9d074f62a93638bd7dad99fe9d2b91f250fc36f577205cb0b",
-      "etag": "\"154440ece472686c36d1f58b4e2a327e23743fab534e1e0f4e4fbb19877a9bb8\"",
+      "bytes": 37802,
+      "sha256": "e1255cfb1077b6bd51ae37a5ec5238e8756722476801dd699a022b3aebb1d09f",
+      "body_sha256": "e1255cfb1077b6bd51ae37a5ec5238e8756722476801dd699a022b3aebb1d09f",
+      "etag": "W/\"0f778089df49232c5aebee17ef160358952c64cd3d1cc196b13552c76abedb1e\"",
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-22"
     },
     {
       "id": "nb-cookbook-quickstart-prompting",
@@ -2571,12 +2571,12 @@
       "local_path": "mirrors/05-devtools-code-assist-cli-antigravity/antigravity-skills.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 15806,
-      "sha256": "05392ca52b9ca630c9e2e14e4fa8ea2031a430817a1ef27af5c3efd841237eca",
-      "body_sha256": "ba2676bccc33fc28fa635074efd39d9678ee33de7d666315cda4e8c63e322f2b",
-      "etag": "W/\"6b1f6b08-3c97\"",
-      "last_modified": "Mon, 14 Dec 2026 04:05:28 GMT",
-      "archived_at": "2026-12-14"
+      "bytes": 16343,
+      "sha256": "7fa2aeb2505ea68eac56de9418e26fca3af46aeaceac07d1066e65b0d6ad63c7",
+      "body_sha256": "de7ac47267680032308deafeef10b18e98f661ac5dab3118ac2e8a4359860788",
+      "etag": "W/\"6b29cfb4-3eb0\"",
+      "last_modified": "Tue, 22 Dec 2026 01:17:40 GMT",
+      "archived_at": "2026-12-22"
     },
     {
       "id": "antigravity-sdk-personas",
@@ -2823,12 +2823,12 @@
       "local_path": "mirrors/08-notebooks/vertex-prompt-optimizer/nb-prompt-attacks-mitigation.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 85442,
-      "sha256": "d0178476199f2d388def90e1fd3f3e43e031f525caad50a973c74e16e6780569",
-      "body_sha256": "d0178476199f2d388def90e1fd3f3e43e031f525caad50a973c74e16e6780569",
-      "etag": "W/\"1060e558afb0015cf1bc1c1b67843d92f8c852231fd7a94deee26e0ba8391f31\"",
+      "bytes": 85438,
+      "sha256": "a792b36caa05f796d63196db85a71e27ba8323c965072a3b8fda136d92a34e3a",
+      "body_sha256": "a792b36caa05f796d63196db85a71e27ba8323c965072a3b8fda136d92a34e3a",
+      "etag": "W/\"bfe125fda9d448a4dd7f42d56f1c09405347620ddafe00d29c6eba0606ab28c3\"",
       "last_modified": null,
-      "archived_at": "2026-12-17"
+      "archived_at": "2026-12-22"
     },
     {
       "id": "auto-adk-atr-guardrail",
@@ -3147,12 +3147,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-nb-gcp-gemini-4-per-model-prompt-caching.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 43449,
-      "sha256": "9dc728ffee4bd7b2c2d2c1d2857523ff2cd20e556620eda931108e2160e3a381",
-      "body_sha256": "9dc728ffee4bd7b2c2d2c1d2857523ff2cd20e556620eda931108e2160e3a381",
-      "etag": "W/\"02d3a847ffc5eca2ed365b6250a3ad20c99e9e1d7a49d34ed4c0b1db604d78a7\"",
+      "bytes": 43418,
+      "sha256": "c9ace0e23e8dff1c1a23379a68dfa5cded8b5cb4dc10c5809a259dae02260e7a",
+      "body_sha256": "c9ace0e23e8dff1c1a23379a68dfa5cded8b5cb4dc10c5809a259dae02260e7a",
+      "etag": "W/\"967c9df04f92d701ec05bb4c8b9f3c9d1c1b98f87f5ee62388bc47b2adf72b74\"",
       "last_modified": null,
-      "archived_at": "2026-11-29"
+      "archived_at": "2026-12-22"
     },
     {
       "id": "auto-nb-gcp-intro-context-caching",
@@ -3219,12 +3219,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-nb-gcp-intro-long-context.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 27291,
-      "sha256": "65b94a1f0b0d3f1c72475fc854e6f73e3f8f1cfca9c13ccfd0f2f38b1fc867f4",
-      "body_sha256": "65b94a1f0b0d3f1c72475fc854e6f73e3f8f1cfca9c13ccfd0f2f38b1fc867f4",
-      "etag": "W/\"ed56de223e547507d6aba44a6ccf9c71ce7db4574fabdc276f052b1d3b39916e\"",
+      "bytes": 27279,
+      "sha256": "097d6a8c486c15fc73dac224ee438c8a51f708a98112468071d21072067f6773",
+      "body_sha256": "097d6a8c486c15fc73dac224ee438c8a51f708a98112468071d21072067f6773",
+      "etag": "W/\"0eaa07fa2ce7c1340ddca87ecbbdda7f217dce0b6b1ffee247409fe62500fa1d\"",
       "last_modified": null,
-      "archived_at": "2026-11-26"
+      "archived_at": "2026-12-22"
     },
     {
       "id": "auto-nb-gcp-chain-of-thought-react",
@@ -3471,12 +3471,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-nb-gcp-context-compaction-and-caching.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 53831,
-      "sha256": "344fc634224ade20effeb3389e8d30c7104f3c3957b912d2710d79694c9891d8",
-      "body_sha256": "344fc634224ade20effeb3389e8d30c7104f3c3957b912d2710d79694c9891d8",
-      "etag": "W/\"73b16810e0e39885e9b7bf4072ce21a976b0176472bee7ef1ef85c31912ae427\"",
+      "bytes": 53813,
+      "sha256": "cceeca1d54af06894de65d2a057d42029706ac7c694f86fea7a5b2b7798c4bb8",
+      "body_sha256": "cceeca1d54af06894de65d2a057d42029706ac7c694f86fea7a5b2b7798c4bb8",
+      "etag": "W/\"7e246c670a081fa7076da47e6eae3fc278ceefbab301282feb612288690eabeb\"",
       "last_modified": null,
-      "archived_at": "2026-12-02"
+      "archived_at": "2026-12-22"
     },
     {
       "id": "auto-nb-gcp-long-decode",
@@ -3489,12 +3489,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-nb-gcp-long-decode.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 36116,
-      "sha256": "c2e237a0030e3c5097a8cdf021b2372812471f4ffc276359873a4940b09a6d27",
-      "body_sha256": "c2e237a0030e3c5097a8cdf021b2372812471f4ffc276359873a4940b09a6d27",
-      "etag": "W/\"a8fa6f314902681beeeb43553082836fea8ae13619a8790f70b1eb5d80e61d4e\"",
+      "bytes": 36109,
+      "sha256": "f7028f9e9812fdc8b69383f7d442da9d0805d7f3e0a2f9989bb36533be1a4c24",
+      "body_sha256": "f7028f9e9812fdc8b69383f7d442da9d0805d7f3e0a2f9989bb36533be1a4c24",
+      "etag": "W/\"5dbfc53937600667884efff40dfd8a85fcb831e35a67a5eee066ff12718d20f7\"",
       "last_modified": null,
-      "archived_at": "2026-11-29"
+      "archived_at": "2026-12-22"
     },
     {
       "id": "auto-nb-gcp-thinking-and-orchestration",
@@ -3507,12 +3507,12 @@
       "local_path": "mirrors/09-auto-discovered/auto-nb-gcp-thinking-and-orchestration.ipynb",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 49038,
-      "sha256": "5080fb0532d89cd1446b032f73a53dc270d38b6442ec3122bb917eb724ce1ca1",
-      "body_sha256": "5080fb0532d89cd1446b032f73a53dc270d38b6442ec3122bb917eb724ce1ca1",
-      "etag": "W/\"2c983111e4c9181d8d3fdf044fba280e3c22046d013d1ef56e77c40591f9910e\"",
+      "bytes": 49234,
+      "sha256": "8c4487597ebd2adfc06aef51fffdf93948824b9fd03df0e78ae05e29e2769b4c",
+      "body_sha256": "8c4487597ebd2adfc06aef51fffdf93948824b9fd03df0e78ae05e29e2769b4c",
+      "etag": "W/\"2fec8eb73e2f137e76cae69eb7ae00f7ecad68bb75eca13645a73ba7f8728c9c\"",
       "last_modified": null,
-      "archived_at": "2026-11-29"
+      "archived_at": "2026-12-22"
     },
     {
       "id": "auto-cloud-gemini-3-6-flash",
@@ -3549,6 +3549,24 @@
       "etag": null,
       "last_modified": null,
       "archived_at": "2026-12-18"
+    },
+    {
+      "id": "auto-aistudio-whats-new-gemini-helium",
+      "cat": "09-auto-discovered",
+      "title_zh": "[自动发现] Gemini Helium",
+      "title_en": "Gemini Helium",
+      "web_url": "https://aistudio.google.com/docs/whats-new-gemini-helium",
+      "raw_url": "https://aistudio.google.com/docs/whats-new-gemini-helium.md",
+      "ext": "md",
+      "local_path": "mirrors/09-auto-discovered/auto-aistudio-whats-new-gemini-helium.md",
+      "source_mode": "raw_markdown_or_ipynb",
+      "status": "ok",
+      "bytes": 22762,
+      "sha256": "62f82821731d3eaa23fcc8f3e5bf6182e8b579167f3b4d6b8d11cf0c0c02c858",
+      "body_sha256": "e1faca9f0062dc85cab33708becea79ed41bd88926f2ce9bea5ea62aa55d0119",
+      "etag": null,
+      "last_modified": null,
+      "archived_at": "2026-12-22"
     }
   ],
   "portal_only_links": [
