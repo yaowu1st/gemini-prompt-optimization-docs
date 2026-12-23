@@ -472,7 +472,9 @@
 - [Learn with Google AI Studio](https://aistudio.google.com/learn.md): Learn by building with Google AI Studio and the Gemini API. Hands-on guides, prompt tips, and working apps you can open and remix.
 
 ## Learn — Developer & model guides
+- [Audio understanding beyond transcription with Gemini](https://aistudio.google.com/learn/audio-understanding-beyond-transcription.md): Analyze non-speech sounds, vocal delivery, and audience reactions directly from raw audio with Gemini Neon and Gemini Decision 2.
 - [Nano Banana 3: Developer guide](https://aistudio.google.com/learn/nano-banana-3-developer-guide.md): Generate native RGBA transparency, pixel-registered layers, editable SVG, 8K imagery, pixel-locked hard masks, and dense visual perception from one API.
+- [Gemini Carbon: Developer Guide](https://aistudio.google.com/learn/gemini-4-carbon-developer-guide.md): Developer guide for Gemini Carbon: choosing a Gemini 4 model, API updates, Managed Agents, and practical workflow tips.
 - [Gemini 4 Argon: Developer Guide](https://aistudio.google.com/learn/gemini-4-argon-developer-guide.md): Developer guide for our frontier model, Gemini 4 Argon. What is new and tips and tricks to get the most out of the model.
 - [Gemini 3.8 Flash TTS: Developer Guide](https://aistudio.google.com/learn/gemini-3-8-flash-tts-developer-guide.md): Learn how to direct speech with Gemini 3.8 Flash TTS and Gemini 3.8 Flash-Lite TTS using voice design, inline vocal tags, emotions, and two-speaker dialogue.
 - [Agentic video understanding in Gemini: Developer Guide](https://aistudio.google.com/learn/agentic-video-understanding-with-gemini.md): Analyzing long-form video in multimodal LLMs with Agentic video understanding in Gemini 3.7 Flash.
@@ -497,7 +499,6 @@
 - [How to Build a Custom Text to Speech AI Voice Generator in AI Studio](https://aistudio.google.com/learn/build-custom-text-to-speech-app.md): Create customizable, lifelike AI voices using text to speech in Google AI Studio, powered by the Gemini API.
 - [How to build a custom website in 10 minutes](https://aistudio.google.com/learn/build-website-vibe-code.md): Turn a mood board into a live website in less than 10 minutes. Use Google AI Studio to vibe-code your vision into a functional site without writing a single line of code.
 - [Chat with any PDF document using Gemini in Google AI Studio](https://aistudio.google.com/learn/unlock-pdf-insights-gemini.md): Upload PDFs up to 1,000 pages or 50 MB in Google AI Studio to summarize reports, query charts and tables with native vision, and extract clean JSON.
-- [Use Your Google AI Plan Credits in AI Studio](https://aistudio.google.com/learn/use-google-ai-plan-credits-in-ai-studio.md): Google AI Pro and Ultra subscriptions include monthly Google Cloud credits you can spend on the Gemini API. See what your plan includes and connect it in AI Studio.
 - [What is vibe coding?](https://aistudio.google.com/learn/what-is-vibe-coding.md): What is vibe coding? Learn how to turn natural-language prompts into real React and TypeScript apps, websites, and games in Google AI Studio at no cost.
 - [Summarize YouTube videos with AI in Google AI Studio](https://aistudio.google.com/learn/youtube-video-summarizer.md): Summarize public YouTube videos in Google AI Studio or with the Gemini API. Extract key takeaways, chapter outlines, and inspect on-screen slides and code.
 
@@ -523,7 +524,6 @@
 - [Build with Gemini 4 Argon](https://aistudio.google.com/learn/build-with-gemini-4-argon.md): Turn rough ideas, photos, and messy files into working apps, playable 3D worlds, and polished projects with Gemini 4 Argon in Google AI Studio.
 - [Build with Google Maps at the speed of thought](https://aistudio.google.com/learn/build-with-google-maps.md): Build interactive Google Maps apps at the speed of thought. Provision a free-tier Google Maps API key in one click inside AI Studio - zero Cloud Console toil, zero credit card required.
 - [Gemini 4 Argon Builders Showcase](https://aistudio.google.com/learn/gemini-4-argon-showcase.md): Play and remix 14 interactive 3D games, GPU physics simulations, and Gemini Managed Agent starter apps built with Gemini 4 Argon in Google AI Studio.
-- [Gemini Carbon: Developer Guide](https://aistudio.google.com/learn/gemini-4-carbon-developer-guide.md): Developer guide for Gemini Carbon: choosing a Gemini 4 model, API updates, Managed Agents, and practical workflow tips.
 - [Explore apps built with Gemini Carbon](https://aistudio.google.com/learn/gemini-4-carbon-showcase.md): Play and customize games, spatial simulations, and agents built with Gemini Carbon in Google AI Studio.
 - [Build a beautiful personal blog](https://aistudio.google.com/learn/templates-personal-blog.md): Transform an elegant template into your own creative space with article views, custom galleries, and your chosen typography.
 - [Text to Speech AI Voice Generator](https://aistudio.google.com/learn/text-to-speech.md): Generate text to speech with Google AI Studio. Create expressive voiceovers with 2,000+ voices in 130 languages, powered by the Gemini API.

@@ -1,5 +1,5 @@
 {
-  "last_content_updated_at": "2026-12-22",
+  "last_content_updated_at": "2026-12-23",
   "total_mirrored_files": 198,
   "total_portal_links": 3,
   "total_entries": 201,
@@ -1167,12 +1167,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-image-generation.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 357296,
-      "sha256": "8d07afc2824d038ebbf389e809661bcc932eafb4ed0ed095bd276721e632d335",
-      "body_sha256": "96451b9d225bcfce44859050edb7a1a056d8cc36447b4ce41ce190ac6a42e2f8",
+      "bytes": 357428,
+      "sha256": "147ea21130b588aeea6fa7c89a63c3a7953e3f9871f5c7a9647012e25a87673c",
+      "body_sha256": "6f66299b0a5e11f7499fcc87f78f3becf86b4ba4d41cc25844733ab6d62c6911",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-17"
+      "archived_at": "2026-12-23"
     },
     {
       "id": "aistudio-omni-flash",
@@ -1311,12 +1311,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-coding-agents.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 13942,
-      "sha256": "8d4e23e44362ec9194735344d6d9c3039604e0ac01048d2f477efa7946fa48c0",
-      "body_sha256": "d5907b1b7681ef3f26c3efa98c7907b8d4a2efe5ad0536f228a6d6a1363bbd3b",
+      "bytes": 14169,
+      "sha256": "79b1bd56b1a5f08856a788ff441127c74d9b1c0ec0af64ac8f723fdedfd2f284",
+      "body_sha256": "0f9224550024ae6a3a98c9c9fbe57e922907d482bbe4edd08c35a2143d8ca422",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-15"
+      "archived_at": "2026-12-23"
     },
     {
       "id": "aistudio-whats-new-gemini-4-carbon",
@@ -1347,12 +1347,12 @@
       "local_path": "mirrors/04-aistudio-gemini-api-docs/aistudio-llms-index.txt",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 93069,
-      "sha256": "796f5509a4c9c3cbeafbd86701580e7327d551d22af09443f478e462cd998971",
-      "body_sha256": "796f5509a4c9c3cbeafbd86701580e7327d551d22af09443f478e462cd998971",
+      "bytes": 93043,
+      "sha256": "8210c15927e8550f9b357de75c62f1c35c98c155365e80bd24dc3c1e1eee9c16",
+      "body_sha256": "8210c15927e8550f9b357de75c62f1c35c98c155365e80bd24dc3c1e1eee9c16",
       "etag": null,
       "last_modified": null,
-      "archived_at": "2026-12-22"
+      "archived_at": "2026-12-23"
     },
     {
       "id": "antigravity-prompting",
