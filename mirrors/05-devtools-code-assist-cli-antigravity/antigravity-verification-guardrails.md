@@ -3,7 +3,7 @@ title_zh: "Antigravity 验证闭环与提示护栏指南"
 title_en: "Verification and guardrails - Google Antigravity"
 official_url: "https://antigravity.google/docs/learn/verification-and-guardrails/"
 raw_source_url: "https://antigravity.google/docs/learn/verification-and-guardrails.md"
-archived_at: "2026-12-19"
+archived_at: "2026-12-24"
 source_type: "official_markdown"
 ---
 
@@ -42,20 +42,20 @@ Before giving an agent broad autonomy, set clear execution and review boundaries
 *   **Permissions (`Deny > Ask > Allow`)**: Control file access (`read_file`, `write_file`), shell commands (`command`), web URLs (`read_url`, `execute_url`, `download_url`), and MCP tools (`mcp`). Conflicting rules always evaluate in priority order: **Deny > Ask > Allow**. See [Permissions](/docs/permissions).
 *   **Terminal sandbox**: Isolates shell commands at the OS level (Linux namespaces, macOS `sandbox-exec`, and Windows process security environments on Windows 11 24H2+). Outbound network access is **blocked by default** (only `read_url` domains are allowlisted), and sensitive files like `~/.ssh` and `.env` are blocked. See [Terminal sandbox](/docs/sandbox).
 *   **Lifecycle hooks**: Deterministic shell scripts in `.agents/hooks.json` or `~/.gemini/config/hooks.json` (`PreToolUse`, `PostToolUse`). Unlike prompt instructions, hooks run every time and can block unsafe commands or run linters automatically. See [Hooks](/docs/hooks).
-*   **Plan approval ([Artifact review](/docs/artifact-review))**: Controls **Plan Review Policy** (**Always Ask** vs. **Always Proceed**) for implementation plans. Invoking [`/plan`](/docs/plan) always pauses for your approval before code edits begin.
+*   **Plan approval ([Plan review policy](/docs/implementation-plan#plan-review-policy))**: Controls **Plan Review Policy** (**Always Ask** vs. **Always Proceed**) for implementation plans. Invoking [`/plan`](/docs/plan) always pauses for your approval before code edits begin.
 *   **Diff review ([Review changes](/docs/review-changes))**: Inspect Git diffs file by file, leave inline line comments for the agent, stage or discard files, and commit when satisfied.
 
 ### Guardrails by surface
 
 ### Antigravity App
 
-*   **Permission presets**: Choose **Request Review**, **Auto**, or **Turbo** (`v2.39.0+`; earlier versions had a separate **Default** row). **Request Review** runs commands in the sandbox when available and asks outside (or asks before every command if the sandbox isn’t available). **Auto** checks safe host commands automatically (`v2.23.0+` macOS/Linux, `v2.26.0+` Windows, personal accounts). Switch presets in **Settings**, per project, or from the message box.
-*   **Built-in browser guardrails**: On personal Google Accounts (`v2.30.0+`), the built-in browser isolates `localhost` by port and masks sign-in or payment frames. File uploads (and `data:`/`blob:` downloads) require one-time approval, while standard file downloads (`v2.31.0+`) prompt per domain unless allowed by **Browser Actuation Rules** or **Turbo**. Business and enterprise accounts use `/browser` with local Chrome (`v144+`).
+*   **Permission presets**: Choose **Request Review**, **Auto**, or **Turbo**. **Request Review** runs commands in the sandbox when available and asks outside (or asks before every command if the sandbox isn’t available). **Auto** checks safe host commands automatically on eligible accounts. Switch presets in **Settings**, per project, or from the message box.
+*   **Built-in browser guardrails**: On personal Google Accounts, Google Workspace pay-as-you-go, Gemini Team, and Gemini Enterprise plans (with **Browser access** enabled), and connected Google Cloud pay-as-you-go projects, the built-in browser isolates `localhost` by port and masks sign-in or payment frames. File uploads (and `data:`/`blob:` downloads) require one-time approval, while standard file downloads prompt per domain unless allowed by **Browser Actuation Rules** or **Turbo**. Free-tier or unmanaged Google Workspace accounts use `/browser` with local Chrome (`v144+`).
 *   **Review pane**: Open **Review** from **Overview** (Cmd + Option + O or Ctrl + Alt + O). Inspect **Uncommitted**, **Branch**, or **Agent Edits** diffs and send inline comments.
 
 ### Antigravity CLI
 
-*   **Execution modes**: Press Shift + Tab to cycle between `default`, `accept-edits`, `auto`, and `plan`. `auto` is the default since `v1.5.7` where available and enables the sandbox automatically. Outside `auto` mode, enable the sandbox with `agy --sandbox` or `"enableTerminalSandbox": true`.
+*   **Execution modes**: Press Shift + Tab to cycle between `default`, `accept-edits`, `auto`, and `plan`. `auto` is the default where available and enables the sandbox automatically. Outside `auto` mode, enable the sandbox with `agy --sandbox` or `"enableTerminalSandbox": true`.
 *   **Browser checks**: Run [`/browser`](/docs/commands/browser) against local Google Chrome (`v144+`) with remote debugging enabled.
 *   **Interactive diff viewer**: Run [`/diff`](/docs/cli/commands/diff) to inspect **All Changes**, **Per Turn**, and **Commit Tree** views. Press c on any line to attach feedback for your next prompt.
 

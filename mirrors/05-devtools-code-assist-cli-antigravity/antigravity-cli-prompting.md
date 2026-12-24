@@ -3,7 +3,7 @@ title_zh: "Antigravity CLI 终端提示词与交互指南"
 title_en: "Prompting and interaction - Antigravity CLI"
 official_url: "https://antigravity.google/docs/cli/prompting/"
 raw_source_url: "https://antigravity.google/docs/cli/prompting.md"
-archived_at: "2026-12-14"
+archived_at: "2026-12-24"
 source_type: "official_markdown"
 ---
 
@@ -78,6 +78,6 @@ After mastering interaction patterns, explore prompting fundamentals and verific
 *   **[Prompting and instructions](/docs/learn/prompting)**: Turn broad requests into clear specifications with goals, constraints, and checks.
 *   **[Context windows and tokens](/docs/learn/context-and-tokens)**: Keep active context lean with `@`\-mentions and `/compact`.
 *   **[Verification and guardrails](/docs/learn/verification-and-guardrails)**: Pair fast tests, browser checks, and sandbox rules before accepting diffs.
-*   **[Reviewing artifacts](/docs/cli/artifacts)**: Learn to inspect and manage file edits, plans, and test executions.
+*   **[Reviewing artifacts](/docs/artifacts?tab=cli)**: Learn to inspect and manage file edits, plans, and test executions.
 *   **[Managing conversations](/docs/cli/conversations)**: Resume prior threads and fork active sessions.
 *   **[Background tasks and subagents](/docs/subagents?tab=cli)**: Monitor asynchronous background agents.

@@ -3,7 +3,7 @@ title_zh: "Antigravity 上下文窗口与 Token 优化指南"
 title_en: "Context windows and tokens - Google Antigravity"
 official_url: "https://antigravity.google/docs/learn/context-and-tokens/"
 raw_source_url: "https://antigravity.google/docs/learn/context-and-tokens.md"
-archived_at: "2026-12-19"
+archived_at: "2026-12-24"
 source_type: "official_markdown"
 ---
 
@@ -58,16 +58,16 @@ Antigravity compacts older turns automatically as a thread nears the context lim
 ### Antigravity App
 
 *   **Mention and quote**: Type `@` to reference files, folders, rules, or past conversations. Select text in a response, diff, or artifact and click **Quote** (Cmd + L or Ctrl + L).
-*   **Compact on demand**: Run [`/compact`](/docs/commands/compact) (`v2.21.0+`) to checkpoint earlier turns. Pass `/compact <focus>` to summarize and continue in one turn.
-*   **Ask side questions**: Run [`/btw`](/docs/commands/btw) (`v2.32.0+` with tools) to open a read-only **Side Question** tab. Its lookups stay out of your main thread.
+*   **Compact on demand**: Run [`/compact`](/docs/commands/compact) to checkpoint earlier turns. Pass `/compact <focus>` to summarize and continue in one turn.
+*   **Ask side questions**: Run [`/btw`](/docs/commands/btw) to open a read-only **Side Question** tab. Its lookups stay out of your main thread.
 *   **Revert or fork**: Click **Revert** on an earlier prompt to drop a dead end. Click **Fork** to test another approach in a new thread.
 
 ### Antigravity CLI
 
 *   **Inspect token usage**: Run [`/context`](/docs/cli/commands/context) to open the visual **Context Usage** grid. Check how tokens split across messages, tool calls, rules, skills, MCP tools, and checkpoints.
 *   **Mention paths**: Type `@` to fuzzy-search workspace files and directories without pasting their contents.
-*   **Compact on demand**: Run [`/compact`](/docs/commands/compact) (`v1.2.15+`) or `/compact <focus>` to shrink context and view the token savings summary.
-*   **Ask side questions**: Run [`/btw`](/docs/commands/btw) (`v1.5.0+`) for a read-only lookup above the prompt box that never enters main history.
+*   **Compact on demand**: Run [`/compact`](/docs/commands/compact) or `/compact <focus>` to shrink context and view the token savings summary.
+*   **Ask side questions**: Run [`/btw`](/docs/commands/btw) for a read-only lookup above the prompt box that never enters main history.
 *   **Rewind, fork, or clear**: Run `/rewind` (`/undo`) to roll back a wrong turn. Run `/fork` to branch an experiment, or `/clear` (`/new`) between unrelated tasks.
 
 ### Choose the right context tool

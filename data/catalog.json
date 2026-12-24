@@ -1,5 +1,5 @@
 {
-  "last_content_updated_at": "2026-12-23",
+  "last_content_updated_at": "2026-12-24",
   "total_mirrored_files": 198,
   "total_portal_links": 3,
   "total_entries": 201,
@@ -2481,12 +2481,12 @@
       "local_path": "mirrors/05-devtools-code-assist-cli-antigravity/antigravity-cli-prompting.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 4685,
-      "sha256": "46a3c0f22dd2f3ef57b3a4e09433df18f59588f092edbe45eda4732ee49467c5",
-      "body_sha256": "5d06f194d4dbc76987bc5eeab4041f422dc10ccb5b5e6ad7257f280a16858210",
-      "etag": "W/\"6b1f6b07-1114\"",
-      "last_modified": "Mon, 14 Dec 2026 04:05:27 GMT",
-      "archived_at": "2026-12-14"
+      "bytes": 4689,
+      "sha256": "ce35bfd8a33ace996205ced0e227494513a0517693a53ded0877dd0b80d5200e",
+      "body_sha256": "607c6b83f75ee980d6c35765d14ac08e39d2ea4d76aea730c3017136dd7c4136",
+      "etag": "W/\"6b2dae18-1118\"",
+      "last_modified": "Thu, 24 Dec 2026 23:43:20 GMT",
+      "archived_at": "2026-12-24"
     },
     {
       "id": "antigravity-cli-best-practices",
@@ -2517,12 +2517,12 @@
       "local_path": "mirrors/05-devtools-code-assist-cli-antigravity/antigravity-context-and-tokens.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 6773,
-      "sha256": "eeba74f27b194dbb833415dbd1e8c97d3a0bfe327839376d1203fb2bb9c5fcdc",
-      "body_sha256": "a128b29e7fa353529cdbe4fab015a5b085fef41622b85702fe59c32562053f83",
-      "etag": "W/\"6b2631a5-191f\"",
-      "last_modified": "Sat, 19 Dec 2026 07:26:29 GMT",
-      "archived_at": "2026-12-19"
+      "bytes": 6711,
+      "sha256": "454c2de605a6820d22b078f4807772c49e5f23fadd64c9571c299aa31617af94",
+      "body_sha256": "31a33961d9d8f782214d72bb077c647396030af13d88d7dcf15700c78f48462f",
+      "etag": "W/\"6b2dae18-18e1\"",
+      "last_modified": "Thu, 24 Dec 2026 23:43:20 GMT",
+      "archived_at": "2026-12-24"
     },
     {
       "id": "antigravity-verification-guardrails",
@@ -2535,12 +2535,12 @@
       "local_path": "mirrors/05-devtools-code-assist-cli-antigravity/antigravity-verification-guardrails.md",
       "source_mode": "raw_markdown_or_ipynb",
       "status": "ok",
-      "bytes": 7969,
-      "sha256": "5599af41742aa2bfe51f4a541e2cd40186854b01d74bffe95b62ec4e7172e512",
-      "body_sha256": "5d95159f28734fba2c03c11cfeb871c6aec70fcdfc09d69019d8ddad09776d4d",
-      "etag": "W/\"6b2631a5-1dbc\"",
-      "last_modified": "Sat, 19 Dec 2026 07:26:29 GMT",
-      "archived_at": "2026-12-19"
+      "bytes": 8024,
+      "sha256": "56b34f732b5dada9c550a75aa7eb39fd2f0db33308f31fbb93b2d0c17a17ca45",
+      "body_sha256": "86f8a49ec463f9385bd6d2ae932c0cc41df83173f79ba3d2181882abe948b5ae",
+      "etag": "W/\"6b2dae18-1df3\"",
+      "last_modified": "Thu, 24 Dec 2026 23:43:20 GMT",
+      "archived_at": "2026-12-24"
     },
     {
       "id": "antigravity-rules",
